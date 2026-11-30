@@ -555,7 +555,7 @@ public class WeChatPayCouponIntegrationTests
         else
         {
             var rejection = await Assert.ThrowsAsync<VirtualPaymentCheckoutException>(() => checkout.CreateAsync(_userId, _productId, "fresh-login", "RESERVED"));
-            Assert.AreEqual(expected == "paid" ? "The requested membership is already active. Purchase again after it expires."
+            Assert.AreEqual(expected == "paid" ? "A previous payment was just confirmed. Please check your membership status before purchasing again."
                 : "The previous payment is not confirmed closed. Please check its status before purchasing again.", rejection.Message);
         }
         _dbContext.ChangeTracker.Clear();
@@ -1345,5 +1345,27 @@ public class WeChatPayCouponIntegrationTests
         {
             File.Delete(keyFile);
         }
+    }
+
+    [TestMethod]
+    public async Task CreateOrderAsync_RejectsWhenPerUserPurchaseLimitIsReached()
+    {
+        var product = await _dbContext.VipProducts.FindAsync(_productId);
+        product!.MaxPurchasesPerUser = 1;
+        _dbContext.PaymentOrders.Add(new PaymentOrder
+        {
+            OutTradeNo = "PRIOR-JSAPI-PAID",
+            UserId = _userId,
+            VipProductId = _productId,
+            Description = "Prior",
+            AmountInFen = product.PriceInFen,
+            Status = PaymentOrderStatus.Paid,
+            PaidAt = DateTime.UtcNow.AddDays(-60)
+        });
+        await _dbContext.SaveChangesAsync();
+
+        var result = await _payService.CreateOrderAsync(_userId, "test-openid", _productId);
+        Assert.IsFalse(result.Success);
+        Assert.AreEqual("You have reached the purchase limit for this product.", result.ErrorMessage);
     }
 }

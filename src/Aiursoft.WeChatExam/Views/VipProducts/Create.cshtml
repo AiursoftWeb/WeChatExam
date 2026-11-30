@@ -37,7 +37,7 @@
                 <div class="form-text">@Localizer["Includes this institution's real papers, not independent course practice."]</div>
             </div>
             <div class="row">
-                <div class="col-md-6 mb-3">
+                <div class="col-md-4 mb-3">
                     <label asp-for="PriceInFen" class="form-label">@Localizer["Price (Fen)"]</label>
                     <div class="input-group">
                         <input asp-for="PriceInFen" class="form-control" type="number" min="1" />
@@ -45,13 +45,22 @@
                     </div>
                     <span asp-validation-for="PriceInFen" class="text-danger"></span>
                 </div>
-                <div class="col-md-6 mb-3">
+                <div class="col-md-4 mb-3">
                     <label asp-for="DurationDays" class="form-label">@Localizer["Duration (Days)"]</label>
                     <div class="input-group">
                         <input asp-for="DurationDays" class="form-control" type="number" min="1" />
                         <span class="input-group-text">@Localizer["Days"]</span>
                     </div>
                     <span asp-validation-for="DurationDays" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="MaxPurchasesPerUser" class="form-label">@Localizer["Purchase limit per user"]</label>
+                    <div class="input-group">
+                        <input asp-for="MaxPurchasesPerUser" class="form-control" type="number" min="1" placeholder="@Localizer["Unlimited"]" />
+                        <span class="input-group-text">@Localizer["Times"]</span>
+                    </div>
+                    <span asp-validation-for="MaxPurchasesPerUser" class="text-danger"></span>
+                    <div class="form-text">@Localizer["Leave blank for unlimited purchases."]</div>
                 </div>
             </div>
             <div class="d-flex gap-2">

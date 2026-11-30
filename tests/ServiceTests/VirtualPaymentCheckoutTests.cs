@@ -163,7 +163,7 @@ public class VirtualPaymentCheckoutTests
     [DataRow("negative-price")]
     [DataRow("missing-mapping")]
     [DataRow("wrong-price")]
-    [DataRow("active-membership")]
+    [DataRow("purchase-limit-reached")]
     [DataRow("disabled-coupon")]
     [DataRow("claimed-by-other")]
     public async Task InvalidCatalogAndCouponConditionsCannotLeavePartialReservations(string fault)
@@ -171,7 +171,11 @@ public class VirtualPaymentCheckoutTests
         if (fault == "disabled-product") await _db.VipProducts.ExecuteUpdateAsync(s => s.SetProperty(p => p.IsEnabled, false));
         if (fault == "negative-price") await _db.VipProducts.ExecuteUpdateAsync(s => s.SetProperty(p => p.PriceInFen, -1));
         if (fault == "disabled-coupon") await _db.Coupons.ExecuteUpdateAsync(s => s.SetProperty(p => p.IsEnabled, false));
-        if (fault == "active-membership") _db.Add(new VipMembership { UserId = _buyer.Id, VipProductId = _product.Id, StartTime = DateTime.UtcNow.AddDays(-1), EndTime = DateTime.UtcNow.AddDays(1) });
+        if (fault == "purchase-limit-reached")
+        {
+            await _db.VipProducts.ExecuteUpdateAsync(s => s.SetProperty(p => p.MaxPurchasesPerUser, 1));
+            _db.Add(new PaymentOrder { UserId = _buyer.Id, VipProductId = _product.Id, OutTradeNo = "PRIOR-PAID", Description = "Prior", AmountInFen = 19800, Status = PaymentOrderStatus.Paid, Channel = PaymentChannel.WeChatVirtual, PaidAt = DateTime.UtcNow.AddMinutes(-5) });
+        }
         if (fault == "claimed-by-other")
         {
             var other = new User { Id = Guid.NewGuid().ToString(), UserName = "other", DisplayName = "Other" };
@@ -180,7 +184,7 @@ public class VirtualPaymentCheckoutTests
         await _db.SaveChangesAsync(); _db.ChangeTracker.Clear();
         await Assert.ThrowsAsync<InvalidOperationException>(() => CreateService(mapping: fault != "missing-mapping", price: fault == "wrong-price" ? 19801 : 19800)
             .CreateAsync(_buyer.Id, _product.Id, "fresh-login", _coupon.Code));
-        Assert.AreEqual(0, await _db.PaymentOrders.CountAsync()); Assert.AreEqual(0, await _db.VirtualPaymentSnapshots.CountAsync());
+        Assert.AreEqual(fault == "purchase-limit-reached" ? 1 : 0, await _db.PaymentOrders.CountAsync()); Assert.AreEqual(0, await _db.VirtualPaymentSnapshots.CountAsync());
         Assert.AreEqual(0, await _db.PaymentLogs.CountAsync()); Assert.AreEqual(0, await _db.Changes.CountAsync());
     }
 
@@ -371,8 +375,218 @@ public class VirtualPaymentCheckoutTests
         await AssertEmptyPurchase();
     }
 
+    [TestMethod]
+    public async Task ActiveSameProductAndCrossTierPurchasesAreAllowedAndStackFromLatestTargetEndTime()
+    {
+        var weekly = new VipProduct
+        {
+            Name = "Weekly Pass",
+            Type = VipProductType.Category,
+            TotalCategoryId = _product.TotalCategoryId,
+            PriceInFen = 990,
+            DurationDays = 9
+        };
+        _db.Add(weekly);
+        var now = DateTime.UtcNow;
+        var initialEnd = now.AddDays(4); // Bought 9 days, 5 days elapsed, 4 days remaining
+        _db.Add(new VipMembership
+        {
+            UserId = _buyer.Id,
+            VipProductId = weekly.Id,
+            StartTime = now.AddDays(-5),
+            EndTime = initialEnd
+        });
+        await _db.SaveChangesAsync();
+        _db.ChangeTracker.Clear();
+
+        // Buy 30-day tier while 9-day tier has 4 days remaining -> stacks to 34 days
+        var first = await CreateService().CreateAsync(_buyer.Id, _product.Id, "fresh-login");
+        Assert.AreEqual(PaymentOrderStatus.Pending, first.Status);
+        var firstOrder = await _db.PaymentOrders.SingleAsync(o => o.OutTradeNo == first.OutTradeNo);
+        await using (var tx = await _db.Database.BeginTransactionAsync())
+        {
+            var fulfillment = new PaymentFulfillmentService(_db, new CouponService(_db), new ChangeService(_db),
+                NullLogger<PaymentFulfillmentService>.Instance);
+            await fulfillment.CompleteAsync(firstOrder, "tx-1");
+            await tx.CommitAsync();
+        }
+        _db.ChangeTracker.Clear();
+        var secondTierMembership = await _db.VipMemberships.SingleAsync(v => v.VipProductId == _product.Id);
+        Assert.AreEqual(initialEnd.AddDays(30), secondTierMembership.EndTime);
+
+        // Renew same 30-day tier while active -> stacks to 64 days
+        var renewal = await CreateService().CreateAsync(_buyer.Id, _product.Id, "fresh-login-2");
+        Assert.AreEqual(PaymentOrderStatus.Pending, renewal.Status);
+        var renewalOrder = await _db.PaymentOrders.SingleAsync(o => o.OutTradeNo == renewal.OutTradeNo);
+        await using (var tx = await _db.Database.BeginTransactionAsync())
+        {
+            var fulfillment = new PaymentFulfillmentService(_db, new CouponService(_db), new ChangeService(_db),
+                NullLogger<PaymentFulfillmentService>.Instance);
+            await fulfillment.CompleteAsync(renewalOrder, "tx-2");
+            await tx.CommitAsync();
+        }
+        _db.ChangeTracker.Clear();
+        var renewed = await _db.VipMemberships.SingleAsync(v => v.VipProductId == _product.Id);
+        Assert.AreEqual(initialEnd.AddDays(60), renewed.EndTime);
+    }
+
+    [TestMethod]
+    [DataRow(PaymentChannel.WeChatJsApi, PaymentOrderStatus.Pending)]
+    [DataRow(PaymentChannel.WeChatJsApi, PaymentOrderStatus.Failed)]
+    [DataRow(PaymentChannel.WeChatVirtual, PaymentOrderStatus.Pending)]
+    [DataRow(PaymentChannel.WeChatVirtual, PaymentOrderStatus.Failed)]
+    public async Task PendingOrFailedOrderOnSiblingProductOfSameTargetBlocksCheckoutAcrossTiers(PaymentChannel channel, PaymentOrderStatus status)
+    {
+        var sibling = new VipProduct
+        {
+            Name = "Sibling Tier",
+            Type = VipProductType.Category,
+            TotalCategoryId = _product.TotalCategoryId,
+            PriceInFen = 990,
+            DurationDays = 7
+        };
+        var unrelated = new VipProduct
+        {
+            Name = "Other Course",
+            Type = VipProductType.Category,
+            TotalCategory = new TotalCategory { Title = "Music" },
+            PriceInFen = 19800,
+            DurationDays = 30
+        };
+        _db.AddRange(sibling, unrelated);
+        _db.Add(new PaymentOrder
+        {
+            UserId = _buyer.Id,
+            VipProductId = sibling.Id,
+            Channel = channel,
+            Status = status,
+            OutTradeNo = "SIBLING-OPEN",
+            Description = "Sibling",
+            AmountInFen = 990,
+            ExpiredAt = DateTime.UtcNow.AddMinutes(30)
+        });
+        await _db.SaveChangesAsync();
+        _db.ChangeTracker.Clear();
+
+        var ex = await Assert.ThrowsExactlyAsync<VirtualPaymentCheckoutException>(() =>
+            CreateService().CreateAsync(_buyer.Id, _product.Id, "fresh-login"));
+        Assert.AreEqual("The previous payment is not confirmed closed. Please check its status before purchasing again.", ex.Message);
+
+        // Unrelated course is NOT blocked by pending order on History course
+        var otherResult = await CreateService(extraProducts: new() { [unrelated.Id.ToString()] = new() { ProductId = "other", PriceInFen = 19800 } })
+            .CreateAsync(_buyer.Id, unrelated.Id, "fresh-login-other");
+        Assert.AreEqual(PaymentOrderStatus.Pending, otherResult.Status);
+    }
+
+    [TestMethod]
+    public async Task PerUserPurchaseLimitEnforcesPaidOrdersAndAllowsOtherUsersOrRefundedOrders()
+    {
+        await _db.VipProducts.ExecuteUpdateAsync(s => s.SetProperty(p => p.MaxPurchasesPerUser, 2));
+        await _db.Coupons.ExecuteUpdateAsync(s => s.SetProperty(c => c.AmountInFen, 19800).SetProperty(c => c.IsSingleUse, false));
+        _db.ChangeTracker.Clear();
+
+        // 1st purchase (free 0-yuan coupon order -> Paid) succeeds
+        var first = await CreateService().CreateAsync(_buyer.Id, _product.Id, "code-1", _coupon.Code);
+        Assert.AreEqual(PaymentOrderStatus.Paid, first.Status);
+        // 2nd purchase succeeds (limit is 2)
+        var second = await CreateService().CreateAsync(_buyer.Id, _product.Id, "code-2", _coupon.Code);
+        Assert.AreEqual(PaymentOrderStatus.Paid, second.Status);
+        // 3rd purchase blocked
+        var blocked = await Assert.ThrowsExactlyAsync<VirtualPaymentCheckoutException>(() =>
+            CreateService().CreateAsync(_buyer.Id, _product.Id, "code-3", _coupon.Code));
+        Assert.AreEqual("You have reached the purchase limit for this product.", blocked.Message);
+
+        // Another user is NOT affected by buyer's quota
+        var other = new User { Id = Guid.NewGuid().ToString(), UserName = "other2", DisplayName = "Other 2", MiniProgramOpenId = "buyer-openid" };
+        _db.Add(other);
+        await _db.SaveChangesAsync();
+        var otherOrder = await CreateService().CreateAsync(other.Id, _product.Id, "code-other", _coupon.Code);
+        Assert.AreEqual(PaymentOrderStatus.Paid, otherOrder.Status);
+
+        // If one of buyer's paid orders is refunded, buyer can purchase again
+        await _db.PaymentOrders.Where(o => o.OutTradeNo == second.OutTradeNo)
+            .ExecuteUpdateAsync(s => s.SetProperty(o => o.Status, PaymentOrderStatus.Refunded));
+        var afterRefund = await CreateService().CreateAsync(_buyer.Id, _product.Id, "code-4", _coupon.Code);
+        Assert.AreEqual(PaymentOrderStatus.Paid, afterRefund.Status);
+    }
+
+    [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public async Task SiblingTierPendingVirtualOrderIsReconciledBeforeNewCheckout(bool siblingWasPaid)
+    {
+        var sibling = new VipProduct
+        {
+            Name = "Weekly Tier",
+            Type = VipProductType.Category,
+            TotalCategoryId = _product.TotalCategoryId,
+            PriceInFen = 990,
+            DurationDays = 7
+        };
+        _db.Add(sibling);
+        await _db.SaveChangesAsync();
+
+        var siblingOrder = new PaymentOrder
+        {
+            UserId = _buyer.Id,
+            VipProductId = sibling.Id,
+            Channel = PaymentChannel.WeChatVirtual,
+            Status = PaymentOrderStatus.Pending,
+            OutTradeNo = "SIBLING-RECON",
+            Description = "Sibling",
+            AmountInFen = 990,
+            ExpiredAt = DateTime.UtcNow.AddMinutes(30)
+        };
+        _db.Add(siblingOrder);
+        var settings = Options.Create(new AppSettings
+        {
+            AuthProvider = "Local", Local = new LocalSettings(), WeChatEnabled = true,
+            OIDC = new OidcSettings { Authority = "", ClientId = "", ClientSecret = "", RolePropertyName = "", UserIdentityPropertyName = "", UserDisplayNamePropertyName = "", UsernamePropertyName = "", EmailPropertyName = "" },
+            WeChat = new WeChatSettings { AppId = "test-app", AppSecret = "app-secret", VirtualPayment = new VirtualPaymentSettings
+            { Enabled = true, Environment = 1, OfferId = "offer", SandboxAppKey = "sandbox-key", AppKey = "live-key",
+                Products = new()
+                {
+                    [_product.Id.ToString()] = new() { ProductId = "course", PriceInFen = 19800 },
+                    [sibling.Id.ToString()] = new() { ProductId = "weekly", PriceInFen = 990 }
+                } } }
+        });
+        var paramService = new VirtualPaymentParameterService(settings);
+        _buyer.SessionKey = "fresh-session";
+        _db.Add(paramService.Capture(siblingOrder, _buyer));
+        await _db.SaveChangesAsync();
+        _db.ChangeTracker.Clear();
+
+        var fakeQuery = new FixedStateQueryService(siblingOrder.Id, 990, siblingWasPaid ? VirtualPaymentOrderState.Delivered : VirtualPaymentOrderState.Closed);
+        var tokenHandler = new TokenHttpHandler();
+        var reconciliation = new VirtualPaymentReconciliationService(_db, fakeQuery,
+            new VirtualPaymentAccessTokenService(settings, new HandlerFactory(tokenHandler), new Microsoft.Extensions.Caching.Memory.MemoryCache(new Microsoft.Extensions.Caching.Memory.MemoryCacheOptions())),
+            new PaymentFulfillmentService(_db, new CouponService(_db), new ChangeService(_db), NullLogger<PaymentFulfillmentService>.Instance),
+            settings, NullLogger<VirtualPaymentReconciliationService>.Instance);
+        var checkout = new VirtualPaymentCheckoutService(_db, new CouponService(_db),
+            new PaymentFulfillmentService(_db, new CouponService(_db), new ChangeService(_db), NullLogger<PaymentFulfillmentService>.Instance),
+            paramService, settings, new LoginFactory(_handler), virtualPayments: reconciliation);
+
+        if (siblingWasPaid)
+        {
+            // Recovering an already-paid sibling order must NOT accidentally open a second pay sheet in the same click.
+            var ex = await Assert.ThrowsExactlyAsync<VirtualPaymentCheckoutException>(() => checkout.CreateAsync(_buyer.Id, _product.Id, "fresh-login"));
+            Assert.AreEqual("A previous payment was just confirmed. Please check your membership status before purchasing again.", ex.Message);
+            Assert.AreEqual(PaymentOrderStatus.Paid, (await _db.PaymentOrders.SingleAsync(o => o.Id == siblingOrder.Id)).Status);
+            Assert.AreEqual(1, await _db.VipMemberships.CountAsync());
+            // A subsequent intentional purchase now succeeds and stacks cleanly on top.
+            var next = await checkout.CreateAsync(_buyer.Id, _product.Id, "fresh-login-2");
+            Assert.AreEqual(PaymentOrderStatus.Pending, next.Status);
+        }
+        else
+        {
+            var created = await checkout.CreateAsync(_buyer.Id, _product.Id, "fresh-login");
+            Assert.AreEqual(PaymentOrderStatus.Pending, created.Status);
+            Assert.AreEqual(PaymentOrderStatus.Closed, (await _db.PaymentOrders.SingleAsync(o => o.Id == siblingOrder.Id)).Status);
+        }
+    }
+
     private VirtualPaymentCheckoutService CreateService(SqliteContext? db = null, int environment = 1, bool enabled = true,
-        bool weChatEnabled = true, string secret = "app-secret", bool mapping = true, int price = 19800, bool goodsSync = false)
+        bool weChatEnabled = true, string secret = "app-secret", bool mapping = true, int price = 19800, bool goodsSync = false, Dictionary<string, VirtualPaymentProductSettings>? extraProducts = null)
     {
         db ??= _db;
         var settings = Options.Create(new AppSettings
@@ -382,7 +596,7 @@ public class VirtualPaymentCheckoutTests
             WeChat = new WeChatSettings { AppId = "test-app", AppSecret = secret, VirtualPayment = new VirtualPaymentSettings
             { Enabled = enabled, Environment = environment, OfferId = "offer", SandboxAppKey = "sandbox-key", AppKey = "live-key",
                 GoodsSync = new() { Enabled = goodsSync, PictureUrl = "https://example.test/goods.png" },
-                Products = mapping ? new() { [_product.Id.ToString()] = new() { ProductId = "course", PriceInFen = price } } : new() } }
+                Products = BuildProducts(mapping, price, extraProducts) } }
         });
         return new VirtualPaymentCheckoutService(db, new CouponService(db),
             new PaymentFulfillmentService(db, new CouponService(db), new ChangeService(db), NullLogger<PaymentFulfillmentService>.Instance),
@@ -395,6 +609,27 @@ public class VirtualPaymentCheckoutTests
         Assert.AreEqual(0, await _db.PaymentLogs.CountAsync()); Assert.AreEqual(0, await _db.VipMemberships.CountAsync());
         Assert.AreEqual(0, await _db.CouponUsages.CountAsync()); Assert.AreEqual(0, await _db.Changes.CountAsync());
         Assert.IsNull((await _db.Coupons.SingleAsync()).UsedByUserId);
+    }
+
+    private Dictionary<string, VirtualPaymentProductSettings> BuildProducts(bool mapping, int price, Dictionary<string, VirtualPaymentProductSettings>? extraProducts)
+    {
+        var products = mapping ? new Dictionary<string, VirtualPaymentProductSettings> { [_product.Id.ToString()] = new() { ProductId = "course", PriceInFen = price } } : new Dictionary<string, VirtualPaymentProductSettings>();
+        if (extraProducts != null)
+            foreach (var kv in extraProducts) products[kv.Key] = kv.Value;
+        return products;
+    }
+
+    private sealed class FixedStateQueryService(Guid orderId, int amountInFen, VirtualPaymentOrderState state) : IVirtualPaymentQueryService
+    {
+        public Task<VirtualPaymentQueryResult> QueryAsync(PaymentOrder order, VirtualPaymentSnapshot snapshot, string accessToken, CancellationToken cancellationToken = default) =>
+            Task.FromResult(new VirtualPaymentQueryResult(state, "platform-state", null, orderId, amountInFen));
+    }
+
+    private sealed class HandlerFactory(HttpMessageHandler handler) : IHttpClientFactory { public HttpClient CreateClient(string name) => new(handler, disposeHandler: false); }
+    private sealed class TokenHttpHandler : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
+            Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(JsonSerializer.Serialize(new { access_token = "tok", expires_in = 7200 })) });
     }
 
     private static string Sign(string data, string key) => Convert.ToHexStringLower(HMACSHA256.HashData(Encoding.UTF8.GetBytes(key), Encoding.UTF8.GetBytes(data)));

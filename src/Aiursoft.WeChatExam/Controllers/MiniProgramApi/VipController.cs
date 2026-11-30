@@ -69,7 +69,8 @@ public class VipController(IVipMembershipService membershipService, IVipProductS
             p.InstitutionId,
             InstitutionName = p.Institution?.Title,
             p.PriceInFen,
-            p.DurationDays
+            p.DurationDays,
+            p.MaxPurchasesPerUser
         }).ToList();
 
         return Ok(dtos);

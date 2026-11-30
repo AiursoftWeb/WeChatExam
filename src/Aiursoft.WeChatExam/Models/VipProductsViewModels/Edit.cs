@@ -25,6 +25,10 @@ public class EditViewModel : UiStackLayoutViewModel
 
     [Range(1, int.MaxValue)]
     public int DurationDays { get; set; }
+
+    [Range(1, int.MaxValue)]
+    public int? MaxPurchasesPerUser { get; set; }
+
     public bool IsEnabled { get; set; }
     public bool TargetLocked { get; set; }
     public List<SelectListItem> TotalCategories { get; set; } = [];

@@ -143,6 +143,14 @@ public class WeChatPayService(
             return (existing, null);
         }
 
+        if (product.MaxPurchasesPerUser.HasValue)
+        {
+            var completedPurchases = await dbContext.PaymentOrders.CountAsync(o =>
+                o.UserId == userId && o.VipProductId == productId && o.Status == PaymentOrderStatus.Paid);
+            if (completedPurchases >= product.MaxPurchasesPerUser.Value)
+                return (null, "You have reached the purchase limit for this product.");
+        }
+
         Coupon? coupon;
         if (!string.IsNullOrWhiteSpace(couponCode))
         {

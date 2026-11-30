@@ -28,9 +28,10 @@ public class VipProductService(WeChatExamDbContext dbContext, IOptions<AppSettin
             .FirstOrDefaultAsync(v => v.Id == id);
     }
 
-    public async Task<VipProduct> CreateAsync(string name, VipProductType type, Guid? totalCategoryId, int priceInFen, int durationDays, Guid? institutionId = null)
+    public async Task<VipProduct> CreateAsync(string name, VipProductType type, Guid? totalCategoryId, int priceInFen, int durationDays, Guid? institutionId = null, int? maxPurchasesPerUser = null)
     {
         await ValidateTargetAsync(type, totalCategoryId, institutionId);
+        ValidatePurchaseLimit(maxPurchasesPerUser);
 
         var product = new VipProduct
         {
@@ -40,6 +41,7 @@ public class VipProductService(WeChatExamDbContext dbContext, IOptions<AppSettin
             InstitutionId = type == VipProductType.Institution ? institutionId : null,
             PriceInFen = priceInFen,
             DurationDays = durationDays,
+            MaxPurchasesPerUser = maxPurchasesPerUser,
             IsEnabled = true
         };
 
@@ -48,9 +50,10 @@ public class VipProductService(WeChatExamDbContext dbContext, IOptions<AppSettin
         return product;
     }
 
-    public async Task UpdateAsync(Guid id, string name, VipProductType type, Guid? totalCategoryId, int priceInFen, int durationDays, bool isEnabled, Guid? institutionId = null)
+    public async Task UpdateAsync(Guid id, string name, VipProductType type, Guid? totalCategoryId, int priceInFen, int durationDays, bool isEnabled, Guid? institutionId = null, int? maxPurchasesPerUser = null)
     {
         await ValidateTargetAsync(type, totalCategoryId, institutionId);
+        ValidatePurchaseLimit(maxPurchasesPerUser);
 
         await dbContext.Database.CreateExecutionStrategy().ExecuteAsync(async () =>
         {
@@ -80,6 +83,7 @@ public class VipProductService(WeChatExamDbContext dbContext, IOptions<AppSettin
             product.InstitutionId = targetInstitution;
             product.PriceInFen = priceInFen;
             product.DurationDays = durationDays;
+            product.MaxPurchasesPerUser = maxPurchasesPerUser;
             product.IsEnabled = isEnabled;
 
             await dbContext.SaveChangesAsync();
@@ -90,6 +94,12 @@ public class VipProductService(WeChatExamDbContext dbContext, IOptions<AppSettin
     public async Task<bool> HasPurchasesAsync(Guid id) =>
         await dbContext.PaymentOrders.AnyAsync(o => o.VipProductId == id) ||
         await dbContext.VipMemberships.AnyAsync(m => m.VipProductId == id);
+
+    private static void ValidatePurchaseLimit(int? maxPurchasesPerUser)
+    {
+        if (maxPurchasesPerUser is <= 0)
+            throw new ArgumentException("Max purchases per user must be at least 1.", nameof(maxPurchasesPerUser));
+    }
 
     private async Task ValidateTargetAsync(VipProductType type, Guid? totalCategoryId, Guid? institutionId)
     {

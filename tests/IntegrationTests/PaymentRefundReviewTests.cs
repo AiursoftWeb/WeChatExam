@@ -144,6 +144,7 @@ public class PaymentRefundReviewTests : TestBase
     [DataRow("partial_or_adjusted_refund")]
     [DataRow("entitlement_evidence_missing_or_invalid")]
     [DataRow("previous_entitlement_purchase_unavailable")]
+    [DataRow("membership_superseded_by_later_purchase")]
     [DataRow("payment_not_locally_settled")]
     [DataRow("original_payment_evidence_missing")]
     [DataRow("unknown-reason")]
@@ -156,6 +157,7 @@ public class PaymentRefundReviewTests : TestBase
         Assert.Contains("Refund course", html);
         Assert.Contains("refund-00", html);
         if (reason == "partial_or_adjusted_refund") Assert.Contains("refund amount differs", html);
+        if (reason == "membership_superseded_by_later_purchase") Assert.Contains("extends beyond this purchase", html);
         if (reason == "unknown-reason") Assert.Contains("technical support", html);
     }
 

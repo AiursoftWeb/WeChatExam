@@ -58,6 +58,20 @@ public class VirtualPaymentGoodsSyncTests
     }
 
     [TestMethod]
+    public async Task PurchaseLimitEditDoesNotChangeGoodsRevisionOrFingerprint()
+    {
+        var revision = _product.VirtualGoodsRevision;
+        var beforeFingerprint = VirtualPaymentGoodsCatalog.Fingerprint(_product, "https://example.test/goods.png");
+        var service = new VipProductService(_db, _options);
+        await service.UpdateAsync(_product.Id, "Course", VipProductType.Category, _product.TotalCategoryId, 19800, 365, true, maxPurchasesPerUser: 1);
+        _db.ChangeTracker.Clear();
+        var updated = await _db.VipProducts.SingleAsync();
+        Assert.AreEqual(1, updated.MaxPurchasesPerUser);
+        Assert.AreEqual(revision, updated.VirtualGoodsRevision);
+        Assert.AreEqual(beforeFingerprint, VirtualPaymentGoodsCatalog.Fingerprint(updated, "https://example.test/goods.png"));
+    }
+
+    [TestMethod]
     public async Task RestartRecoversEachStepAndOnlyVerifiedPublishedVersionCanBeBought()
     {
         await Worker(_db).RunOnceAsync();

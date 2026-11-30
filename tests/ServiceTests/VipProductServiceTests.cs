@@ -208,4 +208,29 @@ public class VipProductServiceTests
         Assert.AreEqual(end, member.EndTime);
     }
 
+
+    [TestMethod]
+    public async Task PurchaseLimitCanBeSetUpdatedClearedAndRejectsNonPositiveValues()
+    {
+        var catId = Guid.NewGuid();
+        _dbContext.TotalCategories.Add(new TotalCategory { Id = catId, Title = "Course" });
+        await _dbContext.SaveChangesAsync();
+
+        await Assert.ThrowsExactlyAsync<ArgumentException>(() =>
+            _service.CreateAsync("Invalid zero", VipProductType.Category, catId, 990, 7, maxPurchasesPerUser: 0));
+        await Assert.ThrowsExactlyAsync<ArgumentException>(() =>
+            _service.CreateAsync("Invalid negative", VipProductType.Category, catId, 990, 7, maxPurchasesPerUser: -3));
+
+        var created = await _service.CreateAsync("Trial", VipProductType.Category, catId, 990, 7, maxPurchasesPerUser: 1);
+        Assert.AreEqual(1, created.MaxPurchasesPerUser);
+
+        await Assert.ThrowsExactlyAsync<ArgumentException>(() =>
+            _service.UpdateAsync(created.Id, "Trial", VipProductType.Category, catId, 990, 7, true, maxPurchasesPerUser: 0));
+
+        await _service.UpdateAsync(created.Id, "Trial", VipProductType.Category, catId, 990, 7, true, maxPurchasesPerUser: 3);
+        Assert.AreEqual(3, (await _dbContext.VipProducts.FindAsync(created.Id))!.MaxPurchasesPerUser);
+
+        await _service.UpdateAsync(created.Id, "Trial", VipProductType.Category, catId, 990, 7, true, maxPurchasesPerUser: null);
+        Assert.IsNull((await _dbContext.VipProducts.FindAsync(created.Id))!.MaxPurchasesPerUser);
+    }
 }

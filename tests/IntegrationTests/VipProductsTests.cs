@@ -452,4 +452,70 @@ public class VipProductsTests : TestBase
         db.ChangeTracker.Clear();
         Assert.AreEqual(2, await db.VipProducts.CountAsync());
     }
+
+    [TestMethod]
+    public async Task PurchaseLimitFormValidationPersistenceIndexDisplayAndCatalogApi()
+    {
+        await LoginAsAdmin();
+        using var scope = Server!.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<WeChatExamDbContext>();
+        var course = new TotalCategory { Title = "Multi-tier Course" };
+        db.TotalCategories.Add(course);
+        await db.SaveChangesAsync();
+
+        var invalidValues = new Dictionary<string, string>
+        {
+            ["Name"] = "Weekly Trial",
+            ["Type"] = "0",
+            ["TotalCategoryId"] = course.Id.ToString(),
+            ["PriceInFen"] = "990",
+            ["DurationDays"] = "7",
+            ["MaxPurchasesPerUser"] = "0"
+        };
+        using var invalid = await PostForm("/VipProducts/Create", invalidValues);
+        Assert.AreEqual(HttpStatusCode.OK, invalid.StatusCode);
+        Assert.IsFalse(await db.VipProducts.AnyAsync(p => p.Name == "Weekly Trial"));
+
+        invalidValues["MaxPurchasesPerUser"] = "1";
+        using var created = await PostForm("/VipProducts/Create", invalidValues);
+        AssertRedirect(created, "/VipProducts");
+        db.ChangeTracker.Clear();
+        var product = await db.VipProducts.SingleAsync(p => p.Name == "Weekly Trial");
+        Assert.AreEqual(1, product.MaxPurchasesPerUser);
+
+        var indexHtml = await Http.GetStringAsync($"/VipProducts?totalCategoryId={course.Id}");
+        Assert.Contains("Weekly Trial", indexHtml);
+        Assert.Contains("Limit per user:", indexHtml);
+
+        var apiJson = await Http.GetStringAsync($"/api/payment/vip-products?totalCategoryId={course.Id}");
+        using (var doc = System.Text.Json.JsonDocument.Parse(apiJson))
+        {
+            var item = doc.RootElement.EnumerateArray().Single();
+            Assert.AreEqual(1, item.GetProperty("maxPurchasesPerUser").GetInt32());
+        }
+
+        // Update limit to empty (unlimited)
+        var editValues = new Dictionary<string, string>
+        {
+            ["Id"] = product.Id.ToString(),
+            ["Name"] = "Weekly Trial",
+            ["Type"] = "0",
+            ["TotalCategoryId"] = course.Id.ToString(),
+            ["PriceInFen"] = "990",
+            ["DurationDays"] = "7",
+            ["MaxPurchasesPerUser"] = "",
+            ["IsEnabled"] = "true"
+        };
+        using var edited = await PostForm($"/VipProducts/Edit/{product.Id}", editValues);
+        AssertRedirect(edited, "/VipProducts");
+        db.ChangeTracker.Clear();
+        Assert.IsNull((await db.VipProducts.SingleAsync(p => p.Id == product.Id)).MaxPurchasesPerUser);
+
+        var apiJsonAfter = await Http.GetStringAsync($"/api/payment/vip-products?totalCategoryId={course.Id}");
+        using (var doc = System.Text.Json.JsonDocument.Parse(apiJsonAfter))
+        {
+            var item = doc.RootElement.EnumerateArray().Single();
+            Assert.AreEqual(System.Text.Json.JsonValueKind.Null, item.GetProperty("maxPurchasesPerUser").ValueKind);
+        }
+    }
 }

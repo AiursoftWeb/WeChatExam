@@ -145,6 +145,55 @@ public class VirtualPaymentSnapshotMigrationTests
         Assert.Contains("IX_VirtualPaymentSnapshots_AppId_PlatformOrderId", reader.GetString(3));
     }
 
+    [TestMethod]
+    public async Task MaxPurchasesPerUserMigrationPreservesExistingProductsAndConstrainsInvalidLimits()
+    {
+        await using var db = new SqliteContext(new DbContextOptionsBuilder<SqliteContext>()
+            .UseSqlite("DataSource=:memory:").Options);
+        await db.Database.OpenConnectionAsync();
+        var migrations = db.Database.GetMigrations().ToArray();
+        var index = Array.FindIndex(migrations, m => m.EndsWith("_AddVipProductMaxPurchasesPerUser", StringComparison.Ordinal));
+        Assert.IsTrue(index > 0);
+        var previous = migrations[index - 1];
+        var migrator = db.GetService<IMigrator>();
+        await migrator.MigrateAsync(previous);
+
+        var course = new TotalCategory { Title = "History" };
+        db.TotalCategories.Add(course);
+        await db.SaveChangesAsync();
+        var existingId = Guid.NewGuid();
+        var revision = Guid.NewGuid();
+        await db.Database.ExecuteSqlInterpolatedAsync(
+            $"INSERT INTO VipProducts (Id,Name,Type,TotalCategoryId,InstitutionId,PriceInFen,DurationDays,IsEnabled,CreationTime,VirtualGoodsRevision) VALUES ({existingId},{"Existing VIP"},0,{course.Id},NULL,19800,365,1,{DateTime.UtcNow},{revision})");
+
+        await migrator.MigrateAsync();
+        db.ChangeTracker.Clear();
+        var migrated = await db.VipProducts.SingleAsync(p => p.Id == existingId);
+        Assert.IsNull(migrated.MaxPurchasesPerUser);
+        Assert.AreEqual(19800, migrated.PriceInFen);
+
+        // Old writers inserting without MaxPurchasesPerUser keep working
+        var oldWriterProductId = Guid.NewGuid();
+        await db.Database.ExecuteSqlInterpolatedAsync(
+            $"INSERT INTO VipProducts (Id,Name,Type,TotalCategoryId,InstitutionId,PriceInFen,DurationDays,IsEnabled,CreationTime,VirtualGoodsRevision) VALUES ({oldWriterProductId},{"Old Writer VIP"},0,{course.Id},NULL,990,7,1,{DateTime.UtcNow},{Guid.NewGuid()})");
+        Assert.IsNull((await db.VipProducts.AsNoTracking().SingleAsync(p => p.Id == oldWriterProductId)).MaxPurchasesPerUser);
+
+        // Check constraint rejects 0 and negative values, allows >= 1 and NULL
+        await Assert.ThrowsExactlyAsync<SqliteException>(() =>
+            db.Database.ExecuteSqlInterpolatedAsync($"UPDATE VipProducts SET MaxPurchasesPerUser = 0 WHERE Id = {existingId}"));
+        await Assert.ThrowsExactlyAsync<SqliteException>(() =>
+            db.Database.ExecuteSqlInterpolatedAsync($"UPDATE VipProducts SET MaxPurchasesPerUser = -1 WHERE Id = {existingId}"));
+        await db.Database.ExecuteSqlInterpolatedAsync($"UPDATE VipProducts SET MaxPurchasesPerUser = 1 WHERE Id = {existingId}");
+        Assert.AreEqual(1, (await db.VipProducts.AsNoTracking().SingleAsync(p => p.Id == existingId)).MaxPurchasesPerUser);
+
+        // Clean downgrade and re-upgrade
+        await migrator.MigrateAsync(previous);
+        await migrator.MigrateAsync();
+        db.ChangeTracker.Clear();
+        Assert.AreEqual(2, await db.VipProducts.CountAsync());
+        Assert.IsNull((await db.VipProducts.SingleAsync(p => p.Id == existingId)).MaxPurchasesPerUser);
+    }
+
     private static async Task<string> FinancialHistoryAsync(SqliteContext db)
     {
         var history = new List<string>();

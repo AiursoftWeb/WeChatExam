@@ -141,6 +141,10 @@
                                 else if (product.Type == VipProductType.Institution) { <span>@Localizer["Institution VIP"] · @product.Institution?.Title</span> }
                                 else { <span>@Localizer["All Real Exams VIP (Legacy)"]</span> }
                                 <span>@product.DurationDays @Localizer["days"]</span>
+                                @if (product.MaxPurchasesPerUser.HasValue)
+                                {
+                                    <span>@Localizer["Limit per user:"] @product.MaxPurchasesPerUser.Value</span>
+                                }
                             </div>
                             @if (product.IsEnabled) { <div class="sales-product-state"><partial name="_VirtualGoodsStatus" model="product.Id" /></div> }
                         </td>

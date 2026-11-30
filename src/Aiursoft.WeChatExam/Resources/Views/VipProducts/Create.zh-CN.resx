@@ -51,6 +51,9 @@
   <data name="Duration (Days)" xml:space="preserve">
     <value>时长（天）</value>
   </data>
+  <data name="e.g. Popular Music VIP" xml:space="preserve">
+    <value>例如：流行音乐 VIP</value>
+  </data>
   <data name="Fen (1/100 Yuan)" xml:space="preserve">
     <value>分（1/100 元）</value>
   </data>
@@ -63,14 +66,23 @@
   <data name="Institution VIP" xml:space="preserve">
     <value>院校会员</value>
   </data>
+  <data name="Leave blank for unlimited purchases." xml:space="preserve">
+    <value>留空表示不限购买次数。</value>
+  </data>
   <data name="Price (Fen)" xml:space="preserve">
     <value>价格（分）</value>
   </data>
   <data name="Product Name" xml:space="preserve">
     <value>产品名称</value>
   </data>
+  <data name="Purchase limit per user" xml:space="preserve">
+    <value>每用户购买限制</value>
+  </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>真实考试 VIP</value>
+  </data>
+  <data name="Times" xml:space="preserve">
+    <value>次</value>
   </data>
   <data name="Total Category" xml:space="preserve">
     <value>总分类</value>
@@ -78,11 +90,11 @@
   <data name="Total Category VIP" xml:space="preserve">
     <value>总分类 VIP</value>
   </data>
+  <data name="Unlimited" xml:space="preserve">
+    <value>不限</value>
+  </data>
   <data name="VIP Type" xml:space="preserve">
     <value>会员类型</value>
-  </data>
-  <data name="e.g. Popular Music VIP" xml:space="preserve">
-    <value>例如：流行音乐 VIP</value>
   </data>
 
 </root>
