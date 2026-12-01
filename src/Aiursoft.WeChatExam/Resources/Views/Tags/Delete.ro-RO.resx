@@ -36,6 +36,9 @@
   <data name="Tags" xml:space="preserve">
     <value>Etichete</value>
   </data>
+  <data name="This tag is currently used by {0} question(s). Deleting this tag will only remove the tag from these questions, not delete the questions themselves." xml:space="preserve">
+    <value>Acest tag este utilizat în prezent de {0} întrebare/întrebări. Ștergerea acestui tag va elimina doar tagul de la aceste întrebări, fără a le șterge pe ele însele.</value>
+  </data>
   <data name="This tag is not used by any questions." xml:space="preserve">
     <value>Această etichetă nu este utilizată de nicio întrebare.</value>
   </data>

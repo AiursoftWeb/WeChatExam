@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="An earlier purchase is no longer paid. Restoring it automatically could give back refunded rights." xml:space="preserve">
+      <data name="A later membership for the same course or institution extends beyond this purchase. Automatic removal stopped to protect later purchases." xml:space="preserve">
+    <value>उसी कोर्स या संस्थान के लिए बाद की सदस्यता इस खरीद से आगे तक बढ़ती है। बाद की खरीदारियों की सुरक्षा के लिए स्वचालित हटाना रोक दिया गया है।</value>
+  </data>
+  <data name="An earlier purchase is no longer paid. Restoring it automatically could give back refunded rights." xml:space="preserve">
     <value>पिछली खरीद अब भुगतान नहीं की गई है। इसे स्वतः पुनर्स्थापित करने से वापस की गई अधिकृतता वापस मिल सकती है।</value>
   </data>
   <data name="Ask technical support to verify this record. Do not change membership based on incomplete details." xml:space="preserve">

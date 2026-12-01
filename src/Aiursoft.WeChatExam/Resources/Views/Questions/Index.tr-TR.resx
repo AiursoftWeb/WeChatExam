@@ -51,6 +51,9 @@
   <data name="All Periods" xml:space="preserve">
     <value>Tüm Dönemler</value>
   </data>
+  <data name="All Questions" xml:space="preserve">
+    <value>Tüm Sorular</value>
+  </data>
   <data name="All Total Categories" xml:space="preserve">
     <value>Tüm Üst Kategoriler</value>
   </data>
@@ -137,6 +140,9 @@
   </data>
   <data name="Filters &amp; Search" xml:space="preserve">
     <value>Filtreler ve Ara</value>
+  </data>
+  <data name="From {0}" xml:space="preserve">
+    <value>{0} tarihinden itibaren</value>
   </data>
   <data name="Go" xml:space="preserve">
     <value>Git</value>
@@ -236,6 +242,9 @@
   </data>
   <data name="Type" xml:space="preserve">
     <value>Tür</value>
+  </data>
+  <data name="Until {0}" xml:space="preserve">
+    <value>{0} tarihine kadar</value>
   </data>
   <data name="questions?" xml:space="preserve">
     <value>sorular?</value>

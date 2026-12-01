@@ -21,8 +21,14 @@
       <data name="AI graded" xml:space="preserve">
     <value>تم التصحيح بالذكاء الاصطناعي</value>
   </data>
+  <data name="AI grading" xml:space="preserve">
+    <value>تصحيح بالذكاء الاصطناعي</value>
+  </data>
   <data name="Answered" xml:space="preserve">
     <value>تمت الإجابة</value>
+  </data>
+  <data name="Automatic grading" xml:space="preserve">
+    <value>التصحيح التلقائي</value>
   </data>
   <data name="Choose another paper" xml:space="preserve">
     <value>اختر اختبارًا آخر</value>
@@ -44,6 +50,9 @@
   </data>
   <data name="Grading complete" xml:space="preserve">
     <value>اكتمل التصحيح</value>
+  </data>
+  <data name="Not answered" xml:space="preserve">
+    <value>لم تتم الإجابة</value>
   </data>
   <data name="Paper Test Result" xml:space="preserve">
     <value>نتيجة اختبار الورقة</value>

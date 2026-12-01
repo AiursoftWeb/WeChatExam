@@ -21,8 +21,14 @@
       <data name="AI graded" xml:space="preserve">
     <value>Von KI bewertet</value>
   </data>
+  <data name="AI grading" xml:space="preserve">
+    <value>KI-Bewertung</value>
+  </data>
   <data name="Answered" xml:space="preserve">
     <value>Beantwortet</value>
+  </data>
+  <data name="Automatic grading" xml:space="preserve">
+    <value>Automatische Bewertung</value>
   </data>
   <data name="Choose another paper" xml:space="preserve">
     <value>Andere Prüfung auswählen</value>
@@ -44,6 +50,9 @@
   </data>
   <data name="Grading complete" xml:space="preserve">
     <value>Bewertung abgeschlossen</value>
+  </data>
+  <data name="Not answered" xml:space="preserve">
+    <value>Nicht beantwortet</value>
   </data>
   <data name="Paper Test Result" xml:space="preserve">
     <value>Klausurergebnis</value>

@@ -21,8 +21,14 @@
       <data name="AI graded" xml:space="preserve">
     <value>AI-arvioitu</value>
   </data>
+  <data name="AI grading" xml:space="preserve">
+    <value>Tekoälyn arviointi</value>
+  </data>
   <data name="Answered" xml:space="preserve">
     <value>Vastattu</value>
+  </data>
+  <data name="Automatic grading" xml:space="preserve">
+    <value>Automaattinen arviointi</value>
   </data>
   <data name="Choose another paper" xml:space="preserve">
     <value>Valitse toinen koe</value>
@@ -44,6 +50,9 @@
   </data>
   <data name="Grading complete" xml:space="preserve">
     <value>Arviointi valmis</value>
+  </data>
+  <data name="Not answered" xml:space="preserve">
+    <value>Ei vastattu</value>
   </data>
   <data name="Paper Test Result" xml:space="preserve">
     <value>Kokeen tulos</value>

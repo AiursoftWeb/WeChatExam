@@ -63,20 +63,32 @@
   <data name="Institution VIP" xml:space="preserve">
     <value>機関VIP</value>
   </data>
+  <data name="Leave blank for unlimited purchases." xml:space="preserve">
+    <value>無制限の購入にする場合は空白のままにしてください。</value>
+  </data>
   <data name="Price (Fen)" xml:space="preserve">
     <value>価格（分）</value>
   </data>
   <data name="Product Name" xml:space="preserve">
     <value>製品名</value>
   </data>
+  <data name="Purchase limit per user" xml:space="preserve">
+    <value>ユーザーあたりの購入上限</value>
+  </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>実試験 VIP</value>
+  </data>
+  <data name="Times" xml:space="preserve">
+    <value>回</value>
   </data>
   <data name="Total Category" xml:space="preserve">
     <value>総合カテゴリー</value>
   </data>
   <data name="Total Category VIP" xml:space="preserve">
     <value>全カテゴリーVIP</value>
+  </data>
+  <data name="Unlimited" xml:space="preserve">
+    <value>無制限</value>
   </data>
   <data name="VIP Type" xml:space="preserve">
     <value>VIP タイプ</value>

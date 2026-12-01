@@ -66,11 +66,17 @@
   <data name="Institution VIP" xml:space="preserve">
     <value>機構 VIP</value>
   </data>
+  <data name="Leave blank for unlimited purchases." xml:space="preserve">
+    <value>留空即表示不限購買次數。</value>
+  </data>
   <data name="Price (Fen)" xml:space="preserve">
     <value>價格（分）</value>
   </data>
   <data name="Product Name" xml:space="preserve">
     <value>產品名稱</value>
+  </data>
+  <data name="Purchase limit per user" xml:space="preserve">
+    <value>每個用戶的購買上限</value>
   </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>真實考試 VIP</value>
@@ -84,11 +90,17 @@
   <data name="Save and return to content checks" xml:space="preserve">
     <value>儲存並返回內容檢查</value>
   </data>
+  <data name="Times" xml:space="preserve">
+    <value>次</value>
+  </data>
   <data name="Total Category" xml:space="preserve">
     <value>總類別</value>
   </data>
   <data name="Total Category VIP" xml:space="preserve">
     <value>全類別 VIP</value>
+  </data>
+  <data name="Unlimited" xml:space="preserve">
+    <value>無限</value>
   </data>
   <data name="VIP Type" xml:space="preserve">
     <value>VIP 類型</value>

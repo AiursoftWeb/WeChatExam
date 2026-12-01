@@ -36,6 +36,9 @@
   <data name="Tags" xml:space="preserve">
     <value>Теги</value>
   </data>
+  <data name="This tag is currently used by {0} question(s). Deleting this tag will only remove the tag from these questions, not delete the questions themselves." xml:space="preserve">
+    <value>Этот тег в настоящее время используется в {0} вопрос(ах). Удаление этого тега удалит его только из этих вопросов, но не удалит сами вопросы.</value>
+  </data>
   <data name="This tag is not used by any questions." xml:space="preserve">
     <value>Этот тег не используется ни одним вопросом.</value>
   </data>

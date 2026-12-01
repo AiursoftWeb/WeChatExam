@@ -21,8 +21,14 @@
       <data name="AI graded" xml:space="preserve">
     <value>Yapay zeka ile değerlendirildi</value>
   </data>
+  <data name="AI grading" xml:space="preserve">
+    <value>Yapay zeka puanlama</value>
+  </data>
   <data name="Answered" xml:space="preserve">
     <value>Cevaplanan</value>
+  </data>
+  <data name="Automatic grading" xml:space="preserve">
+    <value>Otomatik değerlendirme</value>
   </data>
   <data name="Choose another paper" xml:space="preserve">
     <value>Başka bir sınav seç</value>
@@ -44,6 +50,9 @@
   </data>
   <data name="Grading complete" xml:space="preserve">
     <value>Değerlendirme tamamlandı</value>
+  </data>
+  <data name="Not answered" xml:space="preserve">
+    <value>Cevaplanmadı</value>
   </data>
   <data name="Paper Test Result" xml:space="preserve">
     <value>Sınav Kağıdı Sonucu</value>

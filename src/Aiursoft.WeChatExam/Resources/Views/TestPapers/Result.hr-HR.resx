@@ -21,8 +21,14 @@
       <data name="AI graded" xml:space="preserve">
     <value>AI ocjenjeno</value>
   </data>
+  <data name="AI grading" xml:space="preserve">
+    <value>AI ocjena</value>
+  </data>
   <data name="Answered" xml:space="preserve">
     <value>Odgovoreno</value>
+  </data>
+  <data name="Automatic grading" xml:space="preserve">
+    <value>Automatsko ocjenjivanje</value>
   </data>
   <data name="Choose another paper" xml:space="preserve">
     <value>Odaberi drugi ispit</value>
@@ -44,6 +50,12 @@
   </data>
   <data name="Grading complete" xml:space="preserve">
     <value>Ocjena dovršena</value>
+  </data>
+  <data name="Not answered" xml:space="preserve">
+    <value>Neodgovoreno</value>
+  </data>
+  <data name="Paper Test Result" xml:space="preserve">
+    <value>Rezultat testa</value>
   </data>
   <data name="Question-by-question results" xml:space="preserve">
     <value>Rezultati po pitanju</value>

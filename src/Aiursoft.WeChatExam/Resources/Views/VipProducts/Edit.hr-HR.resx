@@ -54,11 +54,17 @@
   <data name="Institution VIP" xml:space="preserve">
     <value>VIP institucije</value>
   </data>
+  <data name="Leave blank for unlimited purchases." xml:space="preserve">
+    <value>Ostavite prazno za neograničene kupnje.</value>
+  </data>
   <data name="Price (Fen)" xml:space="preserve">
     <value>Cijena (fen)</value>
   </data>
   <data name="Product Name" xml:space="preserve">
     <value>Naziv proizvoda</value>
+  </data>
+  <data name="Purchase limit per user" xml:space="preserve">
+    <value>Ograničenje kupnje po korisniku</value>
   </data>
   <data name="Retry synchronization" xml:space="preserve">
     <value>Ponovi sinkronizaciju</value>
@@ -69,11 +75,17 @@
   <data name="Save and return to content checks" xml:space="preserve">
     <value>Spremi i vrati se na provjere sadržaja</value>
   </data>
+  <data name="Times" xml:space="preserve">
+    <value>Put</value>
+  </data>
   <data name="Total Category" xml:space="preserve">
     <value>Ukupna kategorija</value>
   </data>
   <data name="Total Category VIP" xml:space="preserve">
     <value>VIP za ukupnu kategoriju</value>
+  </data>
+  <data name="Unlimited" xml:space="preserve">
+    <value>Neograničeno</value>
   </data>
   <data name="VIP Type" xml:space="preserve">
     <value>Vrsta VIP-a</value>

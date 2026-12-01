@@ -51,6 +51,9 @@
   <data name="All Periods" xml:space="preserve">
     <value>すべての期間</value>
   </data>
+  <data name="All Questions" xml:space="preserve">
+    <value>すべての質問</value>
+  </data>
   <data name="All Total Categories" xml:space="preserve">
     <value>すべての総カテゴリー</value>
   </data>
@@ -137,6 +140,9 @@
   </data>
   <data name="Filters &amp; Search" xml:space="preserve">
     <value>フィルター &amp; 検索</value>
+  </data>
+  <data name="From {0}" xml:space="preserve">
+    <value>{0} 以降</value>
   </data>
   <data name="Go" xml:space="preserve">
     <value>移動</value>
@@ -236,6 +242,9 @@
   </data>
   <data name="Type" xml:space="preserve">
     <value>タイプ</value>
+  </data>
+  <data name="Until {0}" xml:space="preserve">
+    <value>{0}まで</value>
   </data>
   <data name="questions?" xml:space="preserve">
     <value>質問?</value>

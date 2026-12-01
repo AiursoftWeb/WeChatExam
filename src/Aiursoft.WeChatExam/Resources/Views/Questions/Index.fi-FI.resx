@@ -51,6 +51,9 @@
   <data name="All Periods" xml:space="preserve">
     <value>Kaikki jaksot</value>
   </data>
+  <data name="All Questions" xml:space="preserve">
+    <value>Kaikki kysymykset</value>
+  </data>
   <data name="All Total Categories" xml:space="preserve">
     <value>Kaikki kokonaisluokat</value>
   </data>
@@ -137,6 +140,9 @@
   </data>
   <data name="Filters &amp; Search" xml:space="preserve">
     <value>Suodattimet &amp; Haku</value>
+  </data>
+  <data name="From {0}" xml:space="preserve">
+    <value>Alkaen {0}</value>
   </data>
   <data name="Go" xml:space="preserve">
     <value>Mene</value>
@@ -236,6 +242,9 @@
   </data>
   <data name="Type" xml:space="preserve">
     <value>Tyyppi</value>
+  </data>
+  <data name="Until {0}" xml:space="preserve">
+    <value>Mihin asti {0}</value>
   </data>
   <data name="questions?" xml:space="preserve">
     <value>kysymyksiä?</value>
