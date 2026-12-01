@@ -21,8 +21,14 @@
       <data name="AI graded" xml:space="preserve">
     <value>Βαθμολογήθηκε από AI</value>
   </data>
+  <data name="AI grading" xml:space="preserve">
+    <value>Βαθμολόγηση από Τεχνητή Νοημοσύνη</value>
+  </data>
   <data name="Answered" xml:space="preserve">
     <value>Απαντήθηκαν</value>
+  </data>
+  <data name="Automatic grading" xml:space="preserve">
+    <value>Αυτόματη βαθμολόγηση</value>
   </data>
   <data name="Choose another paper" xml:space="preserve">
     <value>Επιλέξτε άλλο εξεταστικό</value>
@@ -44,6 +50,9 @@
   </data>
   <data name="Grading complete" xml:space="preserve">
     <value>Ο βαθμολογικός έλεγχος ολοκληρώθηκε</value>
+  </data>
+  <data name="Not answered" xml:space="preserve">
+    <value>Δεν απαντήθηκε</value>
   </data>
   <data name="Paper Test Result" xml:space="preserve">
     <value>Αποτέλεσμα Εξετάσματος</value>

@@ -25,8 +25,8 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
-    <PackageReference Include="SKIT.FlurlHttpClient.Wechat.Api" Version="4.0.1" />
-    <PackageReference Include="SKIT.FlurlHttpClient.Wechat.TenpayV3" Version="4.0.1" />
+    <PackageReference Include="SKIT.FlurlHttpClient.Wechat.Api" Version="4.1.0" />
+    <PackageReference Include="SKIT.FlurlHttpClient.Wechat.TenpayV3" Version="4.1.0" />
     <PackageReference Include="SkiaSharp" Version="4.158.0" />
     <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.158.0" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.1" />

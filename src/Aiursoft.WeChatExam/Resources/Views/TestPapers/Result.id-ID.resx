@@ -21,8 +21,14 @@
       <data name="AI graded" xml:space="preserve">
     <value>Dinilai AI</value>
   </data>
+  <data name="AI grading" xml:space="preserve">
+    <value>Penilaian AI</value>
+  </data>
   <data name="Answered" xml:space="preserve">
     <value>Dijawab</value>
+  </data>
+  <data name="Automatic grading" xml:space="preserve">
+    <value>Penilaian otomatis</value>
   </data>
   <data name="Choose another paper" xml:space="preserve">
     <value>Pilih soal lain</value>
@@ -44,6 +50,9 @@
   </data>
   <data name="Grading complete" xml:space="preserve">
     <value>Penilaian selesai</value>
+  </data>
+  <data name="Not answered" xml:space="preserve">
+    <value>Tidak dijawab</value>
   </data>
   <data name="Paper Test Result" xml:space="preserve">
     <value>Hasil Ujian Kertas</value>

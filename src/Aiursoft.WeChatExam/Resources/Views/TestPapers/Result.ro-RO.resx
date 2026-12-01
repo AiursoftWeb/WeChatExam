@@ -21,8 +21,14 @@
       <data name="AI graded" xml:space="preserve">
     <value>Evaluat de AI</value>
   </data>
+  <data name="AI grading" xml:space="preserve">
+    <value>Corectare AI</value>
+  </data>
   <data name="Answered" xml:space="preserve">
     <value>Răspunse</value>
+  </data>
+  <data name="Automatic grading" xml:space="preserve">
+    <value>Corectare automată</value>
   </data>
   <data name="Choose another paper" xml:space="preserve">
     <value>Alege alt subiect</value>
@@ -44,6 +50,9 @@
   </data>
   <data name="Grading complete" xml:space="preserve">
     <value>Corecție finalizată</value>
+  </data>
+  <data name="Not answered" xml:space="preserve">
+    <value>Nerăspuns</value>
   </data>
   <data name="Paper Test Result" xml:space="preserve">
     <value>Rezultatul testului</value>

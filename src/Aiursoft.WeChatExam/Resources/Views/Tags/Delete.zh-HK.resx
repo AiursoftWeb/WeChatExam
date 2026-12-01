@@ -36,6 +36,9 @@
   <data name="Tags" xml:space="preserve">
     <value>標籤</value>
   </data>
+  <data name="This tag is currently used by {0} question(s). Deleting this tag will only remove the tag from these questions, not delete the questions themselves." xml:space="preserve">
+    <value>此標籤目前被 {0} 道題目使用。刪除此標籤只會將標籤從這些題目中移除，而不會刪除題目本身。</value>
+  </data>
   <data name="This tag is not used by any questions." xml:space="preserve">
     <value>此標籤未被任何問題使用。</value>
   </data>

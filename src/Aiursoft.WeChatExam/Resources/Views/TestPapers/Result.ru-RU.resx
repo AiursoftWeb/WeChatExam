@@ -21,8 +21,14 @@
       <data name="AI graded" xml:space="preserve">
     <value>Оценка ИИ</value>
   </data>
+  <data name="AI grading" xml:space="preserve">
+    <value>Оценка ИИ</value>
+  </data>
   <data name="Answered" xml:space="preserve">
     <value>Ответили</value>
+  </data>
+  <data name="Automatic grading" xml:space="preserve">
+    <value>Автоматическое оценивание</value>
   </data>
   <data name="Choose another paper" xml:space="preserve">
     <value>Выбрать другой вариант</value>
@@ -44,6 +50,9 @@
   </data>
   <data name="Grading complete" xml:space="preserve">
     <value>Оценка завершена</value>
+  </data>
+  <data name="Not answered" xml:space="preserve">
+    <value>Не отвечено</value>
   </data>
   <data name="Paper Test Result" xml:space="preserve">
     <value>Результат теста по тестовой работе</value>

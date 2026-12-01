@@ -63,20 +63,32 @@
   <data name="Institution VIP" xml:space="preserve">
     <value>VIP ของสถาบัน</value>
   </data>
+  <data name="Leave blank for unlimited purchases." xml:space="preserve">
+    <value>เว้นว่างเพื่อไม่จำกัดจำนวนการซื้อ</value>
+  </data>
   <data name="Price (Fen)" xml:space="preserve">
     <value>ราคา (เฟิน)</value>
   </data>
   <data name="Product Name" xml:space="preserve">
     <value>ชื่อผลิตภัณฑ์</value>
   </data>
+  <data name="Purchase limit per user" xml:space="preserve">
+    <value>ขีดจำกัดการซื้อต่อผู้ใช้</value>
+  </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>VIP การสอบจริง</value>
+  </data>
+  <data name="Times" xml:space="preserve">
+    <value>ครั้ง</value>
   </data>
   <data name="Total Category" xml:space="preserve">
     <value>หมวดหมู่ทั้งหมด</value>
   </data>
   <data name="Total Category VIP" xml:space="preserve">
     <value>วีไอพีหมวดหมู่ทั้งหมด</value>
+  </data>
+  <data name="Unlimited" xml:space="preserve">
+    <value>ไม่จำกัด</value>
   </data>
   <data name="VIP Type" xml:space="preserve">
     <value>ประเภท VIP</value>

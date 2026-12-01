@@ -21,8 +21,14 @@
       <data name="AI graded" xml:space="preserve">
     <value>AI-gegradeerd</value>
   </data>
+  <data name="AI grading" xml:space="preserve">
+    <value>Beoordeling door AI</value>
+  </data>
   <data name="Answered" xml:space="preserve">
     <value>Beantwoord</value>
+  </data>
+  <data name="Automatic grading" xml:space="preserve">
+    <value>Automatische beoordeling</value>
   </data>
   <data name="Choose another paper" xml:space="preserve">
     <value>Kies een ander examen</value>
@@ -44,6 +50,9 @@
   </data>
   <data name="Grading complete" xml:space="preserve">
     <value>Beoordeling voltooid</value>
+  </data>
+  <data name="Not answered" xml:space="preserve">
+    <value>Niet beantwoord</value>
   </data>
   <data name="Paper Test Result" xml:space="preserve">
     <value>Toetsresultaat</value>

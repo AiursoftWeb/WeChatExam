@@ -36,6 +36,9 @@
   <data name="Tags" xml:space="preserve">
     <value>Etiketler</value>
   </data>
+  <data name="This tag is currently used by {0} question(s). Deleting this tag will only remove the tag from these questions, not delete the questions themselves." xml:space="preserve">
+    <value>Bu etiket şu anda {0} soruda kullanılmaktadır. Bu etiketi silmek, etiketi yalnızca bu sorulardan kaldırır; soruların kendilerini silmez.</value>
+  </data>
   <data name="This tag is not used by any questions." xml:space="preserve">
     <value>Bu etiket hiçbir soru tarafından kullanılmıyor.</value>
   </data>

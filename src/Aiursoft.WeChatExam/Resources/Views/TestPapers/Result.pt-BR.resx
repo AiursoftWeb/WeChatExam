@@ -21,8 +21,14 @@
       <data name="AI graded" xml:space="preserve">
     <value>Corrigido por IA</value>
   </data>
+  <data name="AI grading" xml:space="preserve">
+    <value>Correção por IA</value>
+  </data>
   <data name="Answered" xml:space="preserve">
     <value>Respondidas</value>
+  </data>
+  <data name="Automatic grading" xml:space="preserve">
+    <value>Correção automática</value>
   </data>
   <data name="Choose another paper" xml:space="preserve">
     <value>Escolher outra prova</value>
@@ -44,6 +50,9 @@
   </data>
   <data name="Grading complete" xml:space="preserve">
     <value>Correção concluída</value>
+  </data>
+  <data name="Not answered" xml:space="preserve">
+    <value>Não respondida</value>
   </data>
   <data name="Paper Test Result" xml:space="preserve">
     <value>Resultado do Teste</value>

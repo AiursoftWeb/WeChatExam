@@ -21,8 +21,14 @@
       <data name="AI graded" xml:space="preserve">
     <value>AI graded</value>
   </data>
+  <data name="AI grading" xml:space="preserve">
+    <value>AI grading</value>
+  </data>
   <data name="Answered" xml:space="preserve">
     <value>Answered</value>
+  </data>
+  <data name="Automatic grading" xml:space="preserve">
+    <value>Automatic marking</value>
   </data>
   <data name="Choose another paper" xml:space="preserve">
     <value>Choose another paper</value>
@@ -44,6 +50,9 @@
   </data>
   <data name="Grading complete" xml:space="preserve">
     <value>Marking complete</value>
+  </data>
+  <data name="Not answered" xml:space="preserve">
+    <value>Not answered</value>
   </data>
   <data name="Paper Test Result" xml:space="preserve">
     <value>Test Paper Result</value>

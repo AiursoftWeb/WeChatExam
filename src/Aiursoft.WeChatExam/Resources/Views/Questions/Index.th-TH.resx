@@ -51,6 +51,9 @@
   <data name="All Periods" xml:space="preserve">
     <value>ทุกช่วงเวลา</value>
   </data>
+  <data name="All Questions" xml:space="preserve">
+    <value>คำถามทั้งหมด</value>
+  </data>
   <data name="All Total Categories" xml:space="preserve">
     <value>หมวดหมู่ทั้งหมด</value>
   </data>
@@ -137,6 +140,9 @@
   </data>
   <data name="Filters &amp; Search" xml:space="preserve">
     <value>ตัวกรอง &amp; การค้นหา</value>
+  </data>
+  <data name="From {0}" xml:space="preserve">
+    <value>ตั้งแต่วันที่ {0}</value>
   </data>
   <data name="Go" xml:space="preserve">
     <value>ไป</value>
@@ -236,6 +242,9 @@
   </data>
   <data name="Type" xml:space="preserve">
     <value>ประเภท</value>
+  </data>
+  <data name="Until {0}" xml:space="preserve">
+    <value>ถึง {0}</value>
   </data>
   <data name="questions?" xml:space="preserve">
     <value>คำถาม?</value>

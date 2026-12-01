@@ -21,8 +21,14 @@
       <data name="AI graded" xml:space="preserve">
     <value>Chấm điểm bằng AI</value>
   </data>
+  <data name="AI grading" xml:space="preserve">
+    <value>Chấm điểm bằng AI</value>
+  </data>
   <data name="Answered" xml:space="preserve">
     <value>Đã trả lời</value>
+  </data>
+  <data name="Automatic grading" xml:space="preserve">
+    <value>Chấm tự động</value>
   </data>
   <data name="Choose another paper" xml:space="preserve">
     <value>Chọn bài khác</value>
@@ -44,6 +50,9 @@
   </data>
   <data name="Grading complete" xml:space="preserve">
     <value>Đã chấm điểm hoàn tất</value>
+  </data>
+  <data name="Not answered" xml:space="preserve">
+    <value>Chưa trả lời</value>
   </data>
   <data name="Paper Test Result" xml:space="preserve">
     <value>Kết quả bài thi</value>

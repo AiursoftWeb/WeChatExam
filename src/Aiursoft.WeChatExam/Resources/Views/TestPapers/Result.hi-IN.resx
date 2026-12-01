@@ -21,8 +21,14 @@
       <data name="AI graded" xml:space="preserve">
     <value>AI द्वारा ग्रेडेड</value>
   </data>
+  <data name="AI grading" xml:space="preserve">
+    <value>AI ग्रेडिंग</value>
+  </data>
   <data name="Answered" xml:space="preserve">
     <value>उत्तर दिया गया</value>
+  </data>
+  <data name="Automatic grading" xml:space="preserve">
+    <value>स्वचालित ग्रेडिंग</value>
   </data>
   <data name="Choose another paper" xml:space="preserve">
     <value>कोई और प्रश्नपत्र चुनें</value>
@@ -44,6 +50,9 @@
   </data>
   <data name="Grading complete" xml:space="preserve">
     <value>ग्रेडिंग पूर्ण</value>
+  </data>
+  <data name="Not answered" xml:space="preserve">
+    <value>उत्तर नहीं दिया गया</value>
   </data>
   <data name="Paper Test Result" xml:space="preserve">
     <value>परीक्षा परिणाम</value>

@@ -21,8 +21,14 @@
       <data name="AI graded" xml:space="preserve">
     <value>AI採点</value>
   </data>
+  <data name="AI grading" xml:space="preserve">
+    <value>AI採点</value>
+  </data>
   <data name="Answered" xml:space="preserve">
     <value>回答済み</value>
+  </data>
+  <data name="Automatic grading" xml:space="preserve">
+    <value>自動採点</value>
   </data>
   <data name="Choose another paper" xml:space="preserve">
     <value>別の試験を選択</value>
@@ -44,6 +50,9 @@
   </data>
   <data name="Grading complete" xml:space="preserve">
     <value>採点完了</value>
+  </data>
+  <data name="Not answered" xml:space="preserve">
+    <value>未回答</value>
   </data>
   <data name="Paper Test Result" xml:space="preserve">
     <value>試験結果</value>

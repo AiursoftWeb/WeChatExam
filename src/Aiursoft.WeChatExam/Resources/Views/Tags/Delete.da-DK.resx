@@ -36,6 +36,9 @@
   <data name="Tags" xml:space="preserve">
     <value>Emner</value>
   </data>
+  <data name="This tag is currently used by {0} question(s). Deleting this tag will only remove the tag from these questions, not delete the questions themselves." xml:space="preserve">
+    <value>Denne tag bruges i øjeblikket af {0} spørgsmål. Hvis du sletter denne tag, fjernes den kun fra disse spørgsmål, og spørgsmålene selv slettes ikke.</value>
+  </data>
   <data name="This tag is not used by any questions." xml:space="preserve">
     <value>Dette mærke bruges ikke af nogen spørgsmål.</value>
   </data>
