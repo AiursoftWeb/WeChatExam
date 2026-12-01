@@ -948,6 +948,215 @@ public class PaymentFulfillmentTests
         await Assert.ThrowsExactlyAsync<InvalidOperationException>(() => service.CompleteAsync(order, EarlyQuery(order)));
     }
 
+    [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public async Task CrossProductStackingExtendsFromLatestActiveTargetMembershipForCourseAndInstitution(bool institution)
+    {
+        var user = new User { Id = Guid.NewGuid().ToString(), UserName = "stacker", DisplayName = "Stacker" };
+        var course = new TotalCategory { Title = "History" };
+        var otherCourse = new TotalCategory { Title = "Other History" };
+        var school = new Institution { Title = "School A" };
+        var otherSchool = new Institution { Title = "School B" };
+        var tierA = new VipProduct
+        {
+            Name = "9-day trial",
+            Type = institution ? VipProductType.Institution : VipProductType.Category,
+            TotalCategory = institution ? null : course,
+            Institution = institution ? school : null,
+            PriceInFen = 990,
+            DurationDays = 9
+        };
+        var tierB = new VipProduct
+        {
+            Name = "30-day plan",
+            Type = institution ? VipProductType.Institution : VipProductType.Category,
+            TotalCategory = institution ? null : course,
+            Institution = institution ? school : null,
+            PriceInFen = 3900,
+            DurationDays = 30
+        };
+        var unrelated = new VipProduct
+        {
+            Name = "Unrelated target",
+            Type = institution ? VipProductType.Institution : VipProductType.Category,
+            TotalCategory = institution ? null : otherCourse,
+            Institution = institution ? otherSchool : null,
+            PriceInFen = 9900,
+            DurationDays = 365
+        };
+        var now = DateTime.UtcNow;
+        var tierAEnd = now.AddDays(4); // 9-day plan with 5 days used, 4 days remaining
+        _db.AddRange(user, tierA, tierB, unrelated,
+            new VipMembership { UserId = user.Id, VipProduct = tierA, StartTime = now.AddDays(-5), EndTime = tierAEnd },
+            new VipMembership { UserId = user.Id, VipProduct = unrelated, StartTime = now.AddDays(-1), EndTime = now.AddDays(200) });
+        var orderB = new PaymentOrder
+        {
+            OutTradeNo = "STACK-B",
+            UserId = user.Id,
+            VipProduct = tierB,
+            AmountInFen = 3900,
+            Description = "30-day plan",
+            Channel = PaymentChannel.WeChatVirtual
+        };
+        _db.PaymentOrders.Add(orderB);
+        await _db.SaveChangesAsync();
+
+        await using (var tx = await _db.Database.BeginTransactionAsync())
+        {
+            await _service.CompleteAsync(orderB, "tx-b");
+            await tx.CommitAsync();
+        }
+        _db.ChangeTracker.Clear();
+
+        var membershipB = await _db.VipMemberships.SingleAsync(v => v.VipProductId == tierB.Id);
+        // Should stack from tierAEnd (4 days left) + 30 days = 34 days from now, NOT from unrelated's 200 days
+        Assert.AreEqual(tierAEnd.AddDays(30), membershipB.EndTime);
+        Assert.AreEqual(orderB.Id, membershipB.LastPaymentOrderId);
+    }
+
+    [TestMethod]
+    public async Task CrossProductStackingIgnoresRefundedEmptyIntervals()
+    {
+        var user = new User { Id = Guid.NewGuid().ToString(), UserName = "empty-stack", DisplayName = "Empty Stack" };
+        var course = new TotalCategory { Title = "Piano" };
+        var tierA = new VipProduct { Name = "Trial", Type = VipProductType.Category, TotalCategory = course, PriceInFen = 990, DurationDays = 7 };
+        var tierB = new VipProduct { Name = "Annual", Type = VipProductType.Category, TotalCategory = course, PriceInFen = 19800, DurationDays = 365 };
+        var futureMoment = DateTime.UtcNow.AddDays(10);
+        // Empty interval (StartTime == EndTime) must never extend a later order
+        _db.AddRange(user, tierA, tierB,
+            new VipMembership { UserId = user.Id, VipProduct = tierA, StartTime = futureMoment, EndTime = futureMoment });
+        var orderB = new PaymentOrder
+        {
+            OutTradeNo = "EMPTY-INTERVAL-B",
+            UserId = user.Id,
+            VipProduct = tierB,
+            AmountInFen = 19800,
+            Description = "Annual",
+            Channel = PaymentChannel.WeChatVirtual
+        };
+        _db.PaymentOrders.Add(orderB);
+        await _db.SaveChangesAsync();
+
+        await using (var tx = await _db.Database.BeginTransactionAsync())
+        {
+            await _service.CompleteAsync(orderB, "tx-empty");
+            await tx.CommitAsync();
+        }
+        _db.ChangeTracker.Clear();
+
+        var membershipB = await _db.VipMemberships.SingleAsync(v => v.VipProductId == tierB.Id);
+        Assert.AreEqual(365, (membershipB.EndTime - membershipB.StartTime).TotalDays, 0.001);
+    }
+
+    [TestMethod]
+    public async Task RefundingLatestStackedTierRestoresItWhilePreservingEarlierTierRemainingDays()
+    {
+        var (orderA, orderB) = await CreateStackedVirtualOrdersAsync();
+        var membershipAEndBefore = (await _db.VipMemberships.AsNoTracking().SingleAsync(v => v.VipProductId == orderA.VipProductId)).EndTime;
+
+        await using (var tx = await _db.Database.BeginTransactionAsync())
+        {
+            var outcome = await new VirtualPaymentRefundService(_db).CompleteAsync(orderB,
+                new VirtualPaymentRefundConfirmation(orderB.Id, "platform-order-b", "platform-refund-b", orderB.AmountInFen));
+            Assert.AreEqual(VirtualPaymentRefundOutcome.Completed, outcome);
+            await tx.CommitAsync();
+        }
+        _db.ChangeTracker.Clear();
+
+        Assert.AreEqual(PaymentOrderStatus.Refunded, (await _db.PaymentOrders.SingleAsync(o => o.Id == orderB.Id)).Status);
+        var membershipB = await _db.VipMemberships.SingleAsync(v => v.VipProductId == orderB.VipProductId);
+        Assert.IsFalse(membershipB.IsActive);
+        Assert.AreEqual(membershipB.StartTime, membershipB.EndTime);
+
+        var membershipA = await _db.VipMemberships.SingleAsync(v => v.VipProductId == orderA.VipProductId);
+        Assert.IsTrue(membershipA.IsActive);
+        Assert.AreEqual(membershipAEndBefore, membershipA.EndTime);
+    }
+
+    [TestMethod]
+    public async Task RefundingEarlierTierAfterLaterStackedTierRoutesToReviewWithoutTouchingLaterMembership()
+    {
+        var (orderA, orderB) = await CreateStackedVirtualOrdersAsync();
+        var membershipAEndBefore = (await _db.VipMemberships.AsNoTracking().SingleAsync(v => v.VipProductId == orderA.VipProductId)).EndTime;
+        var membershipBEndBefore = (await _db.VipMemberships.AsNoTracking().SingleAsync(v => v.VipProductId == orderB.VipProductId)).EndTime;
+
+        await using (var tx = await _db.Database.BeginTransactionAsync())
+        {
+            var outcome = await new VirtualPaymentRefundService(_db).CompleteAsync(orderA,
+                new VirtualPaymentRefundConfirmation(orderA.Id, "platform-order-a", "platform-refund-a", orderA.AmountInFen));
+            Assert.AreEqual(VirtualPaymentRefundOutcome.ReviewRequired, outcome);
+            await tx.CommitAsync();
+        }
+        _db.ChangeTracker.Clear();
+
+        // Financial status becomes Refunded, review log records superseded reason, neither membership is mutated
+        Assert.AreEqual(PaymentOrderStatus.Refunded, (await _db.PaymentOrders.SingleAsync(o => o.Id == orderA.Id)).Status);
+        var reviewLog = await _db.PaymentLogs.SingleAsync(l => l.PaymentOrderId == orderA.Id && l.EventType == "VirtualPaymentRefundReview");
+        using var json = JsonDocument.Parse(reviewLog.RawData!);
+        Assert.AreEqual("membership_superseded_by_later_purchase", json.RootElement.GetProperty("reason").GetString());
+        Assert.AreEqual(membershipAEndBefore, (await _db.VipMemberships.SingleAsync(v => v.VipProductId == orderA.VipProductId)).EndTime);
+        Assert.AreEqual(membershipBEndBefore, (await _db.VipMemberships.SingleAsync(v => v.VipProductId == orderB.VipProductId)).EndTime);
+    }
+
+    private async Task<(PaymentOrder OrderA, PaymentOrder OrderB)> CreateStackedVirtualOrdersAsync()
+    {
+        var user = new User { Id = Guid.NewGuid().ToString(), UserName = "stack-refund", DisplayName = "Stack Refund" };
+        var course = new TotalCategory { Title = "Violin" };
+        var tierA = new VipProduct { Name = "Weekly", Type = VipProductType.Category, TotalCategory = course, PriceInFen = 990, DurationDays = 9 };
+        var tierB = new VipProduct { Name = "Monthly", Type = VipProductType.Category, TotalCategory = course, PriceInFen = 3900, DurationDays = 30 };
+        var orderA = new PaymentOrder
+        {
+            OutTradeNo = "STACK-REFUND-A",
+            User = user,
+            UserId = user.Id,
+            VipProduct = tierA,
+            AmountInFen = 990,
+            Description = "Weekly",
+            Channel = PaymentChannel.WeChatVirtual
+        };
+        var orderB = new PaymentOrder
+        {
+            OutTradeNo = "STACK-REFUND-B",
+            UserId = user.Id,
+            VipProduct = tierB,
+            AmountInFen = 3900,
+            Description = "Monthly",
+            Channel = PaymentChannel.WeChatVirtual
+        };
+        _db.AddRange(orderA, orderB);
+        await _db.SaveChangesAsync();
+
+        await using (var tx = await _db.Database.BeginTransactionAsync())
+        {
+            await _service.CompleteAsync(orderA, "tx-a");
+            _db.PaymentLogs.Add(new PaymentLog
+            {
+                PaymentOrderId = orderA.Id,
+                EventType = "VirtualPaymentConfirmed",
+                RawData = JsonSerializer.Serialize(new { orderA.OutTradeNo, PlatformOrderId = "platform-order-a" })
+            });
+            await _db.SaveChangesAsync();
+            await tx.CommitAsync();
+        }
+        await using (var tx = await _db.Database.BeginTransactionAsync())
+        {
+            await _service.CompleteAsync(orderB, "tx-b");
+            _db.PaymentLogs.Add(new PaymentLog
+            {
+                PaymentOrderId = orderB.Id,
+                EventType = "VirtualPaymentConfirmed",
+                RawData = JsonSerializer.Serialize(new { orderB.OutTradeNo, PlatformOrderId = "platform-order-b" })
+            });
+            await _db.SaveChangesAsync();
+            await tx.CommitAsync();
+        }
+        _db.ChangeTracker.Clear();
+        orderA = await _db.PaymentOrders.SingleAsync(o => o.Id == orderA.Id);
+        orderB = await _db.PaymentOrders.SingleAsync(o => o.Id == orderB.Id);
+        return (orderA, orderB);
+    }
+
     private async Task<PaymentOrder> CreateEarlyRefundAsync(int amount = 6800)
     {
         var order = await CreateOrderAsync(PaymentChannel.WeChatVirtual);

@@ -20,12 +20,12 @@ public interface IVipProductService
     /// <summary>
     /// 创建 VIP 商品
     /// </summary>
-    Task<VipProduct> CreateAsync(string name, VipProductType type, Guid? totalCategoryId, int priceInFen, int durationDays, Guid? institutionId = null);
+    Task<VipProduct> CreateAsync(string name, VipProductType type, Guid? totalCategoryId, int priceInFen, int durationDays, Guid? institutionId = null, int? maxPurchasesPerUser = null);
 
     /// <summary>
     /// 更新 VIP 商品
     /// </summary>
-    Task UpdateAsync(Guid id, string name, VipProductType type, Guid? totalCategoryId, int priceInFen, int durationDays, bool isEnabled, Guid? institutionId = null);
+    Task UpdateAsync(Guid id, string name, VipProductType type, Guid? totalCategoryId, int priceInFen, int durationDays, bool isEnabled, Guid? institutionId = null, int? maxPurchasesPerUser = null);
 
     /// <summary>
     /// 删除 VIP 商品

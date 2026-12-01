@@ -123,10 +123,16 @@ public abstract class WeChatExamDbContext(DbContextOptions options) : IdentityDb
         builder.Entity<VipProduct>()
             .HasOne(p => p.Institution).WithMany().HasForeignKey(p => p.InstitutionId)
             .OnDelete(DeleteBehavior.Restrict);
-        builder.Entity<VipProduct>().ToTable(t => t.HasCheckConstraint(
-            "CK_VipProducts_InstitutionTarget",
-            "(`Type` = 2 AND `InstitutionId` IS NOT NULL AND `TotalCategoryId` IS NULL) OR " +
-            "(`Type` <> 2 AND `InstitutionId` IS NULL)"));
+        builder.Entity<VipProduct>().ToTable(t =>
+        {
+            t.HasCheckConstraint(
+                "CK_VipProducts_InstitutionTarget",
+                "(`Type` = 2 AND `InstitutionId` IS NOT NULL AND `TotalCategoryId` IS NULL) OR " +
+                "(`Type` <> 2 AND `InstitutionId` IS NULL)");
+            t.HasCheckConstraint(
+                "CK_VipProducts_MaxPurchasesPerUser",
+                "`MaxPurchasesPerUser` IS NULL OR `MaxPurchasesPerUser` >= 1");
+        });
 
         builder.Entity<QuestionCategory>().Property(c => c.IsVisible).HasDefaultValue(true);
 

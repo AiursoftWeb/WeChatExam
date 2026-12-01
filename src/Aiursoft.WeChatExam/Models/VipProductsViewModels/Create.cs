@@ -24,6 +24,10 @@ public class CreateViewModel : UiStackLayoutViewModel
     
     [Range(1, int.MaxValue)]
     public int DurationDays { get; set; } = 365;
+
+    [Range(1, int.MaxValue)]
+    public int? MaxPurchasesPerUser { get; set; }
+
     public List<SelectListItem> TotalCategories { get; set; } = [];
     public List<SelectListItem> Institutions { get; set; } = [];
 }

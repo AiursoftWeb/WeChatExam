@@ -126,7 +126,7 @@ public class VipProductsController(
             return this.StackView(model);
         }
 
-        await vipProductService.CreateAsync(model.Name, model.Type, model.TotalCategoryId, model.PriceInFen, model.DurationDays, model.InstitutionId);
+        await vipProductService.CreateAsync(model.Name, model.Type, model.TotalCategoryId, model.PriceInFen, model.DurationDays, model.InstitutionId, model.MaxPurchasesPerUser);
         return RedirectToAction(nameof(Index));
     }
 
@@ -152,6 +152,7 @@ public class VipProductsController(
             TargetLocked = await vipProductService.HasPurchasesAsync(product.Id),
             PriceInFen = product.PriceInFen,
             DurationDays = product.DurationDays,
+            MaxPurchasesPerUser = product.MaxPurchasesPerUser,
             IsEnabled = product.IsEnabled,
             TotalCategories = categories.Select(c => new SelectListItem(c.Title, c.Id.ToString())).ToList(),
             Institutions = await InstitutionOptionsAsync()
@@ -193,7 +194,7 @@ public class VipProductsController(
 
         try
         {
-            await vipProductService.UpdateAsync(id, model.Name, model.Type, model.TotalCategoryId, model.PriceInFen, model.DurationDays, model.IsEnabled, model.InstitutionId);
+            await vipProductService.UpdateAsync(id, model.Name, model.Type, model.TotalCategoryId, model.PriceInFen, model.DurationDays, model.IsEnabled, model.InstitutionId, model.MaxPurchasesPerUser);
         }
         catch (InvalidOperationException)
         {

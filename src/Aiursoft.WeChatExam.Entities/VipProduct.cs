@@ -59,6 +59,11 @@ public class VipProduct
     public int DurationDays { get; set; }
 
     /// <summary>
+    /// 每位用户最多可购买此商品的次数；为 null 表示不限购
+    /// </summary>
+    public int? MaxPurchasesPerUser { get; set; }
+
+    /// <summary>
     /// 是否启用（管理员可禁用某个 VIP 商品）
     /// </summary>
     public bool IsEnabled { get; set; } = true;

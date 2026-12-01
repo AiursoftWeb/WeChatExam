@@ -81,6 +81,36 @@ public class PaymentFulfillmentService(
         var existingVip = await dbContext.VipMemberships
             .FirstOrDefaultAsync(v => v.UserId == order.UserId && v.VipProductId == order.VipProductId);
 
+        // Stack from the latest non-empty membership end time across all tiers
+        // targeting the same course or institution, so buying a different tier
+        // extends remaining access instead of overlapping and wasting days.
+        DateTime? latestTargetEndTime = null;
+        if (vipProduct.Type == VipProductType.Category && vipProduct.TotalCategoryId.HasValue)
+        {
+            latestTargetEndTime = await dbContext.VipMemberships.AsNoTracking()
+                .Where(v => v.UserId == order.UserId && v.EndTime > v.StartTime && v.EndTime > now &&
+                            v.VipProduct != null && v.VipProduct.Type == VipProductType.Category &&
+                            v.VipProduct.TotalCategoryId == vipProduct.TotalCategoryId)
+                .Select(v => (DateTime?)v.EndTime)
+                .MaxAsync();
+        }
+        else if (vipProduct.Type == VipProductType.Institution && vipProduct.InstitutionId.HasValue)
+        {
+            latestTargetEndTime = await dbContext.VipMemberships.AsNoTracking()
+                .Where(v => v.UserId == order.UserId && v.EndTime > v.StartTime && v.EndTime > now &&
+                            v.VipProduct != null && v.VipProduct.Type == VipProductType.Institution &&
+                            v.VipProduct.InstitutionId == vipProduct.InstitutionId)
+                .Select(v => (DateTime?)v.EndTime)
+                .MaxAsync();
+        }
+
+        var baseTime = now;
+        if (existingVip != null && existingVip.EndTime > existingVip.StartTime && existingVip.EndTime > baseTime)
+            baseTime = existingVip.EndTime;
+        if (latestTargetEndTime.HasValue && latestTargetEndTime.Value > baseTime)
+            baseTime = latestTargetEndTime.Value;
+        var newEndTime = baseTime.AddDays(durationDays);
+
         var before = order.Channel == PaymentChannel.WeChatVirtual && existingVip != null
             ? new PaymentEntitlementState(existingVip.StartTime, existingVip.EndTime, existingVip.LastPaymentOrderId)
             : null;
@@ -92,7 +122,7 @@ public class PaymentFulfillmentService(
                 UserId = order.UserId,
                 VipProductId = order.VipProductId.Value,
                 StartTime = now,
-                EndTime = now.AddDays(durationDays),
+                EndTime = newEndTime,
                 LastPaymentOrderId = order.Id
             };
             dbContext.VipMemberships.Add(vip);
@@ -103,11 +133,8 @@ public class PaymentFulfillmentService(
         }
         else
         {
-            // Re-purchase: re-activate and extend from existing end time if still valid
-            existingVip.EndTime = Math.Max(now.Ticks, existingVip.EndTime.Ticks) == existingVip.EndTime.Ticks
-                ? existingVip.EndTime.AddDays(durationDays)
-                : now.AddDays(durationDays);
-                
+            // Re-purchase: re-activate and extend from latest active end time for this target
+            existingVip.EndTime = newEndTime;
             existingVip.StartTime = now;
             existingVip.LastPaymentOrderId = order.Id;
 
