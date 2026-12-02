@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="AI Grading" xml:space="preserve">
+    <value>AI Grading</value>
+  </data>
+  <data name="Bug Report" xml:space="preserve">
+    <value>Bug Report</value>
+  </data>
+  <data name="Content Error" xml:space="preserve">
+    <value>Content Error</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>Draft</value>
+  </data>
+  <data name="Essay" xml:space="preserve">
+    <value>Essay</value>
+  </data>
+  <data name="Exact Match" xml:space="preserve">
+    <value>Exact Match</value>
+  </data>
+  <data name="Feature Suggestion" xml:space="preserve">
+    <value>Feature Suggestion</value>
+  </data>
+  <data name="Fill in the Blank" xml:space="preserve">
+    <value>Fill in the Blank</value>
+  </data>
+  <data name="Frozen" xml:space="preserve">
+    <value>Frozen</value>
+  </data>
+  <data name="Fuzzy Match" xml:space="preserve">
+    <value>Fuzzy Match</value>
+  </data>
+  <data name="Multiple Choice" xml:space="preserve">
+    <value>Multiple Choice</value>
+  </data>
+  <data name="Noun Explanation" xml:space="preserve">
+    <value>Noun Explanation</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="Publishable" xml:space="preserve">
+    <value>Publishable</value>
+  </data>
+  <data name="Short Answer" xml:space="preserve">
+    <value>Short Answer</value>
+  </data>
+  <data name="True / False" xml:space="preserve">
+    <value>True / False</value>
+  </data>
+
+</root>

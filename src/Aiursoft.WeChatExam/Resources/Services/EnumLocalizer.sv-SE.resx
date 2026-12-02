@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="AI Grading" xml:space="preserve">
+    <value>AI-betyg</value>
+  </data>
+  <data name="Bug Report" xml:space="preserve">
+    <value>Buggrapport</value>
+  </data>
+  <data name="Content Error" xml:space="preserve">
+    <value>Innehållsfel</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>Utkast</value>
+  </data>
+  <data name="Essay" xml:space="preserve">
+    <value>Essay</value>
+  </data>
+  <data name="Exact Match" xml:space="preserve">
+    <value>Exakt match</value>
+  </data>
+  <data name="Feature Suggestion" xml:space="preserve">
+    <value>Funktionsförslag</value>
+  </data>
+  <data name="Fill in the Blank" xml:space="preserve">
+    <value>Fyll i luckan</value>
+  </data>
+  <data name="Frozen" xml:space="preserve">
+    <value>Fryst</value>
+  </data>
+  <data name="Fuzzy Match" xml:space="preserve">
+    <value>Fuzzy Match</value>
+  </data>
+  <data name="Multiple Choice" xml:space="preserve">
+    <value>Flervalsfråga</value>
+  </data>
+  <data name="Noun Explanation" xml:space="preserve">
+    <value>Begreppsförklaring</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>Övrigt</value>
+  </data>
+  <data name="Publishable" xml:space="preserve">
+    <value>Publicerbar</value>
+  </data>
+  <data name="Short Answer" xml:space="preserve">
+    <value>Kort svar</value>
+  </data>
+  <data name="True / False" xml:space="preserve">
+    <value>Sant / Falskt</value>
+  </data>
+
+</root>

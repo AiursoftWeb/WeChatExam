@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="AI Grading" xml:space="preserve">
+    <value>एआई ग्रेडिंग</value>
+  </data>
+  <data name="Bug Report" xml:space="preserve">
+    <value>बग रिपोर्ट</value>
+  </data>
+  <data name="Content Error" xml:space="preserve">
+    <value>सामग्री त्रुटि</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>प्रारूप</value>
+  </data>
+  <data name="Essay" xml:space="preserve">
+    <value>निबंध</value>
+  </data>
+  <data name="Exact Match" xml:space="preserve">
+    <value>सटीक मिलान</value>
+  </data>
+  <data name="Feature Suggestion" xml:space="preserve">
+    <value>सुविधा सुझाव</value>
+  </data>
+  <data name="Fill in the Blank" xml:space="preserve">
+    <value>खाली स्थान भरें</value>
+  </data>
+  <data name="Frozen" xml:space="preserve">
+    <value>फ़्रोज़न</value>
+  </data>
+  <data name="Fuzzy Match" xml:space="preserve">
+    <value>अस्पष्ट मिलान</value>
+  </data>
+  <data name="Multiple Choice" xml:space="preserve">
+    <value>बहुविकल्पीय प्रश्न</value>
+  </data>
+  <data name="Noun Explanation" xml:space="preserve">
+    <value>नाम व्याख्या</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>अन्य</value>
+  </data>
+  <data name="Publishable" xml:space="preserve">
+    <value>प्रकाशित करने योग्य</value>
+  </data>
+  <data name="Short Answer" xml:space="preserve">
+    <value>संक्षिप्त उत्तर</value>
+  </data>
+  <data name="True / False" xml:space="preserve">
+    <value>सही / गलत</value>
+  </data>
+
+</root>
