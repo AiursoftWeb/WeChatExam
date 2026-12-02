@@ -25,7 +25,8 @@ public class QuestionsController(
     MockPaperValidation mockPaperValidation,
     RealPaperValidation realPaperValidation,
     ITagService tagService,
-    IStringLocalizer<QuestionsController> localizer) : Controller
+    IStringLocalizer<QuestionsController> localizer,
+    EnumLocalizer enumLocalizer) : Controller
 {
     // GET: questions
     [Authorize(Policy = AppPermissionNames.CanReadQuestions)]
@@ -134,7 +135,7 @@ public class QuestionsController(
             .Select(t => new SelectListItem
             {
                 Value = t.ToString(),
-                Text = localizer[t.GetDisplayName()],
+                Text = enumLocalizer.GetQuestionType(t),
                 Selected = questionType == t
             });
 

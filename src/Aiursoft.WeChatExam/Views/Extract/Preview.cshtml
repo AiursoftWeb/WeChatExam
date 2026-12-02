@@ -82,7 +82,7 @@
                                                          @foreach (var q in kp.Questions)
                                                          {
                                                              <tr>
-                                                                 <td><span class="badge bg-secondary">@Localizer[q.QuestionType.GetDisplayName()]</span></td>
+                                                                 <td><span class="badge bg-secondary">@EnumLocalizer.GetQuestionType(q.QuestionType)</span></td>
                                                                  <td>
                                                                      @q.QuestionContent
                                                                      @if(q.Metadata.Any())

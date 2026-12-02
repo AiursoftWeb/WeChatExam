@@ -14,7 +14,7 @@
             <dd class="col-sm-10">@Model.Question?.Content</dd>
 
             <dt class="col-sm-2">@Localizer["Type"]</dt>
-            <dd class="col-sm-10">@Localizer[Model.Question?.QuestionType.GetDisplayName() ?? string.Empty]</dd>
+            <dd class="col-sm-10">@(Model.Question != null ? EnumLocalizer.GetQuestionType(Model.Question.QuestionType) : string.Empty)</dd>
 
             <dt class="col-sm-2">@Localizer["Period"]</dt>
             <dd class="col-sm-10">
@@ -34,7 +34,7 @@
 
             
             <dt class="col-sm-2">@Localizer["Grading Strategy"]</dt>
-            <dd class="col-sm-10">@Localizer[Model.Question?.GradingStrategy.GetDisplayName() ?? string.Empty]</dd>
+            <dd class="col-sm-10">@(Model.Question != null ? EnumLocalizer.GetGradingStrategy(Model.Question.GradingStrategy) : string.Empty)</dd>
 
             <dt class="col-sm-2">@Localizer["Metadata"]</dt>
             <dd class="col-sm-10">@Model.Question?.Metadata</dd>

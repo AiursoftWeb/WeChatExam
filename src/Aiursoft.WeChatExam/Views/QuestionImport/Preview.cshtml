@@ -16,7 +16,7 @@
                         <input type="hidden" asp-for="DefaultQuestionCategoryId" />
 
                         <span class="badge bg-info me-3">
-                            @Localizer["Type"]: @Localizer[Model.SelectedQuestionType.GetDisplayName()]
+                            @Localizer["Type"]: @EnumLocalizer.GetQuestionType(Model.SelectedQuestionType)
                         </span>
                         <span class="badge bg-secondary me-3">
                             @Model.ParsedQuestions.Count @Localizer["Questions"]

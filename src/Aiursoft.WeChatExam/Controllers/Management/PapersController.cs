@@ -10,7 +10,6 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Localization;
 
 namespace Aiursoft.WeChatExam.Controllers.Management;
 
@@ -27,7 +26,7 @@ public class PapersController(
     PaperImportService importService,
     PaperImportTasks importTasks,
     ServiceTaskQueue taskQueue,
-    IStringLocalizer<PapersController> localizer,
+    EnumLocalizer enumLocalizer,
     IAuthorizationService authorization) : Controller
 {
     private string ImportOwner => User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? throw new InvalidOperationException("Missing user identity.");
@@ -204,7 +203,7 @@ public class PapersController(
             QuestionTypeOptions = Enum.GetValues<QuestionType>().Select(t => new SelectListItem
             {
                 Value = t.ToString(),
-                Text = localizer[t.GetDisplayName()]
+                Text = enumLocalizer.GetQuestionType(t)
             })
         });
     }
@@ -232,7 +231,7 @@ public class PapersController(
             model.QuestionTypeOptions = Enum.GetValues<QuestionType>().Select(t => new SelectListItem
             {
                 Value = t.ToString(),
-                Text = localizer[t.GetDisplayName()]
+                Text = enumLocalizer.GetQuestionType(t)
             });
             
             return this.StackView(model);
@@ -280,7 +279,7 @@ public class PapersController(
             model.QuestionTypeOptions = Enum.GetValues<QuestionType>().Select(t => new SelectListItem
             {
                 Value = t.ToString(),
-                Text = localizer[t.GetDisplayName()]
+                Text = enumLocalizer.GetQuestionType(t)
             });
             return this.StackView(model);
         }

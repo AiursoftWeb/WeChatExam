@@ -7,7 +7,6 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Localization;
 
 namespace Aiursoft.WeChatExam.Controllers.Management;
 
@@ -16,7 +15,7 @@ namespace Aiursoft.WeChatExam.Controllers.Management;
 public class PracticeController(
     WeChatExamDbContext context,
     IGradingService gradingService,
-    IStringLocalizer<PracticeController> localizer) : Controller
+    EnumLocalizer enumLocalizer) : Controller
 {
     [RenderInNavBar(
         NavGroupName = "Administration",
@@ -60,7 +59,7 @@ public class PracticeController(
             .Select(t => new SelectListItem
             {
                 Value = t.ToString(),
-                Text = localizer[t.GetDisplayName()],
+                Text = enumLocalizer.GetQuestionType(t),
                 Selected = questionType == t
             });
 

@@ -97,7 +97,7 @@
                                     <div class="test-question-number">@(i + 1)</div>
                                     <div class="flex-grow-1">
                                         <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-                                            <span class="test-question-type">@Localizer[question.QuestionType.GetDisplayName()]</span>
+                                            <span class="test-question-type">@EnumLocalizer.GetQuestionType(question.QuestionType)</span>
                                             <span class="test-question-score">@question.Score @Localizer["points"]</span>
                                             @if (question.GradingStrategy == GradingStrategy.AiEval)
                                             {
