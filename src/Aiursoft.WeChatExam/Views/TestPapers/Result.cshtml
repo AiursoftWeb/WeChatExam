@@ -50,7 +50,7 @@
                         <span class="test-question-number">@question.Number</span>
                         <span class="flex-grow-1 text-start">
                             <strong>@question.Content</strong>
-                            <small>@Localizer[question.QuestionType.GetDisplayName()] · @(question.GradingStrategy == GradingStrategy.AiEval ? Localizer["AI grading"] : Localizer["Automatic grading"])</small>
+                            <small>@EnumLocalizer.GetQuestionType(question.QuestionType) · @(question.GradingStrategy == GradingStrategy.AiEval ? Localizer["AI grading"] : Localizer["Automatic grading"])</small>
                         </span>
                         <span class="test-result-points">@question.Score / @question.MaxScore</span>
                         <i class="test-result-chevron" data-lucide="chevron-down"></i>

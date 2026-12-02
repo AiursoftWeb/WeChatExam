@@ -25,7 +25,7 @@
                     <option value="">@Localizer["All Types"]</option>
                     @foreach (var type in Enum.GetValues<FeedbackType>())
                     {
-                        <option value="@((int)type)" selected="@(Model.TypeFilter == type)">@Localizer[type.GetDisplayName()]</option>
+                        <option value="@((int)type)" selected="@(Model.TypeFilter == type)">@EnumLocalizer.GetFeedbackType(type)</option>
                     }
                 </select>
             </div>
@@ -67,7 +67,7 @@
                                 <span class="text-muted">@Localizer["Unknown User"] (@feedback.UserId)</span>
                             }
                         </td>
-                        <td>@Localizer[feedback.Type.GetDisplayName()]</td>
+                        <td>@EnumLocalizer.GetFeedbackType(feedback.Type)</td>
                         <td style="max-width: 400px; white-space: pre-wrap;">@feedback.Content</td>
                         <td>@feedback.Contact</td>
                         <td>

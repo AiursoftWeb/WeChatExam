@@ -24,7 +24,7 @@
     {
         <div class="alert alert-warning alert-outline-coloured mb-4" role="alert">
             <div class="alert-icon"><i data-lucide="triangle-alert"></i></div>
-            <div class="alert-message">@Localizer[error]</div>
+            <div class="alert-message">@(error == "This paper has no questions to test." ? Localizer["This paper has no questions to test."].Value : error)</div>
         </div>
     }
 
@@ -65,7 +65,7 @@
                         <div class="card-body">
                             <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
                                 <div class="test-paper-icon"><i data-lucide="file-check-2"></i></div>
-                                <span class="badge badge-subtle-@statusClass">@Localizer[paper.Status.ToString()]</span>
+                                <span class="badge badge-subtle-@statusClass">@EnumLocalizer.GetPaperStatus(paper.Status)</span>
                             </div>
                             <h2 class="h5 mb-2">@paper.Title</h2>
                             <div class="test-paper-meta">

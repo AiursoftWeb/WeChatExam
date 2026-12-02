@@ -43,7 +43,7 @@
             @if (!string.IsNullOrEmpty(Model.Tag)) { <span class="badge bg-secondary">@Localizer["Tag"]: @Model.Tag</span> }
             @if (!string.IsNullOrEmpty(Model.Search)) { <span class="badge bg-secondary">@Localizer["Search"]: @Model.Search</span> }
             @if (Model.QuestionCategoryId.HasValue) { <span class="badge bg-secondary">@Localizer["Period"]: @Model.Periods.Single(c => c.Id == Model.QuestionCategoryId).Title</span> }
-            @if (Model.QuestionType.HasValue) { <span class="badge bg-secondary">@Localizer["Question Type"]: @Localizer[Model.QuestionType.Value.GetDisplayName()]</span> }
+            @if (Model.QuestionType.HasValue) { <span class="badge bg-secondary">@Localizer["Question Type"]: @EnumLocalizer.GetQuestionType(Model.QuestionType.Value)</span> }
         </div>
         @if (Model.Total > 0)
         {
@@ -94,7 +94,7 @@ else if (Model.Selecting)
                 <option value="">@Localizer["All Types"]</option>
                 @foreach (var type in Enum.GetValues<QuestionType>())
                 {
-                    <option value="@type">@Localizer[type.GetDisplayName()]</option>
+                    <option value="@type">@EnumLocalizer.GetQuestionType(type)</option>
                 }
             </select>
         </div>

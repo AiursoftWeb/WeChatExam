@@ -90,7 +90,16 @@
      data-questions="@JsonConvert.SerializeObject(Model.Questions.Select(q => new {
             q.Id,
             q.Content,
-            QuestionType = Localizer[q.QuestionType.ToString()].Value,
+            QuestionType = q.QuestionType switch
+            {
+                Aiursoft.WeChatExam.Entities.QuestionType.Choice => Localizer["Choice"].Value,
+                Aiursoft.WeChatExam.Entities.QuestionType.Blank => Localizer["Blank"].Value,
+                Aiursoft.WeChatExam.Entities.QuestionType.Bool => Localizer["Bool"].Value,
+                Aiursoft.WeChatExam.Entities.QuestionType.ShortAnswer => Localizer["Short Answer"].Value,
+                Aiursoft.WeChatExam.Entities.QuestionType.Essay => Localizer["Essay"].Value,
+                Aiursoft.WeChatExam.Entities.QuestionType.NounExplanation => Localizer["Noun Explanation"].Value,
+                _ => q.QuestionType.ToString()
+            },
             q.Metadata
         }))">
 </div>

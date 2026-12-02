@@ -12,7 +12,7 @@
                 <dt class="col-sm-2">@Localizer["Content"]</dt>
                 <dd class="col-sm-10">@Model.Question.Content</dd>
                 <dt class="col-sm-2">@Localizer["Type"]</dt>
-                <dd class="col-sm-10">@Localizer[Model.Question.QuestionType.GetDisplayName()]</dd>
+                <dd class="col-sm-10">@EnumLocalizer.GetQuestionType(Model.Question.QuestionType)</dd>
                 <dt class="col-sm-2">@Localizer["Period"]</dt>
                 <dd class="col-sm-10">@Model.Question.QuestionCategory?.TotalCategory?.Title · @Model.Question.QuestionCategory?.Title</dd>
             </dl>

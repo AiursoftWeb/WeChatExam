@@ -331,7 +331,23 @@
                                     </td>
                                     <td class="text-end">@exam.RecordCount</td>
                                     <td class="text-end">
-                                        <span class="badge @exam.StatusBadgeClass">@Localizer[exam.Status]</span>
+                                        <span class="badge @exam.StatusBadgeClass">
+                                            @switch (exam.Status)
+                                            {
+                                                case "Ended":
+                                                    @Localizer["Ended"]
+                                                    break;
+                                                case "Active":
+                                                    @Localizer["Active"]
+                                                    break;
+                                                case "Upcoming":
+                                                    @Localizer["Upcoming"]
+                                                    break;
+                                                default:
+                                                    @exam.Status
+                                                    break;
+                                            }
+                                        </span>
                                     </td>
                                 </tr>
                             }

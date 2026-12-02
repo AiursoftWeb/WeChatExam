@@ -20,7 +20,8 @@ namespace Aiursoft.WeChatExam.Controllers.Management;
 public class KnowledgePointsController(
     WeChatExamDbContext context,
     KnowledgeExerciseValidation exerciseValidation,
-    IStringLocalizer<KnowledgePointsController> localizer) : Controller
+    IStringLocalizer<KnowledgePointsController> localizer,
+    EnumLocalizer enumLocalizer) : Controller
 {
 
     // GET: knowledge-points
@@ -73,7 +74,7 @@ public class KnowledgePointsController(
             QuestionTypeOptions = Enum.GetValues<QuestionType>().Select(t => new SelectListItem
             {
                 Value = t.ToString(),
-                Text = localizer[t.GetDisplayName()]
+                Text = enumLocalizer.GetQuestionType(t)
             })
         };
         return this.StackView(model);
@@ -100,7 +101,7 @@ public class KnowledgePointsController(
             model.QuestionTypeOptions = Enum.GetValues<QuestionType>().Select(t => new SelectListItem
             {
                 Value = t.ToString(),
-                Text = localizer[t.GetDisplayName()]
+                Text = enumLocalizer.GetQuestionType(t)
             });
             return this.StackView(model);
         }
@@ -204,7 +205,7 @@ public class KnowledgePointsController(
             QuestionTypeOptions = Enum.GetValues<QuestionType>().Select(t => new SelectListItem
             {
                 Value = t.ToString(),
-                Text = localizer[t.GetDisplayName()]
+                Text = enumLocalizer.GetQuestionType(t)
             })
         };
 
@@ -240,7 +241,7 @@ public class KnowledgePointsController(
             model.QuestionTypeOptions = Enum.GetValues<QuestionType>().Select(t => new SelectListItem
             {
                 Value = t.ToString(),
-                Text = localizer[t.GetDisplayName()]
+                Text = enumLocalizer.GetQuestionType(t)
             });
             return this.StackView(model);
         }
