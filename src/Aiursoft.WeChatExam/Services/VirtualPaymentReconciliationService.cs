@@ -32,12 +32,24 @@ public class VirtualPaymentReconciliationService(WeChatExamDbContext db, IVirtua
             .SingleOrDefaultAsync(s => s.PaymentOrderId == order.Id, cancellationToken);
         if (snapshot == null) return order;
 
-        VirtualPaymentQueryResult result;
+        VirtualPaymentQueryResult? result = null;
+        var closeExpiredUncreatedOrder = false;
+        int? closeErrorCode = null;
         try
         {
             _ = VirtualPaymentPurchase.Read(order, snapshot, options.Value.WeChat.AppId, options.Value.WeChat.VirtualPayment.OfferId);
             // Network operations stay OUTSIDE the financial transaction/locks.
             result = await QueryWithTokenAsync(order, snapshot, cancellationToken);
+        }
+        catch (VirtualPaymentGatewayException ex)
+            when (ex.IsOrderNotFound && snapshot.PlatformOrderId == null && order.ExpiredAt <= DateTime.UtcNow)
+        {
+            // When wx.requestVirtualPayment fails before WeChat creates a platform
+            // order, xpay/query_order returns 268490002 indefinitely. Only close
+            // after the local signing window has expired (protecting against brief
+            // iOS post-payment sync lag) and when no platform order was recorded.
+            closeExpiredUncreatedOrder = true;
+            closeErrorCode = ex.ErrorCode;
         }
         catch (InvalidOperationException ex)
         {
@@ -47,11 +59,14 @@ public class VirtualPaymentReconciliationService(WeChatExamDbContext db, IVirtua
                 order.OutTradeNo, (ex as VirtualPaymentGatewayException)?.ErrorCode);
             return order;
         }
-        if (result.PaymentOrderId != order.Id || result.AmountInFen != order.AmountInFen ||
-            string.IsNullOrWhiteSpace(result.PlatformOrderId) || result.PlatformOrderId.Length > 128)
-            throw new InvalidOperationException("The virtual payment result does not match this order.");
-        if (result.State is not (VirtualPaymentOrderState.PaidAwaitingDelivery or VirtualPaymentOrderState.Delivering or
-            VirtualPaymentOrderState.Delivered or VirtualPaymentOrderState.Closed)) return order;
+        if (!closeExpiredUncreatedOrder)
+        {
+            if (result == null || result.PaymentOrderId != order.Id || result.AmountInFen != order.AmountInFen ||
+                string.IsNullOrWhiteSpace(result.PlatformOrderId) || result.PlatformOrderId.Length > 128)
+                throw new InvalidOperationException("The virtual payment result does not match this order.");
+            if (result.State is not (VirtualPaymentOrderState.PaidAwaitingDelivery or VirtualPaymentOrderState.Delivering or
+                VirtualPaymentOrderState.Delivered or VirtualPaymentOrderState.Closed)) return order;
+        }
 
         var retrying = false;
         // Once verified, finish persistence even if the phone disconnects. A
@@ -88,7 +103,33 @@ public class VirtualPaymentReconciliationService(WeChatExamDbContext db, IVirtua
                 saved.AppId != snapshot.AppId || saved.OpenId != snapshot.OpenId || saved.SignData != snapshot.SignData)
                 throw new InvalidOperationException("The virtual purchase changed during reconciliation.");
             _ = VirtualPaymentPurchase.Read(current, saved, options.Value.WeChat.AppId, options.Value.WeChat.VirtualPayment.OfferId);
-            if (result.State == VirtualPaymentOrderState.Closed)
+            if (closeExpiredUncreatedOrder)
+            {
+                // Re-verify under locks: a concurrent payment/notification may have
+                // recorded a PlatformOrderId or settled the order while the query
+                // was in flight. Never close an unexpired or platform-acknowledged order.
+                if (current.ExpiredAt > DateTime.UtcNow || saved.PlatformOrderId != null ||
+                    await db.PaymentLogs.AsNoTracking().AnyAsync(l => l.PaymentOrderId == current.Id &&
+                        l.EventType == "VirtualPaymentConfirmed"))
+                    return current;
+
+                current.Status = PaymentOrderStatus.Closed;
+                db.PaymentLogs.Add(new PaymentLog
+                {
+                    PaymentOrderId = current.Id,
+                    EventType = "VirtualPaymentClosed",
+                    RawData = JsonSerializer.Serialize(new
+                    {
+                        current.OutTradeNo,
+                        Reason = "ExpiredOrderNotFoundAtGateway",
+                        ErrorCode = closeErrorCode
+                    })
+                });
+                await db.SaveChangesAsync();
+                await transaction.CommitAsync();
+                return current;
+            }
+            if (result!.State == VirtualPaymentOrderState.Closed)
             {
                 // Only authenticated server proof can release this reservation.
                 // A phone cancellation or local deadline cannot close a payable
