@@ -140,7 +140,7 @@ public class AiTasksController(
                         var prompt = promptBuilder.ToString();
 
 
-                        var response = await ollamaService.AskQuestion(prompt);
+                        var response = await ollamaService.AskBackgroundQuestion(prompt);
                         if (!string.IsNullOrWhiteSpace(response))
                         {
                             item.NewValue = response.Trim();
@@ -241,7 +241,7 @@ public class AiTasksController(
                             question.Explanation, 
                             categoriesText);
 
-                        var response = await ollamaService.AskQuestion(prompt);
+                        var response = await ollamaService.AskBackgroundQuestion(prompt);
 
                         response = response.Trim();
                         
@@ -372,7 +372,7 @@ public class AiTasksController(
                             string.Join(", ", question.QuestionTags.Select(qt => qt.Tag.DisplayName)),
                             taxonomyInstructions);
 
-                        var response = await ollamaService.AskQuestion(prompt);
+                        var response = await ollamaService.AskBackgroundQuestion(prompt);
 
                         var resultString = new StringBuilder();
                         var lines = response.Split('\n', StringSplitOptions.RemoveEmptyEntries);
@@ -528,7 +528,7 @@ public class AiTasksController(
                         var prompt = promptBuilder.ToString();
 
 
-                        var response = await ollamaService.AskQuestion(prompt);
+                        var response = await ollamaService.AskBackgroundQuestion(prompt);
                         if (!string.IsNullOrWhiteSpace(response))
                         {
                             item.NewValue = response.Trim();

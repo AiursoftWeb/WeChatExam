@@ -112,6 +112,8 @@ public class PaperImportTests
         var id = await Extract();
         for (var i = 0; i < 3; i++) await _http.GetAsync("/Papers/ImportStatus?id=" + id);
         Assert.AreEqual(1, _ai.Questions.Count(call => call.Contains("Do not solve") && call.Contains("Missing answers") && call.Contains("exact original mixed")));
+        Assert.HasCount(1, _ai.InteractiveQuestions);
+        Assert.IsEmpty(_ai.BackgroundQuestions);
         using var scope = _host.Services.CreateScope(); var db = scope.ServiceProvider.GetRequiredService<WeChatExamDbContext>();
         Assert.AreEqual(initialPapers, await db.RealPapers.CountAsync()); Assert.AreEqual(initialQuestions, await db.Questions.CountAsync());
         var save = SaveRequest(id); save.SourceTagName += Guid.NewGuid(); save.ExtraTags = ["extra " + Guid.NewGuid()]; save.Questions = [save.Questions[2], save.Questions[0]]; save.Questions[0].Content = "User edit";

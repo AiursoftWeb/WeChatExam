@@ -19,10 +19,21 @@ public class OllamaService : IOllamaService
     }
 
     /// <inheritdoc/>
-    public async Task<string> AskQuestion(string question, CancellationToken cancellationToken = default)
+    public Task<string> AskQuestion(string question, CancellationToken cancellationToken = default)
+    {
+        return AskWithModel(_configuration.GetEffectiveModel(), question, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public Task<string> AskBackgroundQuestion(string question, CancellationToken cancellationToken = default)
+    {
+        return AskWithModel(_configuration.GetEffectiveBackgroundModel(), question, cancellationToken);
+    }
+
+    private async Task<string> AskWithModel(string model, string question, CancellationToken cancellationToken)
     {
         var response = await _chatClient.AskString(
-            modelType: _configuration.Model,
+            modelType: model,
             completionApiUrl: _configuration.CompletionApiUrl,
             token: _configuration.Token,
             content: [question],

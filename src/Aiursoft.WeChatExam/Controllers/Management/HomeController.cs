@@ -51,7 +51,7 @@ public class HomeController : Controller
         taskQueue.QueueWithDependency<IOllamaService>(
             queueName: "OllamaChat",
             taskName: $"Ask Ollama: {question}",
-            task: async (ollamaService) => await ollamaService.AskQuestion(question)
+            task: async (ollamaService) => await ollamaService.AskBackgroundQuestion(question)
         );
 
         return RedirectToAction("Index", "Jobs");

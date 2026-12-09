@@ -188,6 +188,8 @@ public class AiTasksTests
         dbContext.Entry(question).Reload();
         Assert.AreEqual(suggestedPeriodId, question.QuestionCategoryId);
         StringAssert.Contains(_mockOllamaService.Questions.Single(), expectedName);
+        Assert.HasCount(1, _mockOllamaService.BackgroundQuestions);
+        Assert.IsEmpty(_mockOllamaService.InteractiveQuestions);
         Assert.DoesNotContain(category.Id.ToString(), _mockOllamaService.Questions.Single());
         Assert.DoesNotContain(newCategory.Id.ToString(), _mockOllamaService.Questions.Single());
     }
