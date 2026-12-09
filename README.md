@@ -217,7 +217,8 @@ The application defaults are defined in [`src/Aiursoft.WeChatExam/appsettings.js
   "OpenAI": {
     "Token": "",
     "CompletionApiUrl": "http://127.0.0.1:11434/api/chat",
-    "Model": "qwen3.5:27b-q8_0"
+    "Model": "qwen3.5:27b-q8_0",
+    "BackgroundModel": "qwen3.5:27b-q8_0"
   },
   "Logging": {
     "LogLevel": {

@@ -27,7 +27,7 @@ public class ExtractService : IExtractService
     public async Task<string> GenerateJsonAsync(string material, string systemPrompt, CancellationToken token = default)
     {
         var prompt = $"{systemPrompt}\n\nMaterial:\n{material}";
-        return await _ollamaService.AskQuestion(prompt, token);
+        return await _ollamaService.AskBackgroundQuestion(prompt, token);
     }
 
     public async Task SaveAsync(List<ExtractedKnowledgePoint> data, Guid knowledgeCategoryId, Guid questionCategoryId, CancellationToken token = default)

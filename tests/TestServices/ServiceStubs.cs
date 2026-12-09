@@ -17,9 +17,18 @@ public sealed class StubOllamaService : IOllamaService
     public string Response { get; set; } = string.Empty;
     public Exception? Failure { get; set; }
     public List<string> Questions { get; } = new();
+    public List<string> InteractiveQuestions { get; } = new();
+    public List<string> BackgroundQuestions { get; } = new();
     public Task<string> AskQuestion(string question, CancellationToken cancellationToken = default)
     {
         Questions.Add(question);
+        InteractiveQuestions.Add(question);
+        return Failure == null ? Task.FromResult(Response) : Task.FromException<string>(Failure);
+    }
+    public Task<string> AskBackgroundQuestion(string question, CancellationToken cancellationToken = default)
+    {
+        Questions.Add(question);
+        BackgroundQuestions.Add(question);
         return Failure == null ? Task.FromResult(Response) : Task.FromException<string>(Failure);
     }
 }

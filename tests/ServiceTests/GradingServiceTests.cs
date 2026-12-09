@@ -108,6 +108,8 @@ public class GradingServiceTests
         Assert.IsTrue(result.IsCorrect);
         Assert.AreEqual(8, result.Score);
         Assert.IsTrue(result.Comment.Contains("Good job"));
+        Assert.HasCount(1, _mockOllamaService.InteractiveQuestions);
+        Assert.IsEmpty(_mockOllamaService.BackgroundQuestions);
     }
 
     [TestMethod]
