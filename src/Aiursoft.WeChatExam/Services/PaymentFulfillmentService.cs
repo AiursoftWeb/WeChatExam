@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Aiursoft.Canon.TaskQueue;
 using Aiursoft.Scanner.Abstractions;
 using Aiursoft.WeChatExam.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -13,7 +14,8 @@ public class PaymentFulfillmentService(
     WeChatExamDbContext dbContext,
     ICouponService couponService,
     ChangeService changeService,
-    ILogger<PaymentFulfillmentService> logger) : IScopedDependency
+    ILogger<PaymentFulfillmentService> logger,
+    ServiceTaskQueue? taskQueue = null) : IScopedDependency
 {
     /// <summary>
     /// Call only after verifying payment (or a zero-amount purchase), inside the
@@ -43,6 +45,17 @@ public class PaymentFulfillmentService(
         // Coupon/accounting services also save internally, so all saves stay in
         // the caller's transaction and are rolled back together if any step fails.
         await dbContext.SaveChangesAsync();
+
+        // Fire-and-forget notification after save. The queued job reloads the committed
+        // order in a new scope, so rolled-back transactions or webhook outages never affect checkout.
+        if (taskQueue != null)
+        {
+            var paidOrderId = order.Id;
+            taskQueue.QueueWithDependency<OrderPaidNotificationService>(
+                "Order-Notify",
+                $"Notify paid order {paidOrderId}",
+                notifier => notifier.NotifyOrderPaidAsync(paidOrderId));
+        }
     }
 
     private async Task<VirtualPaymentEntitlementReceipt?> ProcessVipActivationAsync(PaymentOrder order)

@@ -14,6 +14,7 @@ public class SettingsMap
     public const string PublicSupportPhone = "PublicSupportPhone";
     public const string PublicSupportEmail = "PublicSupportEmail";
     public const string PublicSupportWechat = "PublicSupportWechat";
+    public const string OrderNotificationWebhookUrl = "OrderNotificationWebhookUrl";
     public const string AllowUserAdjustNickname = "Allow_User_Adjust_Nickname";
     public const string Icp = "Icp";
     public const string EnableEmbeddingBasedSearch = "EnableEmbeddingBasedSearch";
@@ -86,6 +87,14 @@ public class SettingsMap
             Key = PublicSupportWechat,
             Name = "客服微信号（公开）",
             Description = "学生可以在小程序关于页查看并复制此微信号。",
+            Type = SettingType.Text,
+            DefaultValue = ""
+        },
+        new GlobalSettingDefinition
+        {
+            Key = OrderNotificationWebhookUrl,
+            Name = "成交订单实时通知 Webhook（HTTPS）",
+            Description = "可选。填写企业微信、飞书、钉钉群机器人或 Server酱等 HTTPS Webhook 地址，每笔订单支付成功后自动推送通知。留空则不发送。",
             Type = SettingType.Text,
             DefaultValue = ""
         },

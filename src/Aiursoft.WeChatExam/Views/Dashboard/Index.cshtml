@@ -19,6 +19,170 @@
         </div>
     </div>
 
+    @if (Model.CanReadBusinessMetrics)
+    {
+        @* === Row 0.5: Business & Conversion Overview === *@
+        <div class="row" id="business-overview">
+            <div class="col-12 col-sm-6 col-xxl-3 d-flex">
+                <div class="card flex-fill border-start border-success border-3">
+                    <div class="card-body py-4">
+                        <div class="d-flex align-items-start">
+                            <div class="flex-grow-1">
+                                <h3 class="mb-2 text-success" id="revenue-30d">¥@((Model.RevenueLast30DaysInFen / 100m).ToString("N2", CultureInfo.CurrentCulture))</h3>
+                                <p class="mb-2">@Localizer["30-Day Revenue"]</p>
+                                <div class="mb-0">
+                                    <span class="badge badge-subtle-success me-2">
+                                        @Localizer["Today"]: ¥@((Model.RevenueTodayInFen / 100m).ToString("N2", CultureInfo.CurrentCulture))
+                                    </span>
+                                    <a asp-controller="Accounting" asp-action="Index" class="text-muted small">@Localizer["Finance"]</a>
+                                </div>
+                            </div>
+                            <div class="d-inline-block ms-3">
+                                <div class="stat">
+                                    <i class="align-middle text-success" data-lucide="banknote"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xxl-3 d-flex">
+                <div class="card flex-fill border-start border-primary border-3">
+                    <div class="card-body py-4">
+                        <div class="d-flex align-items-start">
+                            <div class="flex-grow-1">
+                                <h3 class="mb-2" id="paid-orders-30d">@Model.PaidOrdersLast30Days</h3>
+                                <p class="mb-2">@Localizer["30-Day Paid Orders"]</p>
+                                <div class="mb-0">
+                                    <span class="badge badge-subtle-primary me-2">
+                                        @Localizer["Today"]: @Model.PaidOrdersToday
+                                    </span>
+                                    <span class="text-muted small">@Localizer["Unpaid"]: <span id="unpaid-orders-30d">@Model.UnpaidOrdersLast30Days</span></span>
+                                </div>
+                            </div>
+                            <div class="d-inline-block ms-3">
+                                <div class="stat">
+                                    <i class="align-middle text-primary" data-lucide="shopping-bag"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xxl-3 d-flex">
+                <div class="card flex-fill border-start border-warning border-3">
+                    <div class="card-body py-4">
+                        <div class="d-flex align-items-start">
+                            <div class="flex-grow-1">
+                                <h3 class="mb-2" id="active-vip-users">@Model.ActiveVipUsers</h3>
+                                <p class="mb-2">@Localizer["Active VIP Students"]</p>
+                                <div class="mb-0">
+                                    <span class="badge badge-subtle-warning me-2">
+                                        @Localizer["7-Day New Users"]: @Model.NewUsersLast7Days
+                                    </span>
+                                    <a asp-controller="VipProducts" asp-action="Index" class="text-muted small">@Localizer["VIP Products"]</a>
+                                </div>
+                            </div>
+                            <div class="d-inline-block ms-3">
+                                <div class="stat">
+                                    <i class="align-middle text-warning" data-lucide="crown"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xxl-3 d-flex">
+                <div class="card flex-fill border-start border-info border-3">
+                    <div class="card-body py-4">
+                        <div class="d-flex align-items-start">
+                            <div class="flex-grow-1">
+                                <h3 class="mb-2" id="active-practice-users-7d">@Model.ActivePracticeUsersLast7Days</h3>
+                                <p class="mb-2">@Localizer["7-Day Active Learners"]</p>
+                                <div class="mb-0">
+                                    <span class="badge badge-subtle-info me-2">
+                                        @Localizer["Active Channels"]: @Model.ActiveDistributionChannels
+                                    </span>
+                                    <a asp-controller="DistributionChannels" asp-action="Index" class="text-muted small">@Localizer["Channels"]</a>
+                                </div>
+                            </div>
+                            <div class="d-inline-block ms-3">
+                                <div class="stat">
+                                    <i class="align-middle text-info" data-lucide="trending-up"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header d-flex align-items-center justify-content-between">
+                        <h5 class="card-title mb-0">@Localizer["Recent Paid Orders"]</h5>
+                        <a asp-controller="PaymentOrders" asp-action="Index" class="btn btn-sm btn-outline-primary">@Localizer["View All"]</a>
+                    </div>
+                    @if (Model.RecentPaidOrders.Count == 0)
+                    {
+                        <div class="card-body text-muted text-center py-4">@Localizer["No paid orders yet."]</div>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>@Localizer["Paid At"]</th>
+                                        <th>@Localizer["Student"]</th>
+                                        <th>@Localizer["Purchased Content"]</th>
+                                        <th>@Localizer["Coupon / Channel"]</th>
+                                        <th class="text-end">@Localizer["Paid"]</th>
+                                        <th class="text-end"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var order in Model.RecentPaidOrders)
+                                    {
+                                        <tr>
+                                            <td class="text-nowrap">
+                                                @if (order.PaidAt.HasValue)
+                                                {
+                                                    <span data-utc-time="@order.PaidAt.Value.ToHtmlDateTime()"></span>
+                                                }
+                                            </td>
+                                            <td>@order.StudentName</td>
+                                            <td>@order.Description</td>
+                                            <td>
+                                                @if (!string.IsNullOrWhiteSpace(order.CouponCode))
+                                                {
+                                                    <code class="me-1">@order.CouponCode</code>
+                                                }
+                                                @if (!string.IsNullOrWhiteSpace(order.ChannelName))
+                                                {
+                                                    <span class="badge bg-light text-dark border">@order.ChannelName</span>
+                                                }
+                                                @if (string.IsNullOrWhiteSpace(order.CouponCode) && string.IsNullOrWhiteSpace(order.ChannelName))
+                                                {
+                                                    <span class="text-muted">@Localizer["Organic"]</span>
+                                                }
+                                            </td>
+                                            <td class="text-end fw-semibold text-success text-nowrap">¥@((order.AmountInFen / 100m).ToString("F2", CultureInfo.CurrentCulture))</td>
+                                            <td class="text-end">
+                                                <a asp-controller="PaymentOrders" asp-action="Details" asp-route-id="@order.Id" class="btn btn-sm btn-outline-secondary">@Localizer["Details"]</a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+
     @* === Row 1: Summary Cards === *@
     <div class="row">
         <div class="col-12 col-sm-6 col-xxl-3 d-flex">

@@ -61,6 +61,30 @@ public class IndexViewModel : UiStackLayoutViewModel
     // === Recent data ===
     public List<RecentExamItem> RecentExams { get; set; } = [];
     public List<RecentUserItem> RecentUsers { get; set; } = [];
+
+    // === Business & conversion overview (requires CanReadPaymentOrders) ===
+    public bool CanReadBusinessMetrics { get; set; }
+    public long RevenueTodayInFen { get; set; }
+    public long RevenueLast30DaysInFen { get; set; }
+    public int PaidOrdersToday { get; set; }
+    public int PaidOrdersLast30Days { get; set; }
+    public int UnpaidOrdersLast30Days { get; set; }
+    public int ActiveVipUsers { get; set; }
+    public int NewUsersLast7Days { get; set; }
+    public int ActivePracticeUsersLast7Days { get; set; }
+    public List<RecentPaidOrderItem> RecentPaidOrders { get; set; } = [];
+}
+
+public class RecentPaidOrderItem
+{
+    public Guid Id { get; set; }
+    public string OutTradeNo { get; set; } = string.Empty;
+    public string StudentName { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
+    public string? CouponCode { get; set; }
+    public string? ChannelName { get; set; }
+    public int AmountInFen { get; set; }
+    public DateTime? PaidAt { get; set; }
 }
 
 public class RecentExamItem
