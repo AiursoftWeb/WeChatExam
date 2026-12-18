@@ -71,10 +71,21 @@ public class DistributionChannelService(WeChatExamDbContext context) : IDistribu
             return false;
         }
 
-        // Find the coupon by code
-        var coupon = await context.Coupons
-            .Include(c => c.DistributionChannel)
-            .FirstOrDefaultAsync(c => c.Code == code.ToUpper());
+        // Find the coupon by direct code or encoded QR scene token (k=<base64url Guid>)
+        Coupon? coupon;
+        if (ReferralSceneCodec.TryDecodePrefixedCouponToken(code, out var couponId))
+        {
+            coupon = await context.Coupons
+                .Include(c => c.DistributionChannel)
+                .FirstOrDefaultAsync(c => c.Id == couponId);
+        }
+        else
+        {
+            var normalized = code.Trim().ToUpperInvariant();
+            coupon = await context.Coupons
+                .Include(c => c.DistributionChannel)
+                .FirstOrDefaultAsync(c => c.Code == normalized);
+        }
 
         if (coupon == null || coupon.DistributionChannel == null)
         {

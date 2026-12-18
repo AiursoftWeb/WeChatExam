@@ -81,6 +81,8 @@ public class Startup : IWebStartup
         services.AddScoped<IFeedbackService, FeedbackService>();
         services.AddScoped<IVirtualPaymentGoodsGateway, VirtualPaymentGoodsGateway>();
         services.AddHttpClient(nameof(VirtualPaymentGoodsGateway)).RemoveAllLoggers();
+        services.AddScoped<IMiniProgramQrCodeService, MiniProgramQrCodeService>();
+        services.AddHttpClient(nameof(MiniProgramQrCodeService)).RemoveAllLoggers();
         services.AddScoped<IVipProductService, VipProductService>();
         services.AddScoped<ICouponService, CouponService>();
         // Reading payment history must also work without the legacy gateway.

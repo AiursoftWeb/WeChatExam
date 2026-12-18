@@ -1,0 +1,133 @@
+@using System.Globalization
+@model Aiursoft.WeChatExam.Models.DistributionChannelsViewModels.CouponPromoViewModel
+
+@{
+    var discountYuan = (Model.Coupon.AmountInFen / 100m).ToString("F2", CultureInfo.CurrentCulture);
+    var isAvailable = Model.Coupon.IsEnabled && (Model.Coupon.DistributionChannel?.IsEnabled ?? true);
+    var shareCopy = $"扫码或点击进入「乐府学堂」小程序，付款时自动立减 ¥{discountYuan}（专属优惠码：{Model.Coupon.Code}）！";
+}
+
+<a asp-action="Details" asp-route-id="@Model.Coupon.DistributionChannelId" class="d-inline-flex align-items-center gap-2 mb-3">
+    <i data-lucide="arrow-left"></i> @Model.ChannelName
+</a>
+
+<div class="d-flex align-items-center flex-wrap gap-3 mb-3">
+    <h1 class="h3 mb-0">@Localizer["Promotion QR Code"] · <code class="user-select-all">@Model.Coupon.Code</code></h1>
+    <span class="badge bg-primary">¥@discountYuan</span>
+    @if (!isAvailable)
+    {
+        <span class="badge bg-warning text-dark">@Localizer["Currently Unavailable"]</span>
+    }
+</div>
+
+@if (!isAvailable)
+{
+    <div class="alert alert-warning" role="alert">
+        <div class="alert-message">
+            @Localizer["This coupon or its channel is currently disabled. Enable both before distributing this QR code to students."]
+        </div>
+    </div>
+}
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="card h-100">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <h5 class="card-title mb-0">@Localizer["Mini Program Sun Code"]</h5>
+                <span class="badge @(Model.EnvVersion == "release" ? "bg-success" : "bg-info")">
+                    @(Model.EnvVersion == "release" ? Localizer["Release Version"] : Localizer["Trial Version"])
+                </span>
+            </div>
+            <div class="card-body text-center d-flex flex-column align-items-center justify-content-center">
+                @if (Model.WeChatEnabled)
+                {
+                    <div class="p-3 bg-white border rounded mb-3">
+                        <img
+                            src="@Url.Action("CouponQrCode", new { id = Model.Coupon.Id, channelId = Model.Coupon.DistributionChannelId, page = Model.PagePath, env = Model.EnvVersion })"
+                            alt="@Model.Coupon.Code"
+                            style="width: 240px; height: 240px; object-fit: contain;" />
+                    </div>
+                    <div class="d-flex flex-wrap gap-2 justify-content-center">
+                        <a
+                            asp-action="CouponQrCode"
+                            asp-route-id="@Model.Coupon.Id"
+                            asp-route-channelId="@Model.Coupon.DistributionChannelId"
+                            asp-route-page="@Model.PagePath"
+                            asp-route-env="@Model.EnvVersion"
+                            asp-route-download="true"
+                            class="btn btn-primary">
+                            <i data-lucide="download" class="me-1"></i> @Localizer["Download HD PNG"]
+                        </a>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-secondary mb-0 w-100">
+                        <div class="alert-message">@Localizer["WeChat Mini Program integration is not enabled on this server."]</div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="card-title mb-0">@Localizer["QR Code Options"]</h5>
+            </div>
+            <div class="card-body">
+                <form method="get" asp-action="CouponPromo" class="row g-3 align-items-end">
+                    <input type="hidden" name="id" value="@Model.Coupon.Id" />
+                    <input type="hidden" name="channelId" value="@Model.Coupon.DistributionChannelId" />
+                    <div class="col-md-5">
+                        <label for="page" class="form-label">@Localizer["Landing Page"]</label>
+                        <select id="page" name="page" class="form-select">
+                            <option value="pages/index/index" selected="@(Model.PagePath == "pages/index/index")">@Localizer["Home Page"]</option>
+                            <option value="pages/realexam/schoollist" selected="@(Model.PagePath == "pages/realexam/schoollist")">@Localizer["Real Papers School List"]</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="env" class="form-label">@Localizer["Target Version"]</label>
+                        <select id="env" name="env" class="form-select">
+                            <option value="release" selected="@(Model.EnvVersion == "release")">@Localizer["Release Version"]</option>
+                            <option value="trial" selected="@(Model.EnvVersion == "trial")">@Localizer["Trial Version"]</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <button type="submit" class="btn btn-outline-primary w-100">@Localizer["Switch"]</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">@Localizer["Promotion Copy & Parameters"]</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">@Localizer["Recommended Share Message"]</label>
+                    <textarea class="form-control user-select-all" rows="3" readonly>@shareCopy</textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">@Localizer["Mini Program Path"]</label>
+                    <input class="form-control font-monospace user-select-all" value="@Model.MiniProgramPath" readonly />
+                </div>
+                <div class="mb-0">
+                    <label class="form-label fw-semibold">@Localizer["QR Scene Parameter"]</label>
+                    <input class="form-control font-monospace user-select-all" value="@Model.Scene" readonly />
+                    <div class="form-text">
+                        @if (Model.UsesShortToken)
+                        {
+                            @Localizer["Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility."]
+                        }
+                        else
+                        {
+                            @Localizer["Students who scan this code are automatically bound to this channel and receive this coupon at checkout without typing it manually."]
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

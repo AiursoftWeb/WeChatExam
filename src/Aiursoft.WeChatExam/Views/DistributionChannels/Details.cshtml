@@ -48,8 +48,14 @@
 
     <div class="col-md-6">
         <div class="card mb-4">
-            <div class="card-header">
+            <div class="card-header d-flex align-items-center justify-content-between flex-wrap gap-2">
                 <h5 class="card-title mb-0">@Localizer["Statistics"]</h5>
+                @if (canReadOrders)
+                {
+                    <a asp-action="ExportChannelPurchases" asp-route-id="@Model.Channel.Id" class="btn btn-sm btn-outline-secondary">
+                        <i data-lucide="download" class="me-1"></i> @Localizer["Export Channel CSV"]
+                    </a>
+                }
             </div>
             <div class="card-body">
                 <div class="row text-center gy-3">
@@ -141,6 +147,9 @@
                                 }
                             </td>
                             <td class="text-end">
+                                <a asp-action="CouponPromo" asp-route-id="@coupon.Id" asp-route-channelId="@Model.Channel.Id" class="btn btn-sm btn-outline-success me-2 mb-1">
+                                    <i data-lucide="qr-code"></i> @Localizer["Promo QR"]
+                                </a>
                                 @if (canReadOrders)
                                 {
                                     <a asp-action="CouponDetails" asp-route-id="@coupon.Id" class="btn btn-sm btn-outline-primary me-2 mb-1">

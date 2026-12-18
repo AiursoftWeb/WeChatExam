@@ -71,7 +71,22 @@
 <div class="card">
     <div class="card-header d-flex align-items-center justify-content-between flex-wrap gap-2">
         <h2 class="h5 mb-0">@Localizer["Purchase History"]</h2>
-        <span class="text-muted small">@Localizer["Dates and times use your device's time zone."]</span>
+        <div class="d-flex align-items-center flex-wrap gap-2">
+            <span class="text-muted small">@Localizer["Dates and times use your device's time zone."]</span>
+            @if (ViewData.ModelState.IsValid)
+            {
+                <a
+                    asp-action="ExportCouponPurchases"
+                    asp-route-id="@Model.Coupon.Id"
+                    asp-route-from="@from"
+                    asp-route-to="@to"
+                    asp-route-search="@Model.Search"
+                    asp-route-timeZone="@Model.TimeZone"
+                    class="btn btn-sm btn-outline-secondary">
+                    <i data-lucide="download" class="me-1"></i> @Localizer["Export CSV"]
+                </a>
+            }
+        </div>
     </div>
     @if (Model.Orders.Count == 0)
     {
