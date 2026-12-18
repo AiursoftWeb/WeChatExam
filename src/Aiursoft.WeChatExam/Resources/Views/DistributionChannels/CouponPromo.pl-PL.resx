@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
+    <value>Ponieważ ten kod kuponu zawiera znaki inne niż ASCII lub przekracza 30 znaków, automatycznie używany jest kompaktowy token sceny ASCII dla zgodności z WeChat.</value>
+  </data>
+  <data name="Currently Unavailable" xml:space="preserve">
+    <value>Obecnie niedostępne</value>
+  </data>
+  <data name="Download HD PNG" xml:space="preserve">
+    <value>Pobierz PNG w HD</value>
+  </data>
+  <data name="Home Page" xml:space="preserve">
+    <value>Strona główna</value>
+  </data>
+  <data name="Landing Page" xml:space="preserve">
+    <value>Strona docelowa</value>
+  </data>
+  <data name="Mini Program Path" xml:space="preserve">
+    <value>Ścieżka mini programu</value>
+  </data>
+  <data name="Mini Program Sun Code" xml:space="preserve">
+    <value>Kod słoneczny mini programu</value>
+  </data>
+  <data name="Promotion Copy &amp; Parameters" xml:space="preserve">
+    <value>Tekst promocyjny i parametry</value>
+  </data>
+  <data name="Promotion QR Code" xml:space="preserve">
+    <value>Kod QR promocji</value>
+  </data>
+  <data name="QR Code Options" xml:space="preserve">
+    <value>Opcje kodu QR</value>
+  </data>
+  <data name="QR Scene Parameter" xml:space="preserve">
+    <value>Parametr sceny QR</value>
+  </data>
+  <data name="Real Papers School List" xml:space="preserve">
+    <value>Lista szkół z arkuszami egzaminacyjnymi</value>
+  </data>
+  <data name="Recommended Share Message" xml:space="preserve">
+    <value>Rekomendowana wiadomość do udostępnienia</value>
+  </data>
+  <data name="Release Version" xml:space="preserve">
+    <value>Wersja wydania</value>
+  </data>
+  <data name="Students who scan this code are automatically bound to this channel and receive this coupon at checkout without typing it manually." xml:space="preserve">
+    <value>Studenci, którzy zeskanują ten kod, są automatycznie przypisani do tego kanału i otrzymują ten kupon przy kasie bez konieczności ręcznego wpisywania.</value>
+  </data>
+  <data name="Switch" xml:space="preserve">
+    <value>Przełącz</value>
+  </data>
+  <data name="Target Version" xml:space="preserve">
+    <value>Wersja docelowa</value>
+  </data>
+  <data name="This coupon or its channel is currently disabled. Enable both before distributing this QR code to students." xml:space="preserve">
+    <value>Ten kupon lub jego kanał jest obecnie wyłączony. Włącz oba, zanim rozprowadzisz ten kod QR wśród studentów.</value>
+  </data>
+  <data name="Trial Version" xml:space="preserve">
+    <value>Wersja testowa</value>
+  </data>
+  <data name="WeChat Mini Program integration is not enabled on this server." xml:space="preserve">
+    <value>Integracja z WeChat Mini Program nie jest włączona na tym serwerze.</value>
+  </data>
+
+</root>

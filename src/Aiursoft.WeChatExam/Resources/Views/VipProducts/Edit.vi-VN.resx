@@ -27,11 +27,23 @@
   <data name="-- Select Total Category --" xml:space="preserve">
     <value>-- Chọn danh mục tổng --</value>
   </data>
+  <data name="30-Day Pass ¥29.90" xml:space="preserve">
+    <value>Gói 30 ngày ¥29.90</value>
+  </data>
+  <data name="30-Day Referral Tier ¥39.90" xml:space="preserve">
+    <value>Gói Giới thiệu 30 ngày ¥39.90</value>
+  </data>
+  <data name="7-Day Trial ¥9.90 (1x)" xml:space="preserve">
+    <value>Thử dùng 7 ngày ¥9.90 (1 lần)</value>
+  </data>
   <data name="Access scope is locked because this product has orders or memberships." xml:space="preserve">
     <value>Phạm vi truy cập bị khóa vì sản phẩm này đã có đơn hàng hoặc gói thành viên.</value>
   </data>
   <data name="All Real Exams VIP (Legacy)" xml:space="preserve">
     <value>VIP tất cả đề thi thật (Phiên bản cũ)</value>
+  </data>
+  <data name="Annual Pass ¥198.00" xml:space="preserve">
+    <value>Gói năm ¥198.00</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Hủy</value>
@@ -57,6 +69,9 @@
   <data name="Fen (1/100 Yuan)" xml:space="preserve">
     <value>Phân (1/100 Nhân dân tệ)</value>
   </data>
+  <data name="Heads up: daily cost exceeds ¥5.00/day. Double-check whether the price or duration is intentional." xml:space="preserve">
+    <value>Cảnh báo: chi phí hàng ngày vượt quá ¥5.00/ngày. Hãy kiểm tra lại xem giá hoặc thời hạn có phải là cố ý không.</value>
+  </data>
   <data name="Includes this institution&apos;s real papers, not independent course practice." xml:space="preserve">
     <value>Bao gồm các đề thi chính thức của cơ sở này, không bao gồm bài luyện tập trong các khóa học độc lập.</value>
   </data>
@@ -69,14 +84,23 @@
   <data name="Leave blank for unlimited purchases." xml:space="preserve">
     <value>Để trống để mua không giới hạn.</value>
   </data>
+  <data name="Mini Program Card Preview" xml:space="preserve">
+    <value>Xem trước thẻ Mini Program</value>
+  </data>
   <data name="Price (Fen)" xml:space="preserve">
     <value>Giá (Phân)</value>
+  </data>
+  <data name="Price (Yuan)" xml:space="preserve">
+    <value>Giá (Nhân dân tệ)</value>
   </data>
   <data name="Product Name" xml:space="preserve">
     <value>Tên sản phẩm</value>
   </data>
   <data name="Purchase limit per user" xml:space="preserve">
     <value>Giới hạn mua cho mỗi người dùng</value>
+  </data>
+  <data name="Quick Pricing Presets" xml:space="preserve">
+    <value>Cài đặt nhanh giá</value>
   </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>VIP Thi Thật</value>
@@ -102,8 +126,17 @@
   <data name="Unlimited" xml:space="preserve">
     <value>Không giới hạn</value>
   </data>
+  <data name="Unnamed Plan" xml:space="preserve">
+    <value>Gói chưa có tên</value>
+  </data>
   <data name="VIP Type" xml:space="preserve">
     <value>Loại VIP</value>
+  </data>
+  <data name="WeChat Virtual Payment requires product names to be 1-20 characters." xml:space="preserve">
+    <value>Thanh toán Ảo WeChat yêu cầu tên sản phẩm phải từ 1 đến 20 ký tự.</value>
+  </data>
+  <data name="Yuan" xml:space="preserve">
+    <value>Nhân dân tệ</value>
   </data>
 
 </root>

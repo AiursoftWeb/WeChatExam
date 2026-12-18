@@ -18,7 +18,19 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
+      <data name="30-Day Paid Orders" xml:space="preserve">
+    <value>30日已付款訂單</value>
+  </data>
+  <data name="30-Day Revenue" xml:space="preserve">
+    <value>30日營收</value>
+  </data>
+  <data name="7-Day Active Learners" xml:space="preserve">
+    <value>7日活躍學習者</value>
+  </data>
+  <data name="7-Day New Users" xml:space="preserve">
+    <value>7日新用戶</value>
+  </data>
+  <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>內置基於角色嘅存取控制（RBAC）系統，用於精細化權限管理。</value>
   </data>
   <data name="A complete solution for user authentication and profile management right out of the box." xml:space="preserve">
@@ -35,6 +47,12 @@
   </data>
   <data name="Active" xml:space="preserve">
     <value>啟用中</value>
+  </data>
+  <data name="Active Channels" xml:space="preserve">
+    <value>活躍渠道</value>
+  </data>
+  <data name="Active VIP Students" xml:space="preserve">
+    <value>活躍VIP學生</value>
   </data>
   <data name="Admin center for exam WeChat mini program" xml:space="preserve">
     <value>考試微信小程式管理後台</value>
@@ -87,8 +105,14 @@
   <data name="Count" xml:space="preserve">
     <value>數量</value>
   </data>
+  <data name="Coupon / Channel" xml:space="preserve">
+    <value>優惠券 / 渠道</value>
+  </data>
   <data name="Dashboard" xml:space="preserve">
     <value>儀表板</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>詳情</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
     <value>已容器化以便部署</value>
@@ -123,6 +147,9 @@
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>內置檔案管理系統，具備自動頭像壓縮功能。</value>
   </data>
+  <data name="Finance" xml:space="preserve">
+    <value>財務</value>
+  </data>
   <data name="Frozen" xml:space="preserve">
     <value>凍結</value>
   </data>
@@ -153,6 +180,9 @@
   <data name="No exams yet" xml:space="preserve">
     <value>暫無考試</value>
   </data>
+  <data name="No paid orders yet." xml:space="preserve">
+    <value>尚無已付款訂單。</value>
+  </data>
   <data name="No tags used yet" xml:space="preserve">
     <value>尚未使用任何標籤</value>
   </data>
@@ -168,6 +198,15 @@
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>OpenID Connect 整合</value>
   </data>
+  <data name="Organic" xml:space="preserve">
+    <value>自然流量</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>已付款</value>
+  </data>
+  <data name="Paid At" xml:space="preserve">
+    <value>付款時間</value>
+  </data>
   <data name="Paper Status" xml:space="preserve">
     <value>試卷狀態</value>
   </data>
@@ -182,6 +221,9 @@
   </data>
   <data name="Published" xml:space="preserve">
     <value>已發佈</value>
+  </data>
+  <data name="Purchased Content" xml:space="preserve">
+    <value>已購買內容</value>
   </data>
   <data name="Question Type Distribution" xml:space="preserve">
     <value>題型分佈</value>
@@ -200,6 +242,9 @@
   </data>
   <data name="Recent Exams" xml:space="preserve">
     <value>最近考試</value>
+  </data>
+  <data name="Recent Paid Orders" xml:space="preserve">
+    <value>近期已付款訂單</value>
   </data>
   <data name="Recent Users" xml:space="preserve">
     <value>最近使用用戶</value>
@@ -227,6 +272,9 @@
   </data>
   <data name="Status" xml:space="preserve">
     <value>狀態</value>
+  </data>
+  <data name="Student" xml:space="preserve">
+    <value>學生</value>
   </data>
   <data name="Submitted" xml:space="preserve">
     <value>已提交</value>
@@ -258,6 +306,9 @@
   <data name="Title" xml:space="preserve">
     <value>標題</value>
   </data>
+  <data name="Today" xml:space="preserve">
+    <value>今日</value>
+  </data>
   <data name="Top Tags" xml:space="preserve">
     <value>頂級標籤</value>
   </data>
@@ -266,6 +317,9 @@
   </data>
   <data name="Type" xml:space="preserve">
     <value>類型</value>
+  </data>
+  <data name="Unpaid" xml:space="preserve">
+    <value>未付款</value>
   </data>
   <data name="Unpublished" xml:space="preserve">
     <value>未發佈</value>
@@ -278,6 +332,9 @@
   </data>
   <data name="Users" xml:space="preserve">
     <value>用戶</value>
+  </data>
+  <data name="VIP Products" xml:space="preserve">
+    <value>VIP 產品</value>
   </data>
   <data name="View All" xml:space="preserve">
     <value>查看全部</value>

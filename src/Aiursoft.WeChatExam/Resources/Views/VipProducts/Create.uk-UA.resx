@@ -27,8 +27,20 @@
   <data name="-- Select Total Category --" xml:space="preserve">
     <value>-- Виберіть загальну категорію --</value>
   </data>
+  <data name="30-Day Pass ¥29.90" xml:space="preserve">
+    <value>30-денний пропуск ¥29.90</value>
+  </data>
+  <data name="30-Day Referral Tier ¥39.90" xml:space="preserve">
+    <value>30-денний реферальний тариф ¥39.90</value>
+  </data>
+  <data name="7-Day Trial ¥9.90 (1x)" xml:space="preserve">
+    <value>7-денна пробна версія ¥9.90 (1 раз)</value>
+  </data>
   <data name="All Real Exams VIP (Legacy)" xml:space="preserve">
     <value>VIP для всіх справжніх іспитів (застарілий)</value>
+  </data>
+  <data name="Annual Pass ¥198.00" xml:space="preserve">
+    <value>Річний абонемент ¥198.00</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Скасувати</value>
@@ -54,6 +66,9 @@
   <data name="Fen (1/100 Yuan)" xml:space="preserve">
     <value>Фен (1/100 юаня)</value>
   </data>
+  <data name="Heads up: daily cost exceeds ¥5.00/day. Double-check whether the price or duration is intentional." xml:space="preserve">
+    <value>Увага: щоденна вартість перевищує ¥5.00/день. Переконайтеся, що ціна або тривалість є навмисними.</value>
+  </data>
   <data name="Includes this institution&apos;s real papers, not independent course practice." xml:space="preserve">
     <value>Містить справжні екзаменаційні завдання цього закладу, а не вправи для самостійної практики на курсі.</value>
   </data>
@@ -66,14 +81,23 @@
   <data name="Leave blank for unlimited purchases." xml:space="preserve">
     <value>Залиште порожнім для необмеженої кількості покупок.</value>
   </data>
+  <data name="Mini Program Card Preview" xml:space="preserve">
+    <value>Попередній перегляд картки міні-програми</value>
+  </data>
   <data name="Price (Fen)" xml:space="preserve">
     <value>Ціна (фен)</value>
+  </data>
+  <data name="Price (Yuan)" xml:space="preserve">
+    <value>Ціна (юани)</value>
   </data>
   <data name="Product Name" xml:space="preserve">
     <value>Назва продукту</value>
   </data>
   <data name="Purchase limit per user" xml:space="preserve">
     <value>Ліміт покупок на користувача</value>
+  </data>
+  <data name="Quick Pricing Presets" xml:space="preserve">
+    <value>Швидкі шаблони цін</value>
   </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>VIP для реальних іспитів</value>
@@ -90,8 +114,17 @@
   <data name="Unlimited" xml:space="preserve">
     <value>Без обмежень</value>
   </data>
+  <data name="Unnamed Plan" xml:space="preserve">
+    <value>План без назви</value>
+  </data>
   <data name="VIP Type" xml:space="preserve">
     <value>Тип VIP</value>
+  </data>
+  <data name="WeChat Virtual Payment requires product names to be 1-20 characters." xml:space="preserve">
+    <value>WeChat Virtual Payment вимагає, щоб назви продуктів містили від 1 до 20 символів.</value>
+  </data>
+  <data name="Yuan" xml:space="preserve">
+    <value>Юань</value>
   </data>
   <data name="e.g. Popular Music VIP" xml:space="preserve">
     <value>напр. Популярна музика VIP</value>

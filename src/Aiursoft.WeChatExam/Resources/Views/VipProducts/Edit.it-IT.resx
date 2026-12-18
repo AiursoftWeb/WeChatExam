@@ -27,11 +27,23 @@
   <data name="-- Select Total Category --" xml:space="preserve">
     <value>-- Seleziona una categoria totale --</value>
   </data>
+  <data name="30-Day Pass ¥29.90" xml:space="preserve">
+    <value>Abbonamento 30 giorni ¥29.90</value>
+  </data>
+  <data name="30-Day Referral Tier ¥39.90" xml:space="preserve">
+    <value>30-Giorni Livello di Invito ¥39.90</value>
+  </data>
+  <data name="7-Day Trial ¥9.90 (1x)" xml:space="preserve">
+    <value>Prova di 7 giorni ¥9.90 (1x)</value>
+  </data>
   <data name="Access scope is locked because this product has orders or memberships." xml:space="preserve">
     <value>L&apos;ambito di accesso è bloccato perché questo prodotto ha ordini o abbonamenti.</value>
   </data>
   <data name="All Real Exams VIP (Legacy)" xml:space="preserve">
     <value>VIP per tutte le prove d’esame ufficiali (legacy)</value>
+  </data>
+  <data name="Annual Pass ¥198.00" xml:space="preserve">
+    <value>Abbonamento annuale ¥198,00</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Annulla</value>
@@ -57,6 +69,9 @@
   <data name="Fen (1/100 Yuan)" xml:space="preserve">
     <value>Fen (1/100 Yuan)</value>
   </data>
+  <data name="Heads up: daily cost exceeds ¥5.00/day. Double-check whether the price or duration is intentional." xml:space="preserve">
+    <value>Attenzione: il costo giornaliero supera ¥5,00/giorno. Verifica attentamente che il prezzo o la durata siano intenzionali.</value>
+  </data>
   <data name="Includes this institution&apos;s real papers, not independent course practice." xml:space="preserve">
     <value>Include le prove d’esame ufficiali di questo istituto, non gli esercizi di esercitazione dei corsi indipendenti.</value>
   </data>
@@ -69,14 +84,23 @@
   <data name="Leave blank for unlimited purchases." xml:space="preserve">
     <value>Lasciare vuoto per acquisti illimitati.</value>
   </data>
+  <data name="Mini Program Card Preview" xml:space="preserve">
+    <value>Anteprima della scheda del mini programma</value>
+  </data>
   <data name="Price (Fen)" xml:space="preserve">
     <value>Prezzo (Fen)</value>
+  </data>
+  <data name="Price (Yuan)" xml:space="preserve">
+    <value>Prezzo (Yuan)</value>
   </data>
   <data name="Product Name" xml:space="preserve">
     <value>Nome del prodotto</value>
   </data>
   <data name="Purchase limit per user" xml:space="preserve">
     <value>Limite di acquisto per utente</value>
+  </data>
+  <data name="Quick Pricing Presets" xml:space="preserve">
+    <value>Preimpostazioni rapide di prezzo</value>
   </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>VIP Esame Reale</value>
@@ -102,8 +126,17 @@
   <data name="Unlimited" xml:space="preserve">
     <value>Illimitato</value>
   </data>
+  <data name="Unnamed Plan" xml:space="preserve">
+    <value>Piano senza nome</value>
+  </data>
   <data name="VIP Type" xml:space="preserve">
     <value>Tipo VIP</value>
+  </data>
+  <data name="WeChat Virtual Payment requires product names to be 1-20 characters." xml:space="preserve">
+    <value>WeChat Virtual Payment richiede che i nomi dei prodotti siano di 1-20 caratteri.</value>
+  </data>
+  <data name="Yuan" xml:space="preserve">
+    <value>Yuan</value>
   </data>
 
 </root>

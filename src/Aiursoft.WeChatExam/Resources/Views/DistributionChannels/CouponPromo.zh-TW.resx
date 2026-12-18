@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
+    <value>因為此優惠券代碼包含非 ASCII 字元或超過 30 個字元，系統會自動使用精簡的 ASCII 場景代碼以確保與 WeChat 的相容性。</value>
+  </data>
+  <data name="Currently Unavailable" xml:space="preserve">
+    <value>目前無法使用</value>
+  </data>
+  <data name="Download HD PNG" xml:space="preserve">
+    <value>下載高畫質 PNG</value>
+  </data>
+  <data name="Home Page" xml:space="preserve">
+    <value>首頁</value>
+  </data>
+  <data name="Landing Page" xml:space="preserve">
+    <value>著陸頁面</value>
+  </data>
+  <data name="Mini Program Path" xml:space="preserve">
+    <value>小程式路徑</value>
+  </data>
+  <data name="Mini Program Sun Code" xml:space="preserve">
+    <value>小程序日程式碼</value>
+  </data>
+  <data name="Promotion Copy &amp; Parameters" xml:space="preserve">
+    <value>推廣文案與參數</value>
+  </data>
+  <data name="Promotion QR Code" xml:space="preserve">
+    <value>促銷 QR 碼</value>
+  </data>
+  <data name="QR Code Options" xml:space="preserve">
+    <value>QR 碼選項</value>
+  </data>
+  <data name="QR Scene Parameter" xml:space="preserve">
+    <value>QR 場景參數</value>
+  </data>
+  <data name="Real Papers School List" xml:space="preserve">
+    <value>真題學校列表</value>
+  </data>
+  <data name="Recommended Share Message" xml:space="preserve">
+    <value>建議分享訊息</value>
+  </data>
+  <data name="Release Version" xml:space="preserve">
+    <value>正式版</value>
+  </data>
+  <data name="Students who scan this code are automatically bound to this channel and receive this coupon at checkout without typing it manually." xml:space="preserve">
+    <value>掃描此碼的學生將自動綁定至該渠道，並在結帳時自動套用此優惠券，無需手動輸入。</value>
+  </data>
+  <data name="Switch" xml:space="preserve">
+    <value>切換</value>
+  </data>
+  <data name="Target Version" xml:space="preserve">
+    <value>目標版本</value>
+  </data>
+  <data name="This coupon or its channel is currently disabled. Enable both before distributing this QR code to students." xml:space="preserve">
+    <value>此優惠券或其對應的發布管道目前已被停用。請先啟用兩者，再將此 QR 碼分發給學生。</value>
+  </data>
+  <data name="Trial Version" xml:space="preserve">
+    <value>體驗版</value>
+  </data>
+  <data name="WeChat Mini Program integration is not enabled on this server." xml:space="preserve">
+    <value>此伺服器尚未啟用 WeChat 小程式整合。</value>
+  </data>
+
+</root>

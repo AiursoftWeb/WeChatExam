@@ -18,7 +18,19 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
+      <data name="30-Day Paid Orders" xml:space="preserve">
+    <value>Zapłacone zamówienia (30 dni)</value>
+  </data>
+  <data name="30-Day Revenue" xml:space="preserve">
+    <value>Przychód z 30 dni</value>
+  </data>
+  <data name="7-Day Active Learners" xml:space="preserve">
+    <value>Aktywni uczniowie (7 dni)</value>
+  </data>
+  <data name="7-Day New Users" xml:space="preserve">
+    <value>Nowi użytkownicy z ostatnich 7 dni</value>
+  </data>
+  <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>Wbudowany system kontroli dostępu opartej na rolach (RBAC) do zarządzania uprawnieniami na szczegółowym poziomie.</value>
   </data>
   <data name="A complete solution for user authentication and profile management right out of the box." xml:space="preserve">
@@ -35,6 +47,12 @@
   </data>
   <data name="Active" xml:space="preserve">
     <value>Aktywne</value>
+  </data>
+  <data name="Active Channels" xml:space="preserve">
+    <value>Aktywne kanały</value>
+  </data>
+  <data name="Active VIP Students" xml:space="preserve">
+    <value>Aktywni studenci VIP</value>
   </data>
   <data name="Admin center for exam WeChat mini program" xml:space="preserve">
     <value>Centrum administracyjne dla egzaminacyjnej miniprogramu WeChat</value>
@@ -87,8 +105,14 @@
   <data name="Count" xml:space="preserve">
     <value>Liczba</value>
   </data>
+  <data name="Coupon / Channel" xml:space="preserve">
+    <value>Kupon / Kanał</value>
+  </data>
   <data name="Dashboard" xml:space="preserve">
     <value>Panel</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Szczegóły</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
     <value>Przygotowane do wdrożenia z Dockerem</value>
@@ -123,6 +147,9 @@
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>Oferuje wbudowany system zarządzania plikami z automatyczną kompresją awatarów.</value>
   </data>
+  <data name="Finance" xml:space="preserve">
+    <value>Finanse</value>
+  </data>
   <data name="Frozen" xml:space="preserve">
     <value>Zamrożone</value>
   </data>
@@ -153,6 +180,9 @@
   <data name="No exams yet" xml:space="preserve">
     <value>Brak egzaminów jeszcze</value>
   </data>
+  <data name="No paid orders yet." xml:space="preserve">
+    <value>Brak opłaconych zamówień.</value>
+  </data>
   <data name="No tags used yet" xml:space="preserve">
     <value>Brak użytych tagów</value>
   </data>
@@ -168,6 +198,15 @@
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>Integracja OpenID Connect</value>
   </data>
+  <data name="Organic" xml:space="preserve">
+    <value>Organiczny</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>Opłacone</value>
+  </data>
+  <data name="Paid At" xml:space="preserve">
+    <value>Opłacono</value>
+  </data>
   <data name="Paper Status" xml:space="preserve">
     <value>Stan papierów</value>
   </data>
@@ -182,6 +221,9 @@
   </data>
   <data name="Published" xml:space="preserve">
     <value>Opublikowane</value>
+  </data>
+  <data name="Purchased Content" xml:space="preserve">
+    <value>Kupiona treść</value>
   </data>
   <data name="Question Type Distribution" xml:space="preserve">
     <value>Rozkład typów pytań</value>
@@ -200,6 +242,9 @@
   </data>
   <data name="Recent Exams" xml:space="preserve">
     <value>Ostatnie egzaminy</value>
+  </data>
+  <data name="Recent Paid Orders" xml:space="preserve">
+    <value>Ostatnie opłacone zamówienia</value>
   </data>
   <data name="Recent Users" xml:space="preserve">
     <value>Ostatni użytkownicy</value>
@@ -227,6 +272,9 @@
   </data>
   <data name="Status" xml:space="preserve">
     <value>Status</value>
+  </data>
+  <data name="Student" xml:space="preserve">
+    <value>Uczeń</value>
   </data>
   <data name="Submitted" xml:space="preserve">
     <value>Przesłane</value>
@@ -258,6 +306,9 @@
   <data name="Title" xml:space="preserve">
     <value>Tytuł</value>
   </data>
+  <data name="Today" xml:space="preserve">
+    <value>Dziś</value>
+  </data>
   <data name="Top Tags" xml:space="preserve">
     <value>Najpopularniejsze tagi</value>
   </data>
@@ -266,6 +317,9 @@
   </data>
   <data name="Type" xml:space="preserve">
     <value>Typ</value>
+  </data>
+  <data name="Unpaid" xml:space="preserve">
+    <value>Nieopłacone</value>
   </data>
   <data name="Unpublished" xml:space="preserve">
     <value>nieopublikowane</value>
@@ -278,6 +332,9 @@
   </data>
   <data name="Users" xml:space="preserve">
     <value>Użytkownicy</value>
+  </data>
+  <data name="VIP Products" xml:space="preserve">
+    <value>Produkty VIP</value>
   </data>
   <data name="View All" xml:space="preserve">
     <value>Wyświetl wszystkie</value>

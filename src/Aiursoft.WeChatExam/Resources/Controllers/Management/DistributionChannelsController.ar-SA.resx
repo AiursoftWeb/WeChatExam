@@ -48,5 +48,14 @@
   <data name="This coupon has history and cannot be deleted. Its orders, claims and membership records must be preserved." xml:space="preserve">
     <value>هذا القسيمة له سجل ولا يمكن حذفه. يجب الحفاظ على طلباته وادعاءاته وسجلات عضويته.</value>
   </data>
+  <data name="Unable to generate Mini Program QR code right now. Please try again later." xml:space="preserve">
+    <value>تعذّر إنشاء رمز QR للبرنامج المصغّر في الوقت الحالي. يرجى المحاولة مرة أخرى لاحقًا.</value>
+  </data>
+  <data name="Unnamed Student" xml:space="preserve">
+    <value>طالب بدون اسم</value>
+  </data>
+  <data name="WeChat Mini Program integration is not enabled on this server." xml:space="preserve">
+    <value>لم يتم تفعيل تكامل برنامج WeChat المصغّر على هذا الخادم.</value>
+  </data>
 
 </root>

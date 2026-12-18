@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
+    <value>نظرًا لأن رمز القسيمة هذا يحتوي على أحرف غير ASCII أو يتجاوز 30 حرفًا، يتم استخدام رمز مشهد ASCII مضغوط تلقائيًا لضمان التوافق مع WeChat.</value>
+  </data>
+  <data name="Currently Unavailable" xml:space="preserve">
+    <value>غير متوفر حالياً</value>
+  </data>
+  <data name="Download HD PNG" xml:space="preserve">
+    <value>تنزيل PNG عالي الدقة</value>
+  </data>
+  <data name="Home Page" xml:space="preserve">
+    <value>الصف الرئيسي</value>
+  </data>
+  <data name="Landing Page" xml:space="preserve">
+    <value>صفحة الهبوط</value>
+  </data>
+  <data name="Mini Program Path" xml:space="preserve">
+    <value>مسار المصغّر</value>
+  </data>
+  <data name="Mini Program Sun Code" xml:space="preserve">
+    <value>رمز شمس البرنامج المصغر</value>
+  </data>
+  <data name="Promotion Copy &amp; Parameters" xml:space="preserve">
+    <value>نص الترويج والبارامترات</value>
+  </data>
+  <data name="Promotion QR Code" xml:space="preserve">
+    <value>رمز QR الترويجي</value>
+  </data>
+  <data name="QR Code Options" xml:space="preserve">
+    <value>خيارات رمز QR</value>
+  </data>
+  <data name="QR Scene Parameter" xml:space="preserve">
+    <value>معامل مشهد رمز QR</value>
+  </data>
+  <data name="Real Papers School List" xml:space="preserve">
+    <value>قائمة المدارس للامتحانات الفعلية</value>
+  </data>
+  <data name="Recommended Share Message" xml:space="preserve">
+    <value>رسالة المشاركة الموصى بها</value>
+  </data>
+  <data name="Release Version" xml:space="preserve">
+    <value>الإصدار الرسمي</value>
+  </data>
+  <data name="Students who scan this code are automatically bound to this channel and receive this coupon at checkout without typing it manually." xml:space="preserve">
+    <value>الطلاب الذين يمسحون هذا الرمز يتم ربطهم تلقائيًا بهذا القناة ويحصلون على هذا القسيمة عند إتمام عملية الشراء دون الحاجة إلى إدخالها يدويًا.</value>
+  </data>
+  <data name="Switch" xml:space="preserve">
+    <value>تبديل</value>
+  </data>
+  <data name="Target Version" xml:space="preserve">
+    <value>الإصدار المستهدف</value>
+  </data>
+  <data name="This coupon or its channel is currently disabled. Enable both before distributing this QR code to students." xml:space="preserve">
+    <value>هذا القسيمة أو قناتها معطلة حاليًا. فعّل كلاهما قبل توزيع رمز QR هذا على الطلاب.</value>
+  </data>
+  <data name="Trial Version" xml:space="preserve">
+    <value>الإصدار التجريبي</value>
+  </data>
+  <data name="WeChat Mini Program integration is not enabled on this server." xml:space="preserve">
+    <value>لم يتم تمكين تكامل برنامج WeChat المصغّر على هذا الخادم.</value>
+  </data>
+
+</root>

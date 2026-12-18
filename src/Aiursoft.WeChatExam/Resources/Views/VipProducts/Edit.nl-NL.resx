@@ -27,11 +27,23 @@
   <data name="-- Select Total Category --" xml:space="preserve">
     <value>-- Selecteer een totale categorie --</value>
   </data>
+  <data name="30-Day Pass ¥29.90" xml:space="preserve">
+    <value>30-daagse pas ¥29.90</value>
+  </data>
+  <data name="30-Day Referral Tier ¥39.90" xml:space="preserve">
+    <value>30-daagse verwijzingslaag ¥39.90</value>
+  </data>
+  <data name="7-Day Trial ¥9.90 (1x)" xml:space="preserve">
+    <value>7-daagse proefperiode ¥9,90 (1x)</value>
+  </data>
   <data name="Access scope is locked because this product has orders or memberships." xml:space="preserve">
     <value>De toegangsrechten zijn vergrendeld omdat dit product bestellingen of lidmaatschappen heeft.</value>
   </data>
   <data name="All Real Exams VIP (Legacy)" xml:space="preserve">
     <value>VIP voor alle officiële examens (verouderd)</value>
+  </data>
+  <data name="Annual Pass ¥198.00" xml:space="preserve">
+    <value>Jaarabonnement ¥198,00</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Annuleren</value>
@@ -57,6 +69,9 @@
   <data name="Fen (1/100 Yuan)" xml:space="preserve">
     <value>Fen (1/100 Yuan)</value>
   </data>
+  <data name="Heads up: daily cost exceeds ¥5.00/day. Double-check whether the price or duration is intentional." xml:space="preserve">
+    <value>Let op: de dagelijkse kosten overschrijden ¥5,00/dag. Controleer of de prijs of de duur opzettelijk is.</value>
+  </data>
   <data name="Includes this institution&apos;s real papers, not independent course practice." xml:space="preserve">
     <value>Bevat de echte examenopgaven van deze instelling, geen zelfstandige oefenopgaven voor cursussen.</value>
   </data>
@@ -69,14 +84,23 @@
   <data name="Leave blank for unlimited purchases." xml:space="preserve">
     <value>Laat leeg voor onbeperkte aankopen.</value>
   </data>
+  <data name="Mini Program Card Preview" xml:space="preserve">
+    <value>Voorbeeld mini-programkaart</value>
+  </data>
   <data name="Price (Fen)" xml:space="preserve">
     <value>Prijs (Fen)</value>
+  </data>
+  <data name="Price (Yuan)" xml:space="preserve">
+    <value>Prijs (Yuan)</value>
   </data>
   <data name="Product Name" xml:space="preserve">
     <value>Productnaam</value>
   </data>
   <data name="Purchase limit per user" xml:space="preserve">
     <value>Aankooplimiet per gebruiker</value>
+  </data>
+  <data name="Quick Pricing Presets" xml:space="preserve">
+    <value>Snel prijsgrootheden</value>
   </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>Echte examen VIP</value>
@@ -102,8 +126,17 @@
   <data name="Unlimited" xml:space="preserve">
     <value>Onbeperkt</value>
   </data>
+  <data name="Unnamed Plan" xml:space="preserve">
+    <value>Naamloos plan</value>
+  </data>
   <data name="VIP Type" xml:space="preserve">
     <value>VIP-type</value>
+  </data>
+  <data name="WeChat Virtual Payment requires product names to be 1-20 characters." xml:space="preserve">
+    <value>WeChat Virtual Payment vereist dat productnamen 1-20 tekens bevatten.</value>
+  </data>
+  <data name="Yuan" xml:space="preserve">
+    <value>Yuan</value>
   </data>
 
 </root>

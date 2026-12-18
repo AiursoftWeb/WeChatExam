@@ -18,7 +18,19 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
+      <data name="30-Day Paid Orders" xml:space="preserve">
+    <value>Comenzi plătite în 30 de zile</value>
+  </data>
+  <data name="30-Day Revenue" xml:space="preserve">
+    <value>Venituri pe 30 de zile</value>
+  </data>
+  <data name="7-Day Active Learners" xml:space="preserve">
+    <value>Lectori activi în ultimele 7 zile</value>
+  </data>
+  <data name="7-Day New Users" xml:space="preserve">
+    <value>Utilizatori noi în 7 zile</value>
+  </data>
+  <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>Un sistem integrat de Control al Accesului Bazat pe Roluri (RBAC) pentru gestionarea granulară a permisiunilor.</value>
   </data>
   <data name="A complete solution for user authentication and profile management right out of the box." xml:space="preserve">
@@ -35,6 +47,12 @@
   </data>
   <data name="Active" xml:space="preserve">
     <value>Activ</value>
+  </data>
+  <data name="Active Channels" xml:space="preserve">
+    <value>Canale active</value>
+  </data>
+  <data name="Active VIP Students" xml:space="preserve">
+    <value>Studenți VIP activi</value>
   </data>
   <data name="Admin center for exam WeChat mini program" xml:space="preserve">
     <value>Centrul de administrare pentru mini-programul WeChat de examinare</value>
@@ -87,8 +105,14 @@
   <data name="Count" xml:space="preserve">
     <value>Număr</value>
   </data>
+  <data name="Coupon / Channel" xml:space="preserve">
+    <value>Coupon / Canal</value>
+  </data>
   <data name="Dashboard" xml:space="preserve">
     <value>Panou de control</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Detalii</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
     <value>Containerizat pentru Implementare</value>
@@ -123,6 +147,9 @@
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>Dispune de un sistem integrat de gestionare a fișierelor cu compresie automată a avatarurilor.</value>
   </data>
+  <data name="Finance" xml:space="preserve">
+    <value>Finanțe</value>
+  </data>
   <data name="Frozen" xml:space="preserve">
     <value>Înghețat</value>
   </data>
@@ -153,6 +180,9 @@
   <data name="No exams yet" xml:space="preserve">
     <value>Niciun examen încă</value>
   </data>
+  <data name="No paid orders yet." xml:space="preserve">
+    <value>Nicio comandă plătită încă.</value>
+  </data>
   <data name="No tags used yet" xml:space="preserve">
     <value>Fără etichete folosite încă</value>
   </data>
@@ -168,6 +198,15 @@
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>Integrare OpenID Connect</value>
   </data>
+  <data name="Organic" xml:space="preserve">
+    <value>Organic</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>Plătit</value>
+  </data>
+  <data name="Paid At" xml:space="preserve">
+    <value>Plătit la</value>
+  </data>
   <data name="Paper Status" xml:space="preserve">
     <value>Starea lucrărilor</value>
   </data>
@@ -182,6 +221,9 @@
   </data>
   <data name="Published" xml:space="preserve">
     <value>Publicate</value>
+  </data>
+  <data name="Purchased Content" xml:space="preserve">
+    <value>Conținut achiziționat</value>
   </data>
   <data name="Question Type Distribution" xml:space="preserve">
     <value>Distribuția tipurilor de întrebări</value>
@@ -200,6 +242,9 @@
   </data>
   <data name="Recent Exams" xml:space="preserve">
     <value>Examenile recente</value>
+  </data>
+  <data name="Recent Paid Orders" xml:space="preserve">
+    <value>Comenzi plătite recente</value>
   </data>
   <data name="Recent Users" xml:space="preserve">
     <value>Utilizatori recenti</value>
@@ -227,6 +272,9 @@
   </data>
   <data name="Status" xml:space="preserve">
     <value>Stare</value>
+  </data>
+  <data name="Student" xml:space="preserve">
+    <value>Elev</value>
   </data>
   <data name="Submitted" xml:space="preserve">
     <value>Trimis</value>
@@ -258,6 +306,9 @@
   <data name="Title" xml:space="preserve">
     <value>Titlu</value>
   </data>
+  <data name="Today" xml:space="preserve">
+    <value>Astăzi</value>
+  </data>
   <data name="Top Tags" xml:space="preserve">
     <value>Cele mai utilizate etichete</value>
   </data>
@@ -266,6 +317,9 @@
   </data>
   <data name="Type" xml:space="preserve">
     <value>Tip</value>
+  </data>
+  <data name="Unpaid" xml:space="preserve">
+    <value>Neplătite</value>
   </data>
   <data name="Unpublished" xml:space="preserve">
     <value>Nepublicate</value>
@@ -278,6 +332,9 @@
   </data>
   <data name="Users" xml:space="preserve">
     <value>Utilizatori</value>
+  </data>
+  <data name="VIP Products" xml:space="preserve">
+    <value>Produse VIP</value>
   </data>
   <data name="View All" xml:space="preserve">
     <value>Vizualizează tot</value>

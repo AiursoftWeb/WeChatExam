@@ -27,11 +27,23 @@
   <data name="-- Select Total Category --" xml:space="preserve">
     <value>-- เลือกหมวดหมู่ทั้งหมด --</value>
   </data>
+  <data name="30-Day Pass ¥29.90" xml:space="preserve">
+    <value>แพส 30 วัน ¥29.90</value>
+  </data>
+  <data name="30-Day Referral Tier ¥39.90" xml:space="preserve">
+    <value>แพ็กเกจแนะนำ 30 วัน ¥39.90</value>
+  </data>
+  <data name="7-Day Trial ¥9.90 (1x)" xml:space="preserve">
+    <value>ทดลองใช้ 7 วัน ¥9.90 (1 ครั้ง)</value>
+  </data>
   <data name="Access scope is locked because this product has orders or memberships." xml:space="preserve">
     <value>ไม่สามารถเปลี่ยนขอบเขตการเข้าถึงได้ เนื่องจากสินค้านี้มีคำสั่งซื้อหรือการเป็นสมาชิกแล้ว</value>
   </data>
   <data name="All Real Exams VIP (Legacy)" xml:space="preserve">
     <value>VIP ข้อสอบจริงทั้งหมด (รุ่นเก่า)</value>
+  </data>
+  <data name="Annual Pass ¥198.00" xml:space="preserve">
+    <value>แพสประจำปี ¥198.00</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>ยกเลิก</value>
@@ -57,6 +69,9 @@
   <data name="Fen (1/100 Yuan)" xml:space="preserve">
     <value>เฟน (1/100 หยวน)</value>
   </data>
+  <data name="Heads up: daily cost exceeds ¥5.00/day. Double-check whether the price or duration is intentional." xml:space="preserve">
+    <value>แจ้งเตือน: ค่าใช้จ่ายต่อวันเกิน ¥5.00/วัน กรุณาตรวจสอบอีกครั้งว่าราคาหรือระยะเวลาที่ตั้งไว้ถูกต้องหรือไม่</value>
+  </data>
   <data name="Includes this institution&apos;s real papers, not independent course practice." xml:space="preserve">
     <value>รวมข้อสอบจริงของสถาบันนี้ ไม่รวมการฝึกทำแบบฝึกหัดจากหลักสูตรอิสระ</value>
   </data>
@@ -69,14 +84,23 @@
   <data name="Leave blank for unlimited purchases." xml:space="preserve">
     <value>เว้นว่างเพื่อซื้อได้ไม่จำกัด</value>
   </data>
+  <data name="Mini Program Card Preview" xml:space="preserve">
+    <value>ตัวอย่างแสดงบัตรโปรแกรมขนาดเล็ก</value>
+  </data>
   <data name="Price (Fen)" xml:space="preserve">
     <value>ราคา (เฟน)</value>
+  </data>
+  <data name="Price (Yuan)" xml:space="preserve">
+    <value>ราคา (หยวน)</value>
   </data>
   <data name="Product Name" xml:space="preserve">
     <value>ชื่อผลิตภัณฑ์</value>
   </data>
   <data name="Purchase limit per user" xml:space="preserve">
     <value>จำนวนการซื้อสูงสุดต่อผู้ใช้</value>
+  </data>
+  <data name="Quick Pricing Presets" xml:space="preserve">
+    <value>ชุดค่ากำหนดราคาด่วน</value>
   </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>VIP การสอบจริง</value>
@@ -102,8 +126,17 @@
   <data name="Unlimited" xml:space="preserve">
     <value>ไม่จำกัด</value>
   </data>
+  <data name="Unnamed Plan" xml:space="preserve">
+    <value>แผนที่ยังไม่มีชื่อ</value>
+  </data>
   <data name="VIP Type" xml:space="preserve">
     <value>ประเภท VIP</value>
+  </data>
+  <data name="WeChat Virtual Payment requires product names to be 1-20 characters." xml:space="preserve">
+    <value>การชำระเงินเสมือนของ WeChat กำหนดให้ชื่อผลิตภัณฑ์ต้องมี 1-20 ตัวอักษร</value>
+  </data>
+  <data name="Yuan" xml:space="preserve">
+    <value>หยวน</value>
   </data>
 
 </root>

@@ -48,5 +48,14 @@
   <data name="This coupon has history and cannot be deleted. Its orders, claims and membership records must be preserved." xml:space="preserve">
     <value>Αυτό το κουπόνι έχει ιστορικό και δεν μπορεί να διαγραφεί. Οι παραγγελίες, οι αξιώσεις και τα αρχεία εγγραφής του πρέπει να διατηρηθούν.</value>
   </data>
+  <data name="Unable to generate Mini Program QR code right now. Please try again later." xml:space="preserve">
+    <value>Δεν είναι δυνατή η δημιουργία κώδικα QR για το Mini Program αυτή τη στιγμή. Παρακαλώ δοκιμάστε ξανά αργότερα.</value>
+  </data>
+  <data name="Unnamed Student" xml:space="preserve">
+    <value>Μη ονομασμένος Μαθητής</value>
+  </data>
+  <data name="WeChat Mini Program integration is not enabled on this server." xml:space="preserve">
+    <value>Η ενσωμάτωση WeChat Mini Program δεν είναι ενεργοποιημένη σε αυτόν τον διακομιστή.</value>
+  </data>
 
 </root>

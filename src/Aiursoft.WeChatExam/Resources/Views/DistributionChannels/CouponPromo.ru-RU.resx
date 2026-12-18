@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
+    <value>Так как этот купонный код содержит не-ASCII-символы или превышает 30 символов, для совместимости с WeChat автоматически используется компактный ASCII-токен сцены.</value>
+  </data>
+  <data name="Currently Unavailable" xml:space="preserve">
+    <value>Временно недоступно</value>
+  </data>
+  <data name="Download HD PNG" xml:space="preserve">
+    <value>Скачать PNG в HD</value>
+  </data>
+  <data name="Home Page" xml:space="preserve">
+    <value>Главная страница</value>
+  </data>
+  <data name="Landing Page" xml:space="preserve">
+    <value>Лендинг</value>
+  </data>
+  <data name="Mini Program Path" xml:space="preserve">
+    <value>Путь мини-программы</value>
+  </data>
+  <data name="Mini Program Sun Code" xml:space="preserve">
+    <value>Солнечный код мини-программы</value>
+  </data>
+  <data name="Promotion Copy &amp; Parameters" xml:space="preserve">
+    <value>Промо-текст и параметры</value>
+  </data>
+  <data name="Promotion QR Code" xml:space="preserve">
+    <value>Промо QR-код</value>
+  </data>
+  <data name="QR Code Options" xml:space="preserve">
+    <value>Параметры QR-кода</value>
+  </data>
+  <data name="QR Scene Parameter" xml:space="preserve">
+    <value>Параметр сцены QR-кода</value>
+  </data>
+  <data name="Real Papers School List" xml:space="preserve">
+    <value>Список школ с реальными экзаменами</value>
+  </data>
+  <data name="Recommended Share Message" xml:space="preserve">
+    <value>Рекомендуемое сообщение для шаринга</value>
+  </data>
+  <data name="Release Version" xml:space="preserve">
+    <value>Релизная версия</value>
+  </data>
+  <data name="Students who scan this code are automatically bound to this channel and receive this coupon at checkout without typing it manually." xml:space="preserve">
+    <value>Студенты, сканирующие этот код, автоматически привязываются к этому каналу и получают этот купон при оформлении заказа без необходимости вводить его вручную.</value>
+  </data>
+  <data name="Switch" xml:space="preserve">
+    <value>Переключить</value>
+  </data>
+  <data name="Target Version" xml:space="preserve">
+    <value>Целевая версия</value>
+  </data>
+  <data name="This coupon or its channel is currently disabled. Enable both before distributing this QR code to students." xml:space="preserve">
+    <value>Этот купон или его канал в настоящее время отключены. Включите оба, прежде чем распространять этот QR-код среди студентов.</value>
+  </data>
+  <data name="Trial Version" xml:space="preserve">
+    <value>Бета-версия</value>
+  </data>
+  <data name="WeChat Mini Program integration is not enabled on this server." xml:space="preserve">
+    <value>Интеграция с мини-программой WeChat не включена на этом сервере.</value>
+  </data>
+
+</root>

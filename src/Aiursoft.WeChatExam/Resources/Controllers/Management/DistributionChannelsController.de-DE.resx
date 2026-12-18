@@ -48,5 +48,14 @@
   <data name="This coupon has history and cannot be deleted. Its orders, claims and membership records must be preserved." xml:space="preserve">
     <value>Dieser Gutschein hat eine Verlaufs Historie und kann nicht gelöscht werden. Seine Bestellungen, Ansprüche und Mitgliedschaftsdaten müssen aufbewahrt werden.</value>
   </data>
+  <data name="Unable to generate Mini Program QR code right now. Please try again later." xml:space="preserve">
+    <value>Der QR-Code für das Mini-Programm kann im Moment nicht erstellt werden. Bitte versuchen Sie es später erneut.</value>
+  </data>
+  <data name="Unnamed Student" xml:space="preserve">
+    <value>Unbenannter Student</value>
+  </data>
+  <data name="WeChat Mini Program integration is not enabled on this server." xml:space="preserve">
+    <value>Die WeChat-Mini-Programm-Integration ist auf diesem Server nicht aktiviert.</value>
+  </data>
 
 </root>

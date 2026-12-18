@@ -18,7 +18,19 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
+      <data name="30-Day Paid Orders" xml:space="preserve">
+    <value>Оплаченные заказы за 30 дней</value>
+  </data>
+  <data name="30-Day Revenue" xml:space="preserve">
+    <value>Выручка за 30 дней</value>
+  </data>
+  <data name="7-Day Active Learners" xml:space="preserve">
+    <value>Активные обучающиеся за 7 дней</value>
+  </data>
+  <data name="7-Day New Users" xml:space="preserve">
+    <value>Новые пользователи за 7 дней</value>
+  </data>
+  <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>Встроенная система управления доступом на основе ролей (RBAC) для детального управления разрешениями.</value>
   </data>
   <data name="A complete solution for user authentication and profile management right out of the box." xml:space="preserve">
@@ -35,6 +47,12 @@
   </data>
   <data name="Active" xml:space="preserve">
     <value>Активные</value>
+  </data>
+  <data name="Active Channels" xml:space="preserve">
+    <value>Активные каналы</value>
+  </data>
+  <data name="Active VIP Students" xml:space="preserve">
+    <value>Активные VIP-студенты</value>
   </data>
   <data name="Admin center for exam WeChat mini program" xml:space="preserve">
     <value>Административный центр для экзаменационного мини-приложения WeChat</value>
@@ -87,8 +105,14 @@
   <data name="Count" xml:space="preserve">
     <value>Количество</value>
   </data>
+  <data name="Coupon / Channel" xml:space="preserve">
+    <value>Купон / Канал</value>
+  </data>
   <data name="Dashboard" xml:space="preserve">
     <value>Панель управления</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Детали</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
     <value>Готово к развертыванию в Docker</value>
@@ -123,6 +147,9 @@
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>Оснащена встроенной системой управления файлами с автоматическим сжатием аватаров.</value>
   </data>
+  <data name="Finance" xml:space="preserve">
+    <value>Финансы</value>
+  </data>
   <data name="Frozen" xml:space="preserve">
     <value>Заморожены</value>
   </data>
@@ -153,6 +180,9 @@
   <data name="No exams yet" xml:space="preserve">
     <value>Нет экзаменов ещё</value>
   </data>
+  <data name="No paid orders yet." xml:space="preserve">
+    <value>Оплатных заказов пока нет.</value>
+  </data>
   <data name="No tags used yet" xml:space="preserve">
     <value>Теги еще не использовались</value>
   </data>
@@ -168,6 +198,15 @@
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>Интеграция OpenID Connect</value>
   </data>
+  <data name="Organic" xml:space="preserve">
+    <value>Органический</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>Оплачено</value>
+  </data>
+  <data name="Paid At" xml:space="preserve">
+    <value>Дата оплаты</value>
+  </data>
   <data name="Paper Status" xml:space="preserve">
     <value>Статус экзаменационных работ</value>
   </data>
@@ -182,6 +221,9 @@
   </data>
   <data name="Published" xml:space="preserve">
     <value>Опубликовано</value>
+  </data>
+  <data name="Purchased Content" xml:space="preserve">
+    <value>Купленный контент</value>
   </data>
   <data name="Question Type Distribution" xml:space="preserve">
     <value>Распределение типов вопросов</value>
@@ -200,6 +242,9 @@
   </data>
   <data name="Recent Exams" xml:space="preserve">
     <value>Последние экзамены</value>
+  </data>
+  <data name="Recent Paid Orders" xml:space="preserve">
+    <value>Недавние оплаченные заказы</value>
   </data>
   <data name="Recent Users" xml:space="preserve">
     <value>Последние пользователи</value>
@@ -227,6 +272,9 @@
   </data>
   <data name="Status" xml:space="preserve">
     <value>Статус</value>
+  </data>
+  <data name="Student" xml:space="preserve">
+    <value>Студент</value>
   </data>
   <data name="Submitted" xml:space="preserve">
     <value>Подано</value>
@@ -258,6 +306,9 @@
   <data name="Title" xml:space="preserve">
     <value>Название</value>
   </data>
+  <data name="Today" xml:space="preserve">
+    <value>Сегодня</value>
+  </data>
   <data name="Top Tags" xml:space="preserve">
     <value>Самые популярные теги</value>
   </data>
@@ -266,6 +317,9 @@
   </data>
   <data name="Type" xml:space="preserve">
     <value>Тип</value>
+  </data>
+  <data name="Unpaid" xml:space="preserve">
+    <value>Неоплаченные</value>
   </data>
   <data name="Unpublished" xml:space="preserve">
     <value>Не опубликовано</value>
@@ -278,6 +332,9 @@
   </data>
   <data name="Users" xml:space="preserve">
     <value>Пользователи</value>
+  </data>
+  <data name="VIP Products" xml:space="preserve">
+    <value>VIP-продукты</value>
   </data>
   <data name="View All" xml:space="preserve">
     <value>Просмотреть все</value>
