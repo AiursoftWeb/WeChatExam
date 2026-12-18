@@ -1,5 +1,6 @@
 using Aiursoft.UiStack.Navigation;
 using Aiursoft.WebTools.Attributes;
+using Aiursoft.WeChatExam.Authorization;
 using Aiursoft.WeChatExam.Entities;
 using Aiursoft.WeChatExam.Models.DashboardViewModels;
 using Aiursoft.WeChatExam.Services;
@@ -11,7 +12,9 @@ namespace Aiursoft.WeChatExam.Controllers.Management;
 
 [Authorize]
 [LimitPerMin]
-public class DashboardController(WeChatExamDbContext context) : Controller
+public class DashboardController(
+    WeChatExamDbContext context,
+    IAuthorizationService authorizationService) : Controller
 {
     [RenderInNavBar(
         NavGroupName = "Features",
@@ -137,6 +140,74 @@ public class DashboardController(WeChatExamDbContext context) : Controller
             })
             .ToListAsync();
 
+        // === Business & conversion overview (only when user can read payment orders) ===
+        var canReadBusinessMetrics = (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanReadPaymentOrders)).Succeeded;
+        long revenueTodayInFen = 0;
+        long revenueLast30DaysInFen = 0;
+        var paidOrdersToday = 0;
+        var paidOrdersLast30Days = 0;
+        var unpaidOrdersLast30Days = 0;
+        var activeVipUsers = 0;
+        var newUsersLast7Days = 0;
+        var activePracticeUsersLast7Days = 0;
+        List<RecentPaidOrderItem> recentPaidOrders = [];
+
+        if (canReadBusinessMetrics)
+        {
+            var shanghaiTodayStartUtc = GetShanghaiTodayStartUtc(now);
+            var since30DaysUtc = now.AddDays(-30);
+            var since7DaysUtc = now.AddDays(-7);
+
+            revenueTodayInFen = await context.PaymentOrders.AsNoTracking()
+                .Where(o => o.Status == PaymentOrderStatus.Paid && o.PaidAt >= shanghaiTodayStartUtc)
+                .SumAsync(o => (long?)o.AmountInFen) ?? 0L;
+            paidOrdersToday = await context.PaymentOrders.AsNoTracking()
+                .CountAsync(o => o.Status == PaymentOrderStatus.Paid && o.PaidAt >= shanghaiTodayStartUtc);
+
+            revenueLast30DaysInFen = await context.PaymentOrders.AsNoTracking()
+                .Where(o => o.Status == PaymentOrderStatus.Paid && o.PaidAt >= since30DaysUtc)
+                .SumAsync(o => (long?)o.AmountInFen) ?? 0L;
+            paidOrdersLast30Days = await context.PaymentOrders.AsNoTracking()
+                .CountAsync(o => o.Status == PaymentOrderStatus.Paid && o.PaidAt >= since30DaysUtc);
+            unpaidOrdersLast30Days = await context.PaymentOrders.AsNoTracking()
+                .CountAsync(o => o.CreatedAt >= since30DaysUtc &&
+                                 (o.Status == PaymentOrderStatus.Pending ||
+                                  o.Status == PaymentOrderStatus.Closed ||
+                                  o.Status == PaymentOrderStatus.Failed));
+
+            activeVipUsers = await context.VipMemberships.AsNoTracking()
+                .Where(v => v.StartTime <= now && v.EndTime > now)
+                .Select(v => v.UserId)
+                .Distinct()
+                .CountAsync();
+            newUsersLast7Days = await context.Users.AsNoTracking()
+                .CountAsync(u => u.CreationTime >= since7DaysUtc);
+            activePracticeUsersLast7Days = await context.UserPracticeHistories.AsNoTracking()
+                .Where(h => h.CreationTime >= since7DaysUtc)
+                .Select(h => h.UserId)
+                .Distinct()
+                .CountAsync();
+
+            recentPaidOrders = await context.PaymentOrders.AsNoTracking()
+                .Where(o => o.Status == PaymentOrderStatus.Paid)
+                .OrderByDescending(o => o.PaidAt).ThenByDescending(o => o.CreatedAt)
+                .Take(5)
+                .Select(o => new RecentPaidOrderItem
+                {
+                    Id = o.Id,
+                    OutTradeNo = o.OutTradeNo,
+                    StudentName = o.User != null && !string.IsNullOrWhiteSpace(o.User.DisplayName) ? o.User.DisplayName : "微信学员",
+                    Description = o.Description,
+                    CouponCode = o.Coupon != null ? o.Coupon.Code : null,
+                    ChannelName = o.Coupon != null && o.Coupon.DistributionChannel != null
+                        ? o.Coupon.DistributionChannel.AgencyName
+                        : null,
+                    AmountInFen = o.AmountInFen,
+                    PaidAt = o.PaidAt
+                })
+                .ToListAsync();
+        }
+
         var model = new IndexViewModel
         {
             TotalQuestions = totalQuestions,
@@ -179,9 +250,34 @@ public class DashboardController(WeChatExamDbContext context) : Controller
             TaxonomyStats = taxonomyStats,
 
             RecentExams = recentExams,
-            RecentUsers = recentUsers
+            RecentUsers = recentUsers,
+
+            CanReadBusinessMetrics = canReadBusinessMetrics,
+            RevenueTodayInFen = revenueTodayInFen,
+            RevenueLast30DaysInFen = revenueLast30DaysInFen,
+            PaidOrdersToday = paidOrdersToday,
+            PaidOrdersLast30Days = paidOrdersLast30Days,
+            UnpaidOrdersLast30Days = unpaidOrdersLast30Days,
+            ActiveVipUsers = activeVipUsers,
+            NewUsersLast7Days = newUsersLast7Days,
+            ActivePracticeUsersLast7Days = activePracticeUsersLast7Days,
+            RecentPaidOrders = recentPaidOrders
         };
 
         return this.StackView(model);
+    }
+
+    private static DateTime GetShanghaiTodayStartUtc(DateTime utcNow)
+    {
+        try
+        {
+            var zone = TimeZoneInfo.FindSystemTimeZoneById("Asia/Shanghai");
+            var localToday = TimeZoneInfo.ConvertTimeFromUtc(utcNow, zone).Date;
+            return TimeZoneInfo.ConvertTimeToUtc(localToday, zone);
+        }
+        catch (TimeZoneNotFoundException)
+        {
+            return utcNow.AddHours(8).Date.AddHours(-8);
+        }
     }
 }

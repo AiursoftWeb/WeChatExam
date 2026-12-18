@@ -1,4 +1,5 @@
 @model Aiursoft.WeChatExam.Models.VipProductsViewModels.EditViewModel
+@using System.Globalization
 @using Aiursoft.WeChatExam.Entities
 
 <h1 class="h3 mb-3">@Localizer["Edit VIP Product"]</h1>
@@ -28,8 +29,12 @@
             <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
             <input type="hidden" asp-for="Id" />
             <div class="mb-3">
-                <label asp-for="Name" class="form-label">@Localizer["Product Name"]</label>
-                <input asp-for="Name" class="form-control" />
+                <div class="d-flex justify-content-between align-items-center">
+                    <label asp-for="Name" class="form-label mb-1">@Localizer["Product Name"]</label>
+                    <small class="text-muted" id="productNameCount">0 / 20</small>
+                </div>
+                <input asp-for="Name" class="form-control" maxlength="20" />
+                <div class="form-text">@Localizer["WeChat Virtual Payment requires product names to be 1-20 characters."]</div>
                 <span asp-validation-for="Name" class="text-danger"></span>
             </div>
             @if (Model.TargetLocked)
@@ -62,13 +67,26 @@
                 <span asp-validation-for="InstitutionId" class="text-danger"></span>
                 <div class="form-text">@Localizer["Includes this institution's real papers, not independent course practice."]</div>
             </div>
+            <div class="mb-3">
+                <span class="form-label d-block small text-muted mb-1">@Localizer["Quick Pricing Presets"]</span>
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-preset-yuan="9.90" data-preset-days="7" data-preset-limit="1">@Localizer["7-Day Trial ¥9.90 (1x)"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-preset-yuan="29.90" data-preset-days="30" data-preset-limit="">@Localizer["30-Day Pass ¥29.90"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-preset-yuan="39.90" data-preset-days="30" data-preset-limit="">@Localizer["30-Day Referral Tier ¥39.90"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-preset-yuan="198.00" data-preset-days="365" data-preset-limit="">@Localizer["Annual Pass ¥198.00"]</button>
+                </div>
+            </div>
             <div class="row">
                 <div class="col-md-4 mb-3">
-                    <label asp-for="PriceInFen" class="form-label">@Localizer["Price (Fen)"]</label>
+                    <label for="priceYuanInput" class="form-label">@Localizer["Price (Yuan)"]</label>
                     <div class="input-group">
-                        <input asp-for="PriceInFen" class="form-control" type="number" min="1" />
-                        <span class="input-group-text">@Localizer["Fen (1/100 Yuan)"]</span>
+                        <span class="input-group-text">¥</span>
+                        <input id="priceYuanInput" class="form-control" type="number" step="0.01" min="0.01"
+                               value="@((Model.PriceInFen / 100m).ToString("0.00", CultureInfo.InvariantCulture))" />
+                        <span class="input-group-text">@Localizer["Yuan"]</span>
                     </div>
+                    <input asp-for="PriceInFen" type="hidden" />
+                    <div class="form-text"><span id="priceFenHint">@Model.PriceInFen</span> @Localizer["Fen (1/100 Yuan)"]</div>
                     <span asp-validation-for="PriceInFen" class="text-danger"></span>
                 </div>
                 <div class="col-md-4 mb-3">
@@ -87,6 +105,26 @@
                     </div>
                     <span asp-validation-for="MaxPurchasesPerUser" class="text-danger"></span>
                     <div class="form-text">@Localizer["Leave blank for unlimited purchases."]</div>
+                </div>
+            </div>
+            <div class="card bg-light border mb-3" id="miniProgramCardPreview">
+                <div class="card-body py-3">
+                    <div class="small text-muted mb-2">@Localizer["Mini Program Card Preview"]</div>
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 bg-white border rounded p-3">
+                        <div>
+                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                                <strong id="previewName">@(string.IsNullOrWhiteSpace(Model.Name) ? Localizer["Unnamed Plan"].Value : Model.Name)</strong>
+                                <span id="previewLimitBadge" class="badge bg-warning text-dark" hidden></span>
+                            </div>
+                            <div class="text-muted small mt-1">
+                                <span id="previewDuration"></span> · <span id="previewDailyPrice"></span>
+                            </div>
+                        </div>
+                        <div class="fs-4 fw-bold text-danger" id="previewPrice">¥@((Model.PriceInFen / 100m).ToString("0.00", CultureInfo.InvariantCulture))</div>
+                    </div>
+                    <div id="previewHighDailyWarning" class="text-warning small mt-2" hidden>
+                        @Localizer["Heads up: daily cost exceeds ¥5.00/day. Double-check whether the price or duration is intentional."]
+                    </div>
                 </div>
             </div>
             <div class="mb-3">
