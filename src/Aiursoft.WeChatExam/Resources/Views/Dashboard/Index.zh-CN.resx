@@ -18,7 +18,19 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
+      <data name="30-Day Paid Orders" xml:space="preserve">
+    <value>近 30 天成交单数</value>
+  </data>
+  <data name="30-Day Revenue" xml:space="preserve">
+    <value>近 30 天实收金额</value>
+  </data>
+  <data name="7-Day Active Learners" xml:space="preserve">
+    <value>近 7 天活跃刷题学员</value>
+  </data>
+  <data name="7-Day New Users" xml:space="preserve">
+    <value>7 天新注册</value>
+  </data>
+  <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>内置基于角色的访问控制（RBAC）系统，用于细粒度权限管理。</value>
   </data>
   <data name="A complete solution for user authentication and profile management right out of the box." xml:space="preserve">
@@ -35,6 +47,12 @@
   </data>
   <data name="Active" xml:space="preserve">
     <value>进行中</value>
+  </data>
+  <data name="Active Channels" xml:space="preserve">
+    <value>启用分销渠道</value>
+  </data>
+  <data name="Active VIP Students" xml:space="preserve">
+    <value>当前有效 VIP 学员</value>
   </data>
   <data name="Admin center for exam WeChat mini program" xml:space="preserve">
     <value>考试微信小程序管理后台</value>
@@ -87,8 +105,14 @@
   <data name="Count" xml:space="preserve">
     <value>数量</value>
   </data>
+  <data name="Coupon / Channel" xml:space="preserve">
+    <value>优惠码 / 分销渠道</value>
+  </data>
   <data name="Dashboard" xml:space="preserve">
     <value>仪表板</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>详情</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
     <value>容器化部署</value>
@@ -123,6 +147,9 @@
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>内置文件管理系统，支持头像自动压缩。</value>
   </data>
+  <data name="Finance" xml:space="preserve">
+    <value>财务报表</value>
+  </data>
   <data name="Frozen" xml:space="preserve">
     <value>冻结</value>
   </data>
@@ -153,6 +180,9 @@
   <data name="No exams yet" xml:space="preserve">
     <value>暂无考试</value>
   </data>
+  <data name="No paid orders yet." xml:space="preserve">
+    <value>暂无已支付订单。</value>
+  </data>
   <data name="No tags used yet" xml:space="preserve">
     <value>暂未使用标签</value>
   </data>
@@ -168,6 +198,15 @@
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>OpenID Connect 集成</value>
   </data>
+  <data name="Organic" xml:space="preserve">
+    <value>自然流量</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>实付</value>
+  </data>
+  <data name="Paid At" xml:space="preserve">
+    <value>成交时间</value>
+  </data>
   <data name="Paper Status" xml:space="preserve">
     <value>试卷状态</value>
   </data>
@@ -182,6 +221,9 @@
   </data>
   <data name="Published" xml:space="preserve">
     <value>已发布</value>
+  </data>
+  <data name="Purchased Content" xml:space="preserve">
+    <value>已购内容</value>
   </data>
   <data name="Question Type Distribution" xml:space="preserve">
     <value>题目类型分布</value>
@@ -200,6 +242,9 @@
   </data>
   <data name="Recent Exams" xml:space="preserve">
     <value>最近的考试</value>
+  </data>
+  <data name="Recent Paid Orders" xml:space="preserve">
+    <value>近期成交订单</value>
   </data>
   <data name="Recent Users" xml:space="preserve">
     <value>最近用户</value>
@@ -227,6 +272,9 @@
   </data>
   <data name="Status" xml:space="preserve">
     <value>状态</value>
+  </data>
+  <data name="Student" xml:space="preserve">
+    <value>学员</value>
   </data>
   <data name="Submitted" xml:space="preserve">
     <value>已提交</value>
@@ -258,6 +306,9 @@
   <data name="Title" xml:space="preserve">
     <value>标题</value>
   </data>
+  <data name="Today" xml:space="preserve">
+    <value>今日</value>
+  </data>
   <data name="Top Tags" xml:space="preserve">
     <value>热门标签</value>
   </data>
@@ -266,6 +317,9 @@
   </data>
   <data name="Type" xml:space="preserve">
     <value>类型</value>
+  </data>
+  <data name="Unpaid" xml:space="preserve">
+    <value>未付流失</value>
   </data>
   <data name="Unpublished" xml:space="preserve">
     <value>未发布</value>
@@ -278,6 +332,9 @@
   </data>
   <data name="Users" xml:space="preserve">
     <value>用户</value>
+  </data>
+  <data name="VIP Products" xml:space="preserve">
+    <value>VIP 商品</value>
   </data>
   <data name="View All" xml:space="preserve">
     <value>查看全部</value>
@@ -293,63 +350,6 @@
   </data>
   <data name="exam attempts" xml:space="preserve">
     <value>考试次数</value>
-  </data>
-  <data name="30-Day Paid Orders" xml:space="preserve">
-    <value>近 30 天成交单数</value>
-  </data>
-  <data name="30-Day Revenue" xml:space="preserve">
-    <value>近 30 天实收金额</value>
-  </data>
-  <data name="7-Day Active Learners" xml:space="preserve">
-    <value>近 7 天活跃刷题学员</value>
-  </data>
-  <data name="7-Day New Users" xml:space="preserve">
-    <value>7 天新注册</value>
-  </data>
-  <data name="Active Channels" xml:space="preserve">
-    <value>启用分销渠道</value>
-  </data>
-  <data name="Active VIP Students" xml:space="preserve">
-    <value>当前有效 VIP 学员</value>
-  </data>
-  <data name="Coupon / Channel" xml:space="preserve">
-    <value>优惠码 / 分销渠道</value>
-  </data>
-  <data name="Details" xml:space="preserve">
-    <value>详情</value>
-  </data>
-  <data name="Finance" xml:space="preserve">
-    <value>财务报表</value>
-  </data>
-  <data name="No paid orders yet." xml:space="preserve">
-    <value>暂无已支付订单。</value>
-  </data>
-  <data name="Organic" xml:space="preserve">
-    <value>自然流量</value>
-  </data>
-  <data name="Paid" xml:space="preserve">
-    <value>实付</value>
-  </data>
-  <data name="Paid At" xml:space="preserve">
-    <value>成交时间</value>
-  </data>
-  <data name="Purchased Content" xml:space="preserve">
-    <value>已购内容</value>
-  </data>
-  <data name="Recent Paid Orders" xml:space="preserve">
-    <value>近期成交订单</value>
-  </data>
-  <data name="Student" xml:space="preserve">
-    <value>学员</value>
-  </data>
-  <data name="Today" xml:space="preserve">
-    <value>今日</value>
-  </data>
-  <data name="Unpaid" xml:space="preserve">
-    <value>未付流失</value>
-  </data>
-  <data name="VIP Products" xml:space="preserve">
-    <value>VIP 商品</value>
   </data>
   <data name="in database" xml:space="preserve">
     <value>数据库中</value>

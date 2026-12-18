@@ -18,7 +18,19 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
+      <data name="30-Day Paid Orders" xml:space="preserve">
+    <value>30 päivän maksamit tilaukset</value>
+  </data>
+  <data name="30-Day Revenue" xml:space="preserve">
+    <value>30 päivän liikevaihto</value>
+  </data>
+  <data name="7-Day Active Learners" xml:space="preserve">
+    <value>7 päivän aktiiviset oppijat</value>
+  </data>
+  <data name="7-Day New Users" xml:space="preserve">
+    <value>7 päivän uudet käyttäjät</value>
+  </data>
+  <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>Sisäänrakennettu roolipohjainen käyttöoikeudenhallinta (RBAC) -järjestelmä hienojakoista käyttöoikeuksien hallintaa varten.</value>
   </data>
   <data name="A complete solution for user authentication and profile management right out of the box." xml:space="preserve">
@@ -35,6 +47,12 @@
   </data>
   <data name="Active" xml:space="preserve">
     <value>Aktiivinen</value>
+  </data>
+  <data name="Active Channels" xml:space="preserve">
+    <value>Aktiiviset kanavat</value>
+  </data>
+  <data name="Active VIP Students" xml:space="preserve">
+    <value>Aktiiviset VIP-oppilaat</value>
   </data>
   <data name="Admin center for exam WeChat mini program" xml:space="preserve">
     <value>Tenttien WeChat-minisovelluksen hallintakeskus</value>
@@ -87,8 +105,14 @@
   <data name="Count" xml:space="preserve">
     <value>Määrä</value>
   </data>
+  <data name="Coupon / Channel" xml:space="preserve">
+    <value>Kuponki / Kanava</value>
+  </data>
   <data name="Dashboard" xml:space="preserve">
     <value>Hallinta-alue</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Tiedot</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
     <value>Dockeröity käyttöönottoa varten</value>
@@ -123,6 +147,9 @@
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>Sisältää sisäänrakennetun tiedostonhallintajärjestelmän automaattisella avatar-pakkauksella.</value>
   </data>
+  <data name="Finance" xml:space="preserve">
+    <value>Rahoitus</value>
+  </data>
   <data name="Frozen" xml:space="preserve">
     <value>Jäädytetty</value>
   </data>
@@ -153,6 +180,9 @@
   <data name="No exams yet" xml:space="preserve">
     <value>Ei koetehtäviä vielä</value>
   </data>
+  <data name="No paid orders yet." xml:space="preserve">
+    <value>Ei vielä maksettuja tilauksia.</value>
+  </data>
   <data name="No tags used yet" xml:space="preserve">
     <value>Ei muita tunnisteita käytettyä vielä</value>
   </data>
@@ -168,6 +198,15 @@
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>OpenID Connect -integraatio</value>
   </data>
+  <data name="Organic" xml:space="preserve">
+    <value>Orgaaninen</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>Maksettu</value>
+  </data>
+  <data name="Paid At" xml:space="preserve">
+    <value>Maksettu</value>
+  </data>
   <data name="Paper Status" xml:space="preserve">
     <value>Paper Status</value>
   </data>
@@ -182,6 +221,9 @@
   </data>
   <data name="Published" xml:space="preserve">
     <value>Julkaistu</value>
+  </data>
+  <data name="Purchased Content" xml:space="preserve">
+    <value>Ostettu sisältö</value>
   </data>
   <data name="Question Type Distribution" xml:space="preserve">
     <value>Kysymystyypin jakautuminen</value>
@@ -200,6 +242,9 @@
   </data>
   <data name="Recent Exams" xml:space="preserve">
     <value>Viimeaikaiset kokeet</value>
+  </data>
+  <data name="Recent Paid Orders" xml:space="preserve">
+    <value>Viimeisimmät maksetut tilaukset</value>
   </data>
   <data name="Recent Users" xml:space="preserve">
     <value>Viimeaikaiset käyttäjät</value>
@@ -227,6 +272,9 @@
   </data>
   <data name="Status" xml:space="preserve">
     <value>Tila</value>
+  </data>
+  <data name="Student" xml:space="preserve">
+    <value>Opiskelija</value>
   </data>
   <data name="Submitted" xml:space="preserve">
     <value>Lähetetty</value>
@@ -258,6 +306,9 @@
   <data name="Title" xml:space="preserve">
     <value>Otsikko</value>
   </data>
+  <data name="Today" xml:space="preserve">
+    <value>Tänään</value>
+  </data>
   <data name="Top Tags" xml:space="preserve">
     <value>Yleisimmät tunnisteet</value>
   </data>
@@ -266,6 +317,9 @@
   </data>
   <data name="Type" xml:space="preserve">
     <value>Tyyppi</value>
+  </data>
+  <data name="Unpaid" xml:space="preserve">
+    <value>Maksettu</value>
   </data>
   <data name="Unpublished" xml:space="preserve">
     <value>Julkaisematon</value>
@@ -278,6 +332,9 @@
   </data>
   <data name="Users" xml:space="preserve">
     <value>Käyttäjät</value>
+  </data>
+  <data name="VIP Products" xml:space="preserve">
+    <value>VIP-tuotteet</value>
   </data>
   <data name="View All" xml:space="preserve">
     <value>Näytä kaikki</value>

@@ -27,8 +27,20 @@
   <data name="-- Select Total Category --" xml:space="preserve">
     <value>-- कुल श्रेणी चुनें --</value>
   </data>
+  <data name="30-Day Pass ¥29.90" xml:space="preserve">
+    <value>30-दिन पास ¥29.90</value>
+  </data>
+  <data name="30-Day Referral Tier ¥39.90" xml:space="preserve">
+    <value>30-दिन का रेफ़रल टियर ¥39.90</value>
+  </data>
+  <data name="7-Day Trial ¥9.90 (1x)" xml:space="preserve">
+    <value>7-दिन का ट्रायल ¥9.90 (1x)</value>
+  </data>
   <data name="All Real Exams VIP (Legacy)" xml:space="preserve">
     <value>सभी वास्तविक परीक्षाओं के लिए वीआईपी (पुराना)</value>
+  </data>
+  <data name="Annual Pass ¥198.00" xml:space="preserve">
+    <value>वार्षिक पास ¥198.00</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>रद्द करें</value>
@@ -54,6 +66,9 @@
   <data name="Fen (1/100 Yuan)" xml:space="preserve">
     <value>फेन (1/100 युआन)</value>
   </data>
+  <data name="Heads up: daily cost exceeds ¥5.00/day. Double-check whether the price or duration is intentional." xml:space="preserve">
+    <value>सावधान: दैनिक लागत ¥5.00/दिन से अधिक है। दोबारा जाँचें कि क्या मूल्य या अवधि इरादे से है।</value>
+  </data>
   <data name="Includes this institution&apos;s real papers, not independent course practice." xml:space="preserve">
     <value>इस संस्था के वास्तविक प्रश्नपत्र शामिल हैं, स्वतंत्र पाठ्यक्रम अभ्यास नहीं।</value>
   </data>
@@ -66,14 +81,23 @@
   <data name="Leave blank for unlimited purchases." xml:space="preserve">
     <value>असीमित खरीदारी के लिए खाली छोड़ दें।</value>
   </data>
+  <data name="Mini Program Card Preview" xml:space="preserve">
+    <value>मिनी प्रोग्राम कार्ड पूर्वावलोकन</value>
+  </data>
   <data name="Price (Fen)" xml:space="preserve">
     <value>मूल्य (फेन)</value>
+  </data>
+  <data name="Price (Yuan)" xml:space="preserve">
+    <value>मूल्य (युआन)</value>
   </data>
   <data name="Product Name" xml:space="preserve">
     <value>उत्पाद का नाम</value>
   </data>
   <data name="Purchase limit per user" xml:space="preserve">
     <value>प्रति उपयोगकर्ता खरीद सीमा</value>
+  </data>
+  <data name="Quick Pricing Presets" xml:space="preserve">
+    <value>त्वरित मूल्य निर्धारण प्रीसेट्स</value>
   </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>वास्तविक परीक्षा VIP</value>
@@ -90,8 +114,17 @@
   <data name="Unlimited" xml:space="preserve">
     <value>असीमित</value>
   </data>
+  <data name="Unnamed Plan" xml:space="preserve">
+    <value>अनाम योजना</value>
+  </data>
   <data name="VIP Type" xml:space="preserve">
     <value>वीआईपी प्रकार</value>
+  </data>
+  <data name="WeChat Virtual Payment requires product names to be 1-20 characters." xml:space="preserve">
+    <value>WeChat Virtual Payment उत्पाद नामों के लिए 1-20 अक्षरों की आवश्यकता रखता है।</value>
+  </data>
+  <data name="Yuan" xml:space="preserve">
+    <value>युआन</value>
   </data>
   <data name="e.g. Popular Music VIP" xml:space="preserve">
     <value>जैसे कि लोकप्रिय संगीत वीआईपी</value>

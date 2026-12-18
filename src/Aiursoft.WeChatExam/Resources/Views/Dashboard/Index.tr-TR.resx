@@ -18,7 +18,19 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
+      <data name="30-Day Paid Orders" xml:space="preserve">
+    <value>30 Günlük Ödenmiş Siparişler</value>
+  </data>
+  <data name="30-Day Revenue" xml:space="preserve">
+    <value>30 Günlük Gelir</value>
+  </data>
+  <data name="7-Day Active Learners" xml:space="preserve">
+    <value>7 Günlük Aktif Öğrenciler</value>
+  </data>
+  <data name="7-Day New Users" xml:space="preserve">
+    <value>7 Günlük Yeni Kullanıcılar</value>
+  </data>
+  <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>Hassas izin yönetimi için yerleşik bir Rol Tabanlı Erişim Kontrolü (RBAC) sistemi.</value>
   </data>
   <data name="A complete solution for user authentication and profile management right out of the box." xml:space="preserve">
@@ -35,6 +47,12 @@
   </data>
   <data name="Active" xml:space="preserve">
     <value>Aktif</value>
+  </data>
+  <data name="Active Channels" xml:space="preserve">
+    <value>Aktif Kanallar</value>
+  </data>
+  <data name="Active VIP Students" xml:space="preserve">
+    <value>Aktif VIP Öğrenciler</value>
   </data>
   <data name="Admin center for exam WeChat mini program" xml:space="preserve">
     <value>Sınav WeChat mini programı için yönetici merkezi</value>
@@ -87,8 +105,14 @@
   <data name="Count" xml:space="preserve">
     <value>Sayı</value>
   </data>
+  <data name="Coupon / Channel" xml:space="preserve">
+    <value>Kupon / Kanal</value>
+  </data>
   <data name="Dashboard" xml:space="preserve">
     <value>Kontrol Paneli</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Detaylar</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
     <value>Dağıtım İçin Dockerize Edildi</value>
@@ -123,6 +147,9 @@
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>Otomatik avatar sıkıştırmalı yerleşik bir dosya yönetim sistemi içerir.</value>
   </data>
+  <data name="Finance" xml:space="preserve">
+    <value>Finans</value>
+  </data>
   <data name="Frozen" xml:space="preserve">
     <value>Donmuş</value>
   </data>
@@ -153,6 +180,9 @@
   <data name="No exams yet" xml:space="preserve">
     <value>Henüz sınav yok</value>
   </data>
+  <data name="No paid orders yet." xml:space="preserve">
+    <value>Henüz ödenmiş sipariş yok.</value>
+  </data>
   <data name="No tags used yet" xml:space="preserve">
     <value>Henüz etiket kullanılmadı</value>
   </data>
@@ -168,6 +198,15 @@
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>OpenID Connect Entegrasyonu</value>
   </data>
+  <data name="Organic" xml:space="preserve">
+    <value>Organik</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>Ödenen</value>
+  </data>
+  <data name="Paid At" xml:space="preserve">
+    <value>Ödeme Tarihi</value>
+  </data>
   <data name="Paper Status" xml:space="preserve">
     <value>Kâğıt Durumu</value>
   </data>
@@ -182,6 +221,9 @@
   </data>
   <data name="Published" xml:space="preserve">
     <value>Yayımlandı</value>
+  </data>
+  <data name="Purchased Content" xml:space="preserve">
+    <value>Satın Alınan İçerik</value>
   </data>
   <data name="Question Type Distribution" xml:space="preserve">
     <value>Soru Türü Dağılımı</value>
@@ -200,6 +242,9 @@
   </data>
   <data name="Recent Exams" xml:space="preserve">
     <value>Son Sınavlar</value>
+  </data>
+  <data name="Recent Paid Orders" xml:space="preserve">
+    <value>Son Ödenen Siparişler</value>
   </data>
   <data name="Recent Users" xml:space="preserve">
     <value>Son Kullanıcılar</value>
@@ -227,6 +272,9 @@
   </data>
   <data name="Status" xml:space="preserve">
     <value>Durum</value>
+  </data>
+  <data name="Student" xml:space="preserve">
+    <value>Öğrenci</value>
   </data>
   <data name="Submitted" xml:space="preserve">
     <value>Gönderildi</value>
@@ -258,6 +306,9 @@
   <data name="Title" xml:space="preserve">
     <value>Başlık</value>
   </data>
+  <data name="Today" xml:space="preserve">
+    <value>Bugün</value>
+  </data>
   <data name="Top Tags" xml:space="preserve">
     <value>En Çok Kullanılan Etiketler</value>
   </data>
@@ -266,6 +317,9 @@
   </data>
   <data name="Type" xml:space="preserve">
     <value>Tür</value>
+  </data>
+  <data name="Unpaid" xml:space="preserve">
+    <value>Ödenmemiş</value>
   </data>
   <data name="Unpublished" xml:space="preserve">
     <value>Yayımlanmamış</value>
@@ -278,6 +332,9 @@
   </data>
   <data name="Users" xml:space="preserve">
     <value>Kullanıcılar</value>
+  </data>
+  <data name="VIP Products" xml:space="preserve">
+    <value>VIP Ürünler</value>
   </data>
   <data name="View All" xml:space="preserve">
     <value>Tümünü Görüntüle</value>

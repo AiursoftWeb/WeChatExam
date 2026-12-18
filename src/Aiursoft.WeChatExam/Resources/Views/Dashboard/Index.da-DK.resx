@@ -18,7 +18,19 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
+      <data name="30-Day Paid Orders" xml:space="preserve">
+    <value>Betalte ordrer (30 dage)</value>
+  </data>
+  <data name="30-Day Revenue" xml:space="preserve">
+    <value>30 dages omsætning</value>
+  </data>
+  <data name="7-Day Active Learners" xml:space="preserve">
+    <value>7-dages aktive lærende</value>
+  </data>
+  <data name="7-Day New Users" xml:space="preserve">
+    <value>Nye brugere på 7 dage</value>
+  </data>
+  <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>Et indbygget Role-Based Access Control (RBAC)-system til finjusteret tilladelseshåndtering.</value>
   </data>
   <data name="A complete solution for user authentication and profile management right out of the box." xml:space="preserve">
@@ -35,6 +47,12 @@
   </data>
   <data name="Active" xml:space="preserve">
     <value>Aktiv</value>
+  </data>
+  <data name="Active Channels" xml:space="preserve">
+    <value>Aktive kanaler</value>
+  </data>
+  <data name="Active VIP Students" xml:space="preserve">
+    <value>Aktive VIP-studenter</value>
   </data>
   <data name="Admin center for exam WeChat mini program" xml:space="preserve">
     <value>Administrationscenter til eksamens WeChat mini-program</value>
@@ -87,8 +105,14 @@
   <data name="Count" xml:space="preserve">
     <value>Antal</value>
   </data>
+  <data name="Coupon / Channel" xml:space="preserve">
+    <value>Kupon / Kanal</value>
+  </data>
   <data name="Dashboard" xml:space="preserve">
     <value>Dashboard</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Detaljer</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
     <value>Dockeriseret til implementering</value>
@@ -123,6 +147,9 @@
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>Har et indbygget filstyringssystem med automatisk avatar-komprimering.</value>
   </data>
+  <data name="Finance" xml:space="preserve">
+    <value>Finans</value>
+  </data>
   <data name="Frozen" xml:space="preserve">
     <value>Låst</value>
   </data>
@@ -153,6 +180,9 @@
   <data name="No exams yet" xml:space="preserve">
     <value>Ingen eksamener endnu</value>
   </data>
+  <data name="No paid orders yet." xml:space="preserve">
+    <value>Ingen betalte ordrer endnu.</value>
+  </data>
   <data name="No tags used yet" xml:space="preserve">
     <value>Ingen tags brugt endnu</value>
   </data>
@@ -168,6 +198,15 @@
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>OpenID Connect-integration</value>
   </data>
+  <data name="Organic" xml:space="preserve">
+    <value>Organisk</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>Betalt</value>
+  </data>
+  <data name="Paid At" xml:space="preserve">
+    <value>Betalt den</value>
+  </data>
   <data name="Paper Status" xml:space="preserve">
     <value>Papirstatus</value>
   </data>
@@ -182,6 +221,9 @@
   </data>
   <data name="Published" xml:space="preserve">
     <value>Udgivet</value>
+  </data>
+  <data name="Purchased Content" xml:space="preserve">
+    <value>Købt indhold</value>
   </data>
   <data name="Question Type Distribution" xml:space="preserve">
     <value>Spørgsmålstypefordeling</value>
@@ -200,6 +242,9 @@
   </data>
   <data name="Recent Exams" xml:space="preserve">
     <value>Seneste prøver</value>
+  </data>
+  <data name="Recent Paid Orders" xml:space="preserve">
+    <value>Seneste betalte ordrer</value>
   </data>
   <data name="Recent Users" xml:space="preserve">
     <value>Nylige brugere</value>
@@ -227,6 +272,9 @@
   </data>
   <data name="Status" xml:space="preserve">
     <value>Status</value>
+  </data>
+  <data name="Student" xml:space="preserve">
+    <value>Studerende</value>
   </data>
   <data name="Submitted" xml:space="preserve">
     <value>Indsendt</value>
@@ -258,6 +306,9 @@
   <data name="Title" xml:space="preserve">
     <value>Titel</value>
   </data>
+  <data name="Today" xml:space="preserve">
+    <value>I dag</value>
+  </data>
   <data name="Top Tags" xml:space="preserve">
     <value>Top-tags</value>
   </data>
@@ -266,6 +317,9 @@
   </data>
   <data name="Type" xml:space="preserve">
     <value>Type</value>
+  </data>
+  <data name="Unpaid" xml:space="preserve">
+    <value>Ubetalte</value>
   </data>
   <data name="Unpublished" xml:space="preserve">
     <value>Ikke offentliggjort</value>
@@ -278,6 +332,9 @@
   </data>
   <data name="Users" xml:space="preserve">
     <value>Brugere</value>
+  </data>
+  <data name="VIP Products" xml:space="preserve">
+    <value>VIP-produkter</value>
   </data>
   <data name="View All" xml:space="preserve">
     <value>Vis alle</value>

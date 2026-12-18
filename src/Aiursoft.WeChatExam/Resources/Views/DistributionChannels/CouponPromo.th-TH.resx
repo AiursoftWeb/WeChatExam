@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
+    <value>เนื่องจากโค้ดคูปองนี้มีอักขระที่ไม่ใช่ ASCII หรือมีจำนวนตัวอักษรเกิน 30 ตัว จึงใช้โทเคนฉาก ASCII แบบกะทัดรัดโดยอัตโนมัติเพื่อรองรับความเข้ากันได้กับ WeChat</value>
+  </data>
+  <data name="Currently Unavailable" xml:space="preserve">
+    <value>ไม่พร้อมใช้งานชั่วคราว</value>
+  </data>
+  <data name="Download HD PNG" xml:space="preserve">
+    <value>ดาวน์โหลด PNG ความละเอียดสูง</value>
+  </data>
+  <data name="Home Page" xml:space="preserve">
+    <value>หน้าแรก</value>
+  </data>
+  <data name="Landing Page" xml:space="preserve">
+    <value>หน้าแรก</value>
+  </data>
+  <data name="Mini Program Path" xml:space="preserve">
+    <value>เส้นทางมินิโปรแกรม</value>
+  </data>
+  <data name="Mini Program Sun Code" xml:space="preserve">
+    <value>โค้ดมินิโปรแกรม</value>
+  </data>
+  <data name="Promotion Copy &amp; Parameters" xml:space="preserve">
+    <value>ข้อความส่งเสริมการขายและพารามิเตอร์</value>
+  </data>
+  <data name="Promotion QR Code" xml:space="preserve">
+    <value>รหัส QR โปรโมชัน</value>
+  </data>
+  <data name="QR Code Options" xml:space="preserve">
+    <value>ตัวเลือก QR Code</value>
+  </data>
+  <data name="QR Scene Parameter" xml:space="preserve">
+    <value>พารามิเตอร์ฉาก QR</value>
+  </data>
+  <data name="Real Papers School List" xml:space="preserve">
+    <value>รายชื่อโรงเรียนข้อสอบจริง</value>
+  </data>
+  <data name="Recommended Share Message" xml:space="preserve">
+    <value>ข้อความแนะนำสำหรับแชร์</value>
+  </data>
+  <data name="Release Version" xml:space="preserve">
+    <value>เวอร์ชัน正式版</value>
+  </data>
+  <data name="Students who scan this code are automatically bound to this channel and receive this coupon at checkout without typing it manually." xml:space="preserve">
+    <value>นักศึกษาที่สแกนโค้ดนี้จะถูกผูกกับช่องทางการขายนี้โดยอัตโนมัติ และรับคูปองนี้เมื่อชำระเงินโดยไม่ต้องพิมพ์เอง</value>
+  </data>
+  <data name="Switch" xml:space="preserve">
+    <value>สลับ</value>
+  </data>
+  <data name="Target Version" xml:space="preserve">
+    <value>เวอร์ชันเป้าหมาย</value>
+  </data>
+  <data name="This coupon or its channel is currently disabled. Enable both before distributing this QR code to students." xml:space="preserve">
+    <value>คูปองนี้หรือช่องทางของคูปองนี้ถูกปิดใช้งานอยู่ กรุณาเปิดใช้งานทั้งสองก่อนแจกจ่ายรหัส QR นี้ให้นักเรียน</value>
+  </data>
+  <data name="Trial Version" xml:space="preserve">
+    <value>เวอร์ชันทดลองใช้</value>
+  </data>
+  <data name="WeChat Mini Program integration is not enabled on this server." xml:space="preserve">
+    <value>การรวมระบบ WeChat Mini Program ยังไม่เปิดใช้งานบนเซิร์ฟเวอร์นี้</value>
+  </data>
+
+</root>

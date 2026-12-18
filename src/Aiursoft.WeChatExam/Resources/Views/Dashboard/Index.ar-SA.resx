@@ -18,7 +18,19 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
+      <data name="30-Day Paid Orders" xml:space="preserve">
+    <value>الطلبات المدفوعة خلال 30 يومًا</value>
+  </data>
+  <data name="30-Day Revenue" xml:space="preserve">
+    <value>إيرادات 30 يومًا</value>
+  </data>
+  <data name="7-Day Active Learners" xml:space="preserve">
+    <value>المتعلمون النشطون خلال 7 أيام</value>
+  </data>
+  <data name="7-Day New Users" xml:space="preserve">
+    <value>المستخدمون الجدد خلال 7 أيام</value>
+  </data>
+  <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>نظام مضمن للتحكم في الوصول القائم على الأدوار (RBAC) لإدارة دقيقة للصلاحيات.</value>
   </data>
   <data name="A complete solution for user authentication and profile management right out of the box." xml:space="preserve">
@@ -35,6 +47,12 @@
   </data>
   <data name="Active" xml:space="preserve">
     <value>نشط</value>
+  </data>
+  <data name="Active Channels" xml:space="preserve">
+    <value>القنوات النشطة</value>
+  </data>
+  <data name="Active VIP Students" xml:space="preserve">
+    <value>الطلاب النشطون من فئة VIP</value>
   </data>
   <data name="Admin center for exam WeChat mini program" xml:space="preserve">
     <value>مركز الإدارة لبرنامج وي تشات المصغر الخاص بالامتحان</value>
@@ -87,8 +105,14 @@
   <data name="Count" xml:space="preserve">
     <value>العدد</value>
   </data>
+  <data name="Coupon / Channel" xml:space="preserve">
+    <value>قسيمة / قناة</value>
+  </data>
   <data name="Dashboard" xml:space="preserve">
     <value>لوحة التحكم</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>التفاصيل</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
     <value>مُحَضَّرٌ باستخدام Docker للنشر</value>
@@ -123,6 +147,9 @@
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>يتميز بنظام مدمج لإدارة الملفات مع ضغط تلقائي للصور الشخصية.</value>
   </data>
+  <data name="Finance" xml:space="preserve">
+    <value>المالية</value>
+  </data>
   <data name="Frozen" xml:space="preserve">
     <value>مجمدة</value>
   </data>
@@ -153,6 +180,9 @@
   <data name="No exams yet" xml:space="preserve">
     <value>لا توجد امتحانات بعد</value>
   </data>
+  <data name="No paid orders yet." xml:space="preserve">
+    <value>لا توجد طلبات مدفوعة بعد.</value>
+  </data>
   <data name="No tags used yet" xml:space="preserve">
     <value>لا توجد علامات مستخدمة بعد</value>
   </data>
@@ -168,6 +198,15 @@
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>دمج OpenID Connect</value>
   </data>
+  <data name="Organic" xml:space="preserve">
+    <value>طبيعي</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>مدفوع</value>
+  </data>
+  <data name="Paid At" xml:space="preserve">
+    <value>تاريخ الدفع</value>
+  </data>
   <data name="Paper Status" xml:space="preserve">
     <value>حالة الورقة</value>
   </data>
@@ -182,6 +221,9 @@
   </data>
   <data name="Published" xml:space="preserve">
     <value>منشور</value>
+  </data>
+  <data name="Purchased Content" xml:space="preserve">
+    <value>المحتوى المشتراة</value>
   </data>
   <data name="Question Type Distribution" xml:space="preserve">
     <value>توزيع أنواع الأسئلة</value>
@@ -200,6 +242,9 @@
   </data>
   <data name="Recent Exams" xml:space="preserve">
     <value>الامتحانات الحديثة</value>
+  </data>
+  <data name="Recent Paid Orders" xml:space="preserve">
+    <value>أحدث الطلبات المدفوعة</value>
   </data>
   <data name="Recent Users" xml:space="preserve">
     <value>المستخدمون الجدد</value>
@@ -227,6 +272,9 @@
   </data>
   <data name="Status" xml:space="preserve">
     <value>الحالة</value>
+  </data>
+  <data name="Student" xml:space="preserve">
+    <value>طالب</value>
   </data>
   <data name="Submitted" xml:space="preserve">
     <value>تم الإرسال</value>
@@ -258,6 +306,9 @@
   <data name="Title" xml:space="preserve">
     <value>العنوان</value>
   </data>
+  <data name="Today" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
   <data name="Top Tags" xml:space="preserve">
     <value>أعلى العلامات</value>
   </data>
@@ -266,6 +317,9 @@
   </data>
   <data name="Type" xml:space="preserve">
     <value>النوع</value>
+  </data>
+  <data name="Unpaid" xml:space="preserve">
+    <value>غير مدفوع</value>
   </data>
   <data name="Unpublished" xml:space="preserve">
     <value>غير منشورة</value>
@@ -278,6 +332,9 @@
   </data>
   <data name="Users" xml:space="preserve">
     <value>المستخدمون</value>
+  </data>
+  <data name="VIP Products" xml:space="preserve">
+    <value>منتجات VIP</value>
   </data>
   <data name="View All" xml:space="preserve">
     <value>عرض الكل</value>

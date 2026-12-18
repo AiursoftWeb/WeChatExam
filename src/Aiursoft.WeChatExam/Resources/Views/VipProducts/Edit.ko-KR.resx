@@ -27,11 +27,23 @@
   <data name="-- Select Total Category --" xml:space="preserve">
     <value>-- 전체 카테고리 선택 --</value>
   </data>
+  <data name="30-Day Pass ¥29.90" xml:space="preserve">
+    <value>30일 패스 ¥29.90</value>
+  </data>
+  <data name="30-Day Referral Tier ¥39.90" xml:space="preserve">
+    <value>30일 추천 등급 ¥39.90</value>
+  </data>
+  <data name="7-Day Trial ¥9.90 (1x)" xml:space="preserve">
+    <value>7일 체험 ¥9.90 (1회)</value>
+  </data>
   <data name="Access scope is locked because this product has orders or memberships." xml:space="preserve">
     <value>이 상품에 주문 또는 멤버십이 있어 접근 범위가 잠겨 있습니다.</value>
   </data>
   <data name="All Real Exams VIP (Legacy)" xml:space="preserve">
     <value>모든 실기 시험 VIP (레거시)</value>
+  </data>
+  <data name="Annual Pass ¥198.00" xml:space="preserve">
+    <value>연간 패스 ¥198.00</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>취소</value>
@@ -57,6 +69,9 @@
   <data name="Fen (1/100 Yuan)" xml:space="preserve">
     <value>푼 (위안의 1/100)</value>
   </data>
+  <data name="Heads up: daily cost exceeds ¥5.00/day. Double-check whether the price or duration is intentional." xml:space="preserve">
+    <value>주의: 일일 비용이 ¥5.00/일을 초과합니다. 가격이나 기간이 의도된 것인지 다시 확인해 주세요.</value>
+  </data>
   <data name="Includes this institution&apos;s real papers, not independent course practice." xml:space="preserve">
     <value>해당 기관의 실제 시험지를 포함하며, 개별 강의 연습 문제는 포함하지 않습니다.</value>
   </data>
@@ -69,14 +84,23 @@
   <data name="Leave blank for unlimited purchases." xml:space="preserve">
     <value>공백으로 두면 무제한 구매가 가능합니다.</value>
   </data>
+  <data name="Mini Program Card Preview" xml:space="preserve">
+    <value>미니 프로그램 카드 미리보기</value>
+  </data>
   <data name="Price (Fen)" xml:space="preserve">
     <value>가격 (분)</value>
+  </data>
+  <data name="Price (Yuan)" xml:space="preserve">
+    <value>가격 (위안)</value>
   </data>
   <data name="Product Name" xml:space="preserve">
     <value>제품 이름</value>
   </data>
   <data name="Purchase limit per user" xml:space="preserve">
     <value>사용자별 구매 제한</value>
+  </data>
+  <data name="Quick Pricing Presets" xml:space="preserve">
+    <value>빠른 가격 프리셋</value>
   </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>실제 시험 VIP</value>
@@ -102,8 +126,17 @@
   <data name="Unlimited" xml:space="preserve">
     <value>무제한</value>
   </data>
+  <data name="Unnamed Plan" xml:space="preserve">
+    <value>이름 없는 플랜</value>
+  </data>
   <data name="VIP Type" xml:space="preserve">
     <value>VIP 유형</value>
+  </data>
+  <data name="WeChat Virtual Payment requires product names to be 1-20 characters." xml:space="preserve">
+    <value>WeChat 가상 결제는 상품 이름이 1~20자여야 합니다.</value>
+  </data>
+  <data name="Yuan" xml:space="preserve">
+    <value>위안</value>
   </data>
 
 </root>

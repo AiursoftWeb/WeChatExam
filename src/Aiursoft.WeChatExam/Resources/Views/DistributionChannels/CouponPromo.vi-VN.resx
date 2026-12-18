@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
+    <value>Vì mã giảm giá này chứa các ký tự không phải ASCII hoặc vượt quá 30 ký tự, một token cảnh ASCII ngắn gọn sẽ được sử dụng tự động để đảm bảo tương thích với WeChat.</value>
+  </data>
+  <data name="Currently Unavailable" xml:space="preserve">
+    <value>Hiện không khả dụng</value>
+  </data>
+  <data name="Download HD PNG" xml:space="preserve">
+    <value>Tải xuống PNG HD</value>
+  </data>
+  <data name="Home Page" xml:space="preserve">
+    <value>Trang chủ</value>
+  </data>
+  <data name="Landing Page" xml:space="preserve">
+    <value>Trang đích</value>
+  </data>
+  <data name="Mini Program Path" xml:space="preserve">
+    <value>Đường dẫn Mini Program</value>
+  </data>
+  <data name="Mini Program Sun Code" xml:space="preserve">
+    <value>Mã QR Mini Program</value>
+  </data>
+  <data name="Promotion Copy &amp; Parameters" xml:space="preserve">
+    <value>Bản sao khuyến mãi &amp; Tham số</value>
+  </data>
+  <data name="Promotion QR Code" xml:space="preserve">
+    <value>Mã QR khuyến mãi</value>
+  </data>
+  <data name="QR Code Options" xml:space="preserve">
+    <value>Tùy chọn mã QR</value>
+  </data>
+  <data name="QR Scene Parameter" xml:space="preserve">
+    <value>Tham số cảnh QR</value>
+  </data>
+  <data name="Real Papers School List" xml:space="preserve">
+    <value>Danh sách trường có đề thi thực tế</value>
+  </data>
+  <data name="Recommended Share Message" xml:space="preserve">
+    <value>Tin nhắn chia sẻ đề xuất</value>
+  </data>
+  <data name="Release Version" xml:space="preserve">
+    <value>Phiên bản chính thức</value>
+  </data>
+  <data name="Students who scan this code are automatically bound to this channel and receive this coupon at checkout without typing it manually." xml:space="preserve">
+    <value>Sinh viên quét mã này sẽ tự động được liên kết với kênh này và nhận mã giảm giá khi thanh toán mà không cần nhập thủ công.</value>
+  </data>
+  <data name="Switch" xml:space="preserve">
+    <value>Chuyển đổi</value>
+  </data>
+  <data name="Target Version" xml:space="preserve">
+    <value>Phiên bản đích</value>
+  </data>
+  <data name="This coupon or its channel is currently disabled. Enable both before distributing this QR code to students." xml:space="preserve">
+    <value>Voucher này hoặc kênh phân phối của nó hiện đang bị vô hiệu hóa. Hãy bật cả hai trước khi phân phối mã QR này cho sinh viên.</value>
+  </data>
+  <data name="Trial Version" xml:space="preserve">
+    <value>Phiên bản thử nghiệm</value>
+  </data>
+  <data name="WeChat Mini Program integration is not enabled on this server." xml:space="preserve">
+    <value>Tích hợp WeChat Mini Program chưa được bật trên máy chủ này.</value>
+  </data>
+
+</root>

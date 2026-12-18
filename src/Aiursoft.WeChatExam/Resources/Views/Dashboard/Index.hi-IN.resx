@@ -18,7 +18,19 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
+      <data name="30-Day Paid Orders" xml:space="preserve">
+    <value>30-दिन भुगतान किए गए ऑर्डर</value>
+  </data>
+  <data name="30-Day Revenue" xml:space="preserve">
+    <value>30-दिन की आय</value>
+  </data>
+  <data name="7-Day Active Learners" xml:space="preserve">
+    <value>7-दिन सक्रिय शिक्षार्थी</value>
+  </data>
+  <data name="7-Day New Users" xml:space="preserve">
+    <value>7-दिन के नए उपयोगकर्ता</value>
+  </data>
+  <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>सूक्ष्म अनुमति प्रबंधन के लिए एक अंतर्निहित भूमिका-आधारित पहुँच नियंत्रण (RBAC) प्रणाली।</value>
   </data>
   <data name="A complete solution for user authentication and profile management right out of the box." xml:space="preserve">
@@ -35,6 +47,12 @@
   </data>
   <data name="Active" xml:space="preserve">
     <value>सक्रिय</value>
+  </data>
+  <data name="Active Channels" xml:space="preserve">
+    <value>सक्रिय चैनल</value>
+  </data>
+  <data name="Active VIP Students" xml:space="preserve">
+    <value>सक्रिय VIP छात्र</value>
   </data>
   <data name="Admin center for exam WeChat mini program" xml:space="preserve">
     <value>परीक्षा वीचैट मिनी प्रोग्राम के लिए प्रशासन केंद्र</value>
@@ -87,8 +105,14 @@
   <data name="Count" xml:space="preserve">
     <value>गिनती</value>
   </data>
+  <data name="Coupon / Channel" xml:space="preserve">
+    <value>कूपन / चैनल</value>
+  </data>
   <data name="Dashboard" xml:space="preserve">
     <value>डैशबोर्ड</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>विवरण</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
     <value>डेप्लॉयमेंट के लिए डॉकरकृत</value>
@@ -123,6 +147,9 @@
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>स्वचालित अवतार संपीड़न के साथ एक अंतर्निहित फ़ाइल प्रबंधन प्रणाली की सुविधा प्रदान करता है।</value>
   </data>
+  <data name="Finance" xml:space="preserve">
+    <value>वित्त</value>
+  </data>
   <data name="Frozen" xml:space="preserve">
     <value>जमे हुए</value>
   </data>
@@ -153,6 +180,9 @@
   <data name="No exams yet" xml:space="preserve">
     <value>अभी तक कोई परीक्षा नहीं</value>
   </data>
+  <data name="No paid orders yet." xml:space="preserve">
+    <value>अभी तक कोई भुगतान किया गया ऑर्डर नहीं है।</value>
+  </data>
   <data name="No tags used yet" xml:space="preserve">
     <value>अभी तक कोई टैग उपयोग नहीं किया गया है</value>
   </data>
@@ -168,6 +198,15 @@
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>ओपनआईडी कनेक्ट एकीकरण</value>
   </data>
+  <data name="Organic" xml:space="preserve">
+    <value>ऑर्गेनिक</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>भुगतान किया</value>
+  </data>
+  <data name="Paid At" xml:space="preserve">
+    <value>भुगतान समय</value>
+  </data>
   <data name="Paper Status" xml:space="preserve">
     <value>पेपर स्थिति</value>
   </data>
@@ -182,6 +221,9 @@
   </data>
   <data name="Published" xml:space="preserve">
     <value>प्रकाशित</value>
+  </data>
+  <data name="Purchased Content" xml:space="preserve">
+    <value>खरीदा गया सामग्री</value>
   </data>
   <data name="Question Type Distribution" xml:space="preserve">
     <value>प्रश्न प्रकार वितरण</value>
@@ -200,6 +242,9 @@
   </data>
   <data name="Recent Exams" xml:space="preserve">
     <value>हाल के परीक्षाएँ</value>
+  </data>
+  <data name="Recent Paid Orders" xml:space="preserve">
+    <value>हाल के भुगतान किए गए ऑर्डर</value>
   </data>
   <data name="Recent Users" xml:space="preserve">
     <value>हाल के उपयोगकर्ता</value>
@@ -227,6 +272,9 @@
   </data>
   <data name="Status" xml:space="preserve">
     <value>स्थिति</value>
+  </data>
+  <data name="Student" xml:space="preserve">
+    <value>विद्यार्थी</value>
   </data>
   <data name="Submitted" xml:space="preserve">
     <value>जमा किया गया</value>
@@ -258,6 +306,9 @@
   <data name="Title" xml:space="preserve">
     <value>शीर्षक</value>
   </data>
+  <data name="Today" xml:space="preserve">
+    <value>आज</value>
+  </data>
   <data name="Top Tags" xml:space="preserve">
     <value>शीर्ष टैग</value>
   </data>
@@ -266,6 +317,9 @@
   </data>
   <data name="Type" xml:space="preserve">
     <value>प्रकार</value>
+  </data>
+  <data name="Unpaid" xml:space="preserve">
+    <value>अनाजित</value>
   </data>
   <data name="Unpublished" xml:space="preserve">
     <value>अप्रकाशित</value>
@@ -278,6 +332,9 @@
   </data>
   <data name="Users" xml:space="preserve">
     <value>उपयोगकर्ता</value>
+  </data>
+  <data name="VIP Products" xml:space="preserve">
+    <value>वीआईपी उत्पाद</value>
   </data>
   <data name="View All" xml:space="preserve">
     <value>सभी देखें</value>

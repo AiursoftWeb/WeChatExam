@@ -18,7 +18,19 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
+      <data name="30-Day Paid Orders" xml:space="preserve">
+    <value>Πληρωμένες Παραγγελίες 30 Ημερών</value>
+  </data>
+  <data name="30-Day Revenue" xml:space="preserve">
+    <value>Έσοδα 30 Ημερών</value>
+  </data>
+  <data name="7-Day Active Learners" xml:space="preserve">
+    <value>Ενεργοί Μαθητές 7 Ημερών</value>
+  </data>
+  <data name="7-Day New Users" xml:space="preserve">
+    <value>Νέοι χρήστες 7 ημερών</value>
+  </data>
+  <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>Ένα ενσωματωμένο σύστημα Έλεγχου Πρόσβασης Βάσει Ρόλων (RBAC) για λεπτομερή διαχείριση δικαιωμάτων.</value>
   </data>
   <data name="A complete solution for user authentication and profile management right out of the box." xml:space="preserve">
@@ -35,6 +47,12 @@
   </data>
   <data name="Active" xml:space="preserve">
     <value>Ενεργά</value>
+  </data>
+  <data name="Active Channels" xml:space="preserve">
+    <value>Ενεργοί Κανάλια</value>
+  </data>
+  <data name="Active VIP Students" xml:space="preserve">
+    <value>Ενεργοί VIP Μαθητές</value>
   </data>
   <data name="Admin center for exam WeChat mini program" xml:space="preserve">
     <value>Κέντρο Διαχείρισης για το μίνι πρόγραμμα εξετάσεων WeChat</value>
@@ -87,8 +105,14 @@
   <data name="Count" xml:space="preserve">
     <value>Αριθμός</value>
   </data>
+  <data name="Coupon / Channel" xml:space="preserve">
+    <value>Κupon / Κanales</value>
+  </data>
   <data name="Dashboard" xml:space="preserve">
     <value>Πίνακας Ελέγχου</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Λεπτομέρειες</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
     <value>Σε Docker για Ανάπτυξη</value>
@@ -123,6 +147,9 @@
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>Διαθέτει ένα ενσωματωμένο σύστημα διαχείρισης αρχείων με αυτόματη συμπίεση avatar.</value>
   </data>
+  <data name="Finance" xml:space="preserve">
+    <value>Οικονομικά</value>
+  </data>
   <data name="Frozen" xml:space="preserve">
     <value>Παγωμένο</value>
   </data>
@@ -153,6 +180,9 @@
   <data name="No exams yet" xml:space="preserve">
     <value>Κανένα τεστ ακόμη</value>
   </data>
+  <data name="No paid orders yet." xml:space="preserve">
+    <value>Δεν υπάρχουν ακόμη πληρωμένες παραγγελίες.</value>
+  </data>
   <data name="No tags used yet" xml:space="preserve">
     <value>Δεν έχουν χρησιμοποιηθεί ακόμα ετικέτες</value>
   </data>
@@ -168,6 +198,15 @@
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>Ενσωμάτωση OpenID Connect</value>
   </data>
+  <data name="Organic" xml:space="preserve">
+    <value>Φυσικός</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>Επληρωμένο</value>
+  </data>
+  <data name="Paid At" xml:space="preserve">
+    <value>Πληρώθηκε Στις</value>
+  </data>
   <data name="Paper Status" xml:space="preserve">
     <value>Κατάσταση εξετάσεων</value>
   </data>
@@ -182,6 +221,9 @@
   </data>
   <data name="Published" xml:space="preserve">
     <value>Δημοσιευμένα</value>
+  </data>
+  <data name="Purchased Content" xml:space="preserve">
+    <value>Περιεχόμενο Αγοράς</value>
   </data>
   <data name="Question Type Distribution" xml:space="preserve">
     <value>Κατανομή Τύπων Ερωτήσεων</value>
@@ -200,6 +242,9 @@
   </data>
   <data name="Recent Exams" xml:space="preserve">
     <value>Πρόσφατα Δοκίμια</value>
+  </data>
+  <data name="Recent Paid Orders" xml:space="preserve">
+    <value>Πρόσφατες Πληρωμένες Παραγγελίες</value>
   </data>
   <data name="Recent Users" xml:space="preserve">
     <value>Πρόσφατοι Χρήστες</value>
@@ -227,6 +272,9 @@
   </data>
   <data name="Status" xml:space="preserve">
     <value>Κατάσταση</value>
+  </data>
+  <data name="Student" xml:space="preserve">
+    <value>Μαθητής</value>
   </data>
   <data name="Submitted" xml:space="preserve">
     <value>Υποβλήθηκαν</value>
@@ -258,6 +306,9 @@
   <data name="Title" xml:space="preserve">
     <value>Τίτλος</value>
   </data>
+  <data name="Today" xml:space="preserve">
+    <value>Σήμερα</value>
+  </data>
   <data name="Top Tags" xml:space="preserve">
     <value>Κορυφαίες Ετικέτες</value>
   </data>
@@ -266,6 +317,9 @@
   </data>
   <data name="Type" xml:space="preserve">
     <value>Τύπος</value>
+  </data>
+  <data name="Unpaid" xml:space="preserve">
+    <value>Μη καταβληθέν</value>
   </data>
   <data name="Unpublished" xml:space="preserve">
     <value>Μη δημοσιευμένα</value>
@@ -278,6 +332,9 @@
   </data>
   <data name="Users" xml:space="preserve">
     <value>Χρήστες</value>
+  </data>
+  <data name="VIP Products" xml:space="preserve">
+    <value>Προϊόντα VIP</value>
   </data>
   <data name="View All" xml:space="preserve">
     <value>Προβολή Όλων</value>

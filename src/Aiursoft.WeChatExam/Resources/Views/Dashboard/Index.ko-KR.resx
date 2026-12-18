@@ -18,7 +18,19 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
+      <data name="30-Day Paid Orders" xml:space="preserve">
+    <value>30일 결제 주문</value>
+  </data>
+  <data name="30-Day Revenue" xml:space="preserve">
+    <value>30일 매출</value>
+  </data>
+  <data name="7-Day Active Learners" xml:space="preserve">
+    <value>7일 활성 학습자</value>
+  </data>
+  <data name="7-Day New Users" xml:space="preserve">
+    <value>7일 내新用户</value>
+  </data>
+  <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>세분화된 권한 관리를 위한 내장형 역할 기반 접근 제어(RBAC) 시스템.</value>
   </data>
   <data name="A complete solution for user authentication and profile management right out of the box." xml:space="preserve">
@@ -35,6 +47,12 @@
   </data>
   <data name="Active" xml:space="preserve">
     <value>활성</value>
+  </data>
+  <data name="Active Channels" xml:space="preserve">
+    <value>활성 채널</value>
+  </data>
+  <data name="Active VIP Students" xml:space="preserve">
+    <value>활성 VIP 학생</value>
   </data>
   <data name="Admin center for exam WeChat mini program" xml:space="preserve">
     <value>시험용 WeChat 미니 프로그램 관리 센터</value>
@@ -87,8 +105,14 @@
   <data name="Count" xml:space="preserve">
     <value>개수</value>
   </data>
+  <data name="Coupon / Channel" xml:space="preserve">
+    <value>쿠폰 / 채널</value>
+  </data>
   <data name="Dashboard" xml:space="preserve">
     <value>대시보드</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>상세</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
     <value>배포를 위한 Docker화</value>
@@ -123,6 +147,9 @@
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>내장된 파일 관리 시스템과 자동 아바타 압축 기능을 제공합니다.</value>
   </data>
+  <data name="Finance" xml:space="preserve">
+    <value>재무</value>
+  </data>
   <data name="Frozen" xml:space="preserve">
     <value>고정됨</value>
   </data>
@@ -153,6 +180,9 @@
   <data name="No exams yet" xml:space="preserve">
     <value>시험 없음</value>
   </data>
+  <data name="No paid orders yet." xml:space="preserve">
+    <value>아직 결제된 주문이 없습니다.</value>
+  </data>
   <data name="No tags used yet" xml:space="preserve">
     <value>태그가 아직 사용되지 않았습니다</value>
   </data>
@@ -168,6 +198,15 @@
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>OpenID Connect 연동</value>
   </data>
+  <data name="Organic" xml:space="preserve">
+    <value>유입</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>결제 완료</value>
+  </data>
+  <data name="Paid At" xml:space="preserve">
+    <value>결제일</value>
+  </data>
   <data name="Paper Status" xml:space="preserve">
     <value>시험지 상태</value>
   </data>
@@ -182,6 +221,9 @@
   </data>
   <data name="Published" xml:space="preserve">
     <value>게시됨</value>
+  </data>
+  <data name="Purchased Content" xml:space="preserve">
+    <value>구매한 콘텐츠</value>
   </data>
   <data name="Question Type Distribution" xml:space="preserve">
     <value>질문 유형 분포</value>
@@ -200,6 +242,9 @@
   </data>
   <data name="Recent Exams" xml:space="preserve">
     <value>최근 시험</value>
+  </data>
+  <data name="Recent Paid Orders" xml:space="preserve">
+    <value>최근 결제 주문</value>
   </data>
   <data name="Recent Users" xml:space="preserve">
     <value>최근 사용자</value>
@@ -227,6 +272,9 @@
   </data>
   <data name="Status" xml:space="preserve">
     <value>상태</value>
+  </data>
+  <data name="Student" xml:space="preserve">
+    <value>학생</value>
   </data>
   <data name="Submitted" xml:space="preserve">
     <value>제출됨</value>
@@ -258,6 +306,9 @@
   <data name="Title" xml:space="preserve">
     <value>제목</value>
   </data>
+  <data name="Today" xml:space="preserve">
+    <value>오늘</value>
+  </data>
   <data name="Top Tags" xml:space="preserve">
     <value>상위 태그</value>
   </data>
@@ -266,6 +317,9 @@
   </data>
   <data name="Type" xml:space="preserve">
     <value>유형</value>
+  </data>
+  <data name="Unpaid" xml:space="preserve">
+    <value>미결제</value>
   </data>
   <data name="Unpublished" xml:space="preserve">
     <value>미게시</value>
@@ -278,6 +332,9 @@
   </data>
   <data name="Users" xml:space="preserve">
     <value>사용자</value>
+  </data>
+  <data name="VIP Products" xml:space="preserve">
+    <value>VIP 상품</value>
   </data>
   <data name="View All" xml:space="preserve">
     <value>모두 보기</value>

@@ -27,11 +27,23 @@
   <data name="-- Select Total Category --" xml:space="preserve">
     <value>-- Επιλέξτε συνολική κατηγορία --</value>
   </data>
+  <data name="30-Day Pass ¥29.90" xml:space="preserve">
+    <value>Διαβατήριο 30 ημερών ¥29.90</value>
+  </data>
+  <data name="30-Day Referral Tier ¥39.90" xml:space="preserve">
+    <value>Θέρος Παραπομπής 30 Ημερών ¥39.90</value>
+  </data>
+  <data name="7-Day Trial ¥9.90 (1x)" xml:space="preserve">
+    <value>Δοκιμαστική περίοδος 7 ημερών ¥9,90 (1x)</value>
+  </data>
   <data name="Access scope is locked because this product has orders or memberships." xml:space="preserve">
     <value>Το πεδίο πρόσβασης είναι κλειδωμένο επειδή αυτό το προϊόν έχει παραγγελίες ή συνδρομές.</value>
   </data>
   <data name="All Real Exams VIP (Legacy)" xml:space="preserve">
     <value>VIP για όλες τις πραγματικές εξετάσεις (παλαιού τύπου)</value>
+  </data>
+  <data name="Annual Pass ¥198.00" xml:space="preserve">
+    <value>Ετήσιο Δικαιώμα ¥198.00</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Ακύρωση</value>
@@ -57,6 +69,9 @@
   <data name="Fen (1/100 Yuan)" xml:space="preserve">
     <value>Φεν (1/100 Γιουάν)</value>
   </data>
+  <data name="Heads up: daily cost exceeds ¥5.00/day. Double-check whether the price or duration is intentional." xml:space="preserve">
+    <value>Προσοχή: το ημερήσιο κόστος υπερβαίνει τα ¥5,00/ημέρα. Ελέγξτε ξανά αν η τιμή ή η διάρκεια είναι ενδεδειγμένη.</value>
+  </data>
   <data name="Includes this institution&apos;s real papers, not independent course practice." xml:space="preserve">
     <value>Περιλαμβάνει τα αυθεντικά θέματα εξετάσεων αυτού του ιδρύματος, όχι ασκήσεις για ανεξάρτητη εξάσκηση σε μαθήματα.</value>
   </data>
@@ -69,14 +84,23 @@
   <data name="Leave blank for unlimited purchases." xml:space="preserve">
     <value>Αφήστε κενό για απεριόριστες αγορές.</value>
   </data>
+  <data name="Mini Program Card Preview" xml:space="preserve">
+    <value>Προεπισκόπηση Κάρτας Εφαρμογής</value>
+  </data>
   <data name="Price (Fen)" xml:space="preserve">
     <value>Τιμή (Φέν)</value>
+  </data>
+  <data name="Price (Yuan)" xml:space="preserve">
+    <value>Τιμή (Γιουάν)</value>
   </data>
   <data name="Product Name" xml:space="preserve">
     <value>Όνομα Προϊόντος</value>
   </data>
   <data name="Purchase limit per user" xml:space="preserve">
     <value>Όριο αγοράς ανά χρήστη</value>
+  </data>
+  <data name="Quick Pricing Presets" xml:space="preserve">
+    <value>Προεπιλογές Γρήγορης Τιμολόγησης</value>
   </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>Διαπιστευτήριο Πραγματικής Εξέτασης</value>
@@ -102,8 +126,17 @@
   <data name="Unlimited" xml:space="preserve">
     <value>Απεριόριστα</value>
   </data>
+  <data name="Unnamed Plan" xml:space="preserve">
+    <value>Σχέδιο χωρίς όνομα</value>
+  </data>
   <data name="VIP Type" xml:space="preserve">
     <value>Τύπος VIP</value>
+  </data>
+  <data name="WeChat Virtual Payment requires product names to be 1-20 characters." xml:space="preserve">
+    <value>Η εικονική πληρωμή WeChat απαιτεί τα ονόματα προϊόντων να έχουν μήκος 1-20 χαρακτήρες.</value>
+  </data>
+  <data name="Yuan" xml:space="preserve">
+    <value>Γιουάν</value>
   </data>
 
 </root>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
+    <value>이 쿠폰 코드가 비-ASCII 문자를 포함하거나 30자를 초과하므로, WeChat 호환성을 위해 자동으로 압축된 ASCII 씬 토큰이 사용됩니다.</value>
+  </data>
+  <data name="Currently Unavailable" xml:space="preserve">
+    <value>현재 사용 불가</value>
+  </data>
+  <data name="Download HD PNG" xml:space="preserve">
+    <value>HD PNG 다운로드</value>
+  </data>
+  <data name="Home Page" xml:space="preserve">
+    <value>홈 페이지</value>
+  </data>
+  <data name="Landing Page" xml:space="preserve">
+    <value>랜딩 페이지</value>
+  </data>
+  <data name="Mini Program Path" xml:space="preserve">
+    <value>미니 프로그램 경로</value>
+  </data>
+  <data name="Mini Program Sun Code" xml:space="preserve">
+    <value>미니 프로그램 일차원 바코드</value>
+  </data>
+  <data name="Promotion Copy &amp; Parameters" xml:space="preserve">
+    <value>프로모션 문구 및 매개변수</value>
+  </data>
+  <data name="Promotion QR Code" xml:space="preserve">
+    <value>프로모션 QR 코드</value>
+  </data>
+  <data name="QR Code Options" xml:space="preserve">
+    <value>QR 코드 옵션</value>
+  </data>
+  <data name="QR Scene Parameter" xml:space="preserve">
+    <value>QR 씬 매개변수</value>
+  </data>
+  <data name="Real Papers School List" xml:space="preserve">
+    <value>실제 시험지 학교 목록</value>
+  </data>
+  <data name="Recommended Share Message" xml:space="preserve">
+    <value>권장 공유 메시지</value>
+  </data>
+  <data name="Release Version" xml:space="preserve">
+    <value>正式版</value>
+  </data>
+  <data name="Students who scan this code are automatically bound to this channel and receive this coupon at checkout without typing it manually." xml:space="preserve">
+    <value>이 코드를 스캔한 학생은 자동으로 해당 채널에 연결되며, 수동으로 입력하지 않아도 결제 시 이 쿠폰을 자동으로 적용받습니다.</value>
+  </data>
+  <data name="Switch" xml:space="preserve">
+    <value>전환</value>
+  </data>
+  <data name="Target Version" xml:space="preserve">
+    <value>대상 버전</value>
+  </data>
+  <data name="This coupon or its channel is currently disabled. Enable both before distributing this QR code to students." xml:space="preserve">
+    <value>이 쿠폰 또는 해당 채널이 현재 비활성화되어 있습니다. 학생들에게 이 QR 코드를 배포하기 전에 두 가지를 모두 활성화하세요.</value>
+  </data>
+  <data name="Trial Version" xml:space="preserve">
+    <value>테스트 버전</value>
+  </data>
+  <data name="WeChat Mini Program integration is not enabled on this server." xml:space="preserve">
+    <value>이 서버에서는 WeChat 미니 프로그램 연동이 활성화되어 있지 않습니다.</value>
+  </data>
+
+</root>

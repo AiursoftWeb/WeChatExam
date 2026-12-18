@@ -90,6 +90,9 @@
   <data name="Enabled" xml:space="preserve">
     <value>已启用</value>
   </data>
+  <data name="Export Channel CSV" xml:space="preserve">
+    <value>导出渠道成交明细 (CSV)</value>
+  </data>
   <data name="Global" xml:space="preserve">
     <value>通用</value>
   </data>
@@ -107,6 +110,9 @@
   </data>
   <data name="Payment statistics are not yet implemented." xml:space="preserve">
     <value>支付统计功能尚未实现。</value>
+  </data>
+  <data name="Promo QR" xml:space="preserve">
+    <value>推广太阳码</value>
   </data>
   <data name="Registrations" xml:space="preserve">
     <value>注册数</value>
@@ -137,12 +143,6 @@
   </data>
   <data name="Used (Single Use)" xml:space="preserve">
     <value>已使用（单次使用）</value>
-  </data>
-  <data name="Export Channel CSV" xml:space="preserve">
-    <value>导出渠道成交明细 (CSV)</value>
-  </data>
-  <data name="Promo QR" xml:space="preserve">
-    <value>推广太阳码</value>
   </data>
   <data name="View Purchases" xml:space="preserve">
     <value>查看购买记录</value>
