@@ -3,6 +3,7 @@ using Aiursoft.WeChatExam.Entities;
 using Aiursoft.WeChatExam.Models.MiniProgramApi;
 using Aiursoft.WeChatExam.Services;
 using Aiursoft.WeChatExam.Services.Authentication;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -164,5 +165,31 @@ public class BenefitController(
         });
 
         return Ok(dtos);
+    }
+
+    /// <summary>
+    /// 将小程序太阳码中的短 token（k=...）解析回原始优惠码，供中文/长优惠码使用。
+    /// 仅返回当前启用的渠道与优惠码，不暴露任何隐私或禁用码。
+    /// </summary>
+    [HttpGet("resolve-referral")]
+    [AllowAnonymous]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public async Task<IActionResult> ResolveReferral([FromQuery] string? k)
+    {
+        if (!ReferralSceneCodec.TryDecodeGuidToken(k, out var couponId))
+        {
+            return NotFound();
+        }
+
+        var coupon = await db.Coupons.AsNoTracking()
+            .Include(c => c.DistributionChannel)
+            .FirstOrDefaultAsync(c => c.Id == couponId);
+
+        if (coupon is not { IsEnabled: true, DistributionChannel.IsEnabled: true })
+        {
+            return NotFound();
+        }
+
+        return Ok(new { code = coupon.Code.Trim() });
     }
 }
