@@ -105,14 +105,14 @@ public class ReferralAndCsvExportTests
         using var tokens = new VirtualPaymentAccessTokenService(options, factory, cache);
         var service = new MiniProgramQrCodeService(options, factory, tokens, cache);
 
-        var first = await service.GenerateUnlimitedQrCodeAsync("c=ZHANG99", "pages/index/index", "release", 430);
+        var first = await service.GenerateUnlimitedQrCodeAsync("c=ZHANG99");
         Assert.AreEqual("image/png", first.ContentType);
         Assert.AreEqual(0x89, first.ImageBytes[0]);
         Assert.AreEqual(2, handler.TokenCalls);
         Assert.AreEqual(2, handler.QrCalls);
 
         // Second call with identical parameters must hit cache.
-        var second = await service.GenerateUnlimitedQrCodeAsync("c=ZHANG99", "pages/index/index", "release", 430);
+        var second = await service.GenerateUnlimitedQrCodeAsync("c=ZHANG99");
         Assert.AreEqual(first.ImageBytes.Length, second.ImageBytes.Length);
         Assert.AreEqual(2, handler.QrCalls);
     }
