@@ -66,9 +66,9 @@ public class AdminOperationsUpgradeTests : TestBase
                 Name = "中音史30天月卡",
                 Type = VipProductType.Category,
                 TotalCategory = course,
-                PriceInFen = 2990,
+                PriceInFen = 5990,
                 DurationDays = 30,
-                IsEnabled = true
+                IsEnabled = false
             };
             db.AddRange(course, product);
             await db.SaveChangesAsync();
@@ -77,7 +77,7 @@ public class AdminOperationsUpgradeTests : TestBase
 
         var editHtml = WebUtility.HtmlDecode(await Http.GetStringAsync($"/VipProducts/Edit/{productId}"));
         Assert.Contains("id=\"priceYuanInput\"", editHtml);
-        Assert.Contains("value=\"29.90\"", editHtml);
+        Assert.Contains("value=\"59.90\"", editHtml);
         Assert.Contains("id=\"miniProgramCardPreview\"", editHtml);
         Assert.Contains("中音史30天月卡", editHtml);
     }

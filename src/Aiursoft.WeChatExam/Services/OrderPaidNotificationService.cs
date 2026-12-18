@@ -63,7 +63,7 @@ public class OrderPaidNotificationService(
             {
                 channelName = await dbContext.UserDistributionChannels.AsNoTracking()
                     .Where(u => u.UserId == order.UserId)
-                    .Select(u => u.DistributionChannel != null ? u.DistributionChannel.AgencyName : null)
+                    .Select(u => u.DistributionChannel.AgencyName)
                     .FirstOrDefaultAsync(cancellationToken);
             }
 
