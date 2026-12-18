@@ -18,8 +18,26 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Active" xml:space="preserve">
+      <data name="30-Day Paid Orders" xml:space="preserve">
+    <value>Plaćene narudžbe u posljednjih 30 dana</value>
+  </data>
+  <data name="30-Day Revenue" xml:space="preserve">
+    <value>Prihod za 30 dana</value>
+  </data>
+  <data name="7-Day Active Learners" xml:space="preserve">
+    <value>Aktivni učenici u posljednjih 7 dana</value>
+  </data>
+  <data name="7-Day New Users" xml:space="preserve">
+    <value>Novi korisnici u 7 dana</value>
+  </data>
+  <data name="Active" xml:space="preserve">
     <value>Aktivni</value>
+  </data>
+  <data name="Active Channels" xml:space="preserve">
+    <value>Aktivni kanali</value>
+  </data>
+  <data name="Active VIP Students" xml:space="preserve">
+    <value>Aktivni VIP studenti</value>
   </data>
   <data name="Articles" xml:space="preserve">
     <value>Članci</value>
@@ -45,8 +63,14 @@
   <data name="Count" xml:space="preserve">
     <value>Broj</value>
   </data>
+  <data name="Coupon / Channel" xml:space="preserve">
+    <value>Kupon / Kanal</value>
+  </data>
   <data name="Dashboard" xml:space="preserve">
     <value>Nadzorna ploča</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Detalji</value>
   </data>
   <data name="End" xml:space="preserve">
     <value>Kraj</value>
@@ -66,6 +90,9 @@
   <data name="Exams" xml:space="preserve">
     <value>Ispiti</value>
   </data>
+  <data name="Finance" xml:space="preserve">
+    <value>Financije</value>
+  </data>
   <data name="In Progress" xml:space="preserve">
     <value>U tijeku</value>
   </data>
@@ -81,6 +108,9 @@
   <data name="No exams yet" xml:space="preserve">
     <value>Još nema ispita</value>
   </data>
+  <data name="No paid orders yet." xml:space="preserve">
+    <value>Još nema plaćenih narudžbi.</value>
+  </data>
   <data name="No tags used yet" xml:space="preserve">
     <value>Još nema korištenih oznaka</value>
   </data>
@@ -92,6 +122,15 @@
   </data>
   <data name="Noun Explanation" xml:space="preserve">
     <value>Objašnjenje imenice</value>
+  </data>
+  <data name="Organic" xml:space="preserve">
+    <value>Organski</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>Plaćeno</value>
+  </data>
+  <data name="Paid At" xml:space="preserve">
+    <value>Plaćeno u</value>
   </data>
   <data name="Paper Status" xml:space="preserve">
     <value>Status ispita</value>
@@ -105,6 +144,9 @@
   <data name="Published" xml:space="preserve">
     <value>Objavljeno</value>
   </data>
+  <data name="Purchased Content" xml:space="preserve">
+    <value>Kupljeni sadržaj</value>
+  </data>
   <data name="Question Type Distribution" xml:space="preserve">
     <value>Raspodjela tipova pitanja</value>
   </data>
@@ -116,6 +158,9 @@
   </data>
   <data name="Recent Exams" xml:space="preserve">
     <value>Nedavni ispiti</value>
+  </data>
+  <data name="Recent Paid Orders" xml:space="preserve">
+    <value>Nedavne plaćene narudžbe</value>
   </data>
   <data name="Recent Users" xml:space="preserve">
     <value>Nedavni korisnici</value>
@@ -131,6 +176,9 @@
   </data>
   <data name="Status" xml:space="preserve">
     <value>Status</value>
+  </data>
+  <data name="Student" xml:space="preserve">
+    <value>Učenik</value>
   </data>
   <data name="Submitted" xml:space="preserve">
     <value>Poddano</value>
@@ -156,6 +204,9 @@
   <data name="Title" xml:space="preserve">
     <value>Naslov</value>
   </data>
+  <data name="Today" xml:space="preserve">
+    <value>Danas</value>
+  </data>
   <data name="Top Tags" xml:space="preserve">
     <value>Najčešće oznake</value>
   </data>
@@ -164,6 +215,9 @@
   </data>
   <data name="Type" xml:space="preserve">
     <value>Vrsta</value>
+  </data>
+  <data name="Unpaid" xml:space="preserve">
+    <value>Neplaćeno</value>
   </data>
   <data name="Unpublished" xml:space="preserve">
     <value>Nepublikovano</value>
@@ -176,6 +230,9 @@
   </data>
   <data name="Users" xml:space="preserve">
     <value>Korisnici</value>
+  </data>
+  <data name="VIP Products" xml:space="preserve">
+    <value>VIP proizvodi</value>
   </data>
   <data name="View All" xml:space="preserve">
     <value>Prikaži sve</value>
