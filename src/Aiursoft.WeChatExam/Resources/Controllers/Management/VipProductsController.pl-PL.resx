@@ -21,11 +21,29 @@
       <data name="Invalid VIP product type." xml:space="preserve">
     <value>Nieprawidłowy typ produktu VIP.</value>
   </data>
+  <data name="Referral discount cannot be negative." xml:space="preserve">
+    <value>Rabat za polecenie nie może być ujemny.</value>
+  </data>
+  <data name="Referral discount cannot exceed the product price." xml:space="preserve">
+    <value>Rabat polecający nie może przekraczać ceny produktu.</value>
+  </data>
+  <data name="Referral reward cannot be negative." xml:space="preserve">
+    <value>Nagroda za polecenie nie może być ujemna.</value>
+  </data>
   <data name="Select an existing institution." xml:space="preserve">
     <value>Wybierz istniejącą instytucję.</value>
   </data>
   <data name="Select an existing total category." xml:space="preserve">
     <value>Wybierz istniejącą kategorię łączną.</value>
+  </data>
+  <data name="Select at least one course or institution for the bundle." xml:space="preserve">
+    <value>Wybierz co najmniej jeden kurs lub instytucję dla pakietu.</value>
+  </data>
+  <data name="Select existing institutions." xml:space="preserve">
+    <value>Wybierz istniejące instytucje.</value>
+  </data>
+  <data name="Select existing total categories." xml:space="preserve">
+    <value>Wybierz istniejące kategorie całkowite.</value>
   </data>
   <data name="This product has audit history. Disable it instead of deleting it." xml:space="preserve">
     <value>Ten produkt ma historię audytu. Zamiast go usuwać, wyłącz go.</value>

@@ -21,6 +21,9 @@
       <data name="Applicable Products (Empty for all)" xml:space="preserve">
     <value>Applicable Products (Leave empty for all)</value>
   </data>
+  <data name="Bundle VIP" xml:space="preserve">
+    <value>Bundle VIP</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>Cancel</value>
   </data>
@@ -30,14 +33,29 @@
   <data name="Create Coupon for {0}" xml:space="preserve">
     <value>Create Coupon for {0}</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
   <data name="Fen" xml:space="preserve">
     <value>Fen</value>
   </data>
   <data name="If checked, this coupon can only be used once (e.g. for a specific student)." xml:space="preserve">
     <value>If checked, this coupon can only be used once (e.g. for a specific student).</value>
   </data>
+  <data name="Institution VIP" xml:space="preserve">
+    <value>Institution VIP</value>
+  </data>
+  <data name="Legacy" xml:space="preserve">
+    <value>Legacy</value>
+  </data>
+  <data name="Total Category VIP" xml:space="preserve">
+    <value>Total Category VIP</value>
+  </data>
   <data name="Unique code for users to enter." xml:space="preserve">
     <value>Unique code for users to enter.</value>
+  </data>
+  <data name="days" xml:space="preserve">
+    <value>days</value>
   </data>
 
 </root>

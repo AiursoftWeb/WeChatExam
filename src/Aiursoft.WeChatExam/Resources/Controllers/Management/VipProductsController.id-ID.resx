@@ -21,11 +21,29 @@
       <data name="Invalid VIP product type." xml:space="preserve">
     <value>Jenis produk VIP tidak valid.</value>
   </data>
+  <data name="Referral discount cannot be negative." xml:space="preserve">
+    <value>Diskon rujukan tidak boleh negatif.</value>
+  </data>
+  <data name="Referral discount cannot exceed the product price." xml:space="preserve">
+    <value>Diskon referral tidak boleh melebihi harga produk.</value>
+  </data>
+  <data name="Referral reward cannot be negative." xml:space="preserve">
+    <value>Hadiah rujukan tidak boleh negatif.</value>
+  </data>
   <data name="Select an existing institution." xml:space="preserve">
     <value>Pilih institusi yang sudah ada.</value>
   </data>
   <data name="Select an existing total category." xml:space="preserve">
     <value>Pilih kategori total yang sudah ada.</value>
+  </data>
+  <data name="Select at least one course or institution for the bundle." xml:space="preserve">
+    <value>Pilih setidaknya satu kursus atau institusi untuk bundel.</value>
+  </data>
+  <data name="Select existing institutions." xml:space="preserve">
+    <value>Pilih institusi yang ada.</value>
+  </data>
+  <data name="Select existing total categories." xml:space="preserve">
+    <value>Pilih kategori total yang ada.</value>
   </data>
   <data name="This product has audit history. Disable it instead of deleting it." xml:space="preserve">
     <value>Produk ini memiliki riwayat audit. Nonaktifkan, jangan hapus.</value>

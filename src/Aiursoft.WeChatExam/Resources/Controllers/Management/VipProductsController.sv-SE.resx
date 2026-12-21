@@ -21,11 +21,29 @@
       <data name="Invalid VIP product type." xml:space="preserve">
     <value>Ogiltig typ av VIP-produkt.</value>
   </data>
+  <data name="Referral discount cannot be negative." xml:space="preserve">
+    <value>Vistningsrabatt kan inte vara negativ.</value>
+  </data>
+  <data name="Referral discount cannot exceed the product price." xml:space="preserve">
+    <value>Vidarebefallningsrabatten kan inte överstiga produktpriset.</value>
+  </data>
+  <data name="Referral reward cannot be negative." xml:space="preserve">
+    <value>Vidarebefallningsbelöning kan inte vara negativ.</value>
+  </data>
   <data name="Select an existing institution." xml:space="preserve">
     <value>Välj en befintlig institution.</value>
   </data>
   <data name="Select an existing total category." xml:space="preserve">
     <value>Välj en befintlig total kategori.</value>
+  </data>
+  <data name="Select at least one course or institution for the bundle." xml:space="preserve">
+    <value>Välj minst en kurs eller institution för samlingen.</value>
+  </data>
+  <data name="Select existing institutions." xml:space="preserve">
+    <value>Välj befintliga institutioner.</value>
+  </data>
+  <data name="Select existing total categories." xml:space="preserve">
+    <value>Välj befintliga totalkategorier.</value>
   </data>
   <data name="This product has audit history. Disable it instead of deleting it." xml:space="preserve">
     <value>Den här produkten har en ändringshistorik. Inaktivera den i stället för att ta bort den.</value>

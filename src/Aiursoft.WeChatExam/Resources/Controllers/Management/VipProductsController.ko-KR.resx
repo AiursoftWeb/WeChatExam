@@ -21,10 +21,28 @@
       <data name="Invalid VIP product type." xml:space="preserve">
     <value>유효하지 않은 VIP 상품 유형입니다.</value>
   </data>
+  <data name="Referral discount cannot be negative." xml:space="preserve">
+    <value>추천 할인 금액은 음수가 될 수 없습니다.</value>
+  </data>
+  <data name="Referral discount cannot exceed the product price." xml:space="preserve">
+    <value>추천 할인 금액은 상품 가격보다 클 수 없습니다.</value>
+  </data>
+  <data name="Referral reward cannot be negative." xml:space="preserve">
+    <value>추천 보상은 음수가 될 수 없습니다.</value>
+  </data>
   <data name="Select an existing institution." xml:space="preserve">
     <value>기존 기관을 선택하세요.</value>
   </data>
   <data name="Select an existing total category." xml:space="preserve">
+    <value>기존 총 카테고리를 선택하세요.</value>
+  </data>
+  <data name="Select at least one course or institution for the bundle." xml:space="preserve">
+    <value>번들에 사용할 최소 한 개의 과정 또는 기관을 선택하세요.</value>
+  </data>
+  <data name="Select existing institutions." xml:space="preserve">
+    <value>기존 기관을 선택하세요.</value>
+  </data>
+  <data name="Select existing total categories." xml:space="preserve">
     <value>기존 총 카테고리를 선택하세요.</value>
   </data>
   <data name="This product has audit history. Disable it instead of deleting it." xml:space="preserve">

@@ -21,11 +21,29 @@
       <data name="Invalid VIP product type." xml:space="preserve">
     <value>Недійсний тип VIP-продукту.</value>
   </data>
+  <data name="Referral discount cannot be negative." xml:space="preserve">
+    <value>Реферальна знижка не може бути від&apos;ємною.</value>
+  </data>
+  <data name="Referral discount cannot exceed the product price." xml:space="preserve">
+    <value>Реферальна знижка не може перевищувати ціну продукту.</value>
+  </data>
+  <data name="Referral reward cannot be negative." xml:space="preserve">
+    <value>Реферальна винагорода не може бути від&apos;ємною.</value>
+  </data>
   <data name="Select an existing institution." xml:space="preserve">
     <value>Виберіть наявну установу.</value>
   </data>
   <data name="Select an existing total category." xml:space="preserve">
     <value>Виберіть наявну категорію підсумків.</value>
+  </data>
+  <data name="Select at least one course or institution for the bundle." xml:space="preserve">
+    <value>Оберіть щонайменше один курс або заклад для набору.</value>
+  </data>
+  <data name="Select existing institutions." xml:space="preserve">
+    <value>Оберіть наявні установи.</value>
+  </data>
+  <data name="Select existing total categories." xml:space="preserve">
+    <value>Оберіть існуючі загальні категорії.</value>
   </data>
   <data name="This product has audit history. Disable it instead of deleting it." xml:space="preserve">
     <value>Цей продукт має історію аудиту. Замість видалення деактивуйте його.</value>

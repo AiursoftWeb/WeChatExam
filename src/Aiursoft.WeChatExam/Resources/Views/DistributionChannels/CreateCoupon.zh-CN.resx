@@ -21,6 +21,9 @@
       <data name="Applicable Products (Empty for all)" xml:space="preserve">
     <value>适用产品（留空表示全部）</value>
   </data>
+  <data name="Bundle VIP" xml:space="preserve">
+    <value>组合套卡</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>取消</value>
   </data>
@@ -30,29 +33,26 @@
   <data name="Create Coupon for {0}" xml:space="preserve">
     <value>为 {0} 创建优惠券</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>已停用</value>
+  </data>
   <data name="Fen" xml:space="preserve">
     <value>分</value>
   </data>
   <data name="If checked, this coupon can only be used once (e.g. for a specific student)." xml:space="preserve">
     <value>勾选后，此优惠券仅限使用一次（例如，专用于特定学生）。</value>
   </data>
-  <data name="Unique code for users to enter." xml:space="preserve">
-    <value>供用户输入的唯一代码。</value>
-  </data>
-  <data name="Bundle VIP" xml:space="preserve">
-    <value>组合套卡</value>
-  </data>
   <data name="Institution VIP" xml:space="preserve">
     <value>院校 VIP</value>
-  </data>
-  <data name="Total Category VIP" xml:space="preserve">
-    <value>总分类 VIP</value>
   </data>
   <data name="Legacy" xml:space="preserve">
     <value>旧版</value>
   </data>
-  <data name="Disabled" xml:space="preserve">
-    <value>已停用</value>
+  <data name="Total Category VIP" xml:space="preserve">
+    <value>总分类 VIP</value>
+  </data>
+  <data name="Unique code for users to enter." xml:space="preserve">
+    <value>供用户输入的唯一代码。</value>
   </data>
   <data name="days" xml:space="preserve">
     <value>天</value>

@@ -36,6 +36,9 @@
   <data name="Ask engineering to review remaining legacy navigation consumers. Do not change period or directory pricing to fix legacy tag metadata." xml:space="preserve">
     <value>请工程团队审查仍在使用的旧版导航组件。不要通过调整年代或知识点分类的定价来修复旧版标签元数据。</value>
   </data>
+  <data name="Assign at least one course or institution before offering this product for sale." xml:space="preserve">
+    <value>上架销售前请至少勾选一个课程或院校。</value>
+  </data>
   <data name="Assign the intended institution before offering this product for sale. Review existing memberships separately." xml:space="preserve">
     <value>上架该产品前，请先指定对应的院校。现有会员资格请另行检查。</value>
   </data>
@@ -53,6 +56,9 @@
   </data>
   <data name="Authorization only: a denied snapshot returns 403. A published, nonempty snapshot is also required." xml:space="preserve">
     <value>仅涉及授权：无权访问快照时返回 403。还必须存在已发布且非空的快照。</value>
+  </data>
+  <data name="Bundle VIP product has no valid targets" xml:space="preserve">
+    <value>组合套卡 VIP 商品未配置有效覆盖范围</value>
   </data>
   <data name="Category free settings do not restrict the public knowledge API. Some Mini Program entry checks use product names rather than the server&apos;s subject IDs." xml:space="preserve">
     <value>分类的免费设置不会限制公共知识 API。某些小程序入口检查使用产品名称，而非服务器的科目 ID。</value>
@@ -288,6 +294,9 @@
   <data name="The question&apos;s subject VIP unlocks its details, but at least one paid tag entry rejects that same VIP." xml:space="preserve">
     <value>题目的所属科目 VIP 可解锁题目详情，但至少有一个付费标签条目不接受该 VIP。</value>
   </data>
+  <data name="This bundle cannot grant any course or institution membership." xml:space="preserve">
+    <value>该组合套卡无法授予任何课程或院校会员权限。</value>
+  </data>
   <data name="This lesson has no directory granting access, so even a course VIP cannot read it." xml:space="preserve">
     <value>该知识点未归属任何可授予访问权限的知识点分类，因此即使是总分类 VIP 也无法阅读。</value>
   </data>
@@ -314,15 +323,6 @@
   </data>
   <data name="Visitors can read the knowledge content, but this exercise returns 403 anonymously. Paid exercises are allowed by the current business rules." xml:space="preserve">
     <value>访客可以阅读知识内容，但匿名访问此练习会返回 403。根据当前业务规则，付费练习是允许的。</value>
-  </data>
-  <data name="Bundle VIP product has no valid targets" xml:space="preserve">
-    <value>组合套卡 VIP 商品未配置有效覆盖范围</value>
-  </data>
-  <data name="This bundle cannot grant any course or institution membership." xml:space="preserve">
-    <value>该组合套卡无法授予任何课程或院校会员权限。</value>
-  </data>
-  <data name="Assign at least one course or institution before offering this product for sale." xml:space="preserve">
-    <value>上架销售前请至少勾选一个课程或院校。</value>
   </data>
 
 </root>

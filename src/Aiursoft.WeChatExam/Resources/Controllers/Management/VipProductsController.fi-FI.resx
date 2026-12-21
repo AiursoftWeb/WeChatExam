@@ -21,11 +21,29 @@
       <data name="Invalid VIP product type." xml:space="preserve">
     <value>Virheellinen VIP-tuotetyyppi.</value>
   </data>
+  <data name="Referral discount cannot be negative." xml:space="preserve">
+    <value>Suositusalanen ei voi olla negatiivinen.</value>
+  </data>
+  <data name="Referral discount cannot exceed the product price." xml:space="preserve">
+    <value>Suositusalanen ei voi ylittää tuotteen hintaa.</value>
+  </data>
+  <data name="Referral reward cannot be negative." xml:space="preserve">
+    <value>Suosittelupalkkio ei voi olla negatiivinen.</value>
+  </data>
   <data name="Select an existing institution." xml:space="preserve">
     <value>Valitse olemassa oleva oppilaitos.</value>
   </data>
   <data name="Select an existing total category." xml:space="preserve">
     <value>Valitse olemassa oleva kokonaisluokka.</value>
+  </data>
+  <data name="Select at least one course or institution for the bundle." xml:space="preserve">
+    <value>Valitse pakettiin vähintään yksi kurssi tai oppilaitos.</value>
+  </data>
+  <data name="Select existing institutions." xml:space="preserve">
+    <value>Valitse olemassa olevat laitokset.</value>
+  </data>
+  <data name="Select existing total categories." xml:space="preserve">
+    <value>Valitse olemassa olevat kokonaiskategoriat.</value>
   </data>
   <data name="This product has audit history. Disable it instead of deleting it." xml:space="preserve">
     <value>Tällä tuotteella on tarkastushistoria. Poista se käytöstä sen sijaan, että poistaisit sen.</value>

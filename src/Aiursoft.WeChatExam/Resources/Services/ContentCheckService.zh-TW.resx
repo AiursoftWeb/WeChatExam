@@ -36,6 +36,9 @@
   <data name="Ask engineering to review remaining legacy navigation consumers. Do not change period or directory pricing to fix legacy tag metadata." xml:space="preserve">
     <value>請工程團隊檢視仍使用舊版導覽的程式。請勿為了修正舊版標籤中繼資料而更改期別或目錄定價。</value>
   </data>
+  <data name="Assign at least one course or institution before offering this product for sale." xml:space="preserve">
+    <value>在提供此產品銷售之前，請至少指定一個課程或機構。</value>
+  </data>
   <data name="Assign the intended institution before offering this product for sale. Review existing memberships separately." xml:space="preserve">
     <value>請在販售此產品前指定預期的機構。現有會員資格請另行檢視。</value>
   </data>
@@ -53,6 +56,9 @@
   </data>
   <data name="Authorization only: a denied snapshot returns 403. A published, nonempty snapshot is also required." xml:space="preserve">
     <value>僅限授權檢查：若快照未通過授權，會回傳 403。快照也必須已發布且內容非空。</value>
+  </data>
+  <data name="Bundle VIP product has no valid targets" xml:space="preserve">
+    <value>組合式 VIP 產品沒有有效的目標</value>
   </data>
   <data name="Category free settings do not restrict the public knowledge API. Some Mini Program entry checks use product names rather than the server&apos;s subject IDs." xml:space="preserve">
     <value>分類的免費設定不會限制公開知識 API。部分小程式的入口檢查會使用產品名稱，而非伺服器的科目 ID。</value>
@@ -281,6 +287,9 @@
   </data>
   <data name="The question&apos;s subject VIP unlocks its details, but at least one paid tag entry rejects that same VIP." xml:space="preserve">
     <value>題目的所屬主題 VIP 可解鎖題目詳細內容，但至少有一個付費標籤項目不接受該 VIP。</value>
+  </data>
+  <data name="This bundle cannot grant any course or institution membership." xml:space="preserve">
+    <value>此組合包無法授予任何課程或機構會員資格。</value>
   </data>
   <data name="This lesson has no directory granting access, so even a course VIP cannot read it." xml:space="preserve">
     <value>此課程沒有可授予存取權限的目錄，因此即使是課程 VIP 也無法閱讀。</value>

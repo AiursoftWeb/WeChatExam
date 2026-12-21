@@ -21,11 +21,29 @@
       <data name="Invalid VIP product type." xml:space="preserve">
     <value>無效的 VIP 產品類型。</value>
   </data>
+  <data name="Referral discount cannot be negative." xml:space="preserve">
+    <value>推薦折扣不能為負數。</value>
+  </data>
+  <data name="Referral discount cannot exceed the product price." xml:space="preserve">
+    <value>推薦折扣不能超過產品價格。</value>
+  </data>
+  <data name="Referral reward cannot be negative." xml:space="preserve">
+    <value>推薦獎勵不能為負數。</value>
+  </data>
   <data name="Select an existing institution." xml:space="preserve">
     <value>請選擇一間現有機構。</value>
   </data>
   <data name="Select an existing total category." xml:space="preserve">
     <value>請選擇一個現有的總類別。</value>
+  </data>
+  <data name="Select at least one course or institution for the bundle." xml:space="preserve">
+    <value>請為組合包至少選擇一個課程或機構。</value>
+  </data>
+  <data name="Select existing institutions." xml:space="preserve">
+    <value>請選擇現有的機構。</value>
+  </data>
+  <data name="Select existing total categories." xml:space="preserve">
+    <value>請選擇現有的總類別。</value>
   </data>
   <data name="This product has audit history. Disable it instead of deleting it." xml:space="preserve">
     <value>此產品有審計記錄。請停用而非刪除。</value>

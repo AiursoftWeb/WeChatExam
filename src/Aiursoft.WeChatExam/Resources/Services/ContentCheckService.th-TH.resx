@@ -36,6 +36,9 @@
   <data name="Ask engineering to review remaining legacy navigation consumers. Do not change period or directory pricing to fix legacy tag metadata." xml:space="preserve">
     <value>ขอให้ทีมวิศวกรรมตรวจสอบส่วนที่ยังคงใช้งานระบบนำทางแบบเดิมอยู่ อย่าเปลี่ยนราคาตามช่วงเวลาหรือราคาของไดเรกทอรีเพื่อแก้ไขข้อมูลเมตาของแท็กแบบเดิม</value>
   </data>
+  <data name="Assign at least one course or institution before offering this product for sale." xml:space="preserve">
+    <value>กำหนดหมายหลักสูตรหรือสถาบันอย่างน้อยหนึ่งรายการก่อนนำผลิตภัณฑ์นี้มาจำหน่าย</value>
+  </data>
   <data name="Assign the intended institution before offering this product for sale. Review existing memberships separately." xml:space="preserve">
     <value>กำหนดสถาบันที่ต้องการก่อนนำผลิตภัณฑ์นี้ออกขาย ตรวจสอบสมาชิกที่มีอยู่แยกต่างหาก</value>
   </data>
@@ -53,6 +56,9 @@
   </data>
   <data name="Authorization only: a denied snapshot returns 403. A published, nonempty snapshot is also required." xml:space="preserve">
     <value>เฉพาะการอนุญาตเท่านั้น: หากไม่อนุญาตให้เข้าถึงสแนปช็อต ระบบจะส่งกลับรหัส 403 และต้องเป็นสแนปช็อตที่เผยแพร่แล้วและมีเนื้อหา</value>
+  </data>
+  <data name="Bundle VIP product has no valid targets" xml:space="preserve">
+    <value>ผลิตภัณฑ์ VIP แบบชุด (Bundle) ไม่มีเป้าหมายที่ถูกต้อง</value>
   </data>
   <data name="Category free settings do not restrict the public knowledge API. Some Mini Program entry checks use product names rather than the server&apos;s subject IDs." xml:space="preserve">
     <value>การตั้งค่าฟรีของหมวดหมู่ไม่ได้จำกัดการเข้าถึง API ความรู้สาธารณะ การตรวจสอบทางเข้าบางส่วนในมินิโปรแกรมใช้ชื่อผลิตภัณฑ์แทนรหัสวิชาของเซิร์ฟเวอร์</value>
@@ -281,6 +287,9 @@
   </data>
   <data name="The question&apos;s subject VIP unlocks its details, but at least one paid tag entry rejects that same VIP." xml:space="preserve">
     <value>VIP ของหมวดหมู่คำถามปลดล็อกรายละเอียดของคำถามได้ แต่รายการแท็กที่ต้องชำระเงินอย่างน้อยหนึ่งรายการกลับไม่ยอมรับ VIP เดียวกันนี้</value>
+  </data>
+  <data name="This bundle cannot grant any course or institution membership." xml:space="preserve">
+    <value>ชุดนี้ไม่สามารถมอบสิทธิ์สมาชิกหลักสูตรหรือสถาบันใดๆ ได้</value>
   </data>
   <data name="This lesson has no directory granting access, so even a course VIP cannot read it." xml:space="preserve">
     <value>บทเรียนนี้ไม่มีสารบบที่อนุญาตให้เข้าถึงได้ ดังนั้นแม้แต่สมาชิก VIP ของหลักสูตรก็ไม่สามารถอ่านได้</value>
