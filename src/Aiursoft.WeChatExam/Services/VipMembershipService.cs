@@ -19,6 +19,7 @@ public class VipMembershipService(WeChatExamDbContext dbContext) : IVipMembershi
             .Include(v => v.VipProduct)
             .ThenInclude(p => p!.BundleInstitutions)
             .ThenInclude(bi => bi.Institution)
+            .AsSplitQuery()
             .Where(v => v.UserId == userId)
             .ToListAsync();
     }

@@ -192,6 +192,7 @@ public class ExamService : IExamService
         var memberships = await _dbContext.VipMemberships.AsNoTracking()
             .Include(m => m.VipProduct!).ThenInclude(p => p.BundleCategories)
             .Include(m => m.VipProduct!).ThenInclude(p => p.BundleInstitutions)
+            .AsSplitQuery()
             .Where(m => m.UserId == userId).ToListAsync();
         var access = PaperAccessService.FromMemberships(memberships);
         // A public exam schedule is discoverable, not a free route into a paid paper.

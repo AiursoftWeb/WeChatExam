@@ -18,6 +18,7 @@ public class VipProductService(WeChatExamDbContext dbContext, IOptions<AppSettin
             .Include(v => v.Institution)
             .Include(v => v.BundleCategories).ThenInclude(bc => bc.TotalCategory)
             .Include(v => v.BundleInstitutions).ThenInclude(bi => bi.Institution)
+            .AsSplitQuery()
             .OrderByDescending(v => v.CreationTime)
             .ToListAsync();
     }
@@ -29,6 +30,7 @@ public class VipProductService(WeChatExamDbContext dbContext, IOptions<AppSettin
             .Include(v => v.Institution)
             .Include(v => v.BundleCategories).ThenInclude(bc => bc.TotalCategory)
             .Include(v => v.BundleInstitutions).ThenInclude(bi => bi.Institution)
+            .AsSplitQuery()
             .FirstOrDefaultAsync(v => v.Id == id);
     }
 
@@ -129,6 +131,7 @@ public class VipProductService(WeChatExamDbContext dbContext, IOptions<AppSettin
             var product = await dbContext.VipProducts
                 .Include(p => p.BundleCategories)
                 .Include(p => p.BundleInstitutions)
+                .AsSplitQuery()
                 .SingleOrDefaultAsync(p => p.Id == id);
             if (product != null && synchronize)
             {
@@ -303,6 +306,7 @@ public class VipProductService(WeChatExamDbContext dbContext, IOptions<AppSettin
             .Include(v => v.Institution)
             .Include(v => v.BundleCategories).ThenInclude(bc => bc.TotalCategory)
             .Include(v => v.BundleInstitutions).ThenInclude(bi => bi.Institution)
+            .AsSplitQuery()
             .Where(v => v.IsEnabled &&
                         (v.Type == VipProductType.Category || v.Type == VipProductType.Institution || v.Type == VipProductType.Bundle));
 

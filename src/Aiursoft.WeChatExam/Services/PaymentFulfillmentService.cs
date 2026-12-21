@@ -70,6 +70,7 @@ public class PaymentFulfillmentService(
         var vipProduct = await dbContext.VipProducts
             .Include(p => p.BundleCategories)
             .Include(p => p.BundleInstitutions)
+            .AsSplitQuery()
             .SingleOrDefaultAsync(p => p.Id == order.VipProductId);
         if (vipProduct == null)
         {
@@ -106,6 +107,7 @@ public class PaymentFulfillmentService(
             var activeMemberships = await dbContext.VipMemberships.AsNoTracking()
                 .Include(v => v.VipProduct!).ThenInclude(p => p.BundleCategories)
                 .Include(v => v.VipProduct!).ThenInclude(p => p.BundleInstitutions)
+                .AsSplitQuery()
                 .Where(v => v.UserId == order.UserId && v.EndTime > v.StartTime && v.EndTime > now && v.VipProduct != null)
                 .ToListAsync();
             latestTargetEndTime = activeMemberships

@@ -68,6 +68,7 @@ public class BenefitController(
         var product = await db.VipProducts.AsNoTracking()
             .Include(p => p.BundleCategories)
             .Include(p => p.BundleInstitutions)
+            .AsSplitQuery()
             .SingleOrDefaultAsync(p => p.Id == request.VipProductId);
         if (product is not { IsEnabled: true, PriceInFen: >= 0, DurationDays: > 0 } || !product.HasValidTarget())
         {

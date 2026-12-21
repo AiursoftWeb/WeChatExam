@@ -59,6 +59,7 @@ public class VirtualPaymentCheckoutService(WeChatExamDbContext db, ICouponServic
         var target = await db.VipProducts.AsNoTracking()
             .Include(p => p.BundleCategories)
             .Include(p => p.BundleInstitutions)
+            .AsSplitQuery()
             .SingleOrDefaultAsync(p => p.Id == productId, cancellationToken);
         var targetProductIds = new List<Guid> { productId };
         if (target != null && target.HasValidTarget())
@@ -66,6 +67,7 @@ public class VirtualPaymentCheckoutService(WeChatExamDbContext db, ICouponServic
             var candidates = await db.VipProducts.AsNoTracking()
                 .Include(p => p.BundleCategories)
                 .Include(p => p.BundleInstitutions)
+                .AsSplitQuery()
                 .Where(p => p.Id == productId ||
                             p.Type == VipProductType.Category ||
                             p.Type == VipProductType.Institution ||
@@ -158,6 +160,7 @@ public class VirtualPaymentCheckoutService(WeChatExamDbContext db, ICouponServic
                 .Include(p => p.Institution)
                 .Include(p => p.BundleCategories).ThenInclude(bc => bc.TotalCategory)
                 .Include(p => p.BundleInstitutions).ThenInclude(bi => bi.Institution)
+                .AsSplitQuery()
                 .SingleOrDefaultAsync(p => p.Id == productId, cancellationToken);
             if (product is not { IsEnabled: true, PriceInFen: >= 0, DurationDays: > 0 } || !product.HasValidTarget())
                 throw new VirtualPaymentCheckoutException("The requested VIP product is unavailable.");
@@ -168,6 +171,7 @@ public class VirtualPaymentCheckoutService(WeChatExamDbContext db, ICouponServic
             var unclosedOrders = await db.PaymentOrders.AsNoTracking()
                 .Include(o => o.VipProduct!).ThenInclude(p => p.BundleCategories)
                 .Include(o => o.VipProduct!).ThenInclude(p => p.BundleInstitutions)
+                .AsSplitQuery()
                 .Where(o => o.UserId == userId &&
                             (o.Status == PaymentOrderStatus.Pending || o.Status == PaymentOrderStatus.Failed))
                 .ToListAsync(cancellationToken);

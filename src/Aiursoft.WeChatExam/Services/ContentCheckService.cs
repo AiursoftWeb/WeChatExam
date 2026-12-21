@@ -43,6 +43,7 @@ public class ContentCheckService(
             .Include(p => p.TotalCategory)
             .Include(p => p.BundleCategories)
             .Include(p => p.BundleInstitutions)
+            .AsSplitQuery()
             .ToListAsync(cancellationToken);
         var papers = await context.Papers.AsNoTracking().Include(p => p.PaperSnapshots).ToListAsync(cancellationToken);
         // Only IDs and counts are needed. A deleted or modified original question does not

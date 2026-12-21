@@ -102,6 +102,7 @@ public class WeChatPayService(
             .Include(v => v.Institution)
             .Include(v => v.BundleCategories).ThenInclude(bc => bc.TotalCategory)
             .Include(v => v.BundleInstitutions).ThenInclude(bi => bi.Institution)
+            .AsSplitQuery()
             .FirstOrDefaultAsync(v => v.Id == productId);
         if (product is not { IsEnabled: true } ||
             product.Type is not (VipProductType.Category or VipProductType.Institution or VipProductType.Bundle) ||
@@ -112,6 +113,7 @@ public class WeChatPayService(
         var activeMemberships = await dbContext.VipMemberships.AsNoTracking()
             .Include(v => v.VipProduct!).ThenInclude(p => p.BundleCategories)
             .Include(v => v.VipProduct!).ThenInclude(p => p.BundleInstitutions)
+            .AsSplitQuery()
             .Where(v => v.UserId == userId && v.VipProduct != null && v.StartTime <= now && v.EndTime > now)
             .ToListAsync();
         if (activeMemberships.Any(v =>
