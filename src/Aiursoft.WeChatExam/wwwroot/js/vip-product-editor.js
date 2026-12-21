@@ -1,6 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
     const type = document.getElementById('vipTypeSelect');
     const bundleSection = document.getElementById('bundleSection');
+    const bundleSearch = document.getElementById('bundleTargetSearch');
+    const bundleSelectedCount = document.getElementById('bundleSelectedCount');
+    const bundleOptions = bundleSection
+        ? Array.from(bundleSection.querySelectorAll('[data-bundle-option]'))
+        : [];
     const bundleCheckboxes = bundleSection
         ? Array.from(bundleSection.querySelectorAll('input[type="checkbox"]'))
         : [];
@@ -27,6 +32,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (!cb.disabled) cb.checked = false;
                 }
             }
+        }
+    };
+
+    const filterBundleOptions = () => {
+        if (!bundleSearch) return;
+        const keyword = bundleSearch.value.trim().toLowerCase();
+        for (const option of bundleOptions) {
+            const title = (option.dataset.bundleOption || '').toLowerCase();
+            option.hidden = keyword.length > 0 && !title.includes(keyword);
         }
     };
 
@@ -73,6 +87,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const { fen, refDiscountFen, refRewardFen } = syncAllFen();
         const days = daysInput ? Number.parseInt(daysInput.value, 10) : 0;
         const limit = limitInput ? Number.parseInt(limitInput.value, 10) : 0;
+        const isBundle = Boolean(type && type.value === type.dataset.bundleType);
+        const selectedNames = isBundle
+            ? bundleCheckboxes.filter(cb => cb.checked).map(cb => cb.dataset.targetTitle || '').filter(Boolean)
+            : [];
+
+        if (bundleSelectedCount) {
+            bundleSelectedCount.textContent = `已选 ${selectedNames.length} 项`;
+        }
 
         if (nameInput && nameCount) {
             const len = Array.from(nameInput.value.trim()).length;
@@ -97,7 +119,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (previewDailyPrice) {
             if (fen > 0 && Number.isFinite(days) && days > 0) {
                 const dailyYuan = (fen / 100) / days;
-                previewDailyPrice.textContent = `折合 ¥${dailyYuan.toFixed(2)} / 天`;
+                if (isBundle && selectedNames.length >= 2) {
+                    const perItemDailyYuan = dailyYuan / selectedNames.length;
+                    previewDailyPrice.textContent = `折合 ¥${dailyYuan.toFixed(2)} / 天（每项约 ¥${perItemDailyYuan.toFixed(2)} / 天）`;
+                } else {
+                    previewDailyPrice.textContent = `折合 ¥${dailyYuan.toFixed(2)} / 天`;
+                }
                 if (previewHighDailyWarning) previewHighDailyWarning.hidden = dailyYuan <= 5;
             } else {
                 previewDailyPrice.textContent = '折合 -- / 天';
@@ -115,10 +142,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (previewBundleTargets) {
-            const isBundle = type && type.value === type.dataset.bundleType;
-            const selectedNames = isBundle
-                ? bundleCheckboxes.filter(cb => cb.checked).map(cb => cb.dataset.targetTitle || '').filter(Boolean)
-                : [];
             if (isBundle && selectedNames.length > 0) {
                 previewBundleTargets.textContent = `含：${selectedNames.join(' + ')}`;
                 previewBundleTargets.hidden = false;
@@ -143,6 +166,10 @@ document.addEventListener('DOMContentLoaded', () => {
             updatePreview();
         });
         updateTargetSections();
+    }
+
+    if (bundleSearch) {
+        bundleSearch.addEventListener('input', filterBundleOptions);
     }
 
     for (const cb of bundleCheckboxes) {
@@ -175,5 +202,6 @@ document.addEventListener('DOMContentLoaded', () => {
         form.addEventListener('submit', syncAllFen);
     }
 
+    filterBundleOptions();
     updatePreview();
 });
