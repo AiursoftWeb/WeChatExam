@@ -26,11 +26,16 @@ public class VipController(IVipMembershipService membershipService, IVipProductS
 
         var dtos = vips.Select(v => new VipMembershipDto
         {
+            VipProductId = v.VipProductId,
             Type = v.VipProduct?.Type ?? VipProductType.Category,
             TotalCategoryId = v.VipProduct?.TotalCategoryId,
             TotalCategoryName = v.VipProduct?.TotalCategory?.Title ?? string.Empty,
             InstitutionId = v.VipProduct?.InstitutionId,
             InstitutionName = v.VipProduct?.Institution?.Title ?? string.Empty,
+            CoveredTotalCategoryIds = v.VipProduct?.GetCoveredCategoryIds().Order().ToList() ?? [],
+            CoveredTotalCategoryNames = v.VipProduct?.GetCoveredCategoryNames().ToList() ?? [],
+            CoveredInstitutionIds = v.VipProduct?.GetCoveredInstitutionIds().Order().ToList() ?? [],
+            CoveredInstitutionNames = v.VipProduct?.GetCoveredInstitutionNames().ToList() ?? [],
             ProductName = v.VipProduct?.Name ?? "VIP",
             IsActive = v.IsActive,
             EndTime = v.EndTime
@@ -68,9 +73,16 @@ public class VipController(IVipMembershipService membershipService, IVipProductS
             TotalCategoryName = p.TotalCategory?.Title,
             p.InstitutionId,
             InstitutionName = p.Institution?.Title,
+            CoveredTotalCategoryIds = p.GetCoveredCategoryIds().Order().ToList(),
+            CoveredTotalCategoryNames = p.GetCoveredCategoryNames(),
+            CoveredInstitutionIds = p.GetCoveredInstitutionIds().Order().ToList(),
+            CoveredInstitutionNames = p.GetCoveredInstitutionNames(),
+            CoveredTargetNames = p.GetCoveredTargetNames(),
             p.PriceInFen,
             p.DurationDays,
-            p.MaxPurchasesPerUser
+            p.MaxPurchasesPerUser,
+            p.ReferralDiscountInFen,
+            p.ReferralRewardInFen
         }).ToList();
 
         return Ok(dtos);

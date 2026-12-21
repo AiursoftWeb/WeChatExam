@@ -20,12 +20,36 @@ public interface IVipProductService
     /// <summary>
     /// 创建 VIP 商品
     /// </summary>
-    Task<VipProduct> CreateAsync(string name, VipProductType type, Guid? totalCategoryId, int priceInFen, int durationDays, Guid? institutionId = null, int? maxPurchasesPerUser = null);
+    Task<VipProduct> CreateAsync(
+        string name,
+        VipProductType type,
+        Guid? totalCategoryId,
+        int priceInFen,
+        int durationDays,
+        Guid? institutionId = null,
+        int? maxPurchasesPerUser = null,
+        IReadOnlyCollection<Guid>? bundleCategoryIds = null,
+        IReadOnlyCollection<Guid>? bundleInstitutionIds = null,
+        int referralDiscountInFen = 0,
+        int referralRewardInFen = 0);
 
     /// <summary>
     /// 更新 VIP 商品
     /// </summary>
-    Task UpdateAsync(Guid id, string name, VipProductType type, Guid? totalCategoryId, int priceInFen, int durationDays, bool isEnabled, Guid? institutionId = null, int? maxPurchasesPerUser = null);
+    Task UpdateAsync(
+        Guid id,
+        string name,
+        VipProductType type,
+        Guid? totalCategoryId,
+        int priceInFen,
+        int durationDays,
+        bool isEnabled,
+        Guid? institutionId = null,
+        int? maxPurchasesPerUser = null,
+        IReadOnlyCollection<Guid>? bundleCategoryIds = null,
+        IReadOnlyCollection<Guid>? bundleInstitutionIds = null,
+        int? referralDiscountInFen = null,
+        int? referralRewardInFen = null);
 
     /// <summary>
     /// 删除 VIP 商品

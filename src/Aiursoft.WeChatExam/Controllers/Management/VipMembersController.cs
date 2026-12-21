@@ -93,7 +93,7 @@ public class VipMembersController(
     public async Task<IActionResult> Create(string? userId)
     {
         var products = await dbContext.VipProducts
-            .Where(p => p.Type == VipProductType.Category || p.Type == VipProductType.Institution)
+            .Where(p => p.Type == VipProductType.Category || p.Type == VipProductType.Institution || p.Type == VipProductType.Bundle)
             .OrderBy(p => p.Name).ToListAsync();
         var model = new CreateViewModel
         {
@@ -126,7 +126,7 @@ public class VipMembersController(
             ModelState.AddModelError(nameof(model.UserId), "User not found.");
         }
         if (!await dbContext.VipProducts.AnyAsync(p => p.Id == model.VipProductId &&
-            (p.Type == VipProductType.Category || p.Type == VipProductType.Institution)))
+            (p.Type == VipProductType.Category || p.Type == VipProductType.Institution || p.Type == VipProductType.Bundle)))
         {
             ModelState.AddModelError(nameof(model.VipProductId), "Select an available VIP product.");
         }
@@ -134,7 +134,7 @@ public class VipMembersController(
         if (!ModelState.IsValid)
         {
             var products = await dbContext.VipProducts
-                .Where(p => p.Type == VipProductType.Category || p.Type == VipProductType.Institution)
+                .Where(p => p.Type == VipProductType.Category || p.Type == VipProductType.Institution || p.Type == VipProductType.Bundle)
                 .OrderBy(p => p.Name).ToListAsync();
             model.VipProducts = products.Select(p => new SelectListItem($"{p.Name} ({p.DurationDays} days)", p.Id.ToString())).ToList();
             if (user != null) model.UserName = user.DisplayName;

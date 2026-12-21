@@ -133,17 +133,22 @@
                 {
                     <tr>
                         <td class="sales-product-name">
-                            <div class="sales-product-title"><span class="sales-product-icon"><i data-lucide="@(product.Type == VipProductType.Institution ? "graduation-cap" : "book-open")" aria-hidden="true"></i></span>
+                            <div class="sales-product-title"><span class="sales-product-icon"><i data-lucide="@(product.Type == VipProductType.Bundle ? "layers" : product.Type == VipProductType.Institution ? "graduation-cap" : "book-open")" aria-hidden="true"></i></span>
                                 @if (Model.CanReadSales) { <a asp-action="Sales" asp-route-id="@product.Id" asp-route-days="@(Model.Trend?.Points.Count ?? 30)">@product.Name</a> } else { <strong>@product.Name</strong> }
                             </div>
                             <div class="sales-product-meta">
                                 @if (product.Type == VipProductType.Category) { <span>@Localizer["Total Category VIP"] · @product.TotalCategory?.Title</span> }
                                 else if (product.Type == VipProductType.Institution) { <span>@Localizer["Institution VIP"] · @product.Institution?.Title</span> }
+                                else if (product.Type == VipProductType.Bundle) { <span>@Localizer["Bundle VIP"] · @string.Join(" + ", product.GetCoveredTargetNames())</span> }
                                 else { <span>@Localizer["All Real Exams VIP (Legacy)"]</span> }
                                 <span>@product.DurationDays @Localizer["days"]</span>
                                 @if (product.MaxPurchasesPerUser.HasValue)
                                 {
                                     <span>@Localizer["Limit per user:"] @product.MaxPurchasesPerUser.Value</span>
+                                }
+                                @if (product.ReferralDiscountInFen > 0 || product.ReferralRewardInFen > 0)
+                                {
+                                    <span class="badge bg-success-subtle text-success">@Localizer["Referral:"] -¥@((product.ReferralDiscountInFen / 100m).ToString("0.##", CultureInfo.InvariantCulture)) / +¥@((product.ReferralRewardInFen / 100m).ToString("0.##", CultureInfo.InvariantCulture))</span>
                                 }
                             </div>
                             @if (product.IsEnabled) { <div class="sales-product-state"><partial name="_VirtualGoodsStatus" model="product.Id" /></div> }

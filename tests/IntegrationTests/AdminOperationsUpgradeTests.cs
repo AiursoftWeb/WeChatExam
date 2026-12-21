@@ -54,7 +54,8 @@ public class AdminOperationsUpgradeTests : TestBase
         var createHtml = await Http.GetStringAsync("/VipProducts/Create");
         Assert.Contains("id=\"priceYuanInput\"", createHtml);
         Assert.Contains("id=\"miniProgramCardPreview\"", createHtml);
-        Assert.Contains("data-preset-yuan=\"29.90\"", createHtml);
+        Assert.Contains("data-preset-yuan=\"69.90\"", createHtml);
+        Assert.Contains("data-preset-yuan=\"198.00\"", createHtml);
 
         Guid productId;
         using (var scope = Server!.Services.CreateScope())

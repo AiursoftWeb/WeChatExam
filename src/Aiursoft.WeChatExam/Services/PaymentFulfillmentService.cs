@@ -67,7 +67,10 @@ public class PaymentFulfillmentService(
             return null;
         }
 
-        var vipProduct = await dbContext.VipProducts.FindAsync(order.VipProductId);
+        var vipProduct = await dbContext.VipProducts
+            .Include(p => p.BundleCategories)
+            .Include(p => p.BundleInstitutions)
+            .SingleOrDefaultAsync(p => p.Id == order.VipProductId);
         if (vipProduct == null)
         {
             if (order.Channel == PaymentChannel.WeChatVirtual)
@@ -94,27 +97,21 @@ public class PaymentFulfillmentService(
         var existingVip = await dbContext.VipMemberships
             .FirstOrDefaultAsync(v => v.UserId == order.UserId && v.VipProductId == order.VipProductId);
 
-        // Stack from the latest non-empty membership end time across all tiers
-        // targeting the same course or institution, so buying a different tier
-        // extends remaining access instead of overlapping and wasting days.
+        // Stack from the latest active membership whose access scope covers all targets
+        // of this product (e.g. an existing bundle extends a single-subject renewal, while
+        // a single-subject pass never inflates unrelated subjects inside a newly bought bundle).
         DateTime? latestTargetEndTime = null;
-        if (vipProduct.Type == VipProductType.Category && vipProduct.TotalCategoryId.HasValue)
+        if (vipProduct.HasValidTarget())
         {
-            latestTargetEndTime = await dbContext.VipMemberships.AsNoTracking()
-                .Where(v => v.UserId == order.UserId && v.EndTime > v.StartTime && v.EndTime > now &&
-                            v.VipProduct != null && v.VipProduct.Type == VipProductType.Category &&
-                            v.VipProduct.TotalCategoryId == vipProduct.TotalCategoryId)
+            var activeMemberships = await dbContext.VipMemberships.AsNoTracking()
+                .Include(v => v.VipProduct!).ThenInclude(p => p.BundleCategories)
+                .Include(v => v.VipProduct!).ThenInclude(p => p.BundleInstitutions)
+                .Where(v => v.UserId == order.UserId && v.EndTime > v.StartTime && v.EndTime > now && v.VipProduct != null)
+                .ToListAsync();
+            latestTargetEndTime = activeMemberships
+                .Where(v => v.VipProduct!.CoversAllTargetsOf(vipProduct))
                 .Select(v => (DateTime?)v.EndTime)
-                .MaxAsync();
-        }
-        else if (vipProduct.Type == VipProductType.Institution && vipProduct.InstitutionId.HasValue)
-        {
-            latestTargetEndTime = await dbContext.VipMemberships.AsNoTracking()
-                .Where(v => v.UserId == order.UserId && v.EndTime > v.StartTime && v.EndTime > now &&
-                            v.VipProduct != null && v.VipProduct.Type == VipProductType.Institution &&
-                            v.VipProduct.InstitutionId == vipProduct.InstitutionId)
-                .Select(v => (DateTime?)v.EndTime)
-                .MaxAsync();
+                .Max();
         }
 
         var baseTime = now;

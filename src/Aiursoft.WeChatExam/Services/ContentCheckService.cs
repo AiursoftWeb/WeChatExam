@@ -38,7 +38,12 @@ public class ContentCheckService(
         var realPapers = await context.RealPapers.AsNoTracking().ToListAsync(cancellationToken);
         var newVersions = await context.PaperSnapshots.AsNoTracking()
             .Where(s => s.MockPaperId != null || s.RealPaperId != null).ToListAsync(cancellationToken);
-        var products = await context.VipProducts.AsNoTracking().Include(p => p.Institution).Include(p => p.TotalCategory).ToListAsync(cancellationToken);
+        var products = await context.VipProducts.AsNoTracking()
+            .Include(p => p.Institution)
+            .Include(p => p.TotalCategory)
+            .Include(p => p.BundleCategories)
+            .Include(p => p.BundleInstitutions)
+            .ToListAsync(cancellationToken);
         var papers = await context.Papers.AsNoTracking().Include(p => p.PaperSnapshots).ToListAsync(cancellationToken);
         // Only IDs and counts are needed. A deleted or modified original question does not
         // invalidate the independent content retained in a question snapshot.
@@ -65,13 +70,13 @@ public class ContentCheckService(
         var categoriesByKnowledge = knowledgeCategories.ToLookup(k => k.KnowledgePointId, k => k.KnowledgeCategoryId);
         var questionsByTag = questionTags.ToLookup(t => t.TagId, t => t.QuestionId);
         var snapshotQuestions = snapshots.ToLookup(s => s.PaperSnapshotId);
-        var availableSubjects = products.Where(p => p.IsEnabled && p.Type == VipProductType.Category && p.TotalCategoryId.HasValue)
-            .Select(p => p.TotalCategoryId!.Value).ToHashSet();
+        var availableSubjects = products.Where(p => p.IsEnabled)
+            .SelectMany(p => p.GetCoveredCategoryIds()).ToHashSet();
         var purchasable = new PaperAccessStatus
         {
             ActiveCategoryVips = availableSubjects,
-            ActiveInstitutionVips = products.Where(p => p.IsEnabled && p.Type == VipProductType.Institution && p.InstitutionId.HasValue)
-                .Select(p => p.InstitutionId!.Value).ToHashSet()
+            ActiveInstitutionVips = products.Where(p => p.IsEnabled)
+                .SelectMany(p => p.GetCoveredInstitutionIds()).ToHashSet()
         };
         report.Institutions = schools.OrderBy(s => s.Title, StringComparer.CurrentCulture).ToList();
         report.Categories = courses.OrderBy(c => c.Title, StringComparer.CurrentCulture).ToList();
@@ -165,8 +170,7 @@ public class ContentCheckService(
             settings.AddRange(placements.Select(DirectoryRef));
             settings.Add(PeriodRef(q.QuestionCategory!));
             settings.AddRange(courses.Where(c => relevantSubjects.Contains(c.Id)).Select(CourseRef));
-            settings.AddRange(products.Where(p => p.Type == VipProductType.Category && p.TotalCategoryId.HasValue &&
-                relevantSubjects.Contains(p.TotalCategoryId.Value)).Select(ProductRef));
+            settings.AddRange(products.Where(p => p.GetCoveredCategoryIds().Overlaps(relevantSubjects)).Select(ProductRef));
             var scenarios = new[] { visitor, signedIn }.Concat(courseScenarios
                 .Where(s => s.Status.ActiveCategoryVips.Overlaps(relevantSubjects)));
             if (subjects.Length > 0 || institutions?.Length > 0) scenarios = scenarios.Append(custom);
@@ -283,6 +287,13 @@ public class ContentCheckService(
                 localizer["Assign the intended institution before offering this product for sale. Review existing memberships separately."]);
             finding.Objects.Add(ProductRef(product));
         }
+        foreach (var product in products.Where(p => p.Type == VipProductType.Bundle && !p.HasValidTarget()))
+        {
+            var finding = Add("VIP006", CheckSeverity.Error, localizer["Bundle VIP product has no valid targets"],
+                localizer["This bundle cannot grant any course or institution membership."],
+                localizer["Assign at least one course or institution before offering this product for sale."]);
+            finding.Objects.Add(ProductRef(product));
+        }
 
         // Independent papers use their own entitlement, never the original questions' VIPs.
         var mockVersions = newVersions.Where(s => s.MockPaperId.HasValue).ToLookup(s => s.MockPaperId!.Value);
@@ -293,8 +304,8 @@ public class ContentCheckService(
             var saved = versions.OrderByDescending(s => s.Version).ToList();
             var latest = saved.FirstOrDefault();
             var relevantProducts = products.Where(p => courseId.HasValue
-                ? p.Type == VipProductType.Category && p.TotalCategoryId == courseId
-                : p.Type == VipProductType.Institution && p.InstitutionId == institutionId).ToList();
+                ? p.CoversCategory(courseId.Value)
+                : institutionId.HasValue && p.CoversInstitution(institutionId.Value)).ToList();
             var scenarios = report.Scenarios.ToList();
             var school = schools.FirstOrDefault(s => s.Id == institutionId);
             // Add only this paper's institution scenario, avoiding schools × all content.

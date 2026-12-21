@@ -53,29 +53,29 @@ public class VirtualPaymentCheckoutService(WeChatExamDbContext db, ICouponServic
             buyer.SessionKey = response.SessionKey;
         }
 
-        // Reconcile old reservations on this product or any sibling tier sharing
-        // the same course/institution target before entering our transaction.
+        // Reconcile old reservations on this product or any sibling tier/bundle sharing
+        // an overlapping course/institution target before entering our transaction.
         // A later rejection must not roll back a recovered payment or closure.
         var target = await db.VipProducts.AsNoTracking()
-            .Where(p => p.Id == productId)
-            .Select(p => new { p.Type, p.TotalCategoryId, p.InstitutionId })
-            .SingleOrDefaultAsync(cancellationToken);
+            .Include(p => p.BundleCategories)
+            .Include(p => p.BundleInstitutions)
+            .SingleOrDefaultAsync(p => p.Id == productId, cancellationToken);
         var targetProductIds = new List<Guid> { productId };
-        if (target?.Type == VipProductType.Category && target.TotalCategoryId.HasValue)
+        if (target != null && target.HasValidTarget())
         {
-            targetProductIds = await db.VipProducts.AsNoTracking()
+            var candidates = await db.VipProducts.AsNoTracking()
+                .Include(p => p.BundleCategories)
+                .Include(p => p.BundleInstitutions)
                 .Where(p => p.Id == productId ||
-                            p.Type == VipProductType.Category && p.TotalCategoryId == target.TotalCategoryId)
-                .Select(p => p.Id)
+                            p.Type == VipProductType.Category ||
+                            p.Type == VipProductType.Institution ||
+                            p.Type == VipProductType.Bundle)
                 .ToListAsync(cancellationToken);
-        }
-        else if (target?.Type == VipProductType.Institution && target.InstitutionId.HasValue)
-        {
-            targetProductIds = await db.VipProducts.AsNoTracking()
-                .Where(p => p.Id == productId ||
-                            p.Type == VipProductType.Institution && p.InstitutionId == target.InstitutionId)
+            targetProductIds = candidates
+                .Where(p => p.Id == productId || p.OverlapsWith(target))
                 .Select(p => p.Id)
-                .ToListAsync(cancellationToken);
+                .Distinct()
+                .ToList();
         }
 
         var reconciledToPaid = false;
@@ -153,27 +153,27 @@ public class VirtualPaymentCheckoutService(WeChatExamDbContext db, ICouponServic
             // reservations continue to use their immutable price/goods snapshot.
             await db.VipProducts.Where(p => p.Id == productId).ExecuteUpdateAsync(s =>
                 s.SetProperty(p => p.PriceInFen, p => p.PriceInFen), cancellationToken);
-            var product = await db.VipProducts.Include(p => p.TotalCategory).Include(p => p.Institution)
+            var product = await db.VipProducts
+                .Include(p => p.TotalCategory)
+                .Include(p => p.Institution)
+                .Include(p => p.BundleCategories).ThenInclude(bc => bc.TotalCategory)
+                .Include(p => p.BundleInstitutions).ThenInclude(bi => bi.Institution)
                 .SingleOrDefaultAsync(p => p.Id == productId, cancellationToken);
-            if (product is not { IsEnabled: true, PriceInFen: >= 0, DurationDays: > 0 } ||
-                product.Type is not (VipProductType.Category or VipProductType.Institution) ||
-                (product.Type == VipProductType.Category ? product.TotalCategoryId == null : product.InstitutionId == null))
+            if (product is not { IsEnabled: true, PriceInFen: >= 0, DurationDays: > 0 } || !product.HasValidTarget())
                 throw new VirtualPaymentCheckoutException("The requested VIP product is unavailable.");
             var now = DateTime.UtcNow;
             // Local expiration, Failed and another gateway are NOT proof of closure.
-            // Block concurrent unpaid orders across all tiers of the same course/institution
-            // so switching tiers cannot open a second payable reservation before the first closes.
-            var hasUnclosedSameTargetOrder = product.Type == VipProductType.Category
-                ? await db.PaymentOrders.AnyAsync(o => o.UserId == userId &&
-                    (o.Status == PaymentOrderStatus.Pending || o.Status == PaymentOrderStatus.Failed) &&
-                    (o.VipProductId == productId ||
-                     o.VipProduct != null && o.VipProduct.Type == VipProductType.Category &&
-                     o.VipProduct.TotalCategoryId == product.TotalCategoryId), cancellationToken)
-                : await db.PaymentOrders.AnyAsync(o => o.UserId == userId &&
-                    (o.Status == PaymentOrderStatus.Pending || o.Status == PaymentOrderStatus.Failed) &&
-                    (o.VipProductId == productId ||
-                     o.VipProduct != null && o.VipProduct.Type == VipProductType.Institution &&
-                     o.VipProduct.InstitutionId == product.InstitutionId), cancellationToken);
+            // Block concurrent unpaid orders across all tiers and bundles overlapping the same
+            // course/institution target so switching tiers cannot open a second payable reservation.
+            var unclosedOrders = await db.PaymentOrders.AsNoTracking()
+                .Include(o => o.VipProduct!).ThenInclude(p => p.BundleCategories)
+                .Include(o => o.VipProduct!).ThenInclude(p => p.BundleInstitutions)
+                .Where(o => o.UserId == userId &&
+                            (o.Status == PaymentOrderStatus.Pending || o.Status == PaymentOrderStatus.Failed))
+                .ToListAsync(cancellationToken);
+            var hasUnclosedSameTargetOrder = unclosedOrders.Any(o =>
+                o.VipProductId == productId ||
+                o.VipProduct != null && o.VipProduct.OverlapsWith(product));
             if (hasUnclosedSameTargetOrder)
                 throw new VirtualPaymentCheckoutException("The previous payment is not confirmed closed. Please check its status before purchasing again.");
 
@@ -223,7 +223,7 @@ public class VirtualPaymentCheckoutService(WeChatExamDbContext db, ICouponServic
             {
                 Id = id, OutTradeNo = number, UserId = userId, VipProductId = productId, Channel = PaymentChannel.WeChatVirtual,
                 CouponId = coupon?.Id, Coupon = coupon, DiscountInFen = discount, AmountInFen = payable,
-                Description = $"{product.Name} - {product.TotalCategory?.Title ?? product.Institution?.Title ?? "VIP"}",
+                Description = product.BuildOrderDescription(),
                 ExpiredAt = now.AddMinutes(30)
             };
             db.PaymentOrders.Add(order);

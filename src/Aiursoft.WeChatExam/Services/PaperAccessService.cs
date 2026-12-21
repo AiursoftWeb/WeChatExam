@@ -37,10 +37,8 @@ public class PaperAccessService : IPaperAccessService
             .Select(m => m.VipProduct!).ToList();
         return new PaperAccessStatus
         {
-            ActiveCategoryVips = active.Where(p => p.Type == VipProductType.Category && p.TotalCategoryId.HasValue)
-                .Select(p => p.TotalCategoryId!.Value).ToHashSet(),
-            ActiveInstitutionVips = active.Where(p => p.Type == VipProductType.Institution && p.InstitutionId.HasValue)
-                .Select(p => p.InstitutionId!.Value).ToHashSet()
+            ActiveCategoryVips = active.SelectMany(p => p.GetCoveredCategoryIds()).ToHashSet(),
+            ActiveInstitutionVips = active.SelectMany(p => p.GetCoveredInstitutionIds()).ToHashSet()
         };
     }
 

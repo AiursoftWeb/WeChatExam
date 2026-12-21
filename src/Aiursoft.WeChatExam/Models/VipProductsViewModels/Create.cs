@@ -18,6 +18,8 @@ public class CreateViewModel : UiStackLayoutViewModel
     public VipProductType Type { get; set; } = VipProductType.Category;
     public Guid? TotalCategoryId { get; set; }
     public Guid? InstitutionId { get; set; }
+    public List<Guid> BundleCategoryIds { get; set; } = [];
+    public List<Guid> BundleInstitutionIds { get; set; } = [];
     
     [Range(1, int.MaxValue)]
     public int PriceInFen { get; set; }
@@ -27,6 +29,12 @@ public class CreateViewModel : UiStackLayoutViewModel
 
     [Range(1, int.MaxValue)]
     public int? MaxPurchasesPerUser { get; set; }
+
+    [Range(0, int.MaxValue)]
+    public int ReferralDiscountInFen { get; set; }
+
+    [Range(0, int.MaxValue)]
+    public int ReferralRewardInFen { get; set; }
 
     public List<SelectListItem> TotalCategories { get; set; } = [];
     public List<SelectListItem> Institutions { get; set; } = [];

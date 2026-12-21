@@ -42,17 +42,18 @@ public class VipProductsController(
         if (totalCategoryId.HasValue && course == null) return NotFound();
         var products = await vipProductService.GetAllAsync();
         if (totalCategoryId.HasValue)
-            products = products.Where(p => p.Type == VipProductType.Category && p.TotalCategoryId == totalCategoryId).ToList();
+            products = products.Where(p => p.CoversCategory(totalCategoryId.Value)).ToList();
 
         if (institutionId.HasValue)
-            products = products.Where(p => p.Type == VipProductType.Institution && p.InstitutionId == institutionId).ToList();
+            products = products.Where(p => p.CoversInstitution(institutionId.Value)).ToList();
 
         if (!string.IsNullOrWhiteSpace(search))
         {
             products = products
                 .Where(p => p.Name.Contains(search, StringComparison.OrdinalIgnoreCase) ||
                             (p.TotalCategory?.Title.Contains(search, StringComparison.OrdinalIgnoreCase) ?? false) ||
-                            (p.Institution?.Title.Contains(search, StringComparison.OrdinalIgnoreCase) ?? false))
+                            (p.Institution?.Title.Contains(search, StringComparison.OrdinalIgnoreCase) ?? false) ||
+                            p.GetCoveredTargetNames().Any(t => t.Contains(search, StringComparison.OrdinalIgnoreCase)))
                 .ToList();
         }
 
@@ -117,7 +118,8 @@ public class VipProductsController(
     public async Task<IActionResult> Create(CreateViewModel model)
     {
         ValidateGoodsName(model.Name);
-        await ValidateTargetAsync(model.Type, model.TotalCategoryId, model.InstitutionId);
+        await ValidateTargetAsync(model.Type, model.TotalCategoryId, model.InstitutionId, model.BundleCategoryIds, model.BundleInstitutionIds);
+        ValidateReferralSettings(model.PriceInFen, model.ReferralDiscountInFen, model.ReferralRewardInFen);
         if (!ModelState.IsValid)
         {
             var categories = await dbContext.TotalCategories.OrderBy(c => c.Title).ToListAsync();
@@ -126,7 +128,18 @@ public class VipProductsController(
             return this.StackView(model);
         }
 
-        await vipProductService.CreateAsync(model.Name, model.Type, model.TotalCategoryId, model.PriceInFen, model.DurationDays, model.InstitutionId, model.MaxPurchasesPerUser);
+        await vipProductService.CreateAsync(
+            model.Name,
+            model.Type,
+            model.TotalCategoryId,
+            model.PriceInFen,
+            model.DurationDays,
+            model.InstitutionId,
+            model.MaxPurchasesPerUser,
+            model.BundleCategoryIds,
+            model.BundleInstitutionIds,
+            model.ReferralDiscountInFen,
+            model.ReferralRewardInFen);
         return RedirectToAction(nameof(Index));
     }
 
@@ -149,10 +162,14 @@ public class VipProductsController(
             Type = product.Type,
             TotalCategoryId = product.TotalCategoryId,
             InstitutionId = product.InstitutionId,
+            BundleCategoryIds = product.BundleCategories.Select(c => c.TotalCategoryId).ToList(),
+            BundleInstitutionIds = product.BundleInstitutions.Select(i => i.InstitutionId).ToList(),
             TargetLocked = await vipProductService.HasPurchasesAsync(product.Id),
             PriceInFen = product.PriceInFen,
             DurationDays = product.DurationDays,
             MaxPurchasesPerUser = product.MaxPurchasesPerUser,
+            ReferralDiscountInFen = product.ReferralDiscountInFen,
+            ReferralRewardInFen = product.ReferralRewardInFen,
             IsEnabled = product.IsEnabled,
             TotalCategories = categories.Select(c => new SelectListItem(c.Title, c.Id.ToString())).ToList(),
             Institutions = await InstitutionOptionsAsync()
@@ -173,17 +190,34 @@ public class VipProductsController(
         ViewData["VirtualGoodsStates"] = await goodsCatalog.GetDisplayAsync([product]);
         if (model.TargetLocked)
         {
-            if (model.Type != product.Type || model.TotalCategoryId != product.TotalCategoryId || model.InstitutionId != product.InstitutionId)
+            var existingBundleCategories = product.BundleCategories.Select(c => c.TotalCategoryId).ToHashSet();
+            var existingBundleInstitutions = product.BundleInstitutions.Select(i => i.InstitutionId).ToHashSet();
+            var postedBundleCategories = model.Type == VipProductType.Bundle
+                ? model.BundleCategoryIds.ToHashSet()
+                : new HashSet<Guid>();
+            var postedBundleInstitutions = model.Type == VipProductType.Bundle
+                ? model.BundleInstitutionIds.ToHashSet()
+                : new HashSet<Guid>();
+            if (model.Type != product.Type ||
+                model.TotalCategoryId != product.TotalCategoryId ||
+                model.InstitutionId != product.InstitutionId ||
+                !existingBundleCategories.SetEquals(postedBundleCategories) ||
+                !existingBundleInstitutions.SetEquals(postedBundleInstitutions))
                 ModelState.AddModelError(string.Empty, localizer["This product has orders or memberships. Create a new product to change its access scope."]);
             model.Type = product.Type;
             model.TotalCategoryId = product.TotalCategoryId;
             model.InstitutionId = product.InstitutionId;
+            model.BundleCategoryIds = existingBundleCategories.ToList();
+            model.BundleInstitutionIds = existingBundleInstitutions.ToList();
             ModelState.Remove(nameof(model.Type));
             ModelState.Remove(nameof(model.TotalCategoryId));
             ModelState.Remove(nameof(model.InstitutionId));
+            ModelState.Remove(nameof(model.BundleCategoryIds));
+            ModelState.Remove(nameof(model.BundleInstitutionIds));
         }
         ValidateGoodsName(model.Name);
-        await ValidateTargetAsync(model.Type, model.TotalCategoryId, model.InstitutionId);
+        await ValidateTargetAsync(model.Type, model.TotalCategoryId, model.InstitutionId, model.BundleCategoryIds, model.BundleInstitutionIds);
+        ValidateReferralSettings(model.PriceInFen, model.ReferralDiscountInFen, model.ReferralRewardInFen);
         if (!ModelState.IsValid)
         {
             var categories = await dbContext.TotalCategories.OrderBy(c => c.Title).ToListAsync();
@@ -194,7 +228,20 @@ public class VipProductsController(
 
         try
         {
-            await vipProductService.UpdateAsync(id, model.Name, model.Type, model.TotalCategoryId, model.PriceInFen, model.DurationDays, model.IsEnabled, model.InstitutionId, model.MaxPurchasesPerUser);
+            await vipProductService.UpdateAsync(
+                id,
+                model.Name,
+                model.Type,
+                model.TotalCategoryId,
+                model.PriceInFen,
+                model.DurationDays,
+                model.IsEnabled,
+                model.InstitutionId,
+                model.MaxPurchasesPerUser,
+                model.BundleCategoryIds,
+                model.BundleInstitutionIds,
+                model.ReferralDiscountInFen,
+                model.ReferralRewardInFen);
         }
         catch (InvalidOperationException)
         {
@@ -221,7 +268,10 @@ public class VipProductsController(
     public async Task<IActionResult> RetryGoods(Guid id)
     {
         if (!goodsCatalog.Enabled) return NotFound();
-        var product = await dbContext.VipProducts.FindAsync(id);
+        var product = await dbContext.VipProducts
+            .Include(p => p.BundleCategories)
+            .Include(p => p.BundleInstitutions)
+            .SingleOrDefaultAsync(p => p.Id == id);
         if (product == null) return NotFound();
         var settings = options.Value.WeChat.VirtualPayment;
         var fingerprint = VirtualPaymentGoodsCatalog.Fingerprint(product, settings.GoodsSync.PictureUrl);
@@ -241,9 +291,14 @@ public class VipProductsController(
         .OrderBy(i => i.OrderIndex).ThenBy(i => i.Title)
         .Select(i => new SelectListItem(i.Title, i.Id.ToString())).ToListAsync();
 
-    private async Task ValidateTargetAsync(VipProductType type, Guid? totalCategoryId, Guid? institutionId)
+    private async Task ValidateTargetAsync(
+        VipProductType type,
+        Guid? totalCategoryId,
+        Guid? institutionId,
+        IReadOnlyCollection<Guid> bundleCategoryIds,
+        IReadOnlyCollection<Guid> bundleInstitutionIds)
     {
-        if (type is not (VipProductType.Category or VipProductType.Institution))
+        if (type is not (VipProductType.Category or VipProductType.Institution or VipProductType.Bundle))
             ModelState.AddModelError("Type", localizer["Invalid VIP product type."]);
         if (type == VipProductType.Category &&
             (!totalCategoryId.HasValue || !await dbContext.TotalCategories.AnyAsync(c => c.Id == totalCategoryId.Value)))
@@ -255,6 +310,38 @@ public class VipProductsController(
         {
             ModelState.AddModelError("InstitutionId", localizer["Select an existing institution."]);
         }
+        if (type == VipProductType.Bundle)
+        {
+            var distinctCategories = bundleCategoryIds.Distinct().ToList();
+            var distinctInstitutions = bundleInstitutionIds.Distinct().ToList();
+            if (distinctCategories.Count == 0 && distinctInstitutions.Count == 0)
+            {
+                ModelState.AddModelError("BundleCategoryIds", localizer["Select at least one course or institution for the bundle."]);
+            }
+            else
+            {
+                if (distinctCategories.Count > 0 &&
+                    await dbContext.TotalCategories.CountAsync(c => distinctCategories.Contains(c.Id)) != distinctCategories.Count)
+                {
+                    ModelState.AddModelError("BundleCategoryIds", localizer["Select existing total categories."]);
+                }
+                if (distinctInstitutions.Count > 0 &&
+                    await dbContext.Institutions.CountAsync(i => distinctInstitutions.Contains(i.Id)) != distinctInstitutions.Count)
+                {
+                    ModelState.AddModelError("BundleInstitutionIds", localizer["Select existing institutions."]);
+                }
+            }
+        }
+    }
+
+    private void ValidateReferralSettings(int priceInFen, int referralDiscountInFen, int referralRewardInFen)
+    {
+        if (referralDiscountInFen < 0)
+            ModelState.AddModelError("ReferralDiscountInFen", localizer["Referral discount cannot be negative."]);
+        else if (referralDiscountInFen > priceInFen)
+            ModelState.AddModelError("ReferralDiscountInFen", localizer["Referral discount cannot exceed the product price."]);
+        if (referralRewardInFen < 0)
+            ModelState.AddModelError("ReferralRewardInFen", localizer["Referral reward cannot be negative."]);
     }
 
     [Authorize(Policy = AppPermissionNames.CanDeleteVipProducts)]

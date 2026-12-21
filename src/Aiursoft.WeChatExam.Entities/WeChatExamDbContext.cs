@@ -34,6 +34,20 @@ public abstract class WeChatExamDbContext(DbContextOptions options) : IdentityDb
                       e.Property(p => p.TotalCategoryId).IsModified || e.Property(p => p.InstitutionId).IsModified)))
             entry.Entity.VirtualGoodsRevision = Guid.NewGuid();
 
+        var changedBundleProductIds = ChangeTracker.Entries<VipProductCategory>()
+            .Where(e => e.State is EntityState.Added or EntityState.Deleted)
+            .Select(e => e.Entity.VipProductId)
+            .Concat(ChangeTracker.Entries<VipProductInstitution>()
+                .Where(e => e.State is EntityState.Added or EntityState.Deleted)
+                .Select(e => e.Entity.VipProductId))
+            .ToHashSet();
+        if (changedBundleProductIds.Count > 0)
+        {
+            foreach (var entry in ChangeTracker.Entries<VipProduct>()
+                         .Where(e => e.State != EntityState.Deleted && changedBundleProductIds.Contains(e.Entity.Id)))
+                entry.Entity.VirtualGoodsRevision = Guid.NewGuid();
+        }
+
         // Keep imports, manual edits and AI edits on the same content-update path.
         foreach (var entry in ChangeTracker.Entries<Question>().Where(e =>
                      e.State == EntityState.Added || e.State == EntityState.Modified &&
@@ -123,6 +137,9 @@ public abstract class WeChatExamDbContext(DbContextOptions options) : IdentityDb
         builder.Entity<VipProduct>()
             .HasOne(p => p.Institution).WithMany().HasForeignKey(p => p.InstitutionId)
             .OnDelete(DeleteBehavior.Restrict);
+        // The database defaults also protect inserts made by the previous app version during rolling deploys.
+        builder.Entity<VipProduct>().Property(p => p.ReferralDiscountInFen).HasDefaultValue(0);
+        builder.Entity<VipProduct>().Property(p => p.ReferralRewardInFen).HasDefaultValue(0);
         builder.Entity<VipProduct>().ToTable(t =>
         {
             t.HasCheckConstraint(
@@ -130,9 +147,33 @@ public abstract class WeChatExamDbContext(DbContextOptions options) : IdentityDb
                 "(`Type` = 2 AND `InstitutionId` IS NOT NULL AND `TotalCategoryId` IS NULL) OR " +
                 "(`Type` <> 2 AND `InstitutionId` IS NULL)");
             t.HasCheckConstraint(
+                "CK_VipProducts_BundleTarget",
+                "`Type` <> 3 OR (`TotalCategoryId` IS NULL AND `InstitutionId` IS NULL)");
+            t.HasCheckConstraint(
                 "CK_VipProducts_MaxPurchasesPerUser",
                 "`MaxPurchasesPerUser` IS NULL OR `MaxPurchasesPerUser` >= 1");
+            t.HasCheckConstraint(
+                "CK_VipProducts_ReferralAmounts",
+                "`ReferralDiscountInFen` >= 0 AND `ReferralRewardInFen` >= 0");
         });
+
+        builder.Entity<VipProductCategory>().HasKey(x => new { x.VipProductId, x.TotalCategoryId });
+        builder.Entity<VipProductCategory>().HasIndex(x => x.TotalCategoryId);
+        builder.Entity<VipProductCategory>()
+            .HasOne(x => x.VipProduct).WithMany(p => p.BundleCategories)
+            .HasForeignKey(x => x.VipProductId).OnDelete(DeleteBehavior.Cascade);
+        builder.Entity<VipProductCategory>()
+            .HasOne(x => x.TotalCategory).WithMany()
+            .HasForeignKey(x => x.TotalCategoryId).OnDelete(DeleteBehavior.Restrict);
+
+        builder.Entity<VipProductInstitution>().HasKey(x => new { x.VipProductId, x.InstitutionId });
+        builder.Entity<VipProductInstitution>().HasIndex(x => x.InstitutionId);
+        builder.Entity<VipProductInstitution>()
+            .HasOne(x => x.VipProduct).WithMany(p => p.BundleInstitutions)
+            .HasForeignKey(x => x.VipProductId).OnDelete(DeleteBehavior.Cascade);
+        builder.Entity<VipProductInstitution>()
+            .HasOne(x => x.Institution).WithMany()
+            .HasForeignKey(x => x.InstitutionId).OnDelete(DeleteBehavior.Restrict);
 
         builder.Entity<QuestionCategory>().Property(c => c.IsVisible).HasDefaultValue(true);
 
@@ -221,4 +262,6 @@ public abstract class WeChatExamDbContext(DbContextOptions options) : IdentityDb
     public DbSet<VirtualPaymentGoods> VirtualPaymentGoods => Set<VirtualPaymentGoods>();
     public DbSet<VirtualPaymentGoodsLease> VirtualPaymentGoodsLeases => Set<VirtualPaymentGoodsLease>();
     public DbSet<VipProduct> VipProducts => Set<VipProduct>();
+    public DbSet<VipProductCategory> VipProductCategories => Set<VipProductCategory>();
+    public DbSet<VipProductInstitution> VipProductInstitutions => Set<VipProductInstitution>();
 }
