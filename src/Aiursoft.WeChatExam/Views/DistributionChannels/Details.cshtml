@@ -115,7 +115,29 @@
                                     <span class="badge bg-primary">@Localizer["Multi Use"]</span>
                                 }
                             </td>
-                            <td>¥@(coupon.AmountInFen / 100m)</td>
+                            <td>
+                                @if (coupon.HasPerProductDiscounts)
+                                {
+                                    var (minFen, maxFen) = coupon.GetDiscountRangeInFen();
+                                    <span class="fw-semibold">
+                                        @(minFen == maxFen
+                                            ? $"¥{(minFen / 100m):0.##}"
+                                            : $"¥{(minFen / 100m):0.##} ~ ¥{(maxFen / 100m):0.##}")
+                                    </span>
+                                    <span class="badge bg-info text-dark ms-1">@Localizer["Tiered"]</span>
+                                    <div class="small text-muted">@Localizer["{0} product(s)", coupon.TargetVipProducts.Count]</div>
+                                }
+                                else if (coupon.TargetVipProducts.Count > 0)
+                                {
+                                    <span>¥@(coupon.AmountInFen / 100m)</span>
+                                    <div class="small text-muted">@Localizer["{0} product(s)", coupon.TargetVipProducts.Count]</div>
+                                }
+                                else
+                                {
+                                    <span>¥@(coupon.AmountInFen / 100m)</span>
+                                    <div class="small text-muted">@Localizer["Global"]</div>
+                                }
+                            </td>
                             <td>
                                 @if (canReadOrders)
                                 {

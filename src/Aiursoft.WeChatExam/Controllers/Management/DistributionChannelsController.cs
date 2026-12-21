@@ -449,13 +449,17 @@ public class DistributionChannelsController(
                 model.Code,
                 model.AmountInFen,
                 model.IsSingleUse,
-                model.TargetVipProductIds);
+                model.TargetVipProductIds,
+                model.ProductDiscountsInFen);
 
             return RedirectToAction(nameof(Details), new { id = model.ChannelId });
         }
         catch (InvalidOperationException ex)
         {
-            ModelState.AddModelError(nameof(model.Code), ex.Message);
+            var key = ex.Message.Contains("code", StringComparison.OrdinalIgnoreCase)
+                ? nameof(model.Code)
+                : string.Empty;
+            ModelState.AddModelError(key, ex.Message);
             model.AvailableVipProducts = await vipProductService.GetAllAsync();
             return this.StackView(model);
         }
@@ -467,10 +471,19 @@ public class DistributionChannelsController(
     {
         var coupon = await couponService.GetByIdAsync(id);
         if (coupon == null || coupon.DistributionChannelId != channelId) return NotFound();
+        var products = await vipProductService.GetAllAsync();
         return this.StackView(new EditCouponAmountViewModel
         {
-            Id = id, ChannelId = channelId, Code = coupon.Code, ChannelName = coupon.DistributionChannel!.AgencyName,
-            AmountInFen = coupon.AmountInFen
+            Id = id,
+            ChannelId = channelId,
+            Code = coupon.Code,
+            ChannelName = coupon.DistributionChannel!.AgencyName,
+            AmountInFen = coupon.AmountInFen,
+            TargetVipProductIds = coupon.TargetVipProducts.Select(tp => tp.VipProductId).Distinct().ToList(),
+            ProductDiscountsInFen = coupon.TargetVipProducts
+                .GroupBy(tp => tp.VipProductId)
+                .ToDictionary(g => g.Key, g => g.First().DiscountInFen),
+            AvailableVipProducts = products
         });
     }
 
@@ -485,13 +498,27 @@ public class DistributionChannelsController(
         {
             try
             {
-                await couponService.UpdateAmountAsync(id, model.AmountInFen!.Value);
+                if (model.UpdateProductDiscounts)
+                {
+                    await couponService.UpdateDiscountsAsync(
+                        id,
+                        model.AmountInFen!.Value,
+                        model.TargetVipProductIds,
+                        model.ProductDiscountsInFen);
+                }
+                else
+                {
+                    await couponService.UpdateAmountAsync(id, model.AmountInFen!.Value);
+                }
                 TempData["SuccessMessage"] = localizer["Coupon amount saved. New orders use the new amount; existing orders and purchase history are unchanged."].Value;
                 return RedirectToAction(nameof(Details), new { id = channelId });
             }
-            catch (InvalidOperationException)
+            catch (InvalidOperationException ex)
             {
-                ModelState.AddModelError(string.Empty, localizer["The discount cannot exceed the price of any applicable product. Enter a smaller amount."]);
+                var errorMessage = ex.Message.Contains("negative", StringComparison.OrdinalIgnoreCase)
+                    ? localizer["Discount amount cannot be negative."].Value
+                    : localizer["The discount cannot exceed the price of any applicable product. Enter a smaller amount."].Value;
+                ModelState.AddModelError(string.Empty, errorMessage);
             }
         }
         // Identity and navigation come from the stored coupon, never posted labels.
@@ -499,6 +526,7 @@ public class DistributionChannelsController(
         model.ChannelId = channelId;
         model.Code = coupon.Code;
         model.ChannelName = coupon.DistributionChannel!.AgencyName;
+        model.AvailableVipProducts = await vipProductService.GetAllAsync();
         return this.StackView(model);
     }
 

@@ -150,5 +150,11 @@
   <data name="{0} completed purchases" xml:space="preserve">
     <value>{0} 笔已完成订单</value>
   </data>
+  <data name="Tiered" xml:space="preserve">
+    <value>分档</value>
+  </data>
+  <data name="{0} product(s)" xml:space="preserve">
+    <value>限 {0} 个商品</value>
+  </data>
 
 </root>

@@ -1,0 +1,133 @@
+@using System.Globalization
+@using Aiursoft.WeChatExam.Entities
+@model (List<VipProduct> AvailableVipProducts, List<Guid>? TargetVipProductIds, Dictionary<Guid, int?> ProductDiscountsInFen)
+@{
+    var selectedSet = (Model.TargetVipProductIds ?? []).ToHashSet();
+    var orderedProducts = Model.AvailableVipProducts
+        .OrderByDescending(p => selectedSet.Contains(p.Id))
+        .ThenByDescending(p => p.IsEnabled)
+        .ThenBy(p => p.Type == VipProductType.Bundle ? 0 : p.Type == VipProductType.Category ? 1 : 2)
+        .ThenByDescending(p => p.PriceInFen)
+        .ThenBy(p => p.Name, StringComparer.OrdinalIgnoreCase)
+        .ToList();
+}
+
+<div class="mb-3">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+        <div class="d-flex align-items-center gap-2">
+            <label class="form-label mb-0 fw-semibold">@Localizer["Applicable Products & Tiered Discounts (Empty for all)"]</label>
+            <span id="couponSelectedCount"
+                  class="badge @(selectedSet.Count == 0 ? "bg-secondary" : "bg-primary")"
+                  data-empty-label="@Localizer["Applies to all products"]"
+                  data-count-label="@Localizer["{0} product(s) selected", "__COUNT__"]">
+                @(selectedSet.Count == 0
+                    ? Localizer["Applies to all products"]
+                    : Localizer["{0} product(s) selected", selectedSet.Count])
+            </span>
+        </div>
+        <button type="button"
+                id="couponClearAllProducts"
+                class="btn btn-sm btn-outline-secondary @(selectedSet.Count == 0 ? "d-none" : "")">
+            @Localizer["Clear selection (apply to all)"]
+        </button>
+    </div>
+
+    <div class="form-text mb-2">
+        @Localizer["Check specific products to restrict this coupon, and optionally enter a dedicated discount (in Fen) per product — e.g. Bundle -8000, Annual -2500, Half-year -1500, School Real Exam -1000. Leave a product's box empty to inherit the default discount above; leave unchecked products excluded."]
+    </div>
+
+    @if (orderedProducts.Count > 6)
+    {
+        <div class="mb-2">
+            <input type="search"
+                   id="couponProductSearch"
+                   class="form-control form-control-sm"
+                   placeholder="@Localizer["Filter products by name or covered scope..."]" />
+        </div>
+    }
+
+    <div class="border rounded p-2 bg-light-subtle" style="max-height: 460px; overflow-y: auto;">
+        <div class="row row-cols-1 row-cols-md-2 g-2">
+            @foreach (var product in orderedProducts)
+            {
+                var scopeSummary = string.Join(" + ", product.GetCoveredTargetNames());
+                var isChecked = selectedSet.Contains(product.Id);
+                int? overrideFen = null;
+                if (Model.ProductDiscountsInFen != null && Model.ProductDiscountsInFen.TryGetValue(product.Id, out var val))
+                {
+                    overrideFen = val;
+                }
+                var searchText = $"{product.Name} {scopeSummary}";
+                <div class="col" data-coupon-product-col>
+                    <div class="border rounded p-2 h-100 @(product.IsEnabled ? "bg-white" : "bg-light text-muted") @(isChecked ? "border-primary shadow-sm" : "")"
+                         data-coupon-product-card
+                         data-price-fen="@product.PriceInFen"
+                         data-search-text="@searchText"
+                         data-msg-invalid="@Localizer["Enter a non-negative integer (Fen)."]"
+                         data-msg-exceeds-override="@Localizer["Exceeds product price {0}!", "__PRICE__"]"
+                         data-msg-exceeds-default="@Localizer["Default discount exceeds {0}; set a per-product discount.", "__PRICE__"]"
+                         data-msg-override-preview="@Localizer["Dedicated discount {0} → Pay {1}", "__DISCOUNT__", "__PAYABLE__"]"
+                         data-msg-default-preview="@Localizer["Inherits default {0} → Pay {1}", "__DISCOUNT__", "__PAYABLE__"]">
+                        <label class="d-flex align-items-start gap-2 mb-0" for="prod_@product.Id" style="cursor: pointer;">
+                            <input class="form-check-input mt-1 flex-shrink-0"
+                                   type="checkbox"
+                                   name="TargetVipProductIds"
+                                   value="@product.Id"
+                                   id="prod_@product.Id"
+                                   data-product-checkbox
+                                   @(isChecked ? "checked" : "") />
+                            <span class="d-block flex-grow-1">
+                                <span class="d-flex flex-wrap align-items-center gap-1">
+                                    @if (product.Type == VipProductType.Bundle)
+                                    {
+                                        <span class="badge bg-success">@Localizer["Bundle VIP"]</span>
+                                    }
+                                    else if (product.Type == VipProductType.Institution)
+                                    {
+                                        <span class="badge bg-info text-dark">@Localizer["Institution VIP"]</span>
+                                    }
+                                    else if (product.Type == VipProductType.Category)
+                                    {
+                                        <span class="badge bg-primary">@Localizer["Total Category VIP"]</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark">@Localizer["Legacy"]</span>
+                                    }
+                                    <strong>@product.Name</strong>
+                                    <span>(¥@((product.PriceInFen / 100m).ToString("0.##", CultureInfo.InvariantCulture)) · @product.DurationDays @Localizer["days"])</span>
+                                    @if (!product.IsEnabled)
+                                    {
+                                        <span class="badge bg-secondary">@Localizer["Disabled"]</span>
+                                    }
+                                </span>
+                                @if (!string.IsNullOrWhiteSpace(scopeSummary))
+                                {
+                                    <span class="d-block small text-muted mt-1">@scopeSummary</span>
+                                }
+                            </span>
+                        </label>
+
+                        <div class="mt-2 pt-2 border-top @(isChecked ? "" : "d-none")" data-discount-box>
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text">@Localizer["Product Discount"]</span>
+                                <input type="number"
+                                       class="form-control"
+                                       min="0"
+                                       max="@product.PriceInFen"
+                                       step="1"
+                                       name="ProductDiscountsInFen[@product.Id]"
+                                       value="@(overrideFen.HasValue ? overrideFen.Value.ToString(CultureInfo.InvariantCulture) : "")"
+                                       placeholder="@Localizer["Leave blank to use default"]"
+                                       data-discount-input
+                                       @(isChecked ? "" : "disabled") />
+                                <span class="input-group-text">@Localizer["Fen"]</span>
+                            </div>
+                            <div class="small mt-1" data-discount-preview></div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

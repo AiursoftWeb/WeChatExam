@@ -57,5 +57,8 @@
   <data name="days" xml:space="preserve">
     <value>天</value>
   </data>
+  <data name="Default discount for global coupons or checked products without a dedicated discount. If every checked product has its own tiered discount below, enter 0 here." xml:space="preserve">
+    <value>用于全场通用券，或作为勾选商品未单独填专属立减时的默认金额；若下方所有勾选商品均已设置分档立减，此处填 0 即可。</value>
+  </data>
 
 </root>

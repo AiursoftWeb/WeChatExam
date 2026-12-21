@@ -355,4 +355,70 @@ public class CouponServiceTests
             // Success
         }
     }
+
+    [TestMethod]
+    public async Task TieredPerProductDiscountsValidateResolveAndPreserveOnLegacyAmountUpdate()
+    {
+        var bundle = new VipProduct { Name = "一卡通", PriceInFen = 19800, DurationDays = 365, IsEnabled = true };
+        var annual = new VipProduct { Name = "单科年卡", PriceInFen = 6990, DurationDays = 365, IsEnabled = true };
+        var school = new VipProduct { Name = "真题年卡", PriceInFen = 3990, DurationDays = 365, IsEnabled = true };
+        var month = new VipProduct { Name = "月卡", PriceInFen = 990, DurationDays = 30, IsEnabled = true };
+        _dbContext.AddRange(bundle, annual, school, month);
+        await _dbContext.SaveChangesAsync();
+
+        // Reject negative override or override exceeding product price
+        await Assert.ThrowsExactlyAsync<InvalidOperationException>(() => _service.CreateAsync(
+            _channelId, "BAD-NEG", 0, false, [bundle.Id],
+            new Dictionary<Guid, int?> { [bundle.Id] = -1 }));
+        await Assert.ThrowsExactlyAsync<InvalidOperationException>(() => _service.CreateAsync(
+            _channelId, "BAD-HIGH", 0, false, [school.Id],
+            new Dictionary<Guid, int?> { [school.Id] = 4000 }));
+
+        // Create mixed tiered coupon: bundle=-8000, annual=-2500, school inherits default=1000, month excluded.
+        var tiered = await _service.CreateAsync(
+            _channelId,
+            "XHS-MIX",
+            1000,
+            false,
+            [bundle.Id, annual.Id, school.Id],
+            new Dictionary<Guid, int?>
+            {
+                [bundle.Id] = 8000,
+                [annual.Id] = 2500,
+                [school.Id] = null
+            });
+
+        var loaded = await _service.GetByIdAsync(tiered.Id);
+        Assert.IsNotNull(loaded);
+        Assert.IsTrue(loaded.HasPerProductDiscounts);
+        Assert.AreEqual((1000, 8000), loaded.GetDiscountRangeInFen());
+        Assert.AreEqual(8000, loaded.ResolveDiscountInFen(bundle.PriceInFen, bundle.Id));
+        Assert.AreEqual(2500, loaded.ResolveDiscountInFen(annual.PriceInFen, annual.Id));
+        Assert.AreEqual(1000, loaded.ResolveDiscountInFen(school.PriceInFen, school.Id));
+        Assert.IsFalse(loaded.AppliesToProduct(month.Id));
+
+        // Legacy UpdateAmountAsync respects school's inherited price ceiling (3990) while preserving overrides!
+        await Assert.ThrowsExactlyAsync<InvalidOperationException>(() => _service.UpdateAmountAsync(tiered.Id, 4000));
+        await _service.UpdateAmountAsync(tiered.Id, 1200);
+        var afterLegacyEdit = await _service.GetByIdAsync(tiered.Id);
+        Assert.AreEqual(8000, afterLegacyEdit!.ResolveDiscountInFen(bundle.PriceInFen, bundle.Id));
+        Assert.AreEqual(2500, afterLegacyEdit.ResolveDiscountInFen(annual.PriceInFen, annual.Id));
+        Assert.AreEqual(1200, afterLegacyEdit.ResolveDiscountInFen(school.PriceInFen, school.Id));
+
+        // UpdateDiscountsAsync replaces targets and overrides atomically
+        await _service.UpdateDiscountsAsync(
+            tiered.Id,
+            0,
+            [bundle.Id, school.Id],
+            new Dictionary<Guid, int?>
+            {
+                [bundle.Id] = 7500,
+                [school.Id] = 1500
+            });
+        var afterTierEdit = await _service.GetByIdAsync(tiered.Id);
+        Assert.AreEqual(2, afterTierEdit!.TargetVipProducts.Count);
+        Assert.AreEqual(7500, afterTierEdit.ResolveDiscountInFen(bundle.PriceInFen, bundle.Id));
+        Assert.AreEqual(1500, afterTierEdit.ResolveDiscountInFen(school.PriceInFen, school.Id));
+        Assert.IsFalse(afterTierEdit.AppliesToProduct(annual.Id));
+    }
 }

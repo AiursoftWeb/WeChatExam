@@ -202,14 +202,21 @@ public class VirtualPaymentCheckoutService(WeChatExamDbContext db, ICouponServic
             {
                 await db.Coupons.Where(c => c.Id == coupon.Id).ExecuteUpdateAsync(c => c.SetProperty(x => x.IsEnabled, x => x.IsEnabled), cancellationToken);
                 await db.Entry(coupon).ReloadAsync(cancellationToken);
+                foreach (var targetEntry in db.ChangeTracker.Entries<CouponVipProduct>().Where(e => e.Entity.CouponId == coupon.Id).ToList())
+                {
+                    targetEntry.State = EntityState.Detached;
+                }
+                coupon.TargetVipProducts.Clear();
+                await db.Entry(coupon).Collection(c => c.TargetVipProducts).LoadAsync(cancellationToken);
                 if (coupon.IsSingleUse && await db.PaymentOrders.AnyAsync(o => o.CouponId == coupon.Id &&
                         (o.Status == PaymentOrderStatus.Pending || o.Status == PaymentOrderStatus.Failed), cancellationToken))
                     throw new VirtualPaymentCheckoutException("This coupon is reserved by another pending payment.");
                 var validation = await coupons.ValidateCouponAsync(coupon.Code, productId, userId);
                 if (!validation.IsValid) throw new VirtualPaymentCheckoutException(validation.ErrorMessage ?? "Invalid coupon.");
-                if (coupon.AmountInFen < 0) throw new VirtualPaymentCheckoutException("Invalid coupon amount.");
+                coupon = validation.Coupon ?? coupon;
+                if (coupon.GetConfiguredDiscountInFen(productId) is not >= 0) throw new VirtualPaymentCheckoutException("Invalid coupon amount.");
             }
-            var discount = coupon == null ? 0 : Math.Min(product.PriceInFen, coupon.AmountInFen);
+            var discount = coupon == null ? 0 : coupon.ResolveDiscountInFen(product.PriceInFen, productId);
             var payable = product.PriceInFen - discount;
             // Apple supports live payments of at least 1 yuan. Reject an
             // unsupported positive amount before persisting any reservation;

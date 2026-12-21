@@ -2,9 +2,28 @@
 @model Aiursoft.WeChatExam.Models.DistributionChannelsViewModels.CouponPromoViewModel
 
 @{
+    var hasTiered = Model.Coupon.HasPerProductDiscounts;
+    var (minFen, maxFen) = Model.Coupon.GetDiscountRangeInFen();
     var discountYuan = (Model.Coupon.AmountInFen / 100m).ToString("F2", CultureInfo.CurrentCulture);
+    var discountBadgeText = hasTiered
+        ? (minFen == maxFen
+            ? $"¥{(maxFen / 100m):0.##}"
+            : $"¥{(minFen / 100m):0.##} ~ ¥{(maxFen / 100m):0.##}")
+        : $"¥{discountYuan}";
     var isAvailable = Model.Coupon.IsEnabled && (Model.Coupon.DistributionChannel?.IsEnabled ?? true);
-    var shareCopy = $"扫码或点击进入「乐府学堂」小程序，付款时自动立减 ¥{discountYuan}（专属优惠码：{Model.Coupon.Code}）！";
+    var shareCopy = hasTiered
+        ? $"扫码或点击进入「乐府学堂」小程序，付款时最高立减 ¥{(maxFen / 100m):0.##}（专属优惠码：{Model.Coupon.Code}）！"
+        : $"扫码或点击进入「乐府学堂」小程序，付款时自动立减 ¥{discountYuan}（专属优惠码：{Model.Coupon.Code}）！";
+    var tieredRows = Model.Coupon.TargetVipProducts
+        .Where(tp => tp.VipProduct != null)
+        .Select(tp => new
+        {
+            Product = tp.VipProduct!,
+            DiscountFen = tp.DiscountInFen ?? Model.Coupon.AmountInFen
+        })
+        .OrderByDescending(x => x.DiscountFen)
+        .ThenByDescending(x => x.Product.PriceInFen)
+        .ToList();
 }
 
 <a asp-action="Details" asp-route-id="@Model.Coupon.DistributionChannelId" class="d-inline-flex align-items-center gap-2 mb-3">
@@ -13,7 +32,11 @@
 
 <div class="d-flex align-items-center flex-wrap gap-3 mb-3">
     <h1 class="h3 mb-0">@Localizer["Promotion QR Code"] · <code class="user-select-all">@Model.Coupon.Code</code></h1>
-    <span class="badge bg-primary">¥@discountYuan</span>
+    <span class="badge bg-primary">@discountBadgeText</span>
+    @if (hasTiered)
+    {
+        <span class="badge bg-info text-dark">@Localizer["Tiered Discounts"]</span>
+    }
     @if (!isAvailable)
     {
         <span class="badge bg-warning text-dark">@Localizer["Currently Unavailable"]</span>
@@ -99,6 +122,40 @@
                 </form>
             </div>
         </div>
+
+        @if (tieredRows.Count > 0)
+        {
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">@Localizer["Applicable Products & Discounts"]</h5>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>@Localizer["Product"]</th>
+                                <th class="text-end">@Localizer["Original Price"]</th>
+                                <th class="text-end">@Localizer["Discount"]</th>
+                                <th class="text-end">@Localizer["Final Price"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var row in tieredRows)
+                            {
+                                var actualDiscount = Math.Min(row.Product.PriceInFen, Math.Max(0, row.DiscountFen));
+                                var finalPrice = row.Product.PriceInFen - actualDiscount;
+                                <tr>
+                                    <td>@row.Product.Name <span class="text-muted small">(@row.Product.DurationDays @Localizer["days"])</span></td>
+                                    <td class="text-end text-nowrap">¥@((row.Product.PriceInFen / 100m).ToString("F2", CultureInfo.CurrentCulture))</td>
+                                    <td class="text-end text-nowrap text-success fw-semibold">−¥@((actualDiscount / 100m).ToString("F2", CultureInfo.CurrentCulture))</td>
+                                    <td class="text-end text-nowrap fw-bold">¥@((finalPrice / 100m).ToString("F2", CultureInfo.CurrentCulture))</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
 
         <div class="card">
             <div class="card-header">
