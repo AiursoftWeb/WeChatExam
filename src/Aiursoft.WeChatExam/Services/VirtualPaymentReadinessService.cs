@@ -21,6 +21,7 @@ public class VirtualPaymentReadinessService(WeChatExamDbContext db, IOptions<App
         var products = await db.VipProducts.AsNoTracking()
             .Include(p => p.BundleCategories)
             .Include(p => p.BundleInstitutions)
+            .AsSplitQuery()
             .Where(p => p.IsEnabled &&
                         (p.Type == VipProductType.Category || p.Type == VipProductType.Institution || p.Type == VipProductType.Bundle))
             .OrderBy(p => p.Name).ToListAsync(cancellationToken);

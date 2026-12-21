@@ -21,4 +21,10 @@ public class CouponVipProduct
 
     [ForeignKey(nameof(VipProductId))]
     public VipProduct? VipProduct { get; set; }
+
+    /// <summary>
+    /// 该商品专属立减金额（单位：分）。
+    /// 为 null 时回退使用 <see cref="Coupon.AmountInFen"/>，完全兼容存量优惠码。
+    /// </summary>
+    public int? DiscountInFen { get; set; }
 }

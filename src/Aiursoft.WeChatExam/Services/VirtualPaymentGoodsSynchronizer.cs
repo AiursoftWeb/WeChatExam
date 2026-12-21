@@ -46,6 +46,7 @@ public class VirtualPaymentGoodsSynchronizer(WeChatExamDbContext db, IOptions<Ap
             var products = await db.VipProducts.AsNoTracking()
                 .Include(p => p.BundleCategories)
                 .Include(p => p.BundleInstitutions)
+                .AsSplitQuery()
                 .Where(p => p.IsEnabled &&
                     (p.Type == VipProductType.Category || p.Type == VipProductType.Institution || p.Type == VipProductType.Bundle))
                 .ToListAsync(token);

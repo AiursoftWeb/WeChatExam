@@ -74,6 +74,7 @@ public class VirtualPaymentRefundService(WeChatExamDbContext db) : IScopedDepend
         var product = await db.VipProducts.AsNoTracking()
             .Include(p => p.BundleCategories)
             .Include(p => p.BundleInstitutions)
+            .AsSplitQuery()
             .SingleOrDefaultAsync(p => p.Id == receipt.VipProductId);
         var supersededBySameTarget = false;
         if (product != null && product.HasValidTarget())
@@ -81,6 +82,7 @@ public class VirtualPaymentRefundService(WeChatExamDbContext db) : IScopedDepend
             var laterMemberships = await db.VipMemberships.AsNoTracking()
                 .Include(v => v.VipProduct!).ThenInclude(p => p.BundleCategories)
                 .Include(v => v.VipProduct!).ThenInclude(p => p.BundleInstitutions)
+                .AsSplitQuery()
                 .Where(v => v.UserId == order.UserId && v.Id != receipt.MembershipId &&
                             v.EndTime > v.StartTime && v.EndTime > receipt.After.EndTime &&
                             v.VipProduct != null)

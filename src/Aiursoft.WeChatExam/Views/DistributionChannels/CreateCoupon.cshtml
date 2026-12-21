@@ -1,13 +1,4 @@
-@using System.Globalization
-@using Aiursoft.WeChatExam.Entities
 @model Aiursoft.WeChatExam.Models.DistributionChannelsViewModels.CreateCouponViewModel
-@{
-    var orderedProducts = Model.AvailableVipProducts
-        .OrderByDescending(p => p.IsEnabled)
-        .ThenBy(p => p.Type == VipProductType.Bundle ? 0 : p.Type == VipProductType.Category ? 1 : 2)
-        .ThenBy(p => p.Name, StringComparer.OrdinalIgnoreCase)
-        .ToList();
-}
 
 <h1 class="h3 mb-3">@Localizer["Create Coupon for {0}", Model.ChannelName ?? "Channel"]</h1>
 
@@ -31,8 +22,10 @@
                 <div class="input-group">
                     <input asp-for="AmountInFen" type="number" min="0" step="1" class="form-control" placeholder="e.g. 1000 for 10.00 CNY" />
                     <span class="input-group-text">@Localizer["Fen"]</span>
+                    <span class="input-group-text text-muted" id="defaultAmountYuanPreview"></span>
                 </div>
                 <span asp-validation-for="AmountInFen" class="text-danger"></span>
+                <div class="form-text">@Localizer["Default discount for global coupons or checked products without a dedicated discount. If every checked product has its own tiered discount below, enter 0 here."]</div>
             </div>
 
             <div class="mb-3 form-check">
@@ -41,50 +34,7 @@
                 <div class="form-text">@Localizer["If checked, this coupon can only be used once (e.g. for a specific student)."]</div>
             </div>
 
-            <div class="mb-3">
-                <label class="form-label">@Localizer["Applicable Products (Empty for all)"]</label>
-                <div class="row row-cols-1 row-cols-md-2 g-2">
-                    @foreach (var product in orderedProducts)
-                    {
-                        var scopeSummary = string.Join(" + ", product.GetCoveredTargetNames());
-                        <div class="col">
-                            <label class="d-flex align-items-start gap-2 border rounded p-2 h-100 @(product.IsEnabled ? "bg-white" : "bg-light text-muted")" for="prod_@product.Id" style="cursor: pointer;">
-                                <input class="form-check-input mt-1 flex-shrink-0" type="checkbox" name="TargetVipProductIds" value="@product.Id" id="prod_@product.Id" @(Model.TargetVipProductIds?.Contains(product.Id) == true ? "checked" : "")>
-                                <span class="d-block">
-                                    <span class="d-flex flex-wrap align-items-center gap-1">
-                                        @if (product.Type == VipProductType.Bundle)
-                                        {
-                                            <span class="badge bg-success">@Localizer["Bundle VIP"]</span>
-                                        }
-                                        else if (product.Type == VipProductType.Institution)
-                                        {
-                                            <span class="badge bg-info text-dark">@Localizer["Institution VIP"]</span>
-                                        }
-                                        else if (product.Type == VipProductType.Category)
-                                        {
-                                            <span class="badge bg-primary">@Localizer["Total Category VIP"]</span>
-                                        }
-                                        else
-                                        {
-                                            <span class="badge bg-warning text-dark">@Localizer["Legacy"]</span>
-                                        }
-                                        <strong>@product.Name</strong>
-                                        <span>(¥@((product.PriceInFen / 100m).ToString("0.##", CultureInfo.InvariantCulture)) · @product.DurationDays @Localizer["days"])</span>
-                                        @if (!product.IsEnabled)
-                                        {
-                                            <span class="badge bg-secondary">@Localizer["Disabled"]</span>
-                                        }
-                                    </span>
-                                    @if (!string.IsNullOrWhiteSpace(scopeSummary))
-                                    {
-                                        <span class="d-block small text-muted mt-1">@scopeSummary</span>
-                                    }
-                                </span>
-                            </label>
-                        </div>
-                    }
-                </div>
-            </div>
+            <partial name="_CouponProductDiscounts" model="(Model.AvailableVipProducts, Model.TargetVipProductIds, Model.ProductDiscountsInFen)" />
 
             <div class="d-flex gap-2">
                 <button type="submit" class="btn btn-primary">
@@ -97,3 +47,8 @@
         </form>
     </div>
 </div>
+
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section scripts {
+    <script src="~/js/coupon-editor.js" asp-append-version="true" defer></script>
+}

@@ -249,6 +249,9 @@ namespace Aiursoft.WeChatExam.Sqlite.Migrations
                     b.Property<Guid>("CouponId")
                         .HasColumnType("TEXT");
 
+                    b.Property<int?>("DiscountInFen")
+                        .HasColumnType("INTEGER");
+
                     b.Property<Guid>("VipProductId")
                         .HasColumnType("TEXT");
 
@@ -258,7 +261,10 @@ namespace Aiursoft.WeChatExam.Sqlite.Migrations
 
                     b.HasIndex("VipProductId");
 
-                    b.ToTable("CouponVipProducts");
+                    b.ToTable("CouponVipProducts", t =>
+                        {
+                            t.HasCheckConstraint("CK_CouponVipProducts_DiscountInFen", "`DiscountInFen` IS NULL OR `DiscountInFen` >= 0");
+                        });
                 });
 
             modelBuilder.Entity("Aiursoft.WeChatExam.Entities.DistributionChannel", b =>

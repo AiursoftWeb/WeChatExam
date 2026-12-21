@@ -47,6 +47,9 @@ public class DistributionChannelService(WeChatExamDbContext context) : IDistribu
     {
         return await context.DistributionChannels
             .Include(c => c.Coupons)
+            .ThenInclude(co => co.TargetVipProducts)
+            .ThenInclude(tp => tp.VipProduct)
+            .AsSplitQuery()
             .FirstOrDefaultAsync(c => c.Id == id);
     }
 

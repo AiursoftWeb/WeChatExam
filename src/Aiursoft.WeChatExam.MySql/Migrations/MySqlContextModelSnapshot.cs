@@ -254,6 +254,9 @@ namespace Aiursoft.WeChatExam.MySql.Migrations
                     b.Property<Guid>("CouponId")
                         .HasColumnType("char(36)");
 
+                    b.Property<int?>("DiscountInFen")
+                        .HasColumnType("int");
+
                     b.Property<Guid>("VipProductId")
                         .HasColumnType("char(36)");
 
@@ -263,7 +266,10 @@ namespace Aiursoft.WeChatExam.MySql.Migrations
 
                     b.HasIndex("VipProductId");
 
-                    b.ToTable("CouponVipProducts");
+                    b.ToTable("CouponVipProducts", t =>
+                        {
+                            t.HasCheckConstraint("CK_CouponVipProducts_DiscountInFen", "`DiscountInFen` IS NULL OR `DiscountInFen` >= 0");
+                        });
                 });
 
             modelBuilder.Entity("Aiursoft.WeChatExam.Entities.DistributionChannel", b =>

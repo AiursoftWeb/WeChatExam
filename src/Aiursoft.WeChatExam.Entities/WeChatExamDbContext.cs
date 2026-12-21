@@ -175,6 +175,11 @@ public abstract class WeChatExamDbContext(DbContextOptions options) : IdentityDb
             .HasOne(x => x.Institution).WithMany()
             .HasForeignKey(x => x.InstitutionId).OnDelete(DeleteBehavior.Restrict);
 
+        builder.Entity<CouponVipProduct>().ToTable(t =>
+            t.HasCheckConstraint(
+                "CK_CouponVipProducts_DiscountInFen",
+                "`DiscountInFen` IS NULL OR `DiscountInFen` >= 0"));
+
         builder.Entity<QuestionCategory>().Property(c => c.IsVisible).HasDefaultValue(true);
 
         builder.Entity<QuestionCategory>()

@@ -59,6 +59,7 @@ public class VirtualPaymentCheckoutService(WeChatExamDbContext db, ICouponServic
         var target = await db.VipProducts.AsNoTracking()
             .Include(p => p.BundleCategories)
             .Include(p => p.BundleInstitutions)
+            .AsSplitQuery()
             .SingleOrDefaultAsync(p => p.Id == productId, cancellationToken);
         var targetProductIds = new List<Guid> { productId };
         if (target != null && target.HasValidTarget())
@@ -66,6 +67,7 @@ public class VirtualPaymentCheckoutService(WeChatExamDbContext db, ICouponServic
             var candidates = await db.VipProducts.AsNoTracking()
                 .Include(p => p.BundleCategories)
                 .Include(p => p.BundleInstitutions)
+                .AsSplitQuery()
                 .Where(p => p.Id == productId ||
                             p.Type == VipProductType.Category ||
                             p.Type == VipProductType.Institution ||
@@ -158,6 +160,7 @@ public class VirtualPaymentCheckoutService(WeChatExamDbContext db, ICouponServic
                 .Include(p => p.Institution)
                 .Include(p => p.BundleCategories).ThenInclude(bc => bc.TotalCategory)
                 .Include(p => p.BundleInstitutions).ThenInclude(bi => bi.Institution)
+                .AsSplitQuery()
                 .SingleOrDefaultAsync(p => p.Id == productId, cancellationToken);
             if (product is not { IsEnabled: true, PriceInFen: >= 0, DurationDays: > 0 } || !product.HasValidTarget())
                 throw new VirtualPaymentCheckoutException("The requested VIP product is unavailable.");
@@ -168,6 +171,7 @@ public class VirtualPaymentCheckoutService(WeChatExamDbContext db, ICouponServic
             var unclosedOrders = await db.PaymentOrders.AsNoTracking()
                 .Include(o => o.VipProduct!).ThenInclude(p => p.BundleCategories)
                 .Include(o => o.VipProduct!).ThenInclude(p => p.BundleInstitutions)
+                .AsSplitQuery()
                 .Where(o => o.UserId == userId &&
                             (o.Status == PaymentOrderStatus.Pending || o.Status == PaymentOrderStatus.Failed))
                 .ToListAsync(cancellationToken);
@@ -196,16 +200,24 @@ public class VirtualPaymentCheckoutService(WeChatExamDbContext db, ICouponServic
             else coupon = await coupons.GetBestApplicableCouponAsync(userId, productId);
             if (coupon != null)
             {
-                await db.Coupons.Where(c => c.Id == coupon.Id).ExecuteUpdateAsync(c => c.SetProperty(x => x.IsEnabled, x => x.IsEnabled), cancellationToken);
+                var lockedCouponId = coupon.Id;
+                await db.Coupons.Where(c => c.Id == lockedCouponId).ExecuteUpdateAsync(c => c.SetProperty(x => x.IsEnabled, x => x.IsEnabled), cancellationToken);
                 await db.Entry(coupon).ReloadAsync(cancellationToken);
-                if (coupon.IsSingleUse && await db.PaymentOrders.AnyAsync(o => o.CouponId == coupon.Id &&
+                foreach (var targetEntry in db.ChangeTracker.Entries<CouponVipProduct>().Where(e => e.Entity.CouponId == lockedCouponId).ToList())
+                {
+                    targetEntry.State = EntityState.Detached;
+                }
+                coupon.TargetVipProducts.Clear();
+                await db.Entry(coupon).Collection(c => c.TargetVipProducts).LoadAsync(cancellationToken);
+                if (coupon.IsSingleUse && await db.PaymentOrders.AnyAsync(o => o.CouponId == lockedCouponId &&
                         (o.Status == PaymentOrderStatus.Pending || o.Status == PaymentOrderStatus.Failed), cancellationToken))
                     throw new VirtualPaymentCheckoutException("This coupon is reserved by another pending payment.");
                 var validation = await coupons.ValidateCouponAsync(coupon.Code, productId, userId);
                 if (!validation.IsValid) throw new VirtualPaymentCheckoutException(validation.ErrorMessage ?? "Invalid coupon.");
-                if (coupon.AmountInFen < 0) throw new VirtualPaymentCheckoutException("Invalid coupon amount.");
+                coupon = validation.Coupon ?? coupon;
+                if (coupon.GetConfiguredDiscountInFen(productId) is not >= 0) throw new VirtualPaymentCheckoutException("Invalid coupon amount.");
             }
-            var discount = coupon == null ? 0 : Math.Min(product.PriceInFen, coupon.AmountInFen);
+            var discount = coupon == null ? 0 : coupon.ResolveDiscountInFen(product.PriceInFen, productId);
             var payable = product.PriceInFen - discount;
             // Apple supports live payments of at least 1 yuan. Reject an
             // unsupported positive amount before persisting any reservation;

@@ -36,18 +36,29 @@ public class CouponService(WeChatExamDbContext context) : ICouponService
         return await context.Coupons
             .Include(c => c.DistributionChannel)
             .Include(c => c.TargetVipProducts)
+            .ThenInclude(tp => tp.VipProduct)
+            .AsSplitQuery()
             .FirstOrDefaultAsync(c => c.Id == id);
     }
 
     public async Task<List<Coupon>> GetByChannelAsync(Guid channelId)
     {
         return await context.Coupons
+            .Include(c => c.TargetVipProducts)
+            .ThenInclude(tp => tp.VipProduct)
+            .AsSplitQuery()
             .Where(c => c.DistributionChannelId == channelId)
             .OrderByDescending(c => c.CreatedAt)
             .ToListAsync();
     }
 
-    public async Task<Coupon> CreateAsync(Guid channelId, string code, int amountInFen, bool isSingleUse, List<Guid>? targetVipProductIds = null)
+    public async Task<Coupon> CreateAsync(
+        Guid channelId,
+        string code,
+        int amountInFen,
+        bool isSingleUse,
+        List<Guid>? targetVipProductIds = null,
+        IReadOnlyDictionary<Guid, int?>? productDiscountsInFen = null)
     {
         code = NormalizeCode(code);
         if (code.Length == 0) throw new InvalidOperationException("Coupon code cannot be empty.");
@@ -56,7 +67,10 @@ public class CouponService(WeChatExamDbContext context) : ICouponService
             throw new InvalidOperationException($"Coupon code {code} already exists.");
         }
 
-        await ValidateAmountAsync(amountInFen, targetVipProductIds);
+        var distinctTargets = targetVipProductIds?.Distinct().ToList() ?? [];
+        var normalizedOverrides = NormalizeOverrides(distinctTargets, productDiscountsInFen);
+
+        await ValidateDiscountsAsync(amountInFen, distinctTargets, normalizedOverrides);
 
         var coupon = new Coupon
         {
@@ -69,41 +83,81 @@ public class CouponService(WeChatExamDbContext context) : ICouponService
 
         context.Coupons.Add(coupon);
 
-        if (targetVipProductIds != null && targetVipProductIds.Any())
+        foreach (var productId in distinctTargets)
         {
-            foreach (var productId in targetVipProductIds)
+            normalizedOverrides.TryGetValue(productId, out var overrideDiscount);
+            context.CouponVipProducts.Add(new CouponVipProduct
             {
-                context.CouponVipProducts.Add(new CouponVipProduct
-                {
-                    CouponId = coupon.Id,
-                    VipProductId = productId
-                });
-            }
+                CouponId = coupon.Id,
+                VipProductId = productId,
+                DiscountInFen = overrideDiscount
+            });
         }
 
         await context.SaveChangesAsync();
         return coupon;
     }
 
-    private async Task ValidateAmountAsync(int amountInFen, List<Guid>? targetVipProductIds)
+    private static Dictionary<Guid, int?> NormalizeOverrides(
+        IReadOnlyCollection<Guid> distinctTargets,
+        IReadOnlyDictionary<Guid, int?>? productDiscountsInFen)
+    {
+        var result = new Dictionary<Guid, int?>();
+        if (productDiscountsInFen == null || distinctTargets.Count == 0)
+        {
+            return result;
+        }
+
+        foreach (var productId in distinctTargets)
+        {
+            if (productDiscountsInFen.TryGetValue(productId, out var discount) && discount.HasValue)
+            {
+                result[productId] = discount.Value;
+            }
+        }
+
+        return result;
+    }
+
+    private async Task ValidateDiscountsAsync(
+        int amountInFen,
+        IReadOnlyCollection<Guid>? targetVipProductIds,
+        IReadOnlyDictionary<Guid, int?>? productDiscountsInFen = null)
     {
         if (amountInFen < 0)
         {
             throw new InvalidOperationException("Discount amount cannot be negative.");
         }
 
-        // Validation: Ensure discount amount does not exceed the price of any applicable products
-        if (targetVipProductIds != null && targetVipProductIds.Any())
+        // Validation: Ensure effective discount amount does not exceed the price of any applicable products
+        if (targetVipProductIds != null && targetVipProductIds.Count > 0)
         {
             var products = await context.VipProducts
                 .Where(p => targetVipProductIds.Contains(p.Id))
                 .ToListAsync();
 
+            if (products.Count != targetVipProductIds.Count)
+            {
+                throw new InvalidOperationException("One or more selected VIP products do not exist.");
+            }
+
             foreach (var product in products)
             {
-                if (amountInFen > product.PriceInFen)
+                int? overrideDiscount = null;
+                if (productDiscountsInFen != null && productDiscountsInFen.TryGetValue(product.Id, out var specified))
                 {
-                    throw new InvalidOperationException($"Discount amount ({amountInFen / 100.0} CNY) cannot exceed the price of product '{product.Name}' ({product.PriceInFen / 100.0} CNY).");
+                    overrideDiscount = specified;
+                }
+
+                if (overrideDiscount is < 0)
+                {
+                    throw new InvalidOperationException($"Discount amount for product '{product.Name}' cannot be negative.");
+                }
+
+                var effectiveDiscount = overrideDiscount ?? amountInFen;
+                if (effectiveDiscount > product.PriceInFen)
+                {
+                    throw new InvalidOperationException($"Discount amount ({effectiveDiscount / 100.0} CNY) cannot exceed the price of product '{product.Name}' ({product.PriceInFen / 100.0} CNY).");
                 }
             }
         }
@@ -125,10 +179,66 @@ public class CouponService(WeChatExamDbContext context) : ICouponService
     {
         var coupon = await context.Coupons.Include(c => c.TargetVipProducts).FirstOrDefaultAsync(c => c.Id == id);
         if (coupon == null) return;
-        await ValidateAmountAsync(amountInFen, coupon.TargetVipProducts.Select(p => p.VipProductId).ToList());
+        var existingTargets = coupon.TargetVipProducts.Select(p => p.VipProductId).Distinct().ToList();
+        var existingOverrides = coupon.TargetVipProducts
+            .GroupBy(p => p.VipProductId)
+            .ToDictionary(g => g.Key, g => g.First().DiscountInFen);
+        await ValidateDiscountsAsync(amountInFen, existingTargets, existingOverrides);
         // Claims refer to the current coupon. Only future orders use this amount;
         // pending and completed orders retain their saved discount and payment amount.
         coupon.AmountInFen = amountInFen;
+        await context.SaveChangesAsync();
+    }
+
+    public async Task UpdateDiscountsAsync(
+        Guid id,
+        int amountInFen,
+        List<Guid>? targetVipProductIds,
+        IReadOnlyDictionary<Guid, int?>? productDiscountsInFen = null)
+    {
+        var coupon = await context.Coupons.Include(c => c.TargetVipProducts).FirstOrDefaultAsync(c => c.Id == id);
+        if (coupon == null) return;
+
+        var distinctTargets = targetVipProductIds?.Distinct().ToList() ?? [];
+        var normalizedOverrides = NormalizeOverrides(distinctTargets, productDiscountsInFen);
+        await ValidateDiscountsAsync(amountInFen, distinctTargets, normalizedOverrides);
+
+        coupon.AmountInFen = amountInFen;
+
+        var targetSet = distinctTargets.ToHashSet();
+        var seenProducts = new HashSet<Guid>();
+        var toRemove = new List<CouponVipProduct>();
+        foreach (var existing in coupon.TargetVipProducts)
+        {
+            if (!targetSet.Contains(existing.VipProductId) || !seenProducts.Add(existing.VipProductId))
+            {
+                toRemove.Add(existing);
+            }
+            else
+            {
+                existing.DiscountInFen = normalizedOverrides.TryGetValue(existing.VipProductId, out var overrideDiscount)
+                    ? overrideDiscount
+                    : null;
+            }
+        }
+
+        foreach (var removed in toRemove)
+        {
+            coupon.TargetVipProducts.Remove(removed);
+            context.CouponVipProducts.Remove(removed);
+        }
+
+        foreach (var addedProductId in distinctTargets.Where(pid => !seenProducts.Contains(pid)))
+        {
+            normalizedOverrides.TryGetValue(addedProductId, out var overrideDiscount);
+            context.CouponVipProducts.Add(new CouponVipProduct
+            {
+                CouponId = coupon.Id,
+                VipProductId = addedProductId,
+                DiscountInFen = overrideDiscount
+            });
+        }
+
         await context.SaveChangesAsync();
     }
 
@@ -177,12 +287,9 @@ public class CouponService(WeChatExamDbContext context) : ICouponService
             }
         }
 
-        if (coupon.TargetVipProducts.Any())
+        if (!coupon.AppliesToProduct(vipProductId))
         {
-            if (!coupon.TargetVipProducts.Any(p => p.VipProductId == vipProductId))
-            {
-                return (false, "该优惠码不适用于此商品", coupon);
-            }
+            return (false, "该优惠码不适用于此商品", coupon);
         }
 
         return (true, null, coupon);
@@ -258,9 +365,22 @@ public class CouponService(WeChatExamDbContext context) : ICouponService
     {
         // Checkout must apply the same current eligibility as the available-benefits list.
         var available = await GetMyAvailableCouponsAsync(userId);
+        var productPrice = await context.VipProducts.AsNoTracking()
+            .Where(p => p.Id == vipProductId)
+            .Select(p => (int?)p.PriceInFen)
+            .FirstOrDefaultAsync();
+
         var bestCoupon = available
-            .Where(c => !c.TargetVipProducts.Any() || c.TargetVipProducts.Any(tp => tp.VipProductId == vipProductId))
-            .OrderByDescending(c => c.AmountInFen) // 优先选择折扣力度最大的
+            .Where(c => c.AppliesToProduct(vipProductId))
+            .Select(c => new
+            {
+                Coupon = c,
+                Configured = c.GetConfiguredDiscountInFen(vipProductId) ?? -1
+            })
+            .Where(x => x.Configured >= 0)
+            .OrderByDescending(x => productPrice.HasValue ? Math.Min(productPrice.Value, x.Configured) : x.Configured)
+            .ThenByDescending(x => x.Configured) // 优先选择当前商品实际立减力度最大的优惠码
+            .Select(x => x.Coupon)
             .FirstOrDefault();
 
         return bestCoupon;

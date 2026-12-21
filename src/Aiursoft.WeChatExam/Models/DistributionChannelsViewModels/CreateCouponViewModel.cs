@@ -30,5 +30,7 @@ public class CreateCouponViewModel: UiStackLayoutViewModel
     [Display(Name = "Target Products (Optional)")]
     public List<Guid>? TargetVipProductIds { get; set; }
 
+    public Dictionary<Guid, int?> ProductDiscountsInFen { get; set; } = new();
+
     public List<VipProduct> AvailableVipProducts { get; set; } = new();
 }

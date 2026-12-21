@@ -68,6 +68,7 @@ public class BenefitController(
         var product = await db.VipProducts.AsNoTracking()
             .Include(p => p.BundleCategories)
             .Include(p => p.BundleInstitutions)
+            .AsSplitQuery()
             .SingleOrDefaultAsync(p => p.Id == request.VipProductId);
         if (product is not { IsEnabled: true, PriceInFen: >= 0, DurationDays: > 0 } || !product.HasValidTarget())
         {
@@ -84,7 +85,7 @@ public class BenefitController(
                 return BadRequest(new { error = validation.ErrorMessage ?? "优惠码无效" });
             }
 
-            if (validation.Coupon.AmountInFen < 0)
+            if (validation.Coupon.GetConfiguredDiscountInFen(product.Id) is not >= 0)
             {
                 return BadRequest(new { error = "优惠券金额无效" });
             }
@@ -102,9 +103,16 @@ public class BenefitController(
         {
             var available = await couponService.GetMyAvailableCouponsAsync(userId);
             var candidates = available
-                .Where(c => c.AmountInFen >= 0 &&
-                            (!c.TargetVipProducts.Any() || c.TargetVipProducts.Any(tp => tp.VipProductId == request.VipProductId)))
-                .OrderByDescending(c => c.AmountInFen)
+                .Where(c => c.AppliesToProduct(request.VipProductId))
+                .Select(c => new
+                {
+                    Coupon = c,
+                    Configured = c.GetConfiguredDiscountInFen(request.VipProductId) ?? -1
+                })
+                .Where(x => x.Configured >= 0)
+                .OrderByDescending(x => Math.Min(product.PriceInFen, x.Configured))
+                .ThenByDescending(x => x.Configured)
+                .Select(x => x.Coupon)
                 .ToList();
 
             var singleUseIds = candidates.Where(c => c.IsSingleUse).Select(c => c.Id).ToList();
@@ -121,7 +129,7 @@ public class BenefitController(
         }
 
         var originalAmountInFen = product.PriceInFen;
-        var discountInFen = coupon == null ? 0 : Math.Min(originalAmountInFen, coupon.AmountInFen);
+        var discountInFen = coupon == null ? 0 : coupon.ResolveDiscountInFen(originalAmountInFen, product.Id);
         var amountInFen = originalAmountInFen - discountInFen;
 
         var isAppleClient = string.Equals(request.ClientPlatform, "ios", StringComparison.Ordinal);
@@ -161,7 +169,11 @@ public class BenefitController(
             c.Code,
             c.AmountInFen,
             c.IsSingleUse,
-            TargetProducts = c.TargetVipProducts.Select(tp => tp.VipProductId).ToList()
+            TargetProducts = c.TargetVipProducts.Select(tp => tp.VipProductId).ToList(),
+            ProductDiscounts = c.TargetVipProducts
+                .Where(tp => tp.DiscountInFen.HasValue)
+                .GroupBy(tp => tp.VipProductId)
+                .ToDictionary(g => g.Key, g => g.First().DiscountInFen!.Value)
         });
 
         return Ok(dtos);

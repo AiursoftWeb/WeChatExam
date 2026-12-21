@@ -102,6 +102,7 @@ public class WeChatPayService(
             .Include(v => v.Institution)
             .Include(v => v.BundleCategories).ThenInclude(bc => bc.TotalCategory)
             .Include(v => v.BundleInstitutions).ThenInclude(bi => bi.Institution)
+            .AsSplitQuery()
             .FirstOrDefaultAsync(v => v.Id == productId);
         if (product is not { IsEnabled: true } ||
             product.Type is not (VipProductType.Category or VipProductType.Institution or VipProductType.Bundle) ||
@@ -112,6 +113,7 @@ public class WeChatPayService(
         var activeMemberships = await dbContext.VipMemberships.AsNoTracking()
             .Include(v => v.VipProduct!).ThenInclude(p => p.BundleCategories)
             .Include(v => v.VipProduct!).ThenInclude(p => p.BundleInstitutions)
+            .AsSplitQuery()
             .Where(v => v.UserId == userId && v.VipProduct != null && v.StartTime <= now && v.EndTime > now)
             .ToListAsync();
         if (activeMemberships.Any(v =>
@@ -174,15 +176,28 @@ public class WeChatPayService(
         else coupon = await couponService.GetBestApplicableCouponAsync(userId, productId);
         if (coupon != null)
         {
-            await LockCouponAsync(coupon.Id);
-            if (dbContext.Database.IsRelational()) await dbContext.Entry(coupon).ReloadAsync();
-            if (coupon.IsSingleUse && !await ClearOtherCouponOrdersAsync(coupon.Id, null))
+            var lockedCouponId = coupon.Id;
+            await LockCouponAsync(lockedCouponId);
+            if (dbContext.Database.IsRelational())
+            {
+                await dbContext.Entry(coupon).ReloadAsync();
+                foreach (var targetEntry in dbContext.ChangeTracker.Entries<CouponVipProduct>().Where(e => e.Entity.CouponId == lockedCouponId).ToList())
+                {
+                    targetEntry.State = EntityState.Detached;
+                }
+                coupon.TargetVipProducts.Clear();
+                await dbContext.Entry(coupon).Collection(c => c.TargetVipProducts).LoadAsync();
+            }
+            if (coupon.IsSingleUse && !await ClearOtherCouponOrdersAsync(lockedCouponId, null))
                 return (null, "This coupon is reserved by another pending payment.");
             // A completed payment found during reconciliation may have consumed it.
             var validation = await couponService.ValidateCouponAsync(coupon.Code, productId, userId);
             if (!validation.IsValid) return (null, validation.ErrorMessage ?? "Invalid coupon.");
+            coupon = validation.Coupon ?? coupon;
+            if (coupon.GetConfiguredDiscountInFen(productId) is not >= 0)
+                return (null, "Invalid coupon amount.");
         }
-        var discount = coupon == null ? 0 : Math.Min(product.PriceInFen, coupon.AmountInFen);
+        var discount = coupon == null ? 0 : coupon.ResolveDiscountInFen(product.PriceInFen, productId);
         var order = new PaymentOrder
         {
             UserId = userId, VipProductId = productId, OutTradeNo = outTradeNo, Channel = PaymentChannel.WeChatJsApi,

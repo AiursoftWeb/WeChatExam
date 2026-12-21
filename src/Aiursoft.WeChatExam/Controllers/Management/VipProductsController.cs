@@ -271,6 +271,7 @@ public class VipProductsController(
         var product = await dbContext.VipProducts
             .Include(p => p.BundleCategories)
             .Include(p => p.BundleInstitutions)
+            .AsSplitQuery()
             .SingleOrDefaultAsync(p => p.Id == id);
         if (product == null) return NotFound();
         var settings = options.Value.WeChat.VirtualPayment;
