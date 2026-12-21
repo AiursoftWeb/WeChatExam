@@ -45,14 +45,32 @@
   <data name="Annual Pass ¥198.00" xml:space="preserve">
     <value>年間パス ¥198.00</value>
   </data>
+  <data name="Annual ¥69.90 (-¥15/+¥15)" xml:space="preserve">
+    <value>年間 ¥69.90（-¥15/+¥15）</value>
+  </data>
+  <data name="Bundle Covered Content" xml:space="preserve">
+    <value>バンドル対象コンテンツ</value>
+  </data>
+  <data name="Bundle VIP (Combo Pass)" xml:space="preserve">
+    <value>バンドルVIP（コンボパス）</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>キャンセル</value>
+  </data>
+  <data name="Cash reward settled to the promoter at month-end per paid order." xml:space="preserve">
+    <value>有料注文ごとに、月末にプロモーターへ現金報酬を精算します。</value>
   </data>
   <data name="Category" xml:space="preserve">
     <value>カテゴリ</value>
   </data>
   <data name="Category VIP" xml:space="preserve">
     <value>カテゴリ VIP</value>
+  </data>
+  <data name="Combo Pass ¥198.00 (-¥50/+¥50)" xml:space="preserve">
+    <value>コンボパス ¥198.00（-¥50/+¥50）</value>
+  </data>
+  <data name="Courses (Total Categories)" xml:space="preserve">
+    <value>コース（総合カテゴリ）</value>
   </data>
   <data name="Days" xml:space="preserve">
     <value>日</value>
@@ -69,11 +87,23 @@
   <data name="Fen (1/100 Yuan)" xml:space="preserve">
     <value>分（元の1/100）</value>
   </data>
+  <data name="Filter courses or institutions..." xml:space="preserve">
+    <value>コースまたは機関を絞り込み...</value>
+  </data>
+  <data name="Friend Referral Discount (Yuan)" xml:space="preserve">
+    <value>友人紹介割引（元）</value>
+  </data>
+  <data name="Half-Year ¥39.90 (-¥10/+¥10)" xml:space="preserve">
+    <value>半年 ¥39.90 (-¥10/+¥10)</value>
+  </data>
   <data name="Heads up: daily cost exceeds ¥5.00/day. Double-check whether the price or duration is intentional." xml:space="preserve">
     <value>注意：1日あたりのコストが5.00円を超えています。価格または期間が意図的なものであるか再確認してください。</value>
   </data>
   <data name="Includes this institution&apos;s real papers, not independent course practice." xml:space="preserve">
     <value>この教育機関の実際の試験問題が含まれます。独立した講座の練習問題は含まれません。</value>
+  </data>
+  <data name="Instant discount when a friend uses a self-service referral code. Set 0 to exclude this product." xml:space="preserve">
+    <value>友人がセルフサービス紹介コードを使用すると、即座に割引が適用されます。この商品を除外する場合は0に設定してください。</value>
   </data>
   <data name="Institution" xml:space="preserve">
     <value>教育機関</value>
@@ -81,11 +111,17 @@
   <data name="Institution VIP" xml:space="preserve">
     <value>機関 VIP</value>
   </data>
+  <data name="Institutions (Real Papers)" xml:space="preserve">
+    <value>機関（実試験）</value>
+  </data>
   <data name="Leave blank for unlimited purchases." xml:space="preserve">
     <value>空欄にすると購入回数無制限になります。</value>
   </data>
   <data name="Mini Program Card Preview" xml:space="preserve">
     <value>ミニプログラムカードプレビュー</value>
+  </data>
+  <data name="Monthly ¥9.90 (1x)" xml:space="preserve">
+    <value>月額 ¥9.90 (1回)</value>
   </data>
   <data name="Price (Fen)" xml:space="preserve">
     <value>価格（分）</value>
@@ -96,11 +132,17 @@
   <data name="Product Name" xml:space="preserve">
     <value>製品名</value>
   </data>
+  <data name="Promoter Monthly Reward (Yuan)" xml:space="preserve">
+    <value>プロモーター月次報酬（元）</value>
+  </data>
   <data name="Purchase limit per user" xml:space="preserve">
     <value>ユーザーあたりの購入上限</value>
   </data>
   <data name="Quick Pricing Presets" xml:space="preserve">
     <value>クイック価格プリセット</value>
+  </data>
+  <data name="Real Exam Annual ¥39.90" xml:space="preserve">
+    <value>実試験 年間 ¥39.90</value>
   </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>実習試験 VIP</value>
@@ -113,6 +155,9 @@
   </data>
   <data name="Save and return to content checks" xml:space="preserve">
     <value>コンテンツチェックに戻って保存</value>
+  </data>
+  <data name="Select one or more courses and/or institutions unlocked together by this combo pass." xml:space="preserve">
+    <value>このコンボパスで同時に解放される1つ以上のコースおよび/または機関を選択してください。</value>
   </data>
   <data name="Times" xml:space="preserve">
     <value>回</value>

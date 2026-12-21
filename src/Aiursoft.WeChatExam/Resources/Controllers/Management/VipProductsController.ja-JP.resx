@@ -21,11 +21,29 @@
       <data name="Invalid VIP product type." xml:space="preserve">
     <value>無効なVIP商品タイプです。</value>
   </data>
+  <data name="Referral discount cannot be negative." xml:space="preserve">
+    <value>紹介割引は負の数にできません。</value>
+  </data>
+  <data name="Referral discount cannot exceed the product price." xml:space="preserve">
+    <value>紹介割引は商品価格を超えることはできません。</value>
+  </data>
+  <data name="Referral reward cannot be negative." xml:space="preserve">
+    <value>紹介報酬は負の数にできません。</value>
+  </data>
   <data name="Select an existing institution." xml:space="preserve">
     <value>既存の機関を選択してください。</value>
   </data>
   <data name="Select an existing total category." xml:space="preserve">
     <value>既存の合計カテゴリを選択してください。</value>
+  </data>
+  <data name="Select at least one course or institution for the bundle." xml:space="preserve">
+    <value>バンドルに少なくとも1つのコースまたは機関を選択してください。</value>
+  </data>
+  <data name="Select existing institutions." xml:space="preserve">
+    <value>既存の機関を選択してください。</value>
+  </data>
+  <data name="Select existing total categories." xml:space="preserve">
+    <value>既存の総合カテゴリを選択してください。</value>
   </data>
   <data name="This product has audit history. Disable it instead of deleting it." xml:space="preserve">
     <value>この商品には監査履歴があります。削除せずに無効化してください。</value>

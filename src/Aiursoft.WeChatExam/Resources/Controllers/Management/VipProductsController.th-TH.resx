@@ -21,11 +21,29 @@
       <data name="Invalid VIP product type." xml:space="preserve">
     <value>ประเภทผลิตภัณฑ์ VIP ไม่ถูกต้อง</value>
   </data>
+  <data name="Referral discount cannot be negative." xml:space="preserve">
+    <value>ส่วนลดจากการแนะนำไม่สามารถเป็นลบได้</value>
+  </data>
+  <data name="Referral discount cannot exceed the product price." xml:space="preserve">
+    <value>ส่วนลดจากการแนะนำไม่สามารถเกินราคาผลิตภัณฑ์ได้</value>
+  </data>
+  <data name="Referral reward cannot be negative." xml:space="preserve">
+    <value>รางวัลการแนะนำไม่สามารถเป็นลบได้</value>
+  </data>
   <data name="Select an existing institution." xml:space="preserve">
     <value>กรุณาเลือกสถาบันที่มีอยู่</value>
   </data>
   <data name="Select an existing total category." xml:space="preserve">
     <value>โปรดเลือกหมวดหมู่ยอดรวมที่มีอยู่</value>
+  </data>
+  <data name="Select at least one course or institution for the bundle." xml:space="preserve">
+    <value>เลือกหลักสูตรหรือสถาบันอย่างน้อยหนึ่งรายการสำหรับชุดรวม</value>
+  </data>
+  <data name="Select existing institutions." xml:space="preserve">
+    <value>เลือกสถาบันที่มีอยู่</value>
+  </data>
+  <data name="Select existing total categories." xml:space="preserve">
+    <value>เลือกหมวดหมู่รวมที่มีอยู่</value>
   </data>
   <data name="This product has audit history. Disable it instead of deleting it." xml:space="preserve">
     <value>ผลิตภัณฑ์นี้มีประวัติการตรวจสอบ โปรดปิดใช้งานแทนการลบ</value>

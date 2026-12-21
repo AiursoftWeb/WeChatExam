@@ -30,6 +30,9 @@
   <data name="Anonymous" xml:space="preserve">
     <value>Anonimno</value>
   </data>
+  <data name="Assign at least one course or institution before offering this product for sale." xml:space="preserve">
+    <value>Dodijelite barem jedan tečaj ili instituciju prije ponude ovog proizvoda za prodaju.</value>
+  </data>
   <data name="Assign the intended institution before offering this product for sale. Review existing memberships separately." xml:space="preserve">
     <value>Dodijelite namjeravanu ustanovu prije ponude ovog proizvoda za prodaju. Postojeća članstva pregledajte odvojeno.</value>
   </data>
@@ -41,6 +44,9 @@
   </data>
   <data name="Authorization only: a denied snapshot returns 403. A published, nonempty snapshot is also required." xml:space="preserve">
     <value>Samo autorizacija: odbijeni snapshot vraća 403. Također je potreban objavljen, neprazan snapshot.</value>
+  </data>
+  <data name="Bundle VIP product has no valid targets" xml:space="preserve">
+    <value>Bundle VIP proizvod nema važeće ciljeve</value>
   </data>
   <data name="Choose a free exercise for this lesson, or review its directory and period pricing. Changing a period affects every question in it." xml:space="preserve">
     <value>Odaberite besplatnu vježbu za ovaj lekciju ili pregledajte njezinu direktorij i cijenama razdoblja. Promjena razdoblja utječe na svako pitanje u njemu.</value>
@@ -173,6 +179,9 @@
   </data>
   <data name="The question&apos;s subject VIP is required (403)." xml:space="preserve">
     <value>Za pitanje je obavezan VIP predmeta (403).</value>
+  </data>
+  <data name="This bundle cannot grant any course or institution membership." xml:space="preserve">
+    <value>Ovaj paket ne može dodijeliti nikakvo članstvo u tečaju ili instituciji.</value>
   </data>
   <data name="This lesson has no directory granting access, so even a course VIP cannot read it." xml:space="preserve">
     <value>Ova lekcija nema direktorij koji dodjeljuje pristup, pa čak ni VIP tečaja ne može pročitati.</value>

@@ -21,11 +21,29 @@
       <data name="Invalid VIP product type." xml:space="preserve">
     <value>نوع منتج VIP غير صالح.</value>
   </data>
+  <data name="Referral discount cannot be negative." xml:space="preserve">
+    <value>لا يمكن أن يكون خصم الإحالة سالبًا.</value>
+  </data>
+  <data name="Referral discount cannot exceed the product price." xml:space="preserve">
+    <value>لا يمكن أن يتجاوز خصم الإحالة سعر المنتج.</value>
+  </data>
+  <data name="Referral reward cannot be negative." xml:space="preserve">
+    <value>لا يمكن أن تكون مكافأة الإحالة سالبة.</value>
+  </data>
   <data name="Select an existing institution." xml:space="preserve">
     <value>يرجى اختيار مؤسسة موجودة.</value>
   </data>
   <data name="Select an existing total category." xml:space="preserve">
     <value>يرجى اختيار فئة إجمالي موجودة.</value>
+  </data>
+  <data name="Select at least one course or institution for the bundle." xml:space="preserve">
+    <value>اختر دورة واحدة على الأقل أو مؤسسة للحزمة.</value>
+  </data>
+  <data name="Select existing institutions." xml:space="preserve">
+    <value>اختر مؤسسات موجودة.</value>
+  </data>
+  <data name="Select existing total categories." xml:space="preserve">
+    <value>اختر فئات إجمالية موجودة.</value>
   </data>
   <data name="This product has audit history. Disable it instead of deleting it." xml:space="preserve">
     <value>يحتوي هذا المنتج على سجل تدقيق. عطّله بدلاً من حذفه.</value>

@@ -21,11 +21,29 @@
       <data name="Invalid VIP product type." xml:space="preserve">
     <value>Loại sản phẩm VIP không hợp lệ.</value>
   </data>
+  <data name="Referral discount cannot be negative." xml:space="preserve">
+    <value>Giảm giá giới thiệu không được âm.</value>
+  </data>
+  <data name="Referral discount cannot exceed the product price." xml:space="preserve">
+    <value>Giảm giá giới thiệu không được vượt quá giá sản phẩm.</value>
+  </data>
+  <data name="Referral reward cannot be negative." xml:space="preserve">
+    <value>Phần thưởng giới thiệu không được âm.</value>
+  </data>
   <data name="Select an existing institution." xml:space="preserve">
     <value>Vui lòng chọn một cơ sở hiện có.</value>
   </data>
   <data name="Select an existing total category." xml:space="preserve">
     <value>Vui lòng chọn một danh mục tổng hợp hiện có.</value>
+  </data>
+  <data name="Select at least one course or institution for the bundle." xml:space="preserve">
+    <value>Chọn ít nhất một khóa học hoặc tổ chức cho gói.</value>
+  </data>
+  <data name="Select existing institutions." xml:space="preserve">
+    <value>Chọn các tổ chức hiện có.</value>
+  </data>
+  <data name="Select existing total categories." xml:space="preserve">
+    <value>Chọn các danh mục tổng hiện có.</value>
   </data>
   <data name="This product has audit history. Disable it instead of deleting it." xml:space="preserve">
     <value>Sản phẩm này có lịch sử kiểm toán. Hãy vô hiệu hóa sản phẩm thay vì xóa.</value>

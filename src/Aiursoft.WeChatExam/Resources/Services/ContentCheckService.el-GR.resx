@@ -36,6 +36,9 @@
   <data name="Ask engineering to review remaining legacy navigation consumers. Do not change period or directory pricing to fix legacy tag metadata." xml:space="preserve">
     <value>Ζητήστε από την ομάδα μηχανικών να ελέγξει τους υπόλοιπους χρήστες της παλιάς πλοήγησης. Μην αλλάξετε την τιμολόγηση των περιόδων ή των καταλόγων για να διορθώσετε τα μεταδεδομένα των παλιών ετικετών.</value>
   </data>
+  <data name="Assign at least one course or institution before offering this product for sale." xml:space="preserve">
+    <value>Ορίστε τουλάχιστον ένα μάθημα ή ιδρυτή πριν προσφέρετε αυτό το προϊόν προς πώληση.</value>
+  </data>
   <data name="Assign the intended institution before offering this product for sale. Review existing memberships separately." xml:space="preserve">
     <value>Ορίστε το προβλεπόμενο ίδρυμα πριν διαθέσετε αυτό το προϊόν προς πώληση. Ελέγξτε ξεχωριστά τις υπάρχουσες συνδρομές.</value>
   </data>
@@ -53,6 +56,9 @@
   </data>
   <data name="Authorization only: a denied snapshot returns 403. A published, nonempty snapshot is also required." xml:space="preserve">
     <value>Μόνο εξουσιοδότηση: σε περίπτωση απόρριψης, το στιγμιότυπο επιστρέφει 403. Απαιτείται επίσης δημοσιευμένο στιγμιότυπο που δεν είναι κενό.</value>
+  </data>
+  <data name="Bundle VIP product has no valid targets" xml:space="preserve">
+    <value>Το προϊόν VIP Bundle δεν έχει έγκυρους στόχους</value>
   </data>
   <data name="Category free settings do not restrict the public knowledge API. Some Mini Program entry checks use product names rather than the server&apos;s subject IDs." xml:space="preserve">
     <value>Οι ρυθμίσεις δωρεάν κατηγορίας δεν περιορίζουν το δημόσιο API γνώσεων. Ορισμένοι έλεγχοι εισόδου στο Mini Program χρησιμοποιούν ονομασίες προϊόντων αντί για τα αναγνωριστικά θεμάτων του διακομιστή.</value>
@@ -281,6 +287,9 @@
   </data>
   <data name="The question&apos;s subject VIP unlocks its details, but at least one paid tag entry rejects that same VIP." xml:space="preserve">
     <value>Το VIP του αντικειμένου της ερώτησης αποκλειδώνει τα λεπτομερή της, αλλά τουλάχιστον μία εγγραφή πληρωμένου ετικέτας απορρίπτει το ίδιο VIP.</value>
+  </data>
+  <data name="This bundle cannot grant any course or institution membership." xml:space="preserve">
+    <value>Αυτό το πακέτο δεν μπορεί να χορηγήσει μεμβροσύνη σε κανένα μάθημα ή ίδρυμα.</value>
   </data>
   <data name="This lesson has no directory granting access, so even a course VIP cannot read it." xml:space="preserve">
     <value>Αυτό το μάθημα δεν ανήκει σε κανέναν κατάλογο που παρέχει πρόσβαση, επομένως δεν μπορούν να το διαβάσουν ούτε οι VIP του μαθήματος.</value>

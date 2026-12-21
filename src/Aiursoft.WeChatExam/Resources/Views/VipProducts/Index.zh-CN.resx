@@ -45,6 +45,9 @@
   <data name="Before platform fees and costs" xml:space="preserve">
     <value>未扣平台手续费和成本</value>
   </data>
+  <data name="Bundle VIP" xml:space="preserve">
+    <value>组合套卡</value>
+  </data>
   <data name="By receipts" xml:space="preserve">
     <value>按实收排序</value>
   </data>
@@ -141,6 +144,9 @@
   <data name="Receipts per paid order" xml:space="preserve">
     <value>每套商品的平均实付金额</value>
   </data>
+  <data name="Referral:" xml:space="preserve">
+    <value>推广：</value>
+  </data>
   <data name="Refunded orders" xml:space="preserve">
     <value>已退款订单</value>
   </data>
@@ -200,12 +206,6 @@
   </data>
   <data name="units" xml:space="preserve">
     <value>套</value>
-  </data>
-  <data name="Bundle VIP" xml:space="preserve">
-    <value>组合套卡</value>
-  </data>
-  <data name="Referral:" xml:space="preserve">
-    <value>推广：</value>
   </data>
 
 </root>

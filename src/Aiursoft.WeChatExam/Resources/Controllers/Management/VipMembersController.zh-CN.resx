@@ -18,17 +18,17 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Bundle VIP" xml:space="preserve">
+      <data name="Bundle VIP" xml:space="preserve">
     <value>组合套卡</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>已停用</value>
   </data>
   <data name="Institution VIP" xml:space="preserve">
     <value>院校 VIP</value>
   </data>
   <data name="Total Category VIP" xml:space="preserve">
     <value>总分类 VIP</value>
-  </data>
-  <data name="Disabled" xml:space="preserve">
-    <value>已停用</value>
   </data>
   <data name="days" xml:space="preserve">
     <value>天</value>

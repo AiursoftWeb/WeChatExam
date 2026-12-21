@@ -36,6 +36,9 @@
   <data name="Ask engineering to review remaining legacy navigation consumers. Do not change period or directory pricing to fix legacy tag metadata." xml:space="preserve">
     <value>Kalan eski gezinme bileşenlerini incelemesi için mühendislik ekibine danışın. Eski etiket meta verilerini düzeltmek için dönem veya dizin fiyatlandırmasını değiştirmeyin.</value>
   </data>
+  <data name="Assign at least one course or institution before offering this product for sale." xml:space="preserve">
+    <value>Bu ürünü satışa sunmadan önce en az bir ders veya kurum atayın.</value>
+  </data>
   <data name="Assign the intended institution before offering this product for sale. Review existing memberships separately." xml:space="preserve">
     <value>Bu ürünü satışa sunmadan önce ilgili kurumu atayın. Mevcut üyelikleri ayrıca inceleyin.</value>
   </data>
@@ -53,6 +56,9 @@
   </data>
   <data name="Authorization only: a denied snapshot returns 403. A published, nonempty snapshot is also required." xml:space="preserve">
     <value>Yalnızca yetkilendirme: erişimi reddedilen bir anlık görüntü 403 döndürür. Ayrıca yayımlanmış ve boş olmayan bir anlık görüntü gereklidir.</value>
+  </data>
+  <data name="Bundle VIP product has no valid targets" xml:space="preserve">
+    <value>Paket VIP ürünü geçerli hedeflere sahip değil</value>
   </data>
   <data name="Category free settings do not restrict the public knowledge API. Some Mini Program entry checks use product names rather than the server&apos;s subject IDs." xml:space="preserve">
     <value>Kategori ücretsiz ayarları, herkese açık bilgi API&apos;sine erişimi kısıtlamaz. Mini Program giriş kontrollerinin bazıları, sunucunun konu kimlikleri yerine ürün adlarını kullanır.</value>
@@ -281,6 +287,9 @@
   </data>
   <data name="The question&apos;s subject VIP unlocks its details, but at least one paid tag entry rejects that same VIP." xml:space="preserve">
     <value>Sorunun ait olduğu konuya ilişkin VIP, soru ayrıntılarının kilidini açar; ancak ücretli etiket girişlerinden en az biri aynı VIP&apos;yi kabul etmez.</value>
+  </data>
+  <data name="This bundle cannot grant any course or institution membership." xml:space="preserve">
+    <value>Bu paket hiçbir kurs veya kurum üyeliği veremez.</value>
   </data>
   <data name="This lesson has no directory granting access, so even a course VIP cannot read it." xml:space="preserve">
     <value>Bu dersin erişim izni veren bir dizini yok; bu nedenle bir kurs VIP üyesi bile dersi okuyamaz.</value>

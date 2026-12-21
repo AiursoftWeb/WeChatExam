@@ -21,11 +21,29 @@
       <data name="Invalid VIP product type." xml:space="preserve">
     <value>Μη έγκυρος τύπος προϊόντος VIP.</value>
   </data>
+  <data name="Referral discount cannot be negative." xml:space="preserve">
+    <value>Το έκπτωση αναφοράς δεν μπορεί να είναι αρνητικό.</value>
+  </data>
+  <data name="Referral discount cannot exceed the product price." xml:space="preserve">
+    <value>Η έκπτωση αναφοράς δεν μπορεί να υπερβαίνει την τιμή του προϊόντος.</value>
+  </data>
+  <data name="Referral reward cannot be negative." xml:space="preserve">
+    <value>Το έπαθλο αναφοράς δεν μπορεί να είναι αρνητικό.</value>
+  </data>
   <data name="Select an existing institution." xml:space="preserve">
     <value>Επιλέξτε ένα υπάρχον ίδρυμα.</value>
   </data>
   <data name="Select an existing total category." xml:space="preserve">
     <value>Επιλέξτε μια υπάρχουσα κατηγορία συνόλων.</value>
+  </data>
+  <data name="Select at least one course or institution for the bundle." xml:space="preserve">
+    <value>Επιλέξτε τουλάχιστον ένα μάθημα ή ιδρυτή για το πακέτο.</value>
+  </data>
+  <data name="Select existing institutions." xml:space="preserve">
+    <value>Επιλέξτε υπάρχουσες ιδρύσεις.</value>
+  </data>
+  <data name="Select existing total categories." xml:space="preserve">
+    <value>Επιλέξτε υπάρχουσες συνολικές κατηγορίες.</value>
   </data>
   <data name="This product has audit history. Disable it instead of deleting it." xml:space="preserve">
     <value>Αυτό το προϊόν διαθέτει ιστορικό ελέγχου. Απενεργοποιήστε το αντί να το διαγράψετε.</value>

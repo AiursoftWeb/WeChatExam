@@ -21,11 +21,29 @@
       <data name="Invalid VIP product type." xml:space="preserve">
     <value>Neispravan tip VIP proizvoda.</value>
   </data>
+  <data name="Referral discount cannot be negative." xml:space="preserve">
+    <value>Popust za preporuku ne može biti negativan.</value>
+  </data>
+  <data name="Referral discount cannot exceed the product price." xml:space="preserve">
+    <value>Popust za preporuku ne smije premašiti cijenu proizvoda.</value>
+  </data>
+  <data name="Referral reward cannot be negative." xml:space="preserve">
+    <value>Nagrada za preporuku ne smije biti negativna.</value>
+  </data>
   <data name="Select an existing institution." xml:space="preserve">
     <value>Odaberite postojeću ustanovu.</value>
   </data>
   <data name="Select an existing total category." xml:space="preserve">
     <value>Odaberite postojeću ukupnu kategoriju.</value>
+  </data>
+  <data name="Select at least one course or institution for the bundle." xml:space="preserve">
+    <value>Odaberite barem jedan tečaj ili instituciju za paket.</value>
+  </data>
+  <data name="Select existing institutions." xml:space="preserve">
+    <value>Odaberite postojeće institucije.</value>
+  </data>
+  <data name="Select existing total categories." xml:space="preserve">
+    <value>Odaberite postojeće ukupne kategorije.</value>
   </data>
   <data name="This product has audit history. Disable it instead of deleting it." xml:space="preserve">
     <value>Ovaj proizvod ima povijest revizije. Umjesto brisanja, onemogućite ga.</value>

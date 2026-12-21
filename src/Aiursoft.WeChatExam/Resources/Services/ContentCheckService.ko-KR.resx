@@ -36,6 +36,9 @@
   <data name="Ask engineering to review remaining legacy navigation consumers. Do not change period or directory pricing to fix legacy tag metadata." xml:space="preserve">
     <value>엔지니어링팀에 남아 있는 레거시 탐색 기능 사용처를 검토해 달라고 요청하세요. 레거시 태그 메타데이터를 수정하기 위해 이용 기간이나 디렉터리 가격을 변경하지 마세요.</value>
   </data>
+  <data name="Assign at least one course or institution before offering this product for sale." xml:space="preserve">
+    <value>판매를 시작하기 전에 최소 하나의 과정 또는 기관을 지정하세요.</value>
+  </data>
   <data name="Assign the intended institution before offering this product for sale. Review existing memberships separately." xml:space="preserve">
     <value>판매하기 전에 이 상품에 해당하는 기관을 지정하세요. 기존 멤버십은 별도로 검토하세요.</value>
   </data>
@@ -53,6 +56,9 @@
   </data>
   <data name="Authorization only: a denied snapshot returns 403. A published, nonempty snapshot is also required." xml:space="preserve">
     <value>권한 확인만으로는 부족합니다. 접근이 거부된 스냅샷은 403을 반환합니다. 게시된 비어 있지 않은 스냅샷도 필요합니다.</value>
+  </data>
+  <data name="Bundle VIP product has no valid targets" xml:space="preserve">
+    <value>번들 VIP 상품에 유효한 대상이 없습니다</value>
   </data>
   <data name="Category free settings do not restrict the public knowledge API. Some Mini Program entry checks use product names rather than the server&apos;s subject IDs." xml:space="preserve">
     <value>카테고리의 무료 설정은 공개 지식 API를 제한하지 않습니다. 일부 미니 프로그램의 진입 검사는 서버의 과목 ID가 아닌 상품명을 사용합니다.</value>
@@ -281,6 +287,9 @@
   </data>
   <data name="The question&apos;s subject VIP unlocks its details, but at least one paid tag entry rejects that same VIP." xml:space="preserve">
     <value>문제의 주제 VIP로 세부 내용을 확인할 수 있지만, 유료 태그 항목 중 하나 이상은 해당 VIP를 허용하지 않습니다.</value>
+  </data>
+  <data name="This bundle cannot grant any course or institution membership." xml:space="preserve">
+    <value>이 번들은 어떤 과정 또는 기관 멤버십도 부여할 수 없습니다.</value>
   </data>
   <data name="This lesson has no directory granting access, so even a course VIP cannot read it." xml:space="preserve">
     <value>이 수업은 접근 권한을 부여하는 디렉터리에 속해 있지 않아, 해당 강좌의 VIP 회원조차 읽을 수 없습니다.</value>

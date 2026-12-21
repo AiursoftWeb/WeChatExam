@@ -21,11 +21,29 @@
       <data name="Invalid VIP product type." xml:space="preserve">
     <value>Ongeldig type VIP-product.</value>
   </data>
+  <data name="Referral discount cannot be negative." xml:space="preserve">
+    <value>De verwijzingskorting kan niet negatief zijn.</value>
+  </data>
+  <data name="Referral discount cannot exceed the product price." xml:space="preserve">
+    <value>De referralkorting kan de productprijs niet overschrijden.</value>
+  </data>
+  <data name="Referral reward cannot be negative." xml:space="preserve">
+    <value>De referralbeloning kan niet negatief zijn.</value>
+  </data>
   <data name="Select an existing institution." xml:space="preserve">
     <value>Selecteer een bestaande instelling.</value>
   </data>
   <data name="Select an existing total category." xml:space="preserve">
     <value>Selecteer een bestaande totaalcategorie.</value>
+  </data>
+  <data name="Select at least one course or institution for the bundle." xml:space="preserve">
+    <value>Selecteer minimaal één cursus of instelling voor de bundel.</value>
+  </data>
+  <data name="Select existing institutions." xml:space="preserve">
+    <value>Selecteer bestaande instellingen.</value>
+  </data>
+  <data name="Select existing total categories." xml:space="preserve">
+    <value>Selecteer bestaande totale categorieën.</value>
   </data>
   <data name="This product has audit history. Disable it instead of deleting it." xml:space="preserve">
     <value>Dit product heeft een auditgeschiedenis. Schakel het uit in plaats van het te verwijderen.</value>

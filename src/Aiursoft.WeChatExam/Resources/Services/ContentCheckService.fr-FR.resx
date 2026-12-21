@@ -36,6 +36,9 @@
   <data name="Ask engineering to review remaining legacy navigation consumers. Do not change period or directory pricing to fix legacy tag metadata." xml:space="preserve">
     <value>Demandez à l’équipe d’ingénierie d’examiner les derniers composants qui utilisent encore l’ancienne navigation. Ne modifiez pas les tarifs des périodes ou des répertoires pour corriger les métadonnées des anciennes balises.</value>
   </data>
+  <data name="Assign at least one course or institution before offering this product for sale." xml:space="preserve">
+    <value>Affectez au moins un cours ou une institution avant de mettre ce produit en vente.</value>
+  </data>
   <data name="Assign the intended institution before offering this product for sale. Review existing memberships separately." xml:space="preserve">
     <value>Attribuez à ce produit l’établissement auquel il est destiné avant de le proposer à la vente. Vérifiez séparément les adhésions existantes.</value>
   </data>
@@ -53,6 +56,9 @@
   </data>
   <data name="Authorization only: a denied snapshot returns 403. A published, nonempty snapshot is also required." xml:space="preserve">
     <value>Autorisation uniquement : un refus d’accès au snapshot renvoie une erreur 403. Le snapshot doit également être publié et non vide.</value>
+  </data>
+  <data name="Bundle VIP product has no valid targets" xml:space="preserve">
+    <value>Le produit VIP de type bundle n&apos;a aucune cible valide</value>
   </data>
   <data name="Category free settings do not restrict the public knowledge API. Some Mini Program entry checks use product names rather than the server&apos;s subject IDs." xml:space="preserve">
     <value>Les paramètres de gratuité des catégories ne restreignent pas l’API publique de connaissances. Certaines vérifications d’accès du mini-programme utilisent les noms des produits plutôt que les identifiants de matière du serveur.</value>
@@ -281,6 +287,9 @@
   </data>
   <data name="The question&apos;s subject VIP unlocks its details, but at least one paid tag entry rejects that same VIP." xml:space="preserve">
     <value>Le VIP du sujet de la question permet d’accéder à ses détails, mais au moins une entrée de balise payante refuse ce même VIP.</value>
+  </data>
+  <data name="This bundle cannot grant any course or institution membership." xml:space="preserve">
+    <value>Ce bundle ne peut accorder aucune adhésion à un cours ou à une institution.</value>
   </data>
   <data name="This lesson has no directory granting access, so even a course VIP cannot read it." xml:space="preserve">
     <value>Cette leçon n’est rattachée à aucun répertoire donnant accès au contenu ; même un membre VIP du cours ne peut donc pas la consulter.</value>

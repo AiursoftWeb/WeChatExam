@@ -36,6 +36,9 @@
   <data name="Ask engineering to review remaining legacy navigation consumers. Do not change period or directory pricing to fix legacy tag metadata." xml:space="preserve">
     <value>エンジニアリングチームに、残存するレガシーナビゲーションのコンシューマ（利用箇所）を確認するよう依頼してください。レガシータグメタデータを修正するために、期間やディレクトリの価格設定を変更しないでください。</value>
   </data>
+  <data name="Assign at least one course or institution before offering this product for sale." xml:space="preserve">
+    <value>この商品を販売する前に、少なくとも1つのコースまたは機関を割り当ててください。</value>
+  </data>
   <data name="Assign the intended institution before offering this product for sale. Review existing memberships separately." xml:space="preserve">
     <value>この商品を販売する前に、対象となる機関を割り当ててください。既存の会員資格については、別途確認してください。</value>
   </data>
@@ -53,6 +56,9 @@
   </data>
   <data name="Authorization only: a denied snapshot returns 403. A published, nonempty snapshot is also required." xml:space="preserve">
     <value>認可のみ：スナップショットへのアクセスが拒否された場合は403を返します。公開済みで、空でないスナップショットも必要です。</value>
+  </data>
+  <data name="Bundle VIP product has no valid targets" xml:space="preserve">
+    <value>バンドル型VIP商品に有効なターゲットがありません</value>
   </data>
   <data name="Category free settings do not restrict the public knowledge API. Some Mini Program entry checks use product names rather than the server&apos;s subject IDs." xml:space="preserve">
     <value>カテゴリの無料設定は、公開ナレッジAPIを制限しません。一部のミニプログラムの利用開始チェックでは、サーバーの科目IDではなく商品名が使用されています。</value>
@@ -281,6 +287,9 @@
   </data>
   <data name="The question&apos;s subject VIP unlocks its details, but at least one paid tag entry rejects that same VIP." xml:space="preserve">
     <value>問題の主題に対応するVIPでは問題の詳細を閲覧できますが、有料タグの項目のうち少なくとも1つが同じVIPを拒否します。</value>
+  </data>
+  <data name="This bundle cannot grant any course or institution membership." xml:space="preserve">
+    <value>このバンドルは、コースまたは機関のメンバーシップを付与できません。</value>
   </data>
   <data name="This lesson has no directory granting access, so even a course VIP cannot read it." xml:space="preserve">
     <value>このレッスンにはアクセスを許可するディレクトリがないため、コースのVIP会員であっても閲覧できません。</value>
