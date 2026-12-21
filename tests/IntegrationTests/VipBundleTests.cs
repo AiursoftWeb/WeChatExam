@@ -38,9 +38,11 @@ public class VipBundleTests : TestBase
             suzhouSchoolId = suzhouSchool.Id;
         }
 
-        // Verify Create form renders Bundle option and referral inputs
+        // Verify Create form renders Bundle option, search box, selected count, and referral inputs
         var createHtml = await Http.GetStringAsync("/VipProducts/Create");
         Assert.Contains("id=\"bundleSection\"", createHtml);
+        Assert.Contains("id=\"bundleTargetSearch\"", createHtml);
+        Assert.Contains("id=\"bundleSelectedCount\"", createHtml);
         Assert.Contains("id=\"referralDiscountYuanInput\"", createHtml);
         Assert.Contains("id=\"referralRewardYuanInput\"", createHtml);
 
@@ -138,12 +140,28 @@ public class VipBundleTests : TestBase
         var suzhouJson = await Http.GetStringAsync($"/api/payment/vip-products?institutionId={suzhouSchoolId}");
         Assert.DoesNotContain(bundleId.ToString(), suzhouJson);
 
-        // Verify Edit page renders bundle coverage and Index lists it
+        // Verify Edit page renders bundle coverage, Index lists it, and VipMembers/CreateCoupon show type & scope badges
         var editHtml = WebUtility.HtmlDecode(await Http.GetStringAsync($"/VipProducts/Edit/{bundleId}"));
         Assert.Contains("三科一卡通", editHtml);
         Assert.Contains("value=\"50.00\"", editHtml);
         var indexHtml = WebUtility.HtmlDecode(await Http.GetStringAsync($"/VipProducts?totalCategoryId={cnHistoryId}"));
         Assert.Contains("三科一卡通", indexHtml);
+
+        var vipMemberCreateHtml = WebUtility.HtmlDecode(await Http.GetStringAsync("/VipMembers/Create"));
+        Assert.Contains("[Bundle VIP] 三科一卡通 (365 days)", vipMemberCreateHtml);
+
+        Guid channelId;
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<WeChatExamDbContext>();
+            var channel = new DistributionChannel { AgencyName = "套卡建码测渠道" };
+            db.DistributionChannels.Add(channel);
+            await db.SaveChangesAsync();
+            channelId = channel.Id;
+        }
+        var createCouponHtml = WebUtility.HtmlDecode(await Http.GetStringAsync($"/DistributionChannels/CreateCoupon?channelId={channelId}"));
+        Assert.Contains("三科一卡通", createCouponHtml);
+        Assert.Contains("中音史套卡测 + 西音史套卡测 + 综合卷套卡测", createCouponHtml);
 
         // Lock target once a membership references the bundle
         using (var scope = Server!.Services.CreateScope())
@@ -194,6 +212,8 @@ public class VipBundleTests : TestBase
                 db.VipMemberships.Remove(membership);
                 var prod = await db.VipProducts.FindAsync(bundleId);
                 if (prod != null) db.VipProducts.Remove(prod);
+                var ch = await db.DistributionChannels.FindAsync(channelId);
+                if (ch != null) db.DistributionChannels.Remove(ch);
                 await db.SaveChangesAsync();
             }
         }

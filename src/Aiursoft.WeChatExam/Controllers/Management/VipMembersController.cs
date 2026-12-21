@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace Aiursoft.WeChatExam.Controllers.Management;
 
@@ -17,7 +18,8 @@ namespace Aiursoft.WeChatExam.Controllers.Management;
 public class VipMembersController(
     WeChatExamDbContext dbContext,
     UserManager<User> userManager,
-    ChangeService changeService) : Controller
+    ChangeService changeService,
+    IStringLocalizer<VipMembersController> localizer) : Controller
 {
     [Authorize(Policy = AppPermissionNames.CanManageVipMembers)]
     [RenderInNavBar(
@@ -89,15 +91,29 @@ public class VipMembersController(
         return Json(users);
     }
 
+    private SelectListItem ToProductOption(VipProduct product)
+    {
+        var typeLabel = product.Type switch
+        {
+            VipProductType.Bundle => localizer["Bundle VIP"].Value,
+            VipProductType.Institution => localizer["Institution VIP"].Value,
+            _ => localizer["Total Category VIP"].Value
+        };
+        var statusSuffix = product.IsEnabled ? string.Empty : $" [{localizer["Disabled"].Value}]";
+        return new SelectListItem($"[{typeLabel}] {product.Name} ({product.DurationDays} {localizer["days"].Value}){statusSuffix}", product.Id.ToString());
+    }
+
     [Authorize(Policy = AppPermissionNames.CanManageVipMembers)]
     public async Task<IActionResult> Create(string? userId)
     {
         var products = await dbContext.VipProducts
             .Where(p => p.Type == VipProductType.Category || p.Type == VipProductType.Institution || p.Type == VipProductType.Bundle)
-            .OrderBy(p => p.Name).ToListAsync();
+            .OrderByDescending(p => p.IsEnabled)
+            .ThenBy(p => p.Type == VipProductType.Bundle ? 0 : 1)
+            .ThenBy(p => p.Name).ToListAsync();
         var model = new CreateViewModel
         {
-            VipProducts = products.Select(p => new SelectListItem($"{p.Name} ({p.DurationDays} days)", p.Id.ToString())).ToList(),
+            VipProducts = products.Select(ToProductOption).ToList(),
             StartTime = DateTime.UtcNow,
             EndTime = DateTime.UtcNow.AddYears(1)
         };
@@ -135,8 +151,10 @@ public class VipMembersController(
         {
             var products = await dbContext.VipProducts
                 .Where(p => p.Type == VipProductType.Category || p.Type == VipProductType.Institution || p.Type == VipProductType.Bundle)
-                .OrderBy(p => p.Name).ToListAsync();
-            model.VipProducts = products.Select(p => new SelectListItem($"{p.Name} ({p.DurationDays} days)", p.Id.ToString())).ToList();
+                .OrderByDescending(p => p.IsEnabled)
+                .ThenBy(p => p.Type == VipProductType.Bundle ? 0 : 1)
+                .ThenBy(p => p.Name).ToListAsync();
+            model.VipProducts = products.Select(ToProductOption).ToList();
             if (user != null) model.UserName = user.DisplayName;
             return this.StackView(model);
         }
