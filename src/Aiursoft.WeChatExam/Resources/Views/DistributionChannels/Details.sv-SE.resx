@@ -132,6 +132,9 @@
   <data name="Swipe the coupon list sideways to see all actions." xml:space="preserve">
     <value>Svep kuponglistan åt sidan för att se alla åtgärder.</value>
   </data>
+  <data name="Tiered" xml:space="preserve">
+    <value>Trappsteg</value>
+  </data>
   <data name="Total Amount" xml:space="preserve">
     <value>Totalt belopp</value>
   </data>
@@ -149,6 +152,9 @@
   </data>
   <data name="{0} completed purchases" xml:space="preserve">
     <value>{0} slutförda köp</value>
+  </data>
+  <data name="{0} product(s)" xml:space="preserve">
+    <value>{0} produkt(er)</value>
   </data>
 
 </root>

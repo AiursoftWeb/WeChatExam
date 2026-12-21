@@ -30,6 +30,9 @@
   <data name="Create Coupon for {0}" xml:space="preserve">
     <value>Creează cupon pentru {0}</value>
   </data>
+  <data name="Default discount for global coupons or checked products without a dedicated discount. If every checked product has its own tiered discount below, enter 0 here." xml:space="preserve">
+    <value>Reducere implicită pentru cupoane globale sau produse bifați fără o reducere dedicată. Dacă fiecare produs bifat are propria sa reducere pe niveluri mai jos, introduceți 0 aici.</value>
+  </data>
   <data name="Fen" xml:space="preserve">
     <value>bani</value>
   </data>

@@ -132,6 +132,9 @@
   <data name="Swipe the coupon list sideways to see all actions." xml:space="preserve">
     <value>Проведіть списком купонів вбік, щоб побачити всі дії.</value>
   </data>
+  <data name="Tiered" xml:space="preserve">
+    <value>Пошаровий</value>
+  </data>
   <data name="Total Amount" xml:space="preserve">
     <value>Загальна сума</value>
   </data>
@@ -149,6 +152,9 @@
   </data>
   <data name="{0} completed purchases" xml:space="preserve">
     <value>{0} завершених покупок</value>
+  </data>
+  <data name="{0} product(s)" xml:space="preserve">
+    <value>{0} товар(и)</value>
   </data>
 
 </root>

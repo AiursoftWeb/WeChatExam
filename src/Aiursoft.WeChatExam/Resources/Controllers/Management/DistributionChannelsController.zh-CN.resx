@@ -33,6 +33,9 @@
   <data name="Coupon enabled. Single-use history has not been reset." xml:space="preserve">
     <value>优惠券已启用。单次使用记录尚未重置。</value>
   </data>
+  <data name="Discount amount cannot be negative." xml:space="preserve">
+    <value>折扣金额不能为负数。</value>
+  </data>
   <data name="The date range or time zone is not valid." xml:space="preserve">
     <value>日期范围或时区无效。</value>
   </data>
@@ -56,9 +59,6 @@
   </data>
   <data name="WeChat Mini Program integration is not enabled on this server." xml:space="preserve">
     <value>当前服务器未启用微信小程序集成，无法生成太阳码。</value>
-  </data>
-  <data name="Discount amount cannot be negative." xml:space="preserve">
-    <value>折扣金额不能为负数。</value>
   </data>
 
 </root>

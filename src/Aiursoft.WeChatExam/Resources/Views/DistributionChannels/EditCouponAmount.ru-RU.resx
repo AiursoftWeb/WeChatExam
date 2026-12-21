@@ -21,6 +21,9 @@
       <data name="Cancel" xml:space="preserve">
     <value>Отмена</value>
   </data>
+  <data name="Default discount for global coupons or checked products without a dedicated discount. If every checked product has its own tiered discount below, enter 0 here." xml:space="preserve">
+    <value>Скидка по умолчанию для глобальных купонов или выбранных товаров, для которых не задана отдельная скидка. Если у каждого выбранного товара ниже указана собственная ступенчатая скидка, введите 0.</value>
+  </data>
   <data name="Edit Coupon Amount" xml:space="preserve">
     <value>Редактировать сумму купона</value>
   </data>

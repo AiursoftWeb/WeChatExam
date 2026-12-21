@@ -21,6 +21,9 @@
       <data name="Cancel" xml:space="preserve">
     <value>ยกเลิก</value>
   </data>
+  <data name="Default discount for global coupons or checked products without a dedicated discount. If every checked product has its own tiered discount below, enter 0 here." xml:space="preserve">
+    <value>ส่วนลดเริ่มต้นสำหรับคูปองระดับโลกหรือสินค้าที่เลือกแล้วซึ่งไม่มีส่วนลดเฉพาะ หากสินค้าที่เลือกทั้งหมดมีส่วนลดแบบขั้นบันไดของตัวเองด้านล่าง ให้ใส่ 0 ที่นี่</value>
+  </data>
   <data name="Edit Coupon Amount" xml:space="preserve">
     <value>แก้ไขจำนวนคูปอง</value>
   </data>

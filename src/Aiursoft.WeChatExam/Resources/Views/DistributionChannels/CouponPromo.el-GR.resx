@@ -18,14 +18,23 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
+      <data name="Applicable Products &amp; Discounts" xml:space="preserve">
+    <value>Εφαρμόσιμα Προϊόντα &amp; Εξαιρέσεις</value>
+  </data>
+  <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
     <value>Επειδή αυτός ο κωδικός κουπονιού περιέχει μη ASCII χαρακτήρες ή ξεπερνά τους 30 χαρακτήρες, χρησιμοποιείται αυτόματα ένα συμπαγές ASCII σκηνικό token για συμβατότητα με το WeChat.</value>
   </data>
   <data name="Currently Unavailable" xml:space="preserve">
     <value>Τετραγωνισμένο</value>
   </data>
+  <data name="Discount" xml:space="preserve">
+    <value>Έκπτωση</value>
+  </data>
   <data name="Download HD PNG" xml:space="preserve">
     <value>Λήψη HD PNG</value>
+  </data>
+  <data name="Final Price" xml:space="preserve">
+    <value>Τελική Τιμή</value>
   </data>
   <data name="Home Page" xml:space="preserve">
     <value>Αρχική Σελίδα</value>
@@ -38,6 +47,12 @@
   </data>
   <data name="Mini Program Sun Code" xml:space="preserve">
     <value>Κωδικός Sun του Μικροπρογράμματος</value>
+  </data>
+  <data name="Original Price" xml:space="preserve">
+    <value>Αρχική Τιμή</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>Προϊόν</value>
   </data>
   <data name="Promotion Copy &amp; Parameters" xml:space="preserve">
     <value>Κείμενο Προώθησης &amp; Παράμετροι</value>
@@ -72,11 +87,17 @@
   <data name="This coupon or its channel is currently disabled. Enable both before distributing this QR code to students." xml:space="preserve">
     <value>Αυτό το κουπόνι ή ο κανάλι διανομής του είναι προς το παρόν απενεργοποιημένο. Ενεργοποιείστε και τα δύο πριν διανείμετε αυτόν τον κωδικό QR στους μαθητές.</value>
   </data>
+  <data name="Tiered Discounts" xml:space="preserve">
+    <value>Διαβαθμισμένες Εκπτώσεις</value>
+  </data>
   <data name="Trial Version" xml:space="preserve">
     <value>Δοκιμαστική Έκδοση</value>
   </data>
   <data name="WeChat Mini Program integration is not enabled on this server." xml:space="preserve">
     <value>Η ενσωμάτωση WeChat Mini Program δεν είναι ενεργοποιημένη σε αυτόν τον διακομιστή.</value>
+  </data>
+  <data name="days" xml:space="preserve">
+    <value>ημέρες</value>
   </data>
 
 </root>

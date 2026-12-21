@@ -30,6 +30,9 @@
   <data name="Create Coupon for {0}" xml:space="preserve">
     <value>Создать купон для {0}</value>
   </data>
+  <data name="Default discount for global coupons or checked products without a dedicated discount. If every checked product has its own tiered discount below, enter 0 here." xml:space="preserve">
+    <value>Скидка по умолчанию для глобальных купонов или выбранных товаров без индивидуальной скидки. Если у каждого выбранного товара ниже указана своя многоступенчатая скидка, введите здесь 0.</value>
+  </data>
   <data name="Fen" xml:space="preserve">
     <value>коп.</value>
   </data>

@@ -30,6 +30,9 @@
   <data name="Create Coupon for {0}" xml:space="preserve">
     <value>Criar Cupom para {0}</value>
   </data>
+  <data name="Default discount for global coupons or checked products without a dedicated discount. If every checked product has its own tiered discount below, enter 0 here." xml:space="preserve">
+    <value>Desconto padrão para cupons globais ou produtos selecionados sem um desconto dedicado. Se cada produto selecionado tiver seu próprio desconto por faixa abaixo, insira 0 aqui.</value>
+  </data>
   <data name="Fen" xml:space="preserve">
     <value>centavos</value>
   </data>

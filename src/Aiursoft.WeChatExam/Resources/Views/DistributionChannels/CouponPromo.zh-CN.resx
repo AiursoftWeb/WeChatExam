@@ -18,14 +18,23 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
+      <data name="Applicable Products &amp; Discounts" xml:space="preserve">
+    <value>适用商品与分档立减明细</value>
+  </data>
+  <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
     <value>由于该优惠码包含中文或超过 30 个字符，系统已自动生成符合微信限制的紧凑参数，扫码后可自动识别归属该渠道。</value>
   </data>
   <data name="Currently Unavailable" xml:space="preserve">
     <value>当前未生效</value>
   </data>
+  <data name="Discount" xml:space="preserve">
+    <value>立减</value>
+  </data>
   <data name="Download HD PNG" xml:space="preserve">
     <value>下载高清太阳码</value>
+  </data>
+  <data name="Final Price" xml:space="preserve">
+    <value>实付</value>
   </data>
   <data name="Home Page" xml:space="preserve">
     <value>小程序首页</value>
@@ -38,6 +47,12 @@
   </data>
   <data name="Mini Program Sun Code" xml:space="preserve">
     <value>小程序专属太阳码</value>
+  </data>
+  <data name="Original Price" xml:space="preserve">
+    <value>原价</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>商品</value>
   </data>
   <data name="Promotion Copy &amp; Parameters" xml:space="preserve">
     <value>推荐话术与参数</value>
@@ -72,29 +87,14 @@
   <data name="This coupon or its channel is currently disabled. Enable both before distributing this QR code to students." xml:space="preserve">
     <value>该优惠码或所属渠道当前处于停用状态，请先启用后再向学生分发太阳码。</value>
   </data>
+  <data name="Tiered Discounts" xml:space="preserve">
+    <value>分档立减</value>
+  </data>
   <data name="Trial Version" xml:space="preserve">
     <value>体验版（测试用）</value>
   </data>
   <data name="WeChat Mini Program integration is not enabled on this server." xml:space="preserve">
     <value>当前服务器未启用微信小程序集成，无法生成太阳码。</value>
-  </data>
-  <data name="Tiered Discounts" xml:space="preserve">
-    <value>分档立减</value>
-  </data>
-  <data name="Applicable Products &amp; Discounts" xml:space="preserve">
-    <value>适用商品与分档立减明细</value>
-  </data>
-  <data name="Product" xml:space="preserve">
-    <value>商品</value>
-  </data>
-  <data name="Original Price" xml:space="preserve">
-    <value>原价</value>
-  </data>
-  <data name="Discount" xml:space="preserve">
-    <value>立减</value>
-  </data>
-  <data name="Final Price" xml:space="preserve">
-    <value>实付</value>
   </data>
   <data name="days" xml:space="preserve">
     <value>天</value>

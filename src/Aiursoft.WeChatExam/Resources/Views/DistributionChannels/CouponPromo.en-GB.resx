@@ -18,14 +18,23 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
+      <data name="Applicable Products &amp; Discounts" xml:space="preserve">
+    <value>Applicable Products &amp; Discounts</value>
+  </data>
+  <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
     <value>Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility.</value>
   </data>
   <data name="Currently Unavailable" xml:space="preserve">
     <value>Currently Unavailable</value>
   </data>
+  <data name="Discount" xml:space="preserve">
+    <value>Discount</value>
+  </data>
   <data name="Download HD PNG" xml:space="preserve">
     <value>Download HD PNG</value>
+  </data>
+  <data name="Final Price" xml:space="preserve">
+    <value>Final Price</value>
   </data>
   <data name="Home Page" xml:space="preserve">
     <value>Home Page</value>
@@ -38,6 +47,12 @@
   </data>
   <data name="Mini Program Sun Code" xml:space="preserve">
     <value>Mini Program Sun Code</value>
+  </data>
+  <data name="Original Price" xml:space="preserve">
+    <value>Original Price</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>Product</value>
   </data>
   <data name="Promotion Copy &amp; Parameters" xml:space="preserve">
     <value>Promotion Copy &amp; Parameters</value>
@@ -72,11 +87,17 @@
   <data name="This coupon or its channel is currently disabled. Enable both before distributing this QR code to students." xml:space="preserve">
     <value>This coupon or its channel is currently disabled. Enable both before distributing this QR code to students.</value>
   </data>
+  <data name="Tiered Discounts" xml:space="preserve">
+    <value>Tiered Discounts</value>
+  </data>
   <data name="Trial Version" xml:space="preserve">
     <value>Trial Version</value>
   </data>
   <data name="WeChat Mini Program integration is not enabled on this server." xml:space="preserve">
     <value>WeChat Mini Program integration is not enabled on this server.</value>
+  </data>
+  <data name="days" xml:space="preserve">
+    <value>days</value>
   </data>
 
 </root>

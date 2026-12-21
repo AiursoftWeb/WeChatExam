@@ -132,6 +132,9 @@
   <data name="Swipe the coupon list sideways to see all actions." xml:space="preserve">
     <value>Wischen Sie die Gutscheinliste zur Seite, um alle Aktionen anzuzeigen.</value>
   </data>
+  <data name="Tiered" xml:space="preserve">
+    <value>Stufenweise</value>
+  </data>
   <data name="Total Amount" xml:space="preserve">
     <value>Gesamtbetrag</value>
   </data>
@@ -149,6 +152,9 @@
   </data>
   <data name="{0} completed purchases" xml:space="preserve">
     <value>{0} abgeschlossene Käufe</value>
+  </data>
+  <data name="{0} product(s)" xml:space="preserve">
+    <value>{0} Produkt(e)</value>
   </data>
 
 </root>

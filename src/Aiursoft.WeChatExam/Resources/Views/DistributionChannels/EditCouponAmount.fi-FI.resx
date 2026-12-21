@@ -21,6 +21,9 @@
       <data name="Cancel" xml:space="preserve">
     <value>Kumoa</value>
   </data>
+  <data name="Default discount for global coupons or checked products without a dedicated discount. If every checked product has its own tiered discount below, enter 0 here." xml:space="preserve">
+    <value>Oletusale alennus globaaleille kupongeille tai valituille tuotteille, joilla ei ole omaa alennusta. Jos jokaisella valitulla tuotteella on oma porrastettu alennuksensa alla, syötä tähän 0.</value>
+  </data>
   <data name="Edit Coupon Amount" xml:space="preserve">
     <value>Muokkaa kupongin summaa</value>
   </data>

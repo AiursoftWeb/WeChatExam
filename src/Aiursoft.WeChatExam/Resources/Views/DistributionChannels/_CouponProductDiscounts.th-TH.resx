@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Applicable Products &amp; Tiered Discounts (Empty for all)" xml:space="preserve">
+    <value>ผลิตภัณฑ์ที่适用และส่วนลดแบบขั้นบันได (ว่างเพื่อใช้กับทั้งหมด)</value>
+  </data>
+  <data name="Applies to all products" xml:space="preserve">
+    <value>ใช้กับผลิตภัณฑ์ทั้งหมด</value>
+  </data>
+  <data name="Bundle VIP" xml:space="preserve">
+    <value>VIP แบบชุด</value>
+  </data>
+  <data name="Check specific products to restrict this coupon, and optionally enter a dedicated discount (in Fen) per product — e.g. Bundle -8000, Annual -2500, Half-year -1500, School Real Exam -1000. Leave a product&apos;s box empty to inherit the default discount above; leave unchecked products excluded." xml:space="preserve">
+    <value>เลือกผลิตภัณฑ์เฉพาะเพื่อจำกัดคูปองนี้ และระบุส่วนลดเฉพาะ (ในหน่วยเฟิน) สำหรับแต่ละผลิตภัณฑ์ได้ เช่น Bundle -8000, Annual -2500, Half-year -1500, School Real Exam -1000. ทิ้งช่องของผลิตภัณฑ์ว่างไว้เพื่อใช้ส่วนลดเริ่มต้นด้านบน; ผลิตภัณฑ์ที่ไม่ได้เลือกจะถูกตัดออก</value>
+  </data>
+  <data name="Clear selection (apply to all)" xml:space="preserve">
+    <value>ล้างการเลือก (ใช้กับทั้งหมด)</value>
+  </data>
+  <data name="Dedicated discount {0} → Pay {1}" xml:space="preserve">
+    <value>ส่วนลดเฉพาะ {0} → ชำระ {1}</value>
+  </data>
+  <data name="Default discount exceeds {0}; set a per-product discount." xml:space="preserve">
+    <value>ส่วนลดเริ่มต้นเกิน {0}; ตั้งส่วนลดสำหรับผลิตภัณฑ์นี้โดยเฉพาะ</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>ปิดใช้งาน</value>
+  </data>
+  <data name="Enter a non-negative integer (Fen)." xml:space="preserve">
+    <value>กรอกจำนวนเต็มที่ไม่เป็นลบ (เฟิน)</value>
+  </data>
+  <data name="Exceeds product price {0}!" xml:space="preserve">
+    <value>เกินราคาผลิตภัณฑ์ {0}!</value>
+  </data>
+  <data name="Fen" xml:space="preserve">
+    <value>Fen</value>
+  </data>
+  <data name="Filter products by name or covered scope..." xml:space="preserve">
+    <value>กรองสินค้าตามชื่อหรือขอบเขตที่ครอบคลุม...</value>
+  </data>
+  <data name="Inherits default {0} → Pay {1}" xml:space="preserve">
+    <value>ใช้ค่าเริ่มต้น {0} → จ่าย {1}</value>
+  </data>
+  <data name="Institution VIP" xml:space="preserve">
+    <value>VIP องค์กร</value>
+  </data>
+  <data name="Leave blank to use default" xml:space="preserve">
+    <value>เว้นว่างเพื่อใช้ค่าเริ่มต้น</value>
+  </data>
+  <data name="Legacy" xml:space="preserve">
+    <value>เดิม</value>
+  </data>
+  <data name="Product Discount" xml:space="preserve">
+    <value>ส่วนลดผลิตภัณฑ์</value>
+  </data>
+  <data name="Total Category VIP" xml:space="preserve">
+    <value>VIP หมวดรวม</value>
+  </data>
+  <data name="days" xml:space="preserve">
+    <value>วัน</value>
+  </data>
+  <data name="{0} product(s) selected" xml:space="preserve">
+    <value>เลือกผลิตภัณฑ์แล้ว {0} รายการ</value>
+  </data>
+
+</root>

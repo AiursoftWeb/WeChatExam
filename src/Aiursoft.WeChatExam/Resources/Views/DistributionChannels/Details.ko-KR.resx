@@ -132,6 +132,9 @@
   <data name="Swipe the coupon list sideways to see all actions." xml:space="preserve">
     <value>쿠폰 목록을 옆으로 스와이프하여 모든 작업을 확인하세요.</value>
   </data>
+  <data name="Tiered" xml:space="preserve">
+    <value>단계별</value>
+  </data>
   <data name="Total Amount" xml:space="preserve">
     <value>총 금액</value>
   </data>
@@ -149,6 +152,9 @@
   </data>
   <data name="{0} completed purchases" xml:space="preserve">
     <value>{0}건 완료된 구매</value>
+  </data>
+  <data name="{0} product(s)" xml:space="preserve">
+    <value>{0}개 제품</value>
   </data>
 
 </root>

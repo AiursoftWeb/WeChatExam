@@ -132,6 +132,9 @@
   <data name="Swipe the coupon list sideways to see all actions." xml:space="preserve">
     <value>Scorri lateralmente l&apos;elenco dei coupon per vedere tutte le azioni.</value>
   </data>
+  <data name="Tiered" xml:space="preserve">
+    <value>A scaglioni</value>
+  </data>
   <data name="Total Amount" xml:space="preserve">
     <value>Importo Totale</value>
   </data>
@@ -149,6 +152,9 @@
   </data>
   <data name="{0} completed purchases" xml:space="preserve">
     <value>{0} acquisti completati</value>
+  </data>
+  <data name="{0} product(s)" xml:space="preserve">
+    <value>{0} prodotto/i</value>
   </data>
 
 </root>

@@ -30,6 +30,9 @@
   <data name="Create Coupon for {0}" xml:space="preserve">
     <value>Opret kupon for {0}</value>
   </data>
+  <data name="Default discount for global coupons or checked products without a dedicated discount. If every checked product has its own tiered discount below, enter 0 here." xml:space="preserve">
+    <value>Standardrabat for globale kuponer eller markerede produkter uden en dedikeret rabat. Hvis hvert markeret produkt har sin egen trinbaserede rabat nedenfor, skal du indtaste 0 her.</value>
+  </data>
   <data name="Fen" xml:space="preserve">
     <value>cent</value>
   </data>

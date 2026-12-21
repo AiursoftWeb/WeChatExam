@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Applicable Products &amp; Tiered Discounts (Empty for all)" xml:space="preserve">
+    <value>Uygulanan Ürünler ve Kademeli İndirimler (Boş bırakılırsa tümüne uygulanır)</value>
+  </data>
+  <data name="Applies to all products" xml:space="preserve">
+    <value>Tüm ürünlere uygulanır</value>
+  </data>
+  <data name="Bundle VIP" xml:space="preserve">
+    <value>Paket VIP</value>
+  </data>
+  <data name="Check specific products to restrict this coupon, and optionally enter a dedicated discount (in Fen) per product — e.g. Bundle -8000, Annual -2500, Half-year -1500, School Real Exam -1000. Leave a product&apos;s box empty to inherit the default discount above; leave unchecked products excluded." xml:space="preserve">
+    <value>Bu kuponu kısıtlamak için belirli ürünleri işaretleyin ve isteğe bağlı olarak ürün başına özel bir indirim (Fen cinsinden) girin — örn. Paket -8000, Yıllık -2500, Yarım Yıllık -1500, Okul Gerçek Sınav -1000. Bir ürünün kutusunu boş bırakırsanız yukarıdaki varsayılan indirim devralınır; işaretlenmemiş ürünler hariç tutulur.</value>
+  </data>
+  <data name="Clear selection (apply to all)" xml:space="preserve">
+    <value>Seçimi temizle (tümüne uygula)</value>
+  </data>
+  <data name="Dedicated discount {0} → Pay {1}" xml:space="preserve">
+    <value>Özel indirim {0} → Ödenecek {1}</value>
+  </data>
+  <data name="Default discount exceeds {0}; set a per-product discount." xml:space="preserve">
+    <value>Varsayılan indirim {0} değerini aşıyor; ürün başına indirim ayarlayın.</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Devre Dışı</value>
+  </data>
+  <data name="Enter a non-negative integer (Fen)." xml:space="preserve">
+    <value>Negatif olmayan bir tamsayı girin (Fen).</value>
+  </data>
+  <data name="Exceeds product price {0}!" xml:space="preserve">
+    <value>Ürün fiyatını aşıyor {0}!</value>
+  </data>
+  <data name="Fen" xml:space="preserve">
+    <value>Fen</value>
+  </data>
+  <data name="Filter products by name or covered scope..." xml:space="preserve">
+    <value>Ürünleri ad veya kapsanan kapsam ile filtrele...</value>
+  </data>
+  <data name="Inherits default {0} → Pay {1}" xml:space="preserve">
+    <value>Varsayılan {0} devralınır → Ödenecek {1}</value>
+  </data>
+  <data name="Institution VIP" xml:space="preserve">
+    <value>Kurumsal VIP</value>
+  </data>
+  <data name="Leave blank to use default" xml:space="preserve">
+    <value>Varsayılanı kullanmak için boş bırakın</value>
+  </data>
+  <data name="Legacy" xml:space="preserve">
+    <value>Eski Nesil</value>
+  </data>
+  <data name="Product Discount" xml:space="preserve">
+    <value>Ürün İndirimi</value>
+  </data>
+  <data name="Total Category VIP" xml:space="preserve">
+    <value>Toplam Kategori VIP</value>
+  </data>
+  <data name="days" xml:space="preserve">
+    <value>gün</value>
+  </data>
+  <data name="{0} product(s) selected" xml:space="preserve">
+    <value>{0} ürün seçildi</value>
+  </data>
+
+</root>

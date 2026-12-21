@@ -18,23 +18,29 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Applicable Products &amp; Tiered Discounts (Empty for all)" xml:space="preserve">
+      <data name="Applicable Products &amp; Tiered Discounts (Empty for all)" xml:space="preserve">
     <value>适用商品与分档立减（不勾选则全场适用）</value>
   </data>
   <data name="Applies to all products" xml:space="preserve">
     <value>全场适用</value>
   </data>
-  <data name="{0} product(s) selected" xml:space="preserve">
-    <value>已勾选 {0} 个商品</value>
+  <data name="Bundle VIP" xml:space="preserve">
+    <value>组合套卡</value>
+  </data>
+  <data name="Check specific products to restrict this coupon, and optionally enter a dedicated discount (in Fen) per product — e.g. Bundle -8000, Annual -2500, Half-year -1500, School Real Exam -1000. Leave a product&apos;s box empty to inherit the default discount above; leave unchecked products excluded." xml:space="preserve">
+    <value>勾选需要参与优惠的商品，并可为每个商品单独填写专属立减（单位：分，例如一卡通填 8000、单科年卡填 2500、半年卡填 1500、真题填 1000）。某个商品留空则沿用上方默认金额；未勾选的商品（如 ¥9.9 月卡）不适用此码。</value>
   </data>
   <data name="Clear selection (apply to all)" xml:space="preserve">
     <value>清空勾选（改为全场适用）</value>
   </data>
-  <data name="Check specific products to restrict this coupon, and optionally enter a dedicated discount (in Fen) per product — e.g. Bundle -8000, Annual -2500, Half-year -1500, School Real Exam -1000. Leave a product's box empty to inherit the default discount above; leave unchecked products excluded." xml:space="preserve">
-    <value>勾选需要参与优惠的商品，并可为每个商品单独填写专属立减（单位：分，例如一卡通填 8000、单科年卡填 2500、半年卡填 1500、真题填 1000）。某个商品留空则沿用上方默认金额；未勾选的商品（如 ¥9.9 月卡）不适用此码。</value>
+  <data name="Dedicated discount {0} → Pay {1}" xml:space="preserve">
+    <value>专属立减 {0} → 实付 {1}</value>
   </data>
-  <data name="Filter products by name or covered scope..." xml:space="preserve">
-    <value>按商品名称或覆盖范围筛选…</value>
+  <data name="Default discount exceeds {0}; set a per-product discount." xml:space="preserve">
+    <value>默认金额超过商品售价 {0}，请为此商品填写专属立减！</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>已停用</value>
   </data>
   <data name="Enter a non-negative integer (Fen)." xml:space="preserve">
     <value>请输入非负整数（单位：分）。</value>
@@ -42,40 +48,35 @@
   <data name="Exceeds product price {0}!" xml:space="preserve">
     <value>立减金额超过商品售价 {0}！</value>
   </data>
-  <data name="Default discount exceeds {0}; set a per-product discount." xml:space="preserve">
-    <value>默认金额超过商品售价 {0}，请为此商品填写专属立减！</value>
+  <data name="Fen" xml:space="preserve">
+    <value>分</value>
   </data>
-  <data name="Dedicated discount {0} → Pay {1}" xml:space="preserve">
-    <value>专属立减 {0} → 实付 {1}</value>
+  <data name="Filter products by name or covered scope..." xml:space="preserve">
+    <value>按商品名称或覆盖范围筛选…</value>
   </data>
   <data name="Inherits default {0} → Pay {1}" xml:space="preserve">
     <value>沿用默认立减 {0} → 实付 {1}</value>
   </data>
-  <data name="Bundle VIP" xml:space="preserve">
-    <value>组合套卡</value>
-  </data>
   <data name="Institution VIP" xml:space="preserve">
     <value>院校 VIP</value>
-  </data>
-  <data name="Total Category VIP" xml:space="preserve">
-    <value>总分类 VIP</value>
-  </data>
-  <data name="Legacy" xml:space="preserve">
-    <value>旧版</value>
-  </data>
-  <data name="Disabled" xml:space="preserve">
-    <value>已停用</value>
-  </data>
-  <data name="days" xml:space="preserve">
-    <value>天</value>
-  </data>
-  <data name="Product Discount" xml:space="preserve">
-    <value>专属立减</value>
   </data>
   <data name="Leave blank to use default" xml:space="preserve">
     <value>留空沿用默认金额</value>
   </data>
-  <data name="Fen" xml:space="preserve">
-    <value>分</value>
+  <data name="Legacy" xml:space="preserve">
+    <value>旧版</value>
   </data>
+  <data name="Product Discount" xml:space="preserve">
+    <value>专属立减</value>
+  </data>
+  <data name="Total Category VIP" xml:space="preserve">
+    <value>总分类 VIP</value>
+  </data>
+  <data name="days" xml:space="preserve">
+    <value>天</value>
+  </data>
+  <data name="{0} product(s) selected" xml:space="preserve">
+    <value>已勾选 {0} 个商品</value>
+  </data>
+
 </root>

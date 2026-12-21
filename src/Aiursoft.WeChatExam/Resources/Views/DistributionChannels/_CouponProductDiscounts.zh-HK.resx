@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Applicable Products &amp; Tiered Discounts (Empty for all)" xml:space="preserve">
+    <value>適用產品及分級折扣（空白即全部）</value>
+  </data>
+  <data name="Applies to all products" xml:space="preserve">
+    <value>適用於所有產品</value>
+  </data>
+  <data name="Bundle VIP" xml:space="preserve">
+    <value>組合 VIP</value>
+  </data>
+  <data name="Check specific products to restrict this coupon, and optionally enter a dedicated discount (in Fen) per product — e.g. Bundle -8000, Annual -2500, Half-year -1500, School Real Exam -1000. Leave a product&apos;s box empty to inherit the default discount above; leave unchecked products excluded." xml:space="preserve">
+    <value>勾選特定產品以限制此優惠券的適用範圍，並可選輸入各產品的專屬折扣（以分為單位）——例如：組合裝 -8000、年度 -2500、半年 -1500、學校實戰模擬 -1000。若產品輸入框留空，則沿用上述預設折扣；未勾選的產品將被排除在外。</value>
+  </data>
+  <data name="Clear selection (apply to all)" xml:space="preserve">
+    <value>清除選擇（套用至全部）</value>
+  </data>
+  <data name="Dedicated discount {0} → Pay {1}" xml:space="preserve">
+    <value>專屬折扣 {0} → 實付 {1}</value>
+  </data>
+  <data name="Default discount exceeds {0}; set a per-product discount." xml:space="preserve">
+    <value>預設折扣超過 {0}；請設定個別產品折扣。</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>已停用</value>
+  </data>
+  <data name="Enter a non-negative integer (Fen)." xml:space="preserve">
+    <value>請輸入非負整數（分）。</value>
+  </data>
+  <data name="Exceeds product price {0}!" xml:space="preserve">
+    <value>超過產品價格 {0}！</value>
+  </data>
+  <data name="Fen" xml:space="preserve">
+    <value>Fen</value>
+  </data>
+  <data name="Filter products by name or covered scope..." xml:space="preserve">
+    <value>按名稱或涵蓋範圍篩選產品...</value>
+  </data>
+  <data name="Inherits default {0} → Pay {1}" xml:space="preserve">
+    <value>沿用預設 {0} → 實付 {1}</value>
+  </data>
+  <data name="Institution VIP" xml:space="preserve">
+    <value>機構 VIP</value>
+  </data>
+  <data name="Leave blank to use default" xml:space="preserve">
+    <value>留空以使用預設值</value>
+  </data>
+  <data name="Legacy" xml:space="preserve">
+    <value>舊版</value>
+  </data>
+  <data name="Product Discount" xml:space="preserve">
+    <value>產品折扣</value>
+  </data>
+  <data name="Total Category VIP" xml:space="preserve">
+    <value>全類別 VIP</value>
+  </data>
+  <data name="days" xml:space="preserve">
+    <value>日</value>
+  </data>
+  <data name="{0} product(s) selected" xml:space="preserve">
+    <value>已選 {0} 個產品</value>
+  </data>
+
+</root>

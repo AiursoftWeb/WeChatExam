@@ -18,14 +18,23 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
+      <data name="Applicable Products &amp; Discounts" xml:space="preserve">
+    <value>Produk &amp; Diskon yang Berlaku</value>
+  </data>
+  <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
     <value>Karena kode kupon ini mengandung karakter non-ASCII atau melebihi 30 karakter, token scene ASCII ringkas digunakan secara otomatis untuk kompatibilitas WeChat.</value>
   </data>
   <data name="Currently Unavailable" xml:space="preserve">
     <value>Saat Ini Tidak Tersedia</value>
   </data>
+  <data name="Discount" xml:space="preserve">
+    <value>Diskon</value>
+  </data>
   <data name="Download HD PNG" xml:space="preserve">
     <value>Unduh PNG HD</value>
+  </data>
+  <data name="Final Price" xml:space="preserve">
+    <value>Harga Akhir</value>
   </data>
   <data name="Home Page" xml:space="preserve">
     <value>Halaman Beranda</value>
@@ -38,6 +47,12 @@
   </data>
   <data name="Mini Program Sun Code" xml:space="preserve">
     <value>Kode Matahari Mini Program</value>
+  </data>
+  <data name="Original Price" xml:space="preserve">
+    <value>Harga Asli</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>Produk</value>
   </data>
   <data name="Promotion Copy &amp; Parameters" xml:space="preserve">
     <value>Teks Promosi &amp; Parameter</value>
@@ -72,11 +87,17 @@
   <data name="This coupon or its channel is currently disabled. Enable both before distributing this QR code to students." xml:space="preserve">
     <value>Kupon ini atau kanal distribusi saat ini nonaktif. Aktifkan keduanya sebelum mendistribusikan kode QR ini kepada siswa.</value>
   </data>
+  <data name="Tiered Discounts" xml:space="preserve">
+    <value>Diskon Bertingkat</value>
+  </data>
   <data name="Trial Version" xml:space="preserve">
     <value>Versi Percobaan</value>
   </data>
   <data name="WeChat Mini Program integration is not enabled on this server." xml:space="preserve">
     <value>Integrasi WeChat Mini Program tidak diaktifkan pada server ini.</value>
+  </data>
+  <data name="days" xml:space="preserve">
+    <value>hari</value>
   </data>
 
 </root>

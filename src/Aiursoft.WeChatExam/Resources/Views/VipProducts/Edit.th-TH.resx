@@ -45,14 +45,32 @@
   <data name="Annual Pass ¥198.00" xml:space="preserve">
     <value>แพสประจำปี ¥198.00</value>
   </data>
+  <data name="Annual ¥69.90 (-¥15/+¥15)" xml:space="preserve">
+    <value>รายปี ¥69.90 (-¥15/+¥15)</value>
+  </data>
+  <data name="Bundle Covered Content" xml:space="preserve">
+    <value>เนื้อหาที่ครอบคลุมในชุดรวม</value>
+  </data>
+  <data name="Bundle VIP (Combo Pass)" xml:space="preserve">
+    <value>VIP แบบชุด (Combo Pass)</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>ยกเลิก</value>
+  </data>
+  <data name="Cash reward settled to the promoter at month-end per paid order." xml:space="preserve">
+    <value>รางวัลเงินสดที่จ่ายให้ผู้ส่งเสริมการขาย ณ สิ้นเดือนตามคำสั่งซื้อที่ชำระเงินแล้ว</value>
   </data>
   <data name="Category" xml:space="preserve">
     <value>หมวดหมู่</value>
   </data>
   <data name="Category VIP" xml:space="preserve">
     <value>VIP ประเภท</value>
+  </data>
+  <data name="Combo Pass ¥198.00 (-¥50/+¥50)" xml:space="preserve">
+    <value>แพสรวม ¥198.00 (-¥50/+¥50)</value>
+  </data>
+  <data name="Courses (Total Categories)" xml:space="preserve">
+    <value>หลักสูตร (หมวดหมู่ทั้งหมด)</value>
   </data>
   <data name="Days" xml:space="preserve">
     <value>วัน</value>
@@ -69,11 +87,23 @@
   <data name="Fen (1/100 Yuan)" xml:space="preserve">
     <value>เฟน (1/100 หยวน)</value>
   </data>
+  <data name="Filter courses or institutions..." xml:space="preserve">
+    <value>กรองหลักสูตรหรือสถาบัน...</value>
+  </data>
+  <data name="Friend Referral Discount (Yuan)" xml:space="preserve">
+    <value>ส่วนลดจากการแนะนำโดยเพื่อน (หยวน)</value>
+  </data>
+  <data name="Half-Year ¥39.90 (-¥10/+¥10)" xml:space="preserve">
+    <value>ครึ่งปี ¥39.90 (-¥10/+¥10)</value>
+  </data>
   <data name="Heads up: daily cost exceeds ¥5.00/day. Double-check whether the price or duration is intentional." xml:space="preserve">
     <value>แจ้งเตือน: ค่าใช้จ่ายต่อวันเกิน ¥5.00/วัน กรุณาตรวจสอบอีกครั้งว่าราคาหรือระยะเวลาที่ตั้งไว้ถูกต้องหรือไม่</value>
   </data>
   <data name="Includes this institution&apos;s real papers, not independent course practice." xml:space="preserve">
     <value>รวมข้อสอบจริงของสถาบันนี้ ไม่รวมการฝึกทำแบบฝึกหัดจากหลักสูตรอิสระ</value>
+  </data>
+  <data name="Instant discount when a friend uses a self-service referral code. Set 0 to exclude this product." xml:space="preserve">
+    <value>ส่วนลดทันทีเมื่อเพื่อนใช้รหัสแนะนำแบบบริการตนเอง ตั้งค่าเป็น 0 เพื่อไม่รวมสินค้านี้</value>
   </data>
   <data name="Institution" xml:space="preserve">
     <value>สถาบัน</value>
@@ -81,11 +111,17 @@
   <data name="Institution VIP" xml:space="preserve">
     <value>VIP ของสถาบัน</value>
   </data>
+  <data name="Institutions (Real Papers)" xml:space="preserve">
+    <value>สถาบัน (ข้อสอบจริง)</value>
+  </data>
   <data name="Leave blank for unlimited purchases." xml:space="preserve">
     <value>เว้นว่างเพื่อซื้อได้ไม่จำกัด</value>
   </data>
   <data name="Mini Program Card Preview" xml:space="preserve">
     <value>ตัวอย่างแสดงบัตรโปรแกรมขนาดเล็ก</value>
+  </data>
+  <data name="Monthly ¥9.90 (1x)" xml:space="preserve">
+    <value>รายเดือน ¥9.90 (1 ครั้ง)</value>
   </data>
   <data name="Price (Fen)" xml:space="preserve">
     <value>ราคา (เฟน)</value>
@@ -96,11 +132,17 @@
   <data name="Product Name" xml:space="preserve">
     <value>ชื่อผลิตภัณฑ์</value>
   </data>
+  <data name="Promoter Monthly Reward (Yuan)" xml:space="preserve">
+    <value>รางวัลรายเดือนของผู้ส่งเสริม (หยวน)</value>
+  </data>
   <data name="Purchase limit per user" xml:space="preserve">
     <value>จำนวนการซื้อสูงสุดต่อผู้ใช้</value>
   </data>
   <data name="Quick Pricing Presets" xml:space="preserve">
     <value>ชุดค่ากำหนดราคาด่วน</value>
+  </data>
+  <data name="Real Exam Annual ¥39.90" xml:space="preserve">
+    <value>สอบจริงรายปี ¥39.90</value>
   </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>VIP การสอบจริง</value>
@@ -113,6 +155,9 @@
   </data>
   <data name="Save and return to content checks" xml:space="preserve">
     <value>บันทึกและกลับไปที่การตรวจสอบเนื้อหา</value>
+  </data>
+  <data name="Select one or more courses and/or institutions unlocked together by this combo pass." xml:space="preserve">
+    <value>เลือกหลักสูตรและ/หรือสถาบันหนึ่งหรือหลายรายการที่ถูกล็อกพร้อมกันโดยแพสรวมนี้</value>
   </data>
   <data name="Times" xml:space="preserve">
     <value>ครั้ง</value>

@@ -21,6 +21,9 @@
       <data name="Cancel" xml:space="preserve">
     <value>Скасувати</value>
   </data>
+  <data name="Default discount for global coupons or checked products without a dedicated discount. If every checked product has its own tiered discount below, enter 0 here." xml:space="preserve">
+    <value>Типовий дисконт для глобальних купонів або вибраних товарів без індивідуального дисконту. Якщо кожен вибраний товар має власний ступеневий дисконт нижче, введіть 0 тут.</value>
+  </data>
   <data name="Edit Coupon Amount" xml:space="preserve">
     <value>Редагувати суму купона</value>
   </data>

@@ -30,6 +30,9 @@
   <data name="Create Coupon for {0}" xml:space="preserve">
     <value>Gutschein für {0} erstellen</value>
   </data>
+  <data name="Default discount for global coupons or checked products without a dedicated discount. If every checked product has its own tiered discount below, enter 0 here." xml:space="preserve">
+    <value>Standardrabatt für globale Gutscheine oder markierte Produkte ohne eigenen Rabatt. Falls jedes markierte Produkt unten seinen eigenen gestaffelten Rabatt hat, geben Sie hier 0 ein.</value>
+  </data>
   <data name="Fen" xml:space="preserve">
     <value>Cent</value>
   </data>

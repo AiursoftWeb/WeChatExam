@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Applicable Products &amp; Tiered Discounts (Empty for all)" xml:space="preserve">
+    <value>Застосовні продукти та ступеневі знижки (Порожньо для всіх)</value>
+  </data>
+  <data name="Applies to all products" xml:space="preserve">
+    <value>Діє для всіх продуктів</value>
+  </data>
+  <data name="Bundle VIP" xml:space="preserve">
+    <value>Бандл VIP</value>
+  </data>
+  <data name="Check specific products to restrict this coupon, and optionally enter a dedicated discount (in Fen) per product — e.g. Bundle -8000, Annual -2500, Half-year -1500, School Real Exam -1000. Leave a product&apos;s box empty to inherit the default discount above; leave unchecked products excluded." xml:space="preserve">
+    <value>Позначте конкретні товари, щоб обмежити застосування цього купона, та за бажанням введіть окремий зворотний курс (у фенах) для кожного товару — наприклад, Пакет -8000, Щорічний -2500, Піврічний -1500, Шкільний реальний іспит -1000. Залиште поле товару порожнім, щоб успадкувати зворотний курс за замовчуванням, вказаний вище; товари без позначки виключаються.</value>
+  </data>
+  <data name="Clear selection (apply to all)" xml:space="preserve">
+    <value>Очистити вибір (застосувати до всіх)</value>
+  </data>
+  <data name="Dedicated discount {0} → Pay {1}" xml:space="preserve">
+    <value>Індивідуальна знижка {0} → Сплата {1}</value>
+  </data>
+  <data name="Default discount exceeds {0}; set a per-product discount." xml:space="preserve">
+    <value>Типовий дисконт перевищує {0}; встановіть індивідуальний дисконт для продукту.</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Вимкнено</value>
+  </data>
+  <data name="Enter a non-negative integer (Fen)." xml:space="preserve">
+    <value>Введіть ціле число, що не є від&apos;ємним (фенів).</value>
+  </data>
+  <data name="Exceeds product price {0}!" xml:space="preserve">
+    <value>Перевищує ціну продукту {0}!</value>
+  </data>
+  <data name="Fen" xml:space="preserve">
+    <value>Fen</value>
+  </data>
+  <data name="Filter products by name or covered scope..." xml:space="preserve">
+    <value>Фільтрувати товари за назвою або охопленим діапазоном...</value>
+  </data>
+  <data name="Inherits default {0} → Pay {1}" xml:space="preserve">
+    <value>Спадкує замовчування {0} → Сплата {1}</value>
+  </data>
+  <data name="Institution VIP" xml:space="preserve">
+    <value>VIP для установ</value>
+  </data>
+  <data name="Leave blank to use default" xml:space="preserve">
+    <value>Залиште порожнім, щоб використовувати за замовчуванням</value>
+  </data>
+  <data name="Legacy" xml:space="preserve">
+    <value>Застарілий</value>
+  </data>
+  <data name="Product Discount" xml:space="preserve">
+    <value>Знижка на продукт</value>
+  </data>
+  <data name="Total Category VIP" xml:space="preserve">
+    <value>VIP Загальної категорії</value>
+  </data>
+  <data name="days" xml:space="preserve">
+    <value>днів</value>
+  </data>
+  <data name="{0} product(s) selected" xml:space="preserve">
+    <value>{0} обрано товар(ів)</value>
+  </data>
+
+</root>

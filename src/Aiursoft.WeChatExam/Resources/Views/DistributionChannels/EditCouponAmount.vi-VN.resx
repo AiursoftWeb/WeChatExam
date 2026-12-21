@@ -21,6 +21,9 @@
       <data name="Cancel" xml:space="preserve">
     <value>Hủy</value>
   </data>
+  <data name="Default discount for global coupons or checked products without a dedicated discount. If every checked product has its own tiered discount below, enter 0 here." xml:space="preserve">
+    <value>Giảm giá mặc định cho các mã giảm giá toàn cục hoặc các sản phẩm đã chọn không có giảm giá riêng. Nếu mỗi sản phẩm đã chọn đều có mức giảm giá theo bậc bên dưới, hãy nhập 0 ở đây.</value>
+  </data>
   <data name="Edit Coupon Amount" xml:space="preserve">
     <value>Chỉnh sửa số tiền phiếu giảm giá</value>
   </data>

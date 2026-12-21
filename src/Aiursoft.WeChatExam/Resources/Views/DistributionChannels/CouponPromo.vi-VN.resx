@@ -18,14 +18,23 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
+      <data name="Applicable Products &amp; Discounts" xml:space="preserve">
+    <value>Sản phẩm &amp; Giảm giá áp dụng</value>
+  </data>
+  <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
     <value>Vì mã giảm giá này chứa các ký tự không phải ASCII hoặc vượt quá 30 ký tự, một token cảnh ASCII ngắn gọn sẽ được sử dụng tự động để đảm bảo tương thích với WeChat.</value>
   </data>
   <data name="Currently Unavailable" xml:space="preserve">
     <value>Hiện không khả dụng</value>
   </data>
+  <data name="Discount" xml:space="preserve">
+    <value>Giảm giá</value>
+  </data>
   <data name="Download HD PNG" xml:space="preserve">
     <value>Tải xuống PNG HD</value>
+  </data>
+  <data name="Final Price" xml:space="preserve">
+    <value>Giá cuối cùng</value>
   </data>
   <data name="Home Page" xml:space="preserve">
     <value>Trang chủ</value>
@@ -38,6 +47,12 @@
   </data>
   <data name="Mini Program Sun Code" xml:space="preserve">
     <value>Mã QR Mini Program</value>
+  </data>
+  <data name="Original Price" xml:space="preserve">
+    <value>Giá gốc</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>Sản phẩm</value>
   </data>
   <data name="Promotion Copy &amp; Parameters" xml:space="preserve">
     <value>Bản sao khuyến mãi &amp; Tham số</value>
@@ -72,11 +87,17 @@
   <data name="This coupon or its channel is currently disabled. Enable both before distributing this QR code to students." xml:space="preserve">
     <value>Voucher này hoặc kênh phân phối của nó hiện đang bị vô hiệu hóa. Hãy bật cả hai trước khi phân phối mã QR này cho sinh viên.</value>
   </data>
+  <data name="Tiered Discounts" xml:space="preserve">
+    <value>Giảm giá theo bậc</value>
+  </data>
   <data name="Trial Version" xml:space="preserve">
     <value>Phiên bản thử nghiệm</value>
   </data>
   <data name="WeChat Mini Program integration is not enabled on this server." xml:space="preserve">
     <value>Tích hợp WeChat Mini Program chưa được bật trên máy chủ này.</value>
+  </data>
+  <data name="days" xml:space="preserve">
+    <value>ngày</value>
   </data>
 
 </root>

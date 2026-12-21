@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Applicable Products &amp; Tiered Discounts (Empty for all)" xml:space="preserve">
+    <value>対象商品と段階別割引（空欄の場合はすべてに適用）</value>
+  </data>
+  <data name="Applies to all products" xml:space="preserve">
+    <value>全製品に適用</value>
+  </data>
+  <data name="Bundle VIP" xml:space="preserve">
+    <value>バンドルVIP</value>
+  </data>
+  <data name="Check specific products to restrict this coupon, and optionally enter a dedicated discount (in Fen) per product — e.g. Bundle -8000, Annual -2500, Half-year -1500, School Real Exam -1000. Leave a product&apos;s box empty to inherit the default discount above; leave unchecked products excluded." xml:space="preserve">
+    <value>このクーポンを特定の製品に限定するには、該当する製品にチェックを付け、必要に応じて製品ごとの専用割引額（分単位）を入力してください。例：バンドル -8000、年間 -2500、半年間 -1500、学校実戦試験 -1000。製品の入力欄を空にすると、上記のデフォルト割引が適用されます。チェックが付いていない製品は除外されます。</value>
+  </data>
+  <data name="Clear selection (apply to all)" xml:space="preserve">
+    <value>選択をクリア（すべてに適用）</value>
+  </data>
+  <data name="Dedicated discount {0} → Pay {1}" xml:space="preserve">
+    <value>個別割引 {0} → 支払額 {1}</value>
+  </data>
+  <data name="Default discount exceeds {0}; set a per-product discount." xml:space="preserve">
+    <value>デフォルトの割引が{0}を超えています。個別割引を設定してください。</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>無効</value>
+  </data>
+  <data name="Enter a non-negative integer (Fen)." xml:space="preserve">
+    <value>負の整数でない整数（分）を入力してください。</value>
+  </data>
+  <data name="Exceeds product price {0}!" xml:space="preserve">
+    <value>商品価格 {0} を超えています！</value>
+  </data>
+  <data name="Fen" xml:space="preserve">
+    <value>Fen</value>
+  </data>
+  <data name="Filter products by name or covered scope..." xml:space="preserve">
+    <value>商品名または対象範囲で商品を検索...</value>
+  </data>
+  <data name="Inherits default {0} → Pay {1}" xml:space="preserve">
+    <value>既定の{0}を継承 → 支払額 {1}</value>
+  </data>
+  <data name="Institution VIP" xml:space="preserve">
+    <value>法人VIP</value>
+  </data>
+  <data name="Leave blank to use default" xml:space="preserve">
+    <value>空白にするとデフォルトを使用します</value>
+  </data>
+  <data name="Legacy" xml:space="preserve">
+    <value>レガシー</value>
+  </data>
+  <data name="Product Discount" xml:space="preserve">
+    <value>商品割引</value>
+  </data>
+  <data name="Total Category VIP" xml:space="preserve">
+    <value>全カテゴリVIP</value>
+  </data>
+  <data name="days" xml:space="preserve">
+    <value>日</value>
+  </data>
+  <data name="{0} product(s) selected" xml:space="preserve">
+    <value>{0}件の商品が選択されています</value>
+  </data>
+
+</root>

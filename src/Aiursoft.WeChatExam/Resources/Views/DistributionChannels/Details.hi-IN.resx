@@ -132,6 +132,9 @@
   <data name="Swipe the coupon list sideways to see all actions." xml:space="preserve">
     <value>सभी कार्रवाइयाँ देखने के लिए कूपन सूची को साइडवेज़ स्वाइप करें।</value>
   </data>
+  <data name="Tiered" xml:space="preserve">
+    <value>स्तरित</value>
+  </data>
   <data name="Total Amount" xml:space="preserve">
     <value>कुल राशि</value>
   </data>
@@ -149,6 +152,9 @@
   </data>
   <data name="{0} completed purchases" xml:space="preserve">
     <value>{0} पूर्ण खरीदारी</value>
+  </data>
+  <data name="{0} product(s)" xml:space="preserve">
+    <value>{0} उत्पाद(हरू)</value>
   </data>
 
 </root>

@@ -132,6 +132,9 @@
   <data name="Swipe the coupon list sideways to see all actions." xml:space="preserve">
     <value>Tüm eylemleri görmek için kupon listesini yan kaydırın.</value>
   </data>
+  <data name="Tiered" xml:space="preserve">
+    <value>Kademeli</value>
+  </data>
   <data name="Total Amount" xml:space="preserve">
     <value>Toplam Tutar</value>
   </data>
@@ -149,6 +152,9 @@
   </data>
   <data name="{0} completed purchases" xml:space="preserve">
     <value>{0} tamamlanan satın alma</value>
+  </data>
+  <data name="{0} product(s)" xml:space="preserve">
+    <value>{0} ürün</value>
   </data>
 
 </root>
