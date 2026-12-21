@@ -176,18 +176,19 @@ public class WeChatPayService(
         else coupon = await couponService.GetBestApplicableCouponAsync(userId, productId);
         if (coupon != null)
         {
-            await LockCouponAsync(coupon.Id);
+            var lockedCouponId = coupon.Id;
+            await LockCouponAsync(lockedCouponId);
             if (dbContext.Database.IsRelational())
             {
                 await dbContext.Entry(coupon).ReloadAsync();
-                foreach (var targetEntry in dbContext.ChangeTracker.Entries<CouponVipProduct>().Where(e => e.Entity.CouponId == coupon.Id).ToList())
+                foreach (var targetEntry in dbContext.ChangeTracker.Entries<CouponVipProduct>().Where(e => e.Entity.CouponId == lockedCouponId).ToList())
                 {
                     targetEntry.State = EntityState.Detached;
                 }
                 coupon.TargetVipProducts.Clear();
                 await dbContext.Entry(coupon).Collection(c => c.TargetVipProducts).LoadAsync();
             }
-            if (coupon.IsSingleUse && !await ClearOtherCouponOrdersAsync(coupon.Id, null))
+            if (coupon.IsSingleUse && !await ClearOtherCouponOrdersAsync(lockedCouponId, null))
                 return (null, "This coupon is reserved by another pending payment.");
             // A completed payment found during reconciliation may have consumed it.
             var validation = await couponService.ValidateCouponAsync(coupon.Code, productId, userId);

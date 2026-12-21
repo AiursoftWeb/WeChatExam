@@ -200,15 +200,16 @@ public class VirtualPaymentCheckoutService(WeChatExamDbContext db, ICouponServic
             else coupon = await coupons.GetBestApplicableCouponAsync(userId, productId);
             if (coupon != null)
             {
-                await db.Coupons.Where(c => c.Id == coupon.Id).ExecuteUpdateAsync(c => c.SetProperty(x => x.IsEnabled, x => x.IsEnabled), cancellationToken);
+                var lockedCouponId = coupon.Id;
+                await db.Coupons.Where(c => c.Id == lockedCouponId).ExecuteUpdateAsync(c => c.SetProperty(x => x.IsEnabled, x => x.IsEnabled), cancellationToken);
                 await db.Entry(coupon).ReloadAsync(cancellationToken);
-                foreach (var targetEntry in db.ChangeTracker.Entries<CouponVipProduct>().Where(e => e.Entity.CouponId == coupon.Id).ToList())
+                foreach (var targetEntry in db.ChangeTracker.Entries<CouponVipProduct>().Where(e => e.Entity.CouponId == lockedCouponId).ToList())
                 {
                     targetEntry.State = EntityState.Detached;
                 }
                 coupon.TargetVipProducts.Clear();
                 await db.Entry(coupon).Collection(c => c.TargetVipProducts).LoadAsync(cancellationToken);
-                if (coupon.IsSingleUse && await db.PaymentOrders.AnyAsync(o => o.CouponId == coupon.Id &&
+                if (coupon.IsSingleUse && await db.PaymentOrders.AnyAsync(o => o.CouponId == lockedCouponId &&
                         (o.Status == PaymentOrderStatus.Pending || o.Status == PaymentOrderStatus.Failed), cancellationToken))
                     throw new VirtualPaymentCheckoutException("This coupon is reserved by another pending payment.");
                 var validation = await coupons.ValidateCouponAsync(coupon.Code, productId, userId);
