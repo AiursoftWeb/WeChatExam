@@ -19,5 +19,11 @@ public enum VipProductType
     /// Real-paper access for one institution; never grants independent course access.
     /// Keep this numeric value unchanged while historical type 1 records remain stored.
     /// </summary>
-    Institution = 2
+    Institution = 2,
+
+    /// <summary>
+    /// Combo bundle covering one or more total categories and/or institutions
+    /// via <see cref="VipProductCategory"/> and <see cref="VipProductInstitution"/>.
+    /// </summary>
+    Bundle = 3
 }

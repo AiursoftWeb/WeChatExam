@@ -17,7 +17,7 @@ namespace Aiursoft.WeChatExam.MySql.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 64);
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
@@ -1605,6 +1605,16 @@ namespace Aiursoft.WeChatExam.MySql.Migrations
                     b.Property<int>("PriceInFen")
                         .HasColumnType("int");
 
+                    b.Property<int>("ReferralDiscountInFen")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0);
+
+                    b.Property<int>("ReferralRewardInFen")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0);
+
                     b.Property<Guid?>("TotalCategoryId")
                         .HasColumnType("char(36)");
 
@@ -1624,10 +1634,44 @@ namespace Aiursoft.WeChatExam.MySql.Migrations
 
                     b.ToTable("VipProducts", t =>
                         {
+                            t.HasCheckConstraint("CK_VipProducts_BundleTarget", "`Type` <> 3 OR (`TotalCategoryId` IS NULL AND `InstitutionId` IS NULL)");
+
                             t.HasCheckConstraint("CK_VipProducts_InstitutionTarget", "(`Type` = 2 AND `InstitutionId` IS NOT NULL AND `TotalCategoryId` IS NULL) OR (`Type` <> 2 AND `InstitutionId` IS NULL)");
 
                             t.HasCheckConstraint("CK_VipProducts_MaxPurchasesPerUser", "`MaxPurchasesPerUser` IS NULL OR `MaxPurchasesPerUser` >= 1");
+
+                            t.HasCheckConstraint("CK_VipProducts_ReferralAmounts", "`ReferralDiscountInFen` >= 0 AND `ReferralRewardInFen` >= 0");
                         });
+                });
+
+            modelBuilder.Entity("Aiursoft.WeChatExam.Entities.VipProductCategory", b =>
+                {
+                    b.Property<Guid>("VipProductId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("TotalCategoryId")
+                        .HasColumnType("char(36)");
+
+                    b.HasKey("VipProductId", "TotalCategoryId");
+
+                    b.HasIndex("TotalCategoryId");
+
+                    b.ToTable("VipProductCategories");
+                });
+
+            modelBuilder.Entity("Aiursoft.WeChatExam.Entities.VipProductInstitution", b =>
+                {
+                    b.Property<Guid>("VipProductId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("InstitutionId")
+                        .HasColumnType("char(36)");
+
+                    b.HasKey("VipProductId", "InstitutionId");
+
+                    b.HasIndex("InstitutionId");
+
+                    b.ToTable("VipProductInstitutions");
                 });
 
             modelBuilder.Entity("Aiursoft.WeChatExam.Entities.VirtualPaymentGoods", b =>
@@ -2558,6 +2602,44 @@ namespace Aiursoft.WeChatExam.MySql.Migrations
                     b.Navigation("TotalCategory");
                 });
 
+            modelBuilder.Entity("Aiursoft.WeChatExam.Entities.VipProductCategory", b =>
+                {
+                    b.HasOne("Aiursoft.WeChatExam.Entities.TotalCategory", "TotalCategory")
+                        .WithMany()
+                        .HasForeignKey("TotalCategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.WeChatExam.Entities.VipProduct", "VipProduct")
+                        .WithMany("BundleCategories")
+                        .HasForeignKey("VipProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("TotalCategory");
+
+                    b.Navigation("VipProduct");
+                });
+
+            modelBuilder.Entity("Aiursoft.WeChatExam.Entities.VipProductInstitution", b =>
+                {
+                    b.HasOne("Aiursoft.WeChatExam.Entities.Institution", "Institution")
+                        .WithMany()
+                        .HasForeignKey("InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.WeChatExam.Entities.VipProduct", "VipProduct")
+                        .WithMany("BundleInstitutions")
+                        .HasForeignKey("VipProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Institution");
+
+                    b.Navigation("VipProduct");
+                });
+
             modelBuilder.Entity("Aiursoft.WeChatExam.Entities.VirtualPaymentGoods", b =>
                 {
                     b.HasOne("Aiursoft.WeChatExam.Entities.VipProduct", "VipProduct")
@@ -2740,6 +2822,13 @@ namespace Aiursoft.WeChatExam.MySql.Migrations
             modelBuilder.Entity("Aiursoft.WeChatExam.Entities.Taxonomy", b =>
                 {
                     b.Navigation("Tags");
+                });
+
+            modelBuilder.Entity("Aiursoft.WeChatExam.Entities.VipProduct", b =>
+                {
+                    b.Navigation("BundleCategories");
+
+                    b.Navigation("BundleInstitutions");
                 });
 #pragma warning restore 612, 618
         }

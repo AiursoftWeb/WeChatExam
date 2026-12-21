@@ -129,5 +129,47 @@
   <data name="e.g. Popular Music VIP" xml:space="preserve">
     <value>例如：流行音乐 VIP</value>
   </data>
+  <data name="Bundle VIP (Combo Pass)" xml:space="preserve">
+    <value>组合套卡（一卡通）</value>
+  </data>
+  <data name="Bundle Covered Content" xml:space="preserve">
+    <value>套卡覆盖内容</value>
+  </data>
+  <data name="Select one or more courses and/or institutions unlocked together by this combo pass." xml:space="preserve">
+    <value>勾选购买此组合套卡后同时解锁的一个或多个总分类课程及院校真题。</value>
+  </data>
+  <data name="Courses (Total Categories)" xml:space="preserve">
+    <value>课程（总分类）</value>
+  </data>
+  <data name="Institutions (Real Papers)" xml:space="preserve">
+    <value>院校（真题/模拟卷）</value>
+  </data>
+  <data name="Monthly ¥9.90 (1x)" xml:space="preserve">
+    <value>月卡 ¥9.90（限购1次）</value>
+  </data>
+  <data name="Half-Year ¥39.90 (-¥10/+¥10)" xml:space="preserve">
+    <value>半年卡 ¥39.90（减10得10）</value>
+  </data>
+  <data name="Annual ¥69.90 (-¥15/+¥15)" xml:space="preserve">
+    <value>年卡 ¥69.90（减15得15）</value>
+  </data>
+  <data name="Combo Pass ¥198.00 (-¥50/+¥50)" xml:space="preserve">
+    <value>一卡通 ¥198.00（减50得50）</value>
+  </data>
+  <data name="Real Exam Annual ¥39.90" xml:space="preserve">
+    <value>院校真题年卡 ¥39.90</value>
+  </data>
+  <data name="Friend Referral Discount (Yuan)" xml:space="preserve">
+    <value>好友推广立减（元）</value>
+  </data>
+  <data name="Instant discount when a friend uses a self-service referral code. Set 0 to exclude this product." xml:space="preserve">
+    <value>好友凭自助推广码购买本商品时的立减金额；填 0 表示不参与自助推广立减。</value>
+  </data>
+  <data name="Promoter Monthly Reward (Yuan)" xml:space="preserve">
+    <value>推广人月底返佣（元）</value>
+  </data>
+  <data name="Cash reward settled to the promoter at month-end per paid order." xml:space="preserve">
+    <value>每笔有效实付订单在月底结算给推广人的返佣金额；填 0 表示无返佣。</value>
+  </data>
 
 </root>

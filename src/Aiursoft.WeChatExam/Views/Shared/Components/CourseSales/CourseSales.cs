@@ -13,7 +13,8 @@ public class CourseSales(WeChatExamDbContext context, IAuthorizationService auth
         var course = await context.TotalCategories.AsNoTracking().SingleOrDefaultAsync(c => c.Id == totalCategoryId);
         if (course == null) return Content(string.Empty);
         var products = await context.VipProducts.AsNoTracking()
-            .Where(p => p.Type == VipProductType.Category && p.TotalCategoryId == course.Id)
+            .Where(p => (p.Type == VipProductType.Category && p.TotalCategoryId == course.Id) ||
+                        (p.Type == VipProductType.Bundle && p.BundleCategories.Any(bc => bc.TotalCategoryId == course.Id)))
             .OrderByDescending(p => p.IsEnabled).ThenBy(p => p.Name).ToListAsync();
         var canRead = (await authorization.AuthorizeAsync(ViewContext.HttpContext.User,
             AppPermissionNames.CanReadVipProducts)).Succeeded;

@@ -43,8 +43,12 @@ public class VirtualPaymentGoodsSynchronizer(WeChatExamDbContext db, IOptions<Ap
                     .SetProperty(l => l.Until, now.AddMinutes(5)), token) != 1) return;
         try
         {
-            var products = await db.VipProducts.AsNoTracking().Where(p => p.IsEnabled &&
-                (p.Type == VipProductType.Category || p.Type == VipProductType.Institution)).ToListAsync(token);
+            var products = await db.VipProducts.AsNoTracking()
+                .Include(p => p.BundleCategories)
+                .Include(p => p.BundleInstitutions)
+                .Where(p => p.IsEnabled &&
+                    (p.Type == VipProductType.Category || p.Type == VipProductType.Institution || p.Type == VipProductType.Bundle))
+                .ToListAsync(token);
             var fingerprints = products.Select(p => VirtualPaymentGoodsCatalog.Fingerprint(p, settings.GoodsSync.PictureUrl)).ToList();
             var rows = await db.VirtualPaymentGoods.Where(g => g.AppId == app.WeChat.AppId &&
                 g.Environment == settings.Environment && g.OfferId == settings.OfferId &&

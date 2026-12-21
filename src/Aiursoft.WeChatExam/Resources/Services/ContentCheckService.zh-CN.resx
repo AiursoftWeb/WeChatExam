@@ -315,5 +315,14 @@
   <data name="Visitors can read the knowledge content, but this exercise returns 403 anonymously. Paid exercises are allowed by the current business rules." xml:space="preserve">
     <value>访客可以阅读知识内容，但匿名访问此练习会返回 403。根据当前业务规则，付费练习是允许的。</value>
   </data>
+  <data name="Bundle VIP product has no valid targets" xml:space="preserve">
+    <value>组合套卡 VIP 商品未配置有效覆盖范围</value>
+  </data>
+  <data name="This bundle cannot grant any course or institution membership." xml:space="preserve">
+    <value>该组合套卡无法授予任何课程或院校会员权限。</value>
+  </data>
+  <data name="Assign at least one course or institution before offering this product for sale." xml:space="preserve">
+    <value>上架销售前请至少勾选一个课程或院校。</value>
+  </data>
 
 </root>

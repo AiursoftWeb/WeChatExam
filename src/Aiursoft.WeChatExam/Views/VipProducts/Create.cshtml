@@ -20,9 +20,10 @@
             </div>
             <div class="mb-3">
                 <label asp-for="Type" class="form-label">@Localizer["VIP Type"]</label>
-                <select asp-for="Type" class="form-select" id="vipTypeSelect" data-course-type="@((int)VipProductType.Category)" data-institution-type="@((int)VipProductType.Institution)">
+                <select asp-for="Type" class="form-select" id="vipTypeSelect" data-course-type="@((int)VipProductType.Category)" data-institution-type="@((int)VipProductType.Institution)" data-bundle-type="@((int)VipProductType.Bundle)">
                     <option value="@((int)VipProductType.Category)">@Localizer["Total Category VIP"]</option>
                     <option value="@((int)VipProductType.Institution)">@Localizer["Institution VIP"]</option>
+                    <option value="@((int)VipProductType.Bundle)">@Localizer["Bundle VIP (Combo Pass)"]</option>
                 </select>
                 <span asp-validation-for="Type" class="text-danger"></span>
             </div>
@@ -41,13 +42,44 @@
                 <span asp-validation-for="InstitutionId" class="text-danger"></span>
                 <div class="form-text">@Localizer["Includes this institution's real papers, not independent course practice."]</div>
             </div>
+            <div class="mb-3 border rounded p-3 bg-light" id="bundleSection" hidden>
+                <div class="fw-semibold mb-2">@Localizer["Bundle Covered Content"]</div>
+                <div class="form-text mb-3">@Localizer["Select one or more courses and/or institutions unlocked together by this combo pass."]</div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="small fw-semibold text-muted mb-2">@Localizer["Courses (Total Categories)"]</div>
+                        @foreach (var item in Model.TotalCategories)
+                        {
+                            var isChecked = Guid.TryParse(item.Value, out var cid) && Model.BundleCategoryIds.Contains(cid);
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="BundleCategoryIds" value="@item.Value" id="bundle-cat-@item.Value" data-target-title="@item.Text" checked="@isChecked" />
+                                <label class="form-check-label" for="bundle-cat-@item.Value">@item.Text</label>
+                            </div>
+                        }
+                    </div>
+                    <div class="col-md-6">
+                        <div class="small fw-semibold text-muted mb-2">@Localizer["Institutions (Real Papers)"]</div>
+                        @foreach (var item in Model.Institutions)
+                        {
+                            var isChecked = Guid.TryParse(item.Value, out var iid) && Model.BundleInstitutionIds.Contains(iid);
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="BundleInstitutionIds" value="@item.Value" id="bundle-inst-@item.Value" data-target-title="@item.Text" checked="@isChecked" />
+                                <label class="form-check-label" for="bundle-inst-@item.Value">@item.Text</label>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <span asp-validation-for="BundleCategoryIds" class="text-danger d-block mt-2"></span>
+                <span asp-validation-for="BundleInstitutionIds" class="text-danger d-block"></span>
+            </div>
             <div class="mb-3">
                 <span class="form-label d-block small text-muted mb-1">@Localizer["Quick Pricing Presets"]</span>
                 <div class="d-flex flex-wrap gap-2">
-                    <button type="button" class="btn btn-sm btn-outline-secondary" data-preset-yuan="9.90" data-preset-days="7" data-preset-limit="1">@Localizer["7-Day Trial ¥9.90 (1x)"]</button>
-                    <button type="button" class="btn btn-sm btn-outline-secondary" data-preset-yuan="29.90" data-preset-days="30" data-preset-limit="">@Localizer["30-Day Pass ¥29.90"]</button>
-                    <button type="button" class="btn btn-sm btn-outline-secondary" data-preset-yuan="39.90" data-preset-days="30" data-preset-limit="">@Localizer["30-Day Referral Tier ¥39.90"]</button>
-                    <button type="button" class="btn btn-sm btn-outline-secondary" data-preset-yuan="198.00" data-preset-days="365" data-preset-limit="">@Localizer["Annual Pass ¥198.00"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-preset-yuan="9.90" data-preset-days="30" data-preset-limit="1" data-preset-ref-discount="0.00" data-preset-ref-reward="0.00">@Localizer["Monthly ¥9.90 (1x)"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-preset-yuan="39.90" data-preset-days="180" data-preset-limit="" data-preset-ref-discount="10.00" data-preset-ref-reward="10.00">@Localizer["Half-Year ¥39.90 (-¥10/+¥10)"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-preset-yuan="69.90" data-preset-days="365" data-preset-limit="" data-preset-ref-discount="15.00" data-preset-ref-reward="15.00">@Localizer["Annual ¥69.90 (-¥15/+¥15)"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-preset-yuan="198.00" data-preset-days="365" data-preset-limit="" data-preset-ref-discount="50.00" data-preset-ref-reward="50.00">@Localizer["Combo Pass ¥198.00 (-¥50/+¥50)"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-preset-yuan="39.90" data-preset-days="365" data-preset-limit="" data-preset-ref-discount="0.00" data-preset-ref-reward="0.00">@Localizer["Real Exam Annual ¥39.90"]</button>
                 </div>
             </div>
             <div class="row">
@@ -81,6 +113,32 @@
                     <div class="form-text">@Localizer["Leave blank for unlimited purchases."]</div>
                 </div>
             </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="referralDiscountYuanInput" class="form-label">@Localizer["Friend Referral Discount (Yuan)"]</label>
+                    <div class="input-group">
+                        <span class="input-group-text">¥</span>
+                        <input id="referralDiscountYuanInput" class="form-control" type="number" step="0.01" min="0"
+                               value="@((Model.ReferralDiscountInFen / 100m).ToString("0.00", CultureInfo.InvariantCulture))" />
+                        <span class="input-group-text">@Localizer["Yuan"]</span>
+                    </div>
+                    <input asp-for="ReferralDiscountInFen" type="hidden" />
+                    <div class="form-text">@Localizer["Instant discount when a friend uses a self-service referral code. Set 0 to exclude this product."]</div>
+                    <span asp-validation-for="ReferralDiscountInFen" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="referralRewardYuanInput" class="form-label">@Localizer["Promoter Monthly Reward (Yuan)"]</label>
+                    <div class="input-group">
+                        <span class="input-group-text">¥</span>
+                        <input id="referralRewardYuanInput" class="form-control" type="number" step="0.01" min="0"
+                               value="@((Model.ReferralRewardInFen / 100m).ToString("0.00", CultureInfo.InvariantCulture))" />
+                        <span class="input-group-text">@Localizer["Yuan"]</span>
+                    </div>
+                    <input asp-for="ReferralRewardInFen" type="hidden" />
+                    <div class="form-text">@Localizer["Cash reward settled to the promoter at month-end per paid order."]</div>
+                    <span asp-validation-for="ReferralRewardInFen" class="text-danger"></span>
+                </div>
+            </div>
             <div class="card bg-light border mb-3" id="miniProgramCardPreview">
                 <div class="card-body py-3">
                     <div class="small text-muted mb-2">@Localizer["Mini Program Card Preview"]</div>
@@ -89,7 +147,9 @@
                             <div class="d-flex align-items-center gap-2 flex-wrap">
                                 <strong id="previewName">@(string.IsNullOrWhiteSpace(Model.Name) ? Localizer["Unnamed Plan"].Value : Model.Name)</strong>
                                 <span id="previewLimitBadge" class="badge bg-warning text-dark" hidden></span>
+                                <span id="previewReferralBadge" class="badge bg-success" hidden></span>
                             </div>
+                            <div id="previewBundleTargets" class="text-primary small mt-1" hidden></div>
                             <div class="text-muted small mt-1">
                                 <span id="previewDuration"></span> · <span id="previewDailyPrice"></span>
                             </div>

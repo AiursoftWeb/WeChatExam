@@ -66,10 +66,10 @@ public class BenefitController(
         }
 
         var product = await db.VipProducts.AsNoTracking()
+            .Include(p => p.BundleCategories)
+            .Include(p => p.BundleInstitutions)
             .SingleOrDefaultAsync(p => p.Id == request.VipProductId);
-        if (product is not { IsEnabled: true, PriceInFen: >= 0, DurationDays: > 0 } ||
-            product.Type is not (VipProductType.Category or VipProductType.Institution) ||
-            (product.Type == VipProductType.Category ? product.TotalCategoryId == null : product.InstitutionId == null))
+        if (product is not { IsEnabled: true, PriceInFen: >= 0, DurationDays: > 0 } || !product.HasValidTarget())
         {
             return BadRequest(new { error = "该会员商品暂不可用" });
         }

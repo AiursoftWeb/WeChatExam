@@ -19,7 +19,10 @@ public class VirtualPaymentReadinessService(WeChatExamDbContext db, IOptions<App
         var app = options.Value;
         var settings = app.WeChat.VirtualPayment;
         var products = await db.VipProducts.AsNoTracking()
-            .Where(p => p.IsEnabled && (p.Type == VipProductType.Category || p.Type == VipProductType.Institution))
+            .Include(p => p.BundleCategories)
+            .Include(p => p.BundleInstitutions)
+            .Where(p => p.IsEnabled &&
+                        (p.Type == VipProductType.Category || p.Type == VipProductType.Institution || p.Type == VipProductType.Bundle))
             .OrderBy(p => p.Name).ToListAsync(cancellationToken);
         var synchronized = await new VirtualPaymentGoodsCatalog(db, options).GetDisplayAsync(products, cancellationToken);
         var configured = settings.Products;
@@ -29,8 +32,7 @@ public class VirtualPaymentReadinessService(WeChatExamDbContext db, IOptions<App
         var results = products.Select(p =>
         {
             var status = VirtualProductSetupStatus.Configured;
-            if (p.PriceInFen < 0 || p.DurationDays <= 0 ||
-                (p.Type == VipProductType.Category ? p.TotalCategoryId == null : p.InstitutionId == null))
+            if (p.PriceInFen < 0 || p.DurationDays <= 0 || !p.HasValidTarget())
                 status = VirtualProductSetupStatus.InvalidProduct;
             else if (p.PriceInFen == 0) status = VirtualProductSetupStatus.Free;
             else if (settings.GoodsSync.Enabled)

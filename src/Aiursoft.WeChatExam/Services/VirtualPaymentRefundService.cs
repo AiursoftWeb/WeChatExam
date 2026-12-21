@@ -68,26 +68,25 @@ public class VirtualPaymentRefundService(WeChatExamDbContext db) : IScopedDepend
         if (db.ChangeTracker.Entries<VipMembership>().Any(e => e.Entity.Id == receipt.MembershipId && e.State != EntityState.Unchanged))
             throw new InvalidOperationException("Refund settlement cannot overwrite pending membership edits.");
 
-        // If another membership for the same course or institution extends beyond
-        // this grant, a later stacked purchase may depend on this order's end time.
+        // If another membership overlapping the same course/institution target extends
+        // beyond this grant, a later stacked purchase may depend on this order's end time.
         // Route entitlement adjustment to human review rather than guessing days.
         var product = await db.VipProducts.AsNoTracking()
-            .Where(p => p.Id == receipt.VipProductId)
-            .Select(p => new { p.Type, p.TotalCategoryId, p.InstitutionId })
-            .SingleOrDefaultAsync();
-        var supersededBySameTarget = product != null && (
-            product.Type == VipProductType.Category && product.TotalCategoryId.HasValue
-                ? await db.VipMemberships.AsNoTracking().AnyAsync(v =>
-                    v.UserId == order.UserId && v.Id != receipt.MembershipId &&
-                    v.EndTime > v.StartTime && v.EndTime > receipt.After.EndTime &&
-                    v.VipProduct != null && v.VipProduct.Type == VipProductType.Category &&
-                    v.VipProduct.TotalCategoryId == product.TotalCategoryId)
-                : product.Type == VipProductType.Institution && product.InstitutionId.HasValue &&
-                  await db.VipMemberships.AsNoTracking().AnyAsync(v =>
-                    v.UserId == order.UserId && v.Id != receipt.MembershipId &&
-                    v.EndTime > v.StartTime && v.EndTime > receipt.After.EndTime &&
-                    v.VipProduct != null && v.VipProduct.Type == VipProductType.Institution &&
-                    v.VipProduct.InstitutionId == product.InstitutionId));
+            .Include(p => p.BundleCategories)
+            .Include(p => p.BundleInstitutions)
+            .SingleOrDefaultAsync(p => p.Id == receipt.VipProductId);
+        var supersededBySameTarget = false;
+        if (product != null && product.HasValidTarget())
+        {
+            var laterMemberships = await db.VipMemberships.AsNoTracking()
+                .Include(v => v.VipProduct!).ThenInclude(p => p.BundleCategories)
+                .Include(v => v.VipProduct!).ThenInclude(p => p.BundleInstitutions)
+                .Where(v => v.UserId == order.UserId && v.Id != receipt.MembershipId &&
+                            v.EndTime > v.StartTime && v.EndTime > receipt.After.EndTime &&
+                            v.VipProduct != null)
+                .ToListAsync();
+            supersededBySameTarget = laterMemberships.Any(v => v.VipProduct!.OverlapsWith(product));
+        }
         if (supersededBySameTarget)
             return await ReviewAsync(order, confirmation, "membership_superseded_by_later_purchase");
 

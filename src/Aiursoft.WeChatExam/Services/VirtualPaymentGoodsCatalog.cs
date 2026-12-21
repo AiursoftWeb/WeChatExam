@@ -13,14 +13,39 @@ public class VirtualPaymentGoodsCatalog(WeChatExamDbContext db, IOptions<AppSett
 {
     public bool Enabled => options.Value.WeChat.VirtualPayment.GoodsSync.Enabled;
 
-    public static string Fingerprint(VipProduct product, string pictureUrl) => Convert.ToHexString(SHA256.HashData(
-        Encoding.UTF8.GetBytes(JsonSerializer.Serialize(new { product.Id, product.VirtualGoodsRevision, product.Name,
-            product.PriceInFen, product.DurationDays, product.Type, product.TotalCategoryId, product.InstitutionId, pictureUrl }))));
+    public static string Fingerprint(VipProduct product, string pictureUrl) => product.Type == VipProductType.Bundle
+        ? Convert.ToHexString(SHA256.HashData(
+            Encoding.UTF8.GetBytes(JsonSerializer.Serialize(new
+            {
+                product.Id,
+                product.VirtualGoodsRevision,
+                product.Name,
+                product.PriceInFen,
+                product.DurationDays,
+                product.Type,
+                product.TotalCategoryId,
+                product.InstitutionId,
+                BundleCategoryIds = product.BundleCategories.Select(c => c.TotalCategoryId).Order().ToArray(),
+                BundleInstitutionIds = product.BundleInstitutions.Select(i => i.InstitutionId).Order().ToArray(),
+                pictureUrl
+            }))))
+        : Convert.ToHexString(SHA256.HashData(
+            Encoding.UTF8.GetBytes(JsonSerializer.Serialize(new
+            {
+                product.Id,
+                product.VirtualGoodsRevision,
+                product.Name,
+                product.PriceInFen,
+                product.DurationDays,
+                product.Type,
+                product.TotalCategoryId,
+                product.InstitutionId,
+                pictureUrl
+            }))));
 
     public static bool IsSupported(VipProduct product) => product.PriceInFen > 0 && product.DurationDays > 0 &&
         product.Name.EnumerateRunes().Count() is > 0 and <= 20 &&
-        (product.Type == VipProductType.Category && product.TotalCategoryId != null ||
-         product.Type == VipProductType.Institution && product.InstitutionId != null);
+        product.HasValidTarget();
 
     public async Task<VirtualPaymentProductSettings> ResolveAsync(VipProduct product, CancellationToken token = default)
     {

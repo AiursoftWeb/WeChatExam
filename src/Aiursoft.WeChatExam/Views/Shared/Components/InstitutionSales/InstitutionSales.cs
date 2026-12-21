@@ -27,7 +27,8 @@ public class InstitutionSales(WeChatExamDbContext context, IAuthorizationService
         if (institution == null) return Content(string.Empty);
 
         var products = await context.VipProducts.AsNoTracking()
-            .Where(p => p.Type == VipProductType.Institution && p.InstitutionId == institution.Id)
+            .Where(p => (p.Type == VipProductType.Institution && p.InstitutionId == institution.Id) ||
+                        (p.Type == VipProductType.Bundle && p.BundleInstitutions.Any(bi => bi.InstitutionId == institution.Id)))
             .OrderByDescending(p => p.IsEnabled).ThenBy(p => p.Name)
             .ToListAsync();
         var canRead = (await authorization.AuthorizeAsync(ViewContext.HttpContext.User,

@@ -32,6 +32,10 @@
                         {
                             <span class="badge bg-primary">@Localizer["Institution VIP"]</span>
                         }
+                        else if (Model.Product.Type == VipProductType.Bundle)
+                        {
+                            <span class="badge bg-success">@Localizer["Bundle VIP"]</span>
+                        }
                         else
                         {
                             <span class="badge bg-warning text-dark">@Localizer["All Real Exams VIP (Legacy)"]</span>
@@ -50,6 +54,18 @@
                     <tr>
                         <th>@Localizer["Institution"]</th>
                         <td>@Model.Product.Institution?.Title</td>
+                    </tr>
+                }
+                @if (Model.Product.Type == VipProductType.Bundle)
+                {
+                    <tr>
+                        <th>@Localizer["Access Scope"]</th>
+                        <td>
+                            @foreach (var name in Model.Product.GetCoveredTargetNames())
+                            {
+                                <span class="badge bg-info me-1">@name</span>
+                            }
+                        </td>
                     </tr>
                 }
                 <tr>

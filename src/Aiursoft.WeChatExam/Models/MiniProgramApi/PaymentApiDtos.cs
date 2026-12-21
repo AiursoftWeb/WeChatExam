@@ -74,11 +74,16 @@ public class VipStatusResponse
 
 public class VipMembershipDto
 {
+    public Guid VipProductId { get; set; }
     public VipProductType Type { get; set; }
     public Guid? TotalCategoryId { get; set; }
     public string TotalCategoryName { get; set; } = string.Empty;
     public Guid? InstitutionId { get; set; }
     public string InstitutionName { get; set; } = string.Empty;
+    public List<Guid> CoveredTotalCategoryIds { get; set; } = [];
+    public List<string> CoveredTotalCategoryNames { get; set; } = [];
+    public List<Guid> CoveredInstitutionIds { get; set; } = [];
+    public List<string> CoveredInstitutionNames { get; set; } = [];
     public string ProductName { get; set; } = string.Empty;
     public bool IsActive { get; set; }
     public DateTime? EndTime { get; set; }

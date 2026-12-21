@@ -97,16 +97,29 @@ public class WeChatPayService(
             return retried.Channel == PaymentChannel.WeChatJsApi
                 ? (retried, null)
                 : (null, "The previous order belongs to another payment channel.");
-        var product = await dbContext.VipProducts.Include(v => v.TotalCategory).Include(v => v.Institution)
+        var product = await dbContext.VipProducts
+            .Include(v => v.TotalCategory)
+            .Include(v => v.Institution)
+            .Include(v => v.BundleCategories).ThenInclude(bc => bc.TotalCategory)
+            .Include(v => v.BundleInstitutions).ThenInclude(bi => bi.Institution)
             .FirstOrDefaultAsync(v => v.Id == productId);
-        if (product is not { IsEnabled: true } || product.Type is not (VipProductType.Category or VipProductType.Institution))
+        if (product is not { IsEnabled: true } ||
+            product.Type is not (VipProductType.Category or VipProductType.Institution or VipProductType.Bundle) ||
+            product.Type == VipProductType.Bundle && !product.HasValidTarget())
             return (null, "The requested VIP product is unavailable.");
 
         var now = DateTime.UtcNow;
-        if (await dbContext.VipMemberships.AnyAsync(v => v.UserId == userId && v.VipProduct != null &&
-            v.VipProduct.Type == product.Type && v.VipProduct.TotalCategoryId == product.TotalCategoryId &&
-            v.VipProduct.InstitutionId == product.InstitutionId &&
-            v.StartTime <= now && v.EndTime > now))
+        var activeMemberships = await dbContext.VipMemberships.AsNoTracking()
+            .Include(v => v.VipProduct!).ThenInclude(p => p.BundleCategories)
+            .Include(v => v.VipProduct!).ThenInclude(p => p.BundleInstitutions)
+            .Where(v => v.UserId == userId && v.VipProduct != null && v.StartTime <= now && v.EndTime > now)
+            .ToListAsync();
+        if (activeMemberships.Any(v =>
+                (product.Type != VipProductType.Bundle &&
+                 v.VipProduct!.Type == product.Type &&
+                 v.VipProduct.TotalCategoryId == product.TotalCategoryId &&
+                 v.VipProduct.InstitutionId == product.InstitutionId) ||
+                v.VipProduct!.CoversAllTargetsOf(product)))
             return (null, "The requested membership is already active. Purchase again after it expires.");
 
         var pending = await dbContext.PaymentOrders.Include(o => o.Coupon)
@@ -174,7 +187,7 @@ public class WeChatPayService(
         {
             UserId = userId, VipProductId = productId, OutTradeNo = outTradeNo, Channel = PaymentChannel.WeChatJsApi,
             CouponId = coupon?.Id, DiscountInFen = discount, AmountInFen = product.PriceInFen - discount,
-            Description = $"{product.Name} - {product.TotalCategory?.Title ?? product.Institution?.Title ?? "VIP"}",
+            Description = product.BuildOrderDescription(),
             ExpiredAt = DateTime.UtcNow.AddMinutes(30)
         };
         dbContext.PaymentOrders.Add(order);
