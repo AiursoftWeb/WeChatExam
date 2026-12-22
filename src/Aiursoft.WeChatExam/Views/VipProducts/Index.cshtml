@@ -10,6 +10,12 @@
     var reviewCount = Model.Sales.Values.Sum(s => s.RefundReviewCount);
     var sellingCount = Model.Sales.Values.Count(s => s.PaidOrderCount > 0);
     var leaders = Model.Products.Where(p => (Model.Sales.GetValueOrDefault(p.Id)?.RevenueInFen ?? 0) > 0).Take(5).ToList();
+    var virtualStates = ViewData["VirtualGoodsStates"] as Dictionary<Guid, VirtualGoodsDisplay>;
+    var enabledPaidProducts = Model.Products.Where(p => p.IsEnabled && p.PriceInFen > 0).ToList();
+    var vpReadyCount = virtualStates == null ? 0 : enabledPaidProducts.Count(p => virtualStates.TryGetValue(p.Id, out var s) && s.State == "ready");
+    var vpPendingCount = virtualStates == null ? 0 : enabledPaidProducts.Count(p => virtualStates.TryGetValue(p.Id, out var s) && s.State == "pending");
+    var vpErrorCount = virtualStates == null ? 0 : enabledPaidProducts.Count(p => virtualStates.TryGetValue(p.Id, out var s) && (s.State == "failed" || s.State == "invalid"));
+    var referralProductCount = Model.Products.Count(p => p.IsEnabled && (p.ReferralDiscountInFen > 0 || p.ReferralRewardInFen > 0));
 }
 <link rel="stylesheet" href="~/css/product-sales.css" asp-append-version="true" />
 <div class="product-sales">
@@ -115,6 +121,36 @@
     }
     <section class="card sales-panel sales-table-panel">
         <div class="sales-panel-heading"><div><h2><i data-lucide="package" aria-hidden="true"></i> @Localizer["Product performance"] <span class="sales-count">@Model.Products.Count</span></h2><p>@Localizer["Open a product to see paid prices and buyer orders."]</p></div></div>
+        @if (!Model.ShowDisabled && virtualStates != null && virtualStates.Count > 0 && enabledPaidProducts.Count > 0)
+        {
+            var allReady = vpPendingCount == 0 && vpErrorCount == 0 && vpReadyCount == enabledPaidProducts.Count;
+            <div class="alert @(allReady ? "alert-success" : vpErrorCount > 0 ? "alert-danger" : "alert-warning") d-flex flex-wrap align-items-center justify-content-between gap-2 mx-3 mb-3 py-2" data-vp-readiness>
+                <div class="d-flex flex-wrap align-items-center gap-2 small">
+                    <i data-lucide="@(allReady ? "check-circle-2" : vpErrorCount > 0 ? "alert-octagon" : "clock")" aria-hidden="true"></i>
+                    <strong>@Localizer["WeChat Virtual Payment Readiness:"]</strong>
+                    <span class="badge bg-success">@Localizer["Ready"] @vpReadyCount / @enabledPaidProducts.Count</span>
+                    @if (vpPendingCount > 0)
+                    {
+                        <span class="badge bg-warning text-dark">@Localizer["Syncing / 10-min buffer"] @vpPendingCount</span>
+                    }
+                    @if (vpErrorCount > 0)
+                    {
+                        <span class="badge bg-danger">@Localizer["Attention needed"] @vpErrorCount</span>
+                    }
+                    <span class="badge bg-info text-dark">@Localizer["Referral eligible"] @referralProductCount</span>
+                </div>
+                <div class="small">
+                    @if (allReady)
+                    {
+                        <span>@Localizer["All enabled paid products are active on WeChat Virtual Payment."]</span>
+                    }
+                    else
+                    {
+                        <span>@Localizer["Wait until all target products show Ready before disabling legacy tiers."]</span>
+                    }
+                </div>
+            </div>
+        }
         <div class="table-responsive">
             <table class="table table-hover sales-products mb-0">
                 <thead><tr><th>@Localizer["Name"]</th>

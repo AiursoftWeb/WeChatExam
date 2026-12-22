@@ -68,6 +68,58 @@
     </div>
 </div>
 
+<div class="card mb-4">
+    <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div>
+            <h5 class="card-title mb-1">@Localizer["Monthly Net Paying Buyers & Ops Incentive"]</h5>
+            <h6 class="card-subtitle text-muted">@Localizer["Deduplicated paying buyers per Beijing-time month (refunds and ¥0 free claims excluded)."]</h6>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <form method="get" asp-action="Index" class="d-flex align-items-center gap-2">
+                <label for="ops-bonus-input" class="small text-muted mb-0 text-nowrap">@Localizer["Bonus / Buyer (¥)"]</label>
+                <input id="ops-bonus-input" name="bonusPerBuyer" type="number" step="0.50" min="0" max="1000"
+                       value="@Model.OpsBonusPerBuyerYuan.ToString("F2", CultureInfo.InvariantCulture)"
+                       class="form-control form-control-sm" style="width: 96px;" />
+                <button type="submit" class="btn btn-sm btn-outline-primary text-nowrap">@Localizer["Apply"]</button>
+            </form>
+            <a id="ops-export-csv-btn"
+               asp-action="ExportOpsPayoutCsv"
+               asp-route-bonusPerBuyer="@Model.OpsBonusPerBuyerYuan.ToString("F2", CultureInfo.InvariantCulture)"
+               class="btn btn-sm btn-success text-nowrap">
+                <i class="align-middle" data-lucide="download"></i> @Localizer["Export CSV"]
+            </a>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0" id="ops-payout-table">
+            <thead>
+            <tr>
+                <th>@Localizer["Month (UTC+8)"]</th>
+                <th>@Localizer["Net Paying Buyers"]</th>
+                <th>@Localizer["Paid Orders"]</th>
+                <th>@Localizer["Net Receipts"]</th>
+                <th>@Localizer["Refunded / Free"]</th>
+                <th class="text-end">@Localizer["Estimated Ops Incentive"]</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var row in Model.OpsMonthlySummaries)
+            {
+                var estimated = row.NetPayingBuyers * Model.OpsBonusPerBuyerYuan;
+                <tr data-ops-buyers="@row.NetPayingBuyers">
+                    <td><strong>@row.Month</strong></td>
+                    <td><span class="badge bg-primary fs-6">@row.NetPayingBuyers</span></td>
+                    <td>@row.PaidOrderCount</td>
+                    <td>¥@((row.NetRevenueInFen / 100m).ToString("F2", CultureInfo.InvariantCulture))</td>
+                    <td class="text-muted small">@row.RefundedOrderCount / @row.FreeOrderCount</td>
+                    <td class="text-end fw-bold text-success" data-ops-payout>¥@estimated.ToString("F2", CultureInfo.InvariantCulture)</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+
 <div class="card">
     <div class="card-header">
         <h5 class="card-title">@Localizer["Monthly Statistics"]</h5>
@@ -160,5 +212,25 @@
                 }
             }
         });
+
+        var bonusInput = document.getElementById("ops-bonus-input");
+        var exportBtn = document.getElementById("ops-export-csv-btn");
+        if (bonusInput) {
+            var exportBase = exportBtn ? exportBtn.getAttribute("href").split("?")[0] : "";
+            var refreshPayout = function() {
+                var rate = parseFloat(bonusInput.value);
+                if (!isFinite(rate) || rate < 0) rate = 0;
+                if (rate > 1000) rate = 1000;
+                document.querySelectorAll("#ops-payout-table tbody tr[data-ops-buyers]").forEach(function(tr) {
+                    var buyers = parseInt(tr.getAttribute("data-ops-buyers") || "0", 10);
+                    var cell = tr.querySelector("[data-ops-payout]");
+                    if (cell) cell.textContent = "¥" + (buyers * rate).toFixed(2);
+                });
+                if (exportBtn && exportBase) {
+                    exportBtn.setAttribute("href", exportBase + "?bonusPerBuyer=" + encodeURIComponent(rate.toFixed(2)));
+                }
+            };
+            bonusInput.addEventListener("input", refreshPayout);
+        }
     });
 </script>

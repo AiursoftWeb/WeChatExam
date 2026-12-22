@@ -6,6 +6,7 @@ using Aiursoft.WeChatExam.Entities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace Aiursoft.WeChatExam.Controllers.MiniProgramApi;
 
@@ -15,8 +16,9 @@ namespace Aiursoft.WeChatExam.Controllers.MiniProgramApi;
 [ApiController]
 [Route("api/payment")]
 public class PaymentController(
-UserManager<User> userManager,
+    UserManager<User> userManager,
     IWeChatPayService payService,
+    WeChatExamDbContext dbContext,
     ILogger<PaymentController> logger) : ControllerBase
 {
     /// <summary>
@@ -108,6 +110,44 @@ UserManager<User> userManager,
             CreatedAt = order.CreatedAt,
             PaidAt = order.PaidAt
         });
+    }
+
+    /// <summary>
+    /// 查询当前登录学生的个人历史订单（跨 JSAPI 与虚拟支付渠道，只读，不泄露敏感凭证）
+    /// </summary>
+    [HttpGet("my-orders")]
+    [WeChatUserOnly]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    [ProducesResponseType(typeof(List<MyPaymentOrderDto>), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetMyOrders()
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrEmpty(userId))
+        {
+            return Unauthorized();
+        }
+
+        var orders = await dbContext.PaymentOrders.AsNoTracking()
+            .Where(o => o.UserId == userId)
+            .OrderByDescending(o => o.PaidAt ?? o.CreatedAt)
+            .ThenByDescending(o => o.CreatedAt)
+            .Take(50)
+            .Select(o => new MyPaymentOrderDto
+            {
+                OutTradeNo = o.OutTradeNo,
+                ProductName = o.VipProduct != null ? o.VipProduct.Name : o.Description,
+                Status = o.Status.ToString(),
+                Channel = o.Channel.ToString(),
+                OriginalAmountInFen = o.AmountInFen + o.DiscountInFen,
+                DiscountInFen = o.DiscountInFen,
+                AmountInFen = o.AmountInFen,
+                AppliedCouponCode = o.Coupon != null ? o.Coupon.Code : null,
+                CreatedAt = o.CreatedAt,
+                PaidAt = o.PaidAt
+            })
+            .ToListAsync(HttpContext.RequestAborted);
+
+        return Ok(orders);
     }
 
     /// <summary>
