@@ -27,11 +27,17 @@
   <data name="All Real Exams VIP (Legacy)" xml:space="preserve">
     <value>すべての実試験向けVIP（旧版）</value>
   </data>
+  <data name="All enabled paid products are active on WeChat Virtual Payment." xml:space="preserve">
+    <value>有効化されたすべての有料製品は、WeChat Virtual Paymentで有効です。</value>
+  </data>
   <data name="All time · current filters" xml:space="preserve">
     <value>全期間 · 現在のフィルター</value>
   </data>
   <data name="At a glance" xml:space="preserve">
     <value>一目で把握</value>
+  </data>
+  <data name="Attention needed" xml:space="preserve">
+    <value>要対応</value>
   </data>
   <data name="Average paid price" xml:space="preserve">
     <value>平均支払価格</value>
@@ -135,11 +141,17 @@
   <data name="Products without paid sales" xml:space="preserve">
     <value>有料販売のない商品</value>
   </data>
+  <data name="Ready" xml:space="preserve">
+    <value>準備完了</value>
+  </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>本番試験 VIP</value>
   </data>
   <data name="Receipts per paid order" xml:space="preserve">
     <value>1件あたりの売上</value>
+  </data>
+  <data name="Referral eligible" xml:space="preserve">
+    <value>紹介対象</value>
   </data>
   <data name="Referral:" xml:space="preserve">
     <value>紹介：</value>
@@ -177,6 +189,9 @@
   <data name="Status" xml:space="preserve">
     <value>ステータス</value>
   </data>
+  <data name="Syncing / 10-min buffer" xml:space="preserve">
+    <value>同期中 / 10分バッファ</value>
+  </data>
   <data name="Top 5 products · share of filtered receipts" xml:space="preserve">
     <value>上位5商品 · 絞り込み済み売上高の割合</value>
   </data>
@@ -191,6 +206,12 @@
   </data>
   <data name="VIP Products" xml:space="preserve">
     <value>VIP 製品</value>
+  </data>
+  <data name="Wait until all target products show Ready before disabling legacy tiers." xml:space="preserve">
+    <value>レガシーティアを無効にする前に、すべての対象製品が「Ready」を表示するまでお待ちください。</value>
+  </data>
+  <data name="WeChat Virtual Payment Readiness:" xml:space="preserve">
+    <value>WeChat Virtual Payment 準備状況：</value>
   </data>
   <data name="Where receipts come from" xml:space="preserve">
     <value>売上高の内訳</value>

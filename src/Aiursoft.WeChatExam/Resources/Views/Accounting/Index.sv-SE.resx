@@ -27,8 +27,23 @@
   <data name="Active VIPs" xml:space="preserve">
     <value>Aktiva VIP-medlemmar</value>
   </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Tillämpa</value>
+  </data>
+  <data name="Bonus / Buyer (¥)" xml:space="preserve">
+    <value>Bonus / Köpare (¥)</value>
+  </data>
+  <data name="Deduplicated paying buyers per Beijing-time month (refunds and ¥0 free claims excluded)." xml:space="preserve">
+    <value>Deduplicerade betalande köpare per månad i Peking-tid (återbetalningar och gratis ansökningar på ¥0 exkluderade).</value>
+  </data>
   <data name="Details" xml:space="preserve">
     <value>Detaljer</value>
+  </data>
+  <data name="Estimated Ops Incentive" xml:space="preserve">
+    <value>Beräknad operationsincitament</value>
+  </data>
+  <data name="Export CSV" xml:space="preserve">
+    <value>Exportera CSV</value>
   </data>
   <data name="Finance Reports" xml:space="preserve">
     <value>Ekonomirapporter</value>
@@ -36,11 +51,23 @@
   <data name="Month" xml:space="preserve">
     <value>Månad</value>
   </data>
+  <data name="Month (UTC+8)" xml:space="preserve">
+    <value>Månad (UTC+8)</value>
+  </data>
+  <data name="Monthly Net Paying Buyers &amp; Ops Incentive" xml:space="preserve">
+    <value>Månadsvisa netto betalande köpare &amp; operationsincitament</value>
+  </data>
   <data name="Monthly Statistics" xml:space="preserve">
     <value>Månadsstatistik</value>
   </data>
   <data name="Monthly count of users who activated any VIP membership." xml:space="preserve">
     <value>Månatligt antal användare som aktiverat något VIP-medlemskap.</value>
+  </data>
+  <data name="Net Paying Buyers" xml:space="preserve">
+    <value>Netto betalande köpare</value>
+  </data>
+  <data name="Net Receipts" xml:space="preserve">
+    <value>Nettointäkter</value>
   </data>
   <data name="New Users" xml:space="preserve">
     <value>Nya användare</value>
@@ -51,8 +78,14 @@
   <data name="New in 30 days" xml:space="preserve">
     <value>Nya på 30 dagar</value>
   </data>
+  <data name="Paid Orders" xml:space="preserve">
+    <value>Betalade beställningar</value>
+  </data>
   <data name="Recent Movement" xml:space="preserve">
     <value>Senaste rörelser</value>
+  </data>
+  <data name="Refunded / Free" xml:space="preserve">
+    <value>Återbetalade / Gratis</value>
   </data>
   <data name="Total Users" xml:space="preserve">
     <value>Totalt antal användare</value>

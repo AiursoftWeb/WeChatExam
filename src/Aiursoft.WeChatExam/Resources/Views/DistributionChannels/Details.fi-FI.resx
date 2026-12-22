@@ -36,6 +36,9 @@
   <data name="Back to List" xml:space="preserve">
     <value>Takaisin luetteloon</value>
   </data>
+  <data name="By Product Referral Rules" xml:space="preserve">
+    <value>Tuotteen suositussääntöjen mukaan</value>
+  </data>
   <data name="Channel Details" xml:space="preserve">
     <value>Kanavan tiedot</value>
   </data>
@@ -93,14 +96,23 @@
   <data name="Export Channel CSV" xml:space="preserve">
     <value>Vie kanavan CSV</value>
   </data>
+  <data name="Follows VIP product settings" xml:space="preserve">
+    <value>Noudattaa VIP-tuotteen asetuksia</value>
+  </data>
   <data name="Global" xml:space="preserve">
     <value>Yleinen</value>
   </data>
   <data name="Multi Use" xml:space="preserve">
     <value>Monikäyttöinen</value>
   </data>
+  <data name="Not Provided" xml:space="preserve">
+    <value>Ei annettu</value>
+  </data>
   <data name="Not Used" xml:space="preserve">
     <value>Ei käytetty</value>
+  </data>
+  <data name="Owner Account" xml:space="preserve">
+    <value>Omistajan tili</value>
   </data>
   <data name="Paid Orders" xml:space="preserve">
     <value>Maksetut tilaukset</value>
@@ -111,6 +123,9 @@
   <data name="Payment statistics are not yet implemented." xml:space="preserve">
     <value>Maksustatistiikkaa ei ole vielä toteutettu.</value>
   </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>Maksu WeChat-tunnus</value>
+  </data>
   <data name="Promo QR" xml:space="preserve">
     <value>Promotio-QR</value>
   </data>
@@ -119,6 +134,12 @@
   </data>
   <data name="Review Deletion" xml:space="preserve">
     <value>Kumoa</value>
+  </data>
+  <data name="Self-Service Promoter" xml:space="preserve">
+    <value>Itsepalvelun myyjä</value>
+  </data>
+  <data name="Self-Service Referral" xml:space="preserve">
+    <value>Itseliittymä</value>
   </data>
   <data name="Single Use" xml:space="preserve">
     <value>Yksinkäyttöinen</value>

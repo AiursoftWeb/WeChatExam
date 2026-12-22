@@ -27,8 +27,23 @@
   <data name="Active VIPs" xml:space="preserve">
     <value>Aktiiviset VIP-jäsenet</value>
   </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Käytä</value>
+  </data>
+  <data name="Bonus / Buyer (¥)" xml:space="preserve">
+    <value>Bonus / ostaja (¥)</value>
+  </data>
+  <data name="Deduplicated paying buyers per Beijing-time month (refunds and ¥0 free claims excluded)." xml:space="preserve">
+    <value>Kehitetyt maksaneet ostajat Pekingin aikavyöhykkeen kuukaudessa (palautukset ja ¥0 maksuttomat vaateet suljettu pois).</value>
+  </data>
   <data name="Details" xml:space="preserve">
     <value>Yksityiskohdat</value>
+  </data>
+  <data name="Estimated Ops Incentive" xml:space="preserve">
+    <value>Arvioitu toiminnallinen kannustin</value>
+  </data>
+  <data name="Export CSV" xml:space="preserve">
+    <value>Vie CSV</value>
   </data>
   <data name="Finance Reports" xml:space="preserve">
     <value>Taloustiedotteet</value>
@@ -36,11 +51,23 @@
   <data name="Month" xml:space="preserve">
     <value>Kuukausi</value>
   </data>
+  <data name="Month (UTC+8)" xml:space="preserve">
+    <value>Kuukausi (UTC+8)</value>
+  </data>
+  <data name="Monthly Net Paying Buyers &amp; Ops Incentive" xml:space="preserve">
+    <value>Kuukausittaiset nettomaksaneet ostajat ja operointipalkkio</value>
+  </data>
   <data name="Monthly Statistics" xml:space="preserve">
     <value>Kuukausittaiset tilastot</value>
   </data>
   <data name="Monthly count of users who activated any VIP membership." xml:space="preserve">
     <value>Kuukausittainen määrä käyttäjistä, jotka ovat aktivoineet minkä tahansa VIP-jäsenyyden.</value>
+  </data>
+  <data name="Net Paying Buyers" xml:space="preserve">
+    <value>Nettomaavat ostajat</value>
+  </data>
+  <data name="Net Receipts" xml:space="preserve">
+    <value>Nettovuodot</value>
   </data>
   <data name="New Users" xml:space="preserve">
     <value>Uudet käyttäjät</value>
@@ -51,8 +78,14 @@
   <data name="New in 30 days" xml:space="preserve">
     <value>Uudet 30 päivässä</value>
   </data>
+  <data name="Paid Orders" xml:space="preserve">
+    <value>Maksetut tilaukset</value>
+  </data>
   <data name="Recent Movement" xml:space="preserve">
     <value>Viimeaikainen liike</value>
+  </data>
+  <data name="Refunded / Free" xml:space="preserve">
+    <value>Palautettu / Ilmais</value>
   </data>
   <data name="Total Users" xml:space="preserve">
     <value>Käyttäjät yhteensä</value>

@@ -27,8 +27,23 @@
   <data name="Active VIPs" xml:space="preserve">
     <value>Aktivni VIP-ovi</value>
   </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Primijeni</value>
+  </data>
+  <data name="Bonus / Buyer (¥)" xml:space="preserve">
+    <value>Bonus / kupac (¥)</value>
+  </data>
+  <data name="Deduplicated paying buyers per Beijing-time month (refunds and ¥0 free claims excluded)." xml:space="preserve">
+    <value>Deduplikirani plaćajući kupci po mjesecu po pekinškom vremenu (bez povrata i besplatnih zahtjeva od ¥0).</value>
+  </data>
   <data name="Details" xml:space="preserve">
     <value>Detalji</value>
+  </data>
+  <data name="Estimated Ops Incentive" xml:space="preserve">
+    <value>Procijenjena operativna poticnica</value>
+  </data>
+  <data name="Export CSV" xml:space="preserve">
+    <value>Izvoz CSV</value>
   </data>
   <data name="Finance Reports" xml:space="preserve">
     <value>Financijski izvještaji</value>
@@ -36,11 +51,23 @@
   <data name="Month" xml:space="preserve">
     <value>Mjesec</value>
   </data>
+  <data name="Month (UTC+8)" xml:space="preserve">
+    <value>Mjesec (UTC+8)</value>
+  </data>
+  <data name="Monthly Net Paying Buyers &amp; Ops Incentive" xml:space="preserve">
+    <value>Mjesečni neto plaćajući kupci i operativni poticaj</value>
+  </data>
   <data name="Monthly Statistics" xml:space="preserve">
     <value>Mjesečna statistika</value>
   </data>
   <data name="Monthly count of users who activated any VIP membership." xml:space="preserve">
     <value>Mjesečan broj korisnika koji su aktivirali bilo koju VIP članstvo.</value>
+  </data>
+  <data name="Net Paying Buyers" xml:space="preserve">
+    <value>Neto plaćajući kupci</value>
+  </data>
+  <data name="Net Receipts" xml:space="preserve">
+    <value>Neto prihodi</value>
   </data>
   <data name="New Users" xml:space="preserve">
     <value>Novi korisnici</value>
@@ -51,8 +78,14 @@
   <data name="New in 30 days" xml:space="preserve">
     <value>Novo u 30 dana</value>
   </data>
+  <data name="Paid Orders" xml:space="preserve">
+    <value>Plaćene narudžbe</value>
+  </data>
   <data name="Recent Movement" xml:space="preserve">
     <value>Nedavna aktivnost</value>
+  </data>
+  <data name="Refunded / Free" xml:space="preserve">
+    <value>Vraćeno / Besplatno</value>
   </data>
   <data name="Total Users" xml:space="preserve">
     <value>Ukupno korisnika</value>

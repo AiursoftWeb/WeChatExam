@@ -24,11 +24,17 @@
   <data name="All Real Exams VIP (Legacy)" xml:space="preserve">
     <value>Svi stvarni ispiti VIP (Legacy)</value>
   </data>
+  <data name="All enabled paid products are active on WeChat Virtual Payment." xml:space="preserve">
+    <value>Svi omogućeni plaćeni proizvodi aktivni su na WeChat Virtual Paymentu.</value>
+  </data>
   <data name="All time · current filters" xml:space="preserve">
     <value>Sve vrijeme · trenutni filteri</value>
   </data>
   <data name="At a glance" xml:space="preserve">
     <value>Pregled</value>
+  </data>
+  <data name="Attention needed" xml:space="preserve">
+    <value>Potrebna pažnja</value>
   </data>
   <data name="Average paid price" xml:space="preserve">
     <value>Prosječna plaćena cijena</value>
@@ -117,8 +123,14 @@
   <data name="Products without paid sales" xml:space="preserve">
     <value>Proizvodi bez plaćenih prodaja</value>
   </data>
+  <data name="Ready" xml:space="preserve">
+    <value>Spremno</value>
+  </data>
   <data name="Receipts per paid order" xml:space="preserve">
     <value>Prihod po plaćenoj narudžbi</value>
+  </data>
+  <data name="Referral eligible" xml:space="preserve">
+    <value>Uklopljen za preporuku</value>
   </data>
   <data name="Referral:" xml:space="preserve">
     <value>Preporuka:</value>
@@ -150,6 +162,9 @@
   <data name="See what sells, who buys, and what they actually pay." xml:space="preserve">
     <value>Pogledajte što se prodaje, tko kupuje i koliko zapravo plaćaju.</value>
   </data>
+  <data name="Syncing / 10-min buffer" xml:space="preserve">
+    <value>Sinkronizacija / 10-minutni buffer</value>
+  </data>
   <data name="Top 5 products · share of filtered receipts" xml:space="preserve">
     <value>Top 5 proizvoda · udio filtriranih prihoda</value>
   </data>
@@ -158,6 +173,12 @@
   </data>
   <data name="VIP Products" xml:space="preserve">
     <value>VIP proizvodi</value>
+  </data>
+  <data name="Wait until all target products show Ready before disabling legacy tiers." xml:space="preserve">
+    <value>Ponovite dok sve ciljne proizvode ne prikažu status &quot;Spremno&quot; prije isključivanja naslijeđenih razina.</value>
+  </data>
+  <data name="WeChat Virtual Payment Readiness:" xml:space="preserve">
+    <value>WeChat Virtual Payment spremnost:</value>
   </data>
   <data name="Where receipts come from" xml:space="preserve">
     <value>Otkud potječu prihodi</value>

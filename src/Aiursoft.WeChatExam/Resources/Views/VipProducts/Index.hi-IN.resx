@@ -27,11 +27,17 @@
   <data name="All Real Exams VIP (Legacy)" xml:space="preserve">
     <value>सभी वास्तविक परीक्षाओं के लिए VIP (पुराना)</value>
   </data>
+  <data name="All enabled paid products are active on WeChat Virtual Payment." xml:space="preserve">
+    <value>सभी सक्षम भुगतान किए गए उत्पाद WeChat Virtual Payment पर सक्रिय हैं।</value>
+  </data>
   <data name="All time · current filters" xml:space="preserve">
     <value>समय · वर्तमान फ़िल्टर</value>
   </data>
   <data name="At a glance" xml:space="preserve">
     <value>एक नज़र में</value>
+  </data>
+  <data name="Attention needed" xml:space="preserve">
+    <value>ध्यान आवश्यक</value>
   </data>
   <data name="Average paid price" xml:space="preserve">
     <value>औसत भुगतान कीमत</value>
@@ -135,11 +141,17 @@
   <data name="Products without paid sales" xml:space="preserve">
     <value>बिना भुगतान वाले बिक्री वाले उत्पाद</value>
   </data>
+  <data name="Ready" xml:space="preserve">
+    <value>तैयार</value>
+  </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>वास्तविक परीक्षा VIP</value>
   </data>
   <data name="Receipts per paid order" xml:space="preserve">
     <value>प्रति भुगतान किए गए ऑर्डर की आय</value>
+  </data>
+  <data name="Referral eligible" xml:space="preserve">
+    <value>रेफ़रल योग्य</value>
   </data>
   <data name="Referral:" xml:space="preserve">
     <value>रेफ़रल:</value>
@@ -177,6 +189,9 @@
   <data name="Status" xml:space="preserve">
     <value>स्थिति</value>
   </data>
+  <data name="Syncing / 10-min buffer" xml:space="preserve">
+    <value>सिंक हो रहा है / 10-मिनट का बफ़र</value>
+  </data>
   <data name="Top 5 products · share of filtered receipts" xml:space="preserve">
     <value>शीर्ष 5 उत्पाद · छँटे गए रसीदों का हिस्सा</value>
   </data>
@@ -191,6 +206,12 @@
   </data>
   <data name="VIP Products" xml:space="preserve">
     <value>वीआईपी उत्पाद</value>
+  </data>
+  <data name="Wait until all target products show Ready before disabling legacy tiers." xml:space="preserve">
+    <value>लेगसी टियर को अक्षम करने से पहले सभी लक्षित उत्पादों को &apos;Ready&apos; दिखाते हुए प्रतीक्षा करें।</value>
+  </data>
+  <data name="WeChat Virtual Payment Readiness:" xml:space="preserve">
+    <value>WeChat वर्चुअल भुगतान तैयारी:</value>
   </data>
   <data name="Where receipts come from" xml:space="preserve">
     <value>राजस्व कहाँ से आता है</value>

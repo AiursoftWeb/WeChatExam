@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="&gt; ¥{0} Tax Notice" xml:space="preserve">
+    <value>&gt; ¥{0} Податкове повідомлення</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Дії</value>
+  </data>
+  <data name="Adjust Cooling-Off Days" xml:space="preserve">
+    <value>Змінити кількість днів охолодження</value>
+  </data>
+  <data name="Cooling Off" xml:space="preserve">
+    <value>Охолодження</value>
+  </data>
+  <data name="Cooling-Off &amp; Deferred" xml:space="preserve">
+    <value>Період охолодження та відкладені</value>
+  </data>
+  <data name="Cooling-Off (This Month)" xml:space="preserve">
+    <value>Охолодження (Цього місяця)</value>
+  </data>
+  <data name="Deferred to Next Month" xml:space="preserve">
+    <value>Перенесено на наступний місяць</value>
+  </data>
+  <data name="Deferred to {0}" xml:space="preserve">
+    <value>Відкладено до {0}</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Деталі</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Вимкнено</value>
+  </data>
+  <data name="Discount" xml:space="preserve">
+    <value>Знижка</value>
+  </data>
+  <data name="Export Order Breakdown CSV" xml:space="preserve">
+    <value>Експорт CSV з деталями замовлень</value>
+  </data>
+  <data name="Export Payout Summary CSV" xml:space="preserve">
+    <value>Експорт CSV з підсумком виплат</value>
+  </data>
+  <data name="Filter by promoter name, code, or WeChat ID..." xml:space="preserve">
+    <value>Фільтр за ім&apos;ям промотора, кодом або WeChat ID...</value>
+  </data>
+  <data name="Matched Promoters" xml:space="preserve">
+    <value>Зіставлені промотори</value>
+  </data>
+  <data name="Matures At" xml:space="preserve">
+    <value>Строчність</value>
+  </data>
+  <data name="Missing WeChat ID" xml:space="preserve">
+    <value>Відсутній ID WeChat</value>
+  </data>
+  <data name="Monthly Referral Settlement" xml:space="preserve">
+    <value>Щомісячне розрахункове посередництво</value>
+  </data>
+  <data name="No minimum payout threshold; every matured order settles in full." xml:space="preserve">
+    <value>Мінімального порогу виплати немає; кожен достроково погашений замовлення розраховується повністю.</value>
+  </data>
+  <data name="No referral orders fall within {0}." xml:space="preserve">
+    <value>Реферальних замовлень у межах {0} немає.</value>
+  </data>
+  <data name="No self-service promoters match the current filter." xml:space="preserve">
+    <value>Жоден промоутер із самостійним обслуговуванням не відповідає поточному фільтру.</value>
+  </data>
+  <data name="Only paid, non-refunded single-tier referral orders that mature in {0} (Asia/Shanghai) are counted as settleable. Late-month orders still within the cooling-off period automatically roll into the next month." xml:space="preserve">
+    <value>Лічаться лише оплачені, без повернення, однорівневі реферальні замовлення, які досягають строку дії в {0} (Asia/Shanghai). Замовлення пізнього місяця, що все ще перебувають у періоді охолодження, автоматично переходять на наступний місяць.</value>
+  </data>
+  <data name="Order" xml:space="preserve">
+    <value>Замовлення</value>
+  </data>
+  <data name="Order Settlement Breakdown" xml:space="preserve">
+    <value>Розбивка розрахунків за замовленнями</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>Оплачено</value>
+  </data>
+  <data name="Paid At" xml:space="preserve">
+    <value>Оплачено</value>
+  </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>WeChat ID для виплат</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>Продукт</value>
+  </data>
+  <data name="Promoter" xml:space="preserve">
+    <value>Промоутер</value>
+  </data>
+  <data name="Promoter &amp; Code" xml:space="preserve">
+    <value>Промоутер та код</value>
+  </data>
+  <data name="Promoter Monthly Payout Summary" xml:space="preserve">
+    <value>Щомісячне резюме виплат промоутерам</value>
+  </data>
+  <data name="Promoter, Referral Code or WeChat ID" xml:space="preserve">
+    <value>Промоутер, код реферала або WeChat ID</value>
+  </data>
+  <data name="Promoters exceeding monthly ¥{0} threshold" xml:space="preserve">
+    <value>Промотори, що перевищують місячний поріг ¥{0}</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>Пошук</value>
+  </data>
+  <data name="Referral Code" xml:space="preserve">
+    <value>Реферальний код</value>
+  </data>
+  <data name="Refund Cooling-Off Period: {0} day(s)" xml:space="preserve">
+    <value>Період охолодження для повернення коштів: {0} дн.</value>
+  </data>
+  <data name="Refunded" xml:space="preserve">
+    <value>Повернено</value>
+  </data>
+  <data name="Refunded (Excluded)" xml:space="preserve">
+    <value>Повернуто (виключено)</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Скинути</value>
+  </data>
+  <data name="Reward" xml:space="preserve">
+    <value>Нагорода</value>
+  </data>
+  <data name="Reward amounts are permanently snapshotted on each order at checkout." xml:space="preserve">
+    <value>Суми винагород назавжди фіксуються для кожного замовлення під час оформлення.</value>
+  </data>
+  <data name="Self-Service Promoters" xml:space="preserve">
+    <value>Промотори самообслуговування</value>
+  </data>
+  <data name="Settleable" xml:space="preserve">
+    <value>До виплати</value>
+  </data>
+  <data name="Settleable Orders" xml:space="preserve">
+    <value>Замовлення до виплати</value>
+  </data>
+  <data name="Settleable Payout" xml:space="preserve">
+    <value>Виплати до розрахунку</value>
+  </data>
+  <data name="Settleable Payout This Month" xml:space="preserve">
+    <value>Виплати до виплати цього місяця</value>
+  </data>
+  <data name="Settlement Month" xml:space="preserve">
+    <value>Місяць розрахунків</value>
+  </data>
+  <data name="Settlement Status" xml:space="preserve">
+    <value>Статус розрахунків</value>
+  </data>
+  <data name="Single-tier direct referral payout reconciliation with cooling-off protection and labor-income tax notices." xml:space="preserve">
+    <value>Відповідність виплат за прямими реферальними посиланнями одного рівня з захистом у період очікування та сповіщеннями про податок на доходи від праці.</value>
+  </data>
+  <data name="Standard Price" xml:space="preserve">
+    <value>Стандартна ціна</value>
+  </data>
+  <data name="Student" xml:space="preserve">
+    <value>Студент</value>
+  </data>
+  <data name="Tax Compliance Reminder" xml:space="preserve">
+    <value>Нагадування про податкове дотримання</value>
+  </data>
+  <data name="Tax Withholding Notices (&gt; ¥{0})" xml:space="preserve">
+    <value>Повідомлення про утримання податків (&gt; ¥{0})</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>Перегляд</value>
+  </data>
+  <data name="{0} order record(s) in report" xml:space="preserve">
+    <value>{0} запис(и) про замовлення в звіті</value>
+  </data>
+  <data name="{0} order(s)" xml:space="preserve">
+    <value>{0} зам.</value>
+  </data>
+  <data name="{0} order(s) awaiting maturity" xml:space="preserve">
+    <value>{0} замовлення(ь) очікують наріпшення</value>
+  </data>
+  <data name="{0} order(s) · {1} promoter(s)" xml:space="preserve">
+    <value>{0} замовлень · {1} промоутерів</value>
+  </data>
+  <data name="{0} promoter(s) have settleable monthly payouts exceeding ¥{1}. Please handle personal labor-income tax withholding and declaration before disbursing." xml:space="preserve">
+    <value>{0} промотор(ів) мають виплати за поточний місяць, що перевищують ¥{1}. Будь ласка, забезпечте утримання та декларування податку на доходи фізичних осіб перед здійсненням виплат.</value>
+  </data>
+
+</root>

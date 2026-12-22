@@ -18,14 +18,32 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
+      <data name="Applicable Products &amp; Discounts" xml:space="preserve">
+    <value>Primjenjivi proizvodi i popusti</value>
+  </data>
+  <data name="Applicable Products &amp; Referral Benefits" xml:space="preserve">
+    <value>Primjenjivi proizvodi i pogodnosti preporuke</value>
+  </data>
+  <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
     <value>Budući da ovaj kupon kod sadrži ne-ASCII znakove ili premašuje 30 znakova, automatski se koristi kompaktni ASCII scene token za kompatibilnost s WeChatom.</value>
+  </data>
+  <data name="By Product Referral Rules" xml:space="preserve">
+    <value>Prema pravilima preporuke proizvoda</value>
   </data>
   <data name="Currently Unavailable" xml:space="preserve">
     <value>Trenutno nedostupno</value>
   </data>
+  <data name="Discount" xml:space="preserve">
+    <value>Popust</value>
+  </data>
   <data name="Download HD PNG" xml:space="preserve">
     <value>Preuzmi HD PNG</value>
+  </data>
+  <data name="Final Price" xml:space="preserve">
+    <value>Konačna cijena</value>
+  </data>
+  <data name="Friend Discount" xml:space="preserve">
+    <value>Popust za prijatelje</value>
   </data>
   <data name="Home Page" xml:space="preserve">
     <value>Početna stranica</value>
@@ -38,6 +56,12 @@
   </data>
   <data name="Mini Program Sun Code" xml:space="preserve">
     <value>Sun Code mini programa</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>Proizvod</value>
+  </data>
+  <data name="Promoter Reward" xml:space="preserve">
+    <value>Nagrada promotoru</value>
   </data>
   <data name="Promotion Copy &amp; Parameters" xml:space="preserve">
     <value>Promocijski tekst i parametri</value>
@@ -60,6 +84,12 @@
   <data name="Release Version" xml:space="preserve">
     <value>Verzija za produkciju</value>
   </data>
+  <data name="Self-Service Referral" xml:space="preserve">
+    <value>Samoposluga preporuka</value>
+  </data>
+  <data name="Standard Price" xml:space="preserve">
+    <value>Standardna cijena</value>
+  </data>
   <data name="Students who scan this code are automatically bound to this channel and receive this coupon at checkout without typing it manually." xml:space="preserve">
     <value>Studenti koji skeniraju ovaj kod automatski su povezani s ovim kanalom i primaju ovaj kupon pri naplati bez ručnog upisivanja.</value>
   </data>
@@ -72,11 +102,17 @@
   <data name="This coupon or its channel is currently disabled. Enable both before distributing this QR code to students." xml:space="preserve">
     <value>Ovaj kupon ili njegov kanal je trenutno onemogućen. Omogućite oba prije distribucije ovog QR koda studentima.</value>
   </data>
+  <data name="Tiered Discounts" xml:space="preserve">
+    <value>Ljestvica popusta</value>
+  </data>
   <data name="Trial Version" xml:space="preserve">
     <value>Probna verzija</value>
   </data>
   <data name="WeChat Mini Program integration is not enabled on this server." xml:space="preserve">
     <value>Integracija WeChat mini programa nije omogućena na ovom poslužitelju.</value>
+  </data>
+  <data name="days" xml:space="preserve">
+    <value>dana</value>
   </data>
 
 </root>

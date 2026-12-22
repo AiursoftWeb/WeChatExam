@@ -27,8 +27,23 @@
   <data name="Active VIPs" xml:space="preserve">
     <value>Активні VIP-користувачі</value>
   </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Застосувати</value>
+  </data>
+  <data name="Bonus / Buyer (¥)" xml:space="preserve">
+    <value>Бонус / Покупець (¥)</value>
+  </data>
+  <data name="Deduplicated paying buyers per Beijing-time month (refunds and ¥0 free claims excluded)." xml:space="preserve">
+    <value>Унікальні платні покупці за місяць за пекинським часом (без врахування повернень та безкоштовних заявок на ¥0).</value>
+  </data>
   <data name="Details" xml:space="preserve">
     <value>Деталі</value>
+  </data>
+  <data name="Estimated Ops Incentive" xml:space="preserve">
+    <value>Розрахункова винагорода за операції</value>
+  </data>
+  <data name="Export CSV" xml:space="preserve">
+    <value>Експорт CSV</value>
   </data>
   <data name="Finance Reports" xml:space="preserve">
     <value>Фінансові звіти</value>
@@ -36,11 +51,23 @@
   <data name="Month" xml:space="preserve">
     <value>Місяць</value>
   </data>
+  <data name="Month (UTC+8)" xml:space="preserve">
+    <value>Місяць (UTC+8)</value>
+  </data>
+  <data name="Monthly Net Paying Buyers &amp; Ops Incentive" xml:space="preserve">
+    <value>Щомісячні нетто платники та операційні стимули</value>
+  </data>
   <data name="Monthly Statistics" xml:space="preserve">
     <value>Щомісячна статистика</value>
   </data>
   <data name="Monthly count of users who activated any VIP membership." xml:space="preserve">
     <value>Щомісячна кількість користувачів, які активували будь-яке VIP-членство.</value>
+  </data>
+  <data name="Net Paying Buyers" xml:space="preserve">
+    <value>Чисті платні покупці</value>
+  </data>
+  <data name="Net Receipts" xml:space="preserve">
+    <value>Чистий дохід</value>
   </data>
   <data name="New Users" xml:space="preserve">
     <value>Нові користувачі</value>
@@ -51,8 +78,14 @@
   <data name="New in 30 days" xml:space="preserve">
     <value>Нові за 30 днів</value>
   </data>
+  <data name="Paid Orders" xml:space="preserve">
+    <value>Оплачені замовлення</value>
+  </data>
   <data name="Recent Movement" xml:space="preserve">
     <value>Останні рухи</value>
+  </data>
+  <data name="Refunded / Free" xml:space="preserve">
+    <value>Повернено / Безкоштовно</value>
   </data>
   <data name="Total Users" xml:space="preserve">
     <value>Загальна кількість користувачів</value>

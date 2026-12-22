@@ -27,11 +27,17 @@
   <data name="All Real Exams VIP (Legacy)" xml:space="preserve">
     <value>VIP Semua Ujian Riil (Lama)</value>
   </data>
+  <data name="All enabled paid products are active on WeChat Virtual Payment." xml:space="preserve">
+    <value>Semua produk berbayar yang diaktifkan sedang aktif di WeChat Virtual Payment.</value>
+  </data>
   <data name="All time · current filters" xml:space="preserve">
     <value>Seluruh waktu · filter saat ini</value>
   </data>
   <data name="At a glance" xml:space="preserve">
     <value>Sekilas</value>
+  </data>
+  <data name="Attention needed" xml:space="preserve">
+    <value>Perlu perhatian</value>
   </data>
   <data name="Average paid price" xml:space="preserve">
     <value>Harga rata-rata yang dibayar</value>
@@ -135,11 +141,17 @@
   <data name="Products without paid sales" xml:space="preserve">
     <value>Produk tanpa penjualan berbayar</value>
   </data>
+  <data name="Ready" xml:space="preserve">
+    <value>Siap</value>
+  </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>VIP Ujian Nyata</value>
   </data>
   <data name="Receipts per paid order" xml:space="preserve">
     <value>Penerimaan per pesanan yang dibayar</value>
+  </data>
+  <data name="Referral eligible" xml:space="preserve">
+    <value>Layak rujukan</value>
   </data>
   <data name="Referral:" xml:space="preserve">
     <value>Referral:</value>
@@ -177,6 +189,9 @@
   <data name="Status" xml:space="preserve">
     <value>Status</value>
   </data>
+  <data name="Syncing / 10-min buffer" xml:space="preserve">
+    <value>Sinkronisasi / buffer 10 menit</value>
+  </data>
   <data name="Top 5 products · share of filtered receipts" xml:space="preserve">
     <value>5 Produk Teratas · Bagian dari struk yang difilter</value>
   </data>
@@ -191,6 +206,12 @@
   </data>
   <data name="VIP Products" xml:space="preserve">
     <value>Produk VIP</value>
+  </data>
+  <data name="Wait until all target products show Ready before disabling legacy tiers." xml:space="preserve">
+    <value>Tunggu hingga semua produk target menunjukkan Siap sebelum menonaktifkan tier lama.</value>
+  </data>
+  <data name="WeChat Virtual Payment Readiness:" xml:space="preserve">
+    <value>Kesiapan Pembayaran Virtual WeChat:</value>
   </data>
   <data name="Where receipts come from" xml:space="preserve">
     <value>Asal Pendapatan</value>

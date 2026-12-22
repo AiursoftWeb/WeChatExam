@@ -27,8 +27,23 @@
   <data name="Active VIPs" xml:space="preserve">
     <value>有効なVIP会員</value>
   </data>
+  <data name="Apply" xml:space="preserve">
+    <value>適用</value>
+  </data>
+  <data name="Bonus / Buyer (¥)" xml:space="preserve">
+    <value>ボーナス / 購入者（¥）</value>
+  </data>
+  <data name="Deduplicated paying buyers per Beijing-time month (refunds and ¥0 free claims excluded)." xml:space="preserve">
+    <value>北京時間ベースの月次重複排除済み有料購入者数（返金および¥0の無料請求は除外）。</value>
+  </data>
   <data name="Details" xml:space="preserve">
     <value>詳細</value>
+  </data>
+  <data name="Estimated Ops Incentive" xml:space="preserve">
+    <value>推定オペレーションインセンティブ</value>
+  </data>
+  <data name="Export CSV" xml:space="preserve">
+    <value>CSV をエクスポート</value>
   </data>
   <data name="Finance Reports" xml:space="preserve">
     <value>財務レポート</value>
@@ -36,11 +51,23 @@
   <data name="Month" xml:space="preserve">
     <value>月</value>
   </data>
+  <data name="Month (UTC+8)" xml:space="preserve">
+    <value>月 (UTC+8)</value>
+  </data>
+  <data name="Monthly Net Paying Buyers &amp; Ops Incentive" xml:space="preserve">
+    <value>月次純有料購入者数と運営インセンティブ</value>
+  </data>
   <data name="Monthly Statistics" xml:space="preserve">
     <value>月次統計</value>
   </data>
   <data name="Monthly count of users who activated any VIP membership." xml:space="preserve">
     <value>VIP会員を有効化したユーザーの月間カウント。</value>
+  </data>
+  <data name="Net Paying Buyers" xml:space="preserve">
+    <value>純粋な有料購入者数</value>
+  </data>
+  <data name="Net Receipts" xml:space="preserve">
+    <value>純受取額</value>
   </data>
   <data name="New Users" xml:space="preserve">
     <value>新規ユーザー</value>
@@ -51,8 +78,14 @@
   <data name="New in 30 days" xml:space="preserve">
     <value>過去30日間の新規</value>
   </data>
+  <data name="Paid Orders" xml:space="preserve">
+    <value>支払済み注文</value>
+  </data>
   <data name="Recent Movement" xml:space="preserve">
     <value>最近の動向</value>
+  </data>
+  <data name="Refunded / Free" xml:space="preserve">
+    <value>返金 / 無料</value>
   </data>
   <data name="Total Users" xml:space="preserve">
     <value>総ユーザー数</value>

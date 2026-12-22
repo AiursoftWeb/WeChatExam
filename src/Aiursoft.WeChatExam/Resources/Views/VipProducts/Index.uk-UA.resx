@@ -27,11 +27,17 @@
   <data name="All Real Exams VIP (Legacy)" xml:space="preserve">
     <value>VIP для всіх реальних іспитів (застарілий)</value>
   </data>
+  <data name="All enabled paid products are active on WeChat Virtual Payment." xml:space="preserve">
+    <value>Усі активовані платні продукти активні в WeChat Virtual Payment.</value>
+  </data>
   <data name="All time · current filters" xml:space="preserve">
     <value>Увесь час · поточні фільтри</value>
   </data>
   <data name="At a glance" xml:space="preserve">
     <value>Огляд</value>
+  </data>
+  <data name="Attention needed" xml:space="preserve">
+    <value>Потрібна увага</value>
   </data>
   <data name="Average paid price" xml:space="preserve">
     <value>Середня ціна оплачених замовлень</value>
@@ -135,11 +141,17 @@
   <data name="Products without paid sales" xml:space="preserve">
     <value>Продукти без платних продажів</value>
   </data>
+  <data name="Ready" xml:space="preserve">
+    <value>Готово</value>
+  </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>Реальний іспит VIP</value>
   </data>
   <data name="Receipts per paid order" xml:space="preserve">
     <value>Отримання на оплачене замовлення</value>
+  </data>
+  <data name="Referral eligible" xml:space="preserve">
+    <value>Доступно для посилань</value>
   </data>
   <data name="Referral:" xml:space="preserve">
     <value>Реферал:</value>
@@ -177,6 +189,9 @@
   <data name="Status" xml:space="preserve">
     <value>Статус</value>
   </data>
+  <data name="Syncing / 10-min buffer" xml:space="preserve">
+    <value>Синхронізація / 10-хв. буфер</value>
+  </data>
   <data name="Top 5 products · share of filtered receipts" xml:space="preserve">
     <value>Топ-5 продуктів · частка відфільтрованих надходжень</value>
   </data>
@@ -191,6 +206,12 @@
   </data>
   <data name="VIP Products" xml:space="preserve">
     <value>Продукти VIP</value>
+  </data>
+  <data name="Wait until all target products show Ready before disabling legacy tiers." xml:space="preserve">
+    <value>Зачекайте, доки всі цільові продукти не покажуть стан «Готово», перед тим як вимкнути застарілі рівні.</value>
+  </data>
+  <data name="WeChat Virtual Payment Readiness:" xml:space="preserve">
+    <value>Готовність до віртуальних платежів WeChat:</value>
   </data>
   <data name="Where receipts come from" xml:space="preserve">
     <value>Звідси надходять надходження</value>

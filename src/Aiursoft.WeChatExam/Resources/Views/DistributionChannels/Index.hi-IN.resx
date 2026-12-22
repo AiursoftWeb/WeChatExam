@@ -21,6 +21,9 @@
       <data name="Actions" xml:space="preserve">
     <value>क्रियाएँ</value>
   </data>
+  <data name="Agency Channels" xml:space="preserve">
+    <value>एजेंसी चैनल</value>
+  </data>
   <data name="Agency Name" xml:space="preserve">
     <value>एजेंसी नाम</value>
   </data>
@@ -51,23 +54,50 @@
   <data name="Enabled" xml:space="preserve">
     <value>सक्षम</value>
   </data>
+  <data name="Enrolled At" xml:space="preserve">
+    <value>नियोजित किया गया</value>
+  </data>
+  <data name="Monthly Referral Settlement" xml:space="preserve">
+    <value>मासिक रेफरल बट्टा</value>
+  </data>
   <data name="No channels match your search query." xml:space="preserve">
     <value>आपके खोज आवेदन के अनुरूप कोई चैनल नहीं मिला।</value>
   </data>
   <data name="No distribution channels found. Click &apos;Create Channel&apos; to add one." xml:space="preserve">
     <value>कोई वितरण चैनल नहीं मिला। एक जोड़ने के लिए &apos;चैनल बनाएँ&apos; पर क्लिक करें।</value>
   </data>
+  <data name="No students have enrolled in the self-service referral program yet." xml:space="preserve">
+    <value>अभी तक कोई छात्र सेल्फ-सर्विस रेफरल कार्यक्रम में शामिल नहीं हुआ है।</value>
+  </data>
+  <data name="Not Provided" xml:space="preserve">
+    <value>प्रदान नहीं किया गया</value>
+  </data>
   <data name="Paid Orders" xml:space="preserve">
     <value>पेड ऑर्डर</value>
   </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>भुगतान WeChat ID</value>
+  </data>
   <data name="Primary Coupon" xml:space="preserve">
     <value>मुख्य कूपन</value>
+  </data>
+  <data name="Promoter" xml:space="preserve">
+    <value>प्रमोटर</value>
+  </data>
+  <data name="Referral Code" xml:space="preserve">
+    <value>रेफ़रल कोड</value>
   </data>
   <data name="Registrations" xml:space="preserve">
     <value>पंजीकरण</value>
   </data>
   <data name="Search by agency name or code..." xml:space="preserve">
     <value>एजेंसी के नाम या कोड द्वारा खोजें...</value>
+  </data>
+  <data name="Search by promoter, WeChat ID or code..." xml:space="preserve">
+    <value>प्रमोटर, WeChat ID या कोड से खोजें...</value>
+  </data>
+  <data name="Self-Service Promoters" xml:space="preserve">
+    <value>सेल्फ-सेर्विस प्रमोटर</value>
   </data>
   <data name="Status" xml:space="preserve">
     <value>स्थिति</value>

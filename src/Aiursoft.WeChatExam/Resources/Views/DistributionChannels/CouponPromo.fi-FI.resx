@@ -21,8 +21,14 @@
       <data name="Applicable Products &amp; Discounts" xml:space="preserve">
     <value>Käytettävät tuotteet ja alennukset</value>
   </data>
+  <data name="Applicable Products &amp; Referral Benefits" xml:space="preserve">
+    <value>Käytettävät tuotteet ja suositusedut</value>
+  </data>
   <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
     <value>Koska tämä kupongikoodi sisältää ei-ASCII-merkkejä tai on pidempi kuin 30 merkkiä, käytetään automaattisesti kompaktia ASCII-lauseketokenia WeChat-yhteensopivuuden vuoksi.</value>
+  </data>
+  <data name="By Product Referral Rules" xml:space="preserve">
+    <value>Tuotekohtaisien suositusohjeiden mukaan</value>
   </data>
   <data name="Currently Unavailable" xml:space="preserve">
     <value>Tällä hetkellä saatavilla</value>
@@ -35,6 +41,9 @@
   </data>
   <data name="Final Price" xml:space="preserve">
     <value>Lopullinen hinta</value>
+  </data>
+  <data name="Friend Discount" xml:space="preserve">
+    <value>Ystävän alennus</value>
   </data>
   <data name="Home Page" xml:space="preserve">
     <value>Kotisivu</value>
@@ -53,6 +62,9 @@
   </data>
   <data name="Product" xml:space="preserve">
     <value>Tuote</value>
+  </data>
+  <data name="Promoter Reward" xml:space="preserve">
+    <value>Kumppaanin palkkio</value>
   </data>
   <data name="Promotion Copy &amp; Parameters" xml:space="preserve">
     <value>Markkinointiteksti ja parametrit</value>
@@ -74,6 +86,12 @@
   </data>
   <data name="Release Version" xml:space="preserve">
     <value>Julkaisuversio</value>
+  </data>
+  <data name="Self-Service Referral" xml:space="preserve">
+    <value>Itsepalvelu-suositus</value>
+  </data>
+  <data name="Standard Price" xml:space="preserve">
+    <value>Normaali hinta</value>
   </data>
   <data name="Students who scan this code are automatically bound to this channel and receive this coupon at checkout without typing it manually." xml:space="preserve">
     <value>Opiskelijat, jotka skannaavat tämän koodin, sidotaan automaattisesti tähän kanavaan ja saavat tämän kupongin kassalla ilman manuaalista syöttämistä.</value>

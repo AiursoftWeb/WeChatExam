@@ -21,6 +21,9 @@
       <data name="Actions" xml:space="preserve">
     <value>Tindakan</value>
   </data>
+  <data name="Agency Channels" xml:space="preserve">
+    <value>Kanal Agensi</value>
+  </data>
   <data name="Agency Name" xml:space="preserve">
     <value>Nama Agen</value>
   </data>
@@ -51,23 +54,50 @@
   <data name="Enabled" xml:space="preserve">
     <value>Aktif</value>
   </data>
+  <data name="Enrolled At" xml:space="preserve">
+    <value>Terdaftar Pada</value>
+  </data>
+  <data name="Monthly Referral Settlement" xml:space="preserve">
+    <value>Penyelesaian Rujukan Bulanan</value>
+  </data>
   <data name="No channels match your search query." xml:space="preserve">
     <value>Tidak ada saluran yang cocok dengan kata kunci pencarian Anda.</value>
   </data>
   <data name="No distribution channels found. Click &apos;Create Channel&apos; to add one." xml:space="preserve">
     <value>Tidak ditemukan saluran distribusi. Klik &apos;Buat Saluran&apos; untuk menambahkan satu.</value>
   </data>
+  <data name="No students have enrolled in the self-service referral program yet." xml:space="preserve">
+    <value>Belum ada siswa yang terdaftar dalam program rujukan mandiri.</value>
+  </data>
+  <data name="Not Provided" xml:space="preserve">
+    <value>Tidak Disediakan</value>
+  </data>
   <data name="Paid Orders" xml:space="preserve">
     <value>Pesanan Dibayar</value>
   </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>ID WeChat Payout</value>
+  </data>
   <data name="Primary Coupon" xml:space="preserve">
     <value>Kupon Utama</value>
+  </data>
+  <data name="Promoter" xml:space="preserve">
+    <value>Promotor</value>
+  </data>
+  <data name="Referral Code" xml:space="preserve">
+    <value>Kode Referral</value>
   </data>
   <data name="Registrations" xml:space="preserve">
     <value>Pendaftaran</value>
   </data>
   <data name="Search by agency name or code..." xml:space="preserve">
     <value>Cari berdasarkan nama agen atau kode...</value>
+  </data>
+  <data name="Search by promoter, WeChat ID or code..." xml:space="preserve">
+    <value>Cari berdasarkan promotor, ID WeChat, atau kode...</value>
+  </data>
+  <data name="Self-Service Promoters" xml:space="preserve">
+    <value>Promotor Layanan Mandiri</value>
   </data>
   <data name="Status" xml:space="preserve">
     <value>Status</value>

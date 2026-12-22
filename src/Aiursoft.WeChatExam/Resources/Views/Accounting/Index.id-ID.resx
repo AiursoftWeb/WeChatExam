@@ -27,8 +27,23 @@
   <data name="Active VIPs" xml:space="preserve">
     <value>VIP Aktif</value>
   </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Terapkan</value>
+  </data>
+  <data name="Bonus / Buyer (¥)" xml:space="preserve">
+    <value>Bonus / Pembeli (¥)</value>
+  </data>
+  <data name="Deduplicated paying buyers per Beijing-time month (refunds and ¥0 free claims excluded)." xml:space="preserve">
+    <value>Pembeli berbayar yang dideduplikasi per bulan waktu Beijing (pengembalian dana dan klaim gratis ¥0 dikecualikan).</value>
+  </data>
   <data name="Details" xml:space="preserve">
     <value>Rincian</value>
+  </data>
+  <data name="Estimated Ops Incentive" xml:space="preserve">
+    <value>Insentif Ops Estimasi</value>
+  </data>
+  <data name="Export CSV" xml:space="preserve">
+    <value>Ekspor CSV</value>
   </data>
   <data name="Finance Reports" xml:space="preserve">
     <value>Laporan Keuangan</value>
@@ -36,11 +51,23 @@
   <data name="Month" xml:space="preserve">
     <value>Bulan</value>
   </data>
+  <data name="Month (UTC+8)" xml:space="preserve">
+    <value>Bulan (UTC+8)</value>
+  </data>
+  <data name="Monthly Net Paying Buyers &amp; Ops Incentive" xml:space="preserve">
+    <value>Pembeli Berbayar Bersih Bulanan &amp; Insentif Operasional</value>
+  </data>
   <data name="Monthly Statistics" xml:space="preserve">
     <value>Statistik Bulanan</value>
   </data>
   <data name="Monthly count of users who activated any VIP membership." xml:space="preserve">
     <value>Jumlah bulanan pengguna yang mengaktifkan keanggotaan VIP apa pun.</value>
+  </data>
+  <data name="Net Paying Buyers" xml:space="preserve">
+    <value>Pembeli Berbayar Bersih</value>
+  </data>
+  <data name="Net Receipts" xml:space="preserve">
+    <value>Penerimaan Bersih</value>
   </data>
   <data name="New Users" xml:space="preserve">
     <value>Pengguna Baru</value>
@@ -51,8 +78,14 @@
   <data name="New in 30 days" xml:space="preserve">
     <value>Baru dalam 30 hari</value>
   </data>
+  <data name="Paid Orders" xml:space="preserve">
+    <value>Pesanan Berbayar</value>
+  </data>
   <data name="Recent Movement" xml:space="preserve">
     <value>Pergerakan Terkini</value>
+  </data>
+  <data name="Refunded / Free" xml:space="preserve">
+    <value>Dikembalikan / Gratis</value>
   </data>
   <data name="Total Users" xml:space="preserve">
     <value>Total Pengguna</value>

@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="&gt; ¥{0} Tax Notice" xml:space="preserve">
+    <value>&gt; ¥{0} Porezna obavijest</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Radnje</value>
+  </data>
+  <data name="Adjust Cooling-Off Days" xml:space="preserve">
+    <value>Podesi dane odustanka</value>
+  </data>
+  <data name="Cooling Off" xml:space="preserve">
+    <value>Odmora</value>
+  </data>
+  <data name="Cooling-Off &amp; Deferred" xml:space="preserve">
+    <value>Razdoblje odustajanja i odgode</value>
+  </data>
+  <data name="Cooling-Off (This Month)" xml:space="preserve">
+    <value>Odstupno razdoblje (ovaj mjesec)</value>
+  </data>
+  <data name="Deferred to Next Month" xml:space="preserve">
+    <value>Odgodljeno za sljedeći mjesec</value>
+  </data>
+  <data name="Deferred to {0}" xml:space="preserve">
+    <value>Otklonjeno na {0}</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Detalji</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Onemogućeno</value>
+  </data>
+  <data name="Discount" xml:space="preserve">
+    <value>Popust</value>
+  </data>
+  <data name="Export Order Breakdown CSV" xml:space="preserve">
+    <value>Izvoz CSV-a s detaljima narudžbi</value>
+  </data>
+  <data name="Export Payout Summary CSV" xml:space="preserve">
+    <value>Izvezi sažetak isplata CSV</value>
+  </data>
+  <data name="Filter by promoter name, code, or WeChat ID..." xml:space="preserve">
+    <value>Filtriraj po imenu promotera, kodu ili WeChat ID-u...</value>
+  </data>
+  <data name="Matched Promoters" xml:space="preserve">
+    <value>Pronađeni promotori</value>
+  </data>
+  <data name="Matures At" xml:space="preserve">
+    <value>Zrelo u</value>
+  </data>
+  <data name="Missing WeChat ID" xml:space="preserve">
+    <value>Nedostaje WeChat ID</value>
+  </data>
+  <data name="Monthly Referral Settlement" xml:space="preserve">
+    <value>Mjesečno obračunavanje preporuka</value>
+  </data>
+  <data name="No minimum payout threshold; every matured order settles in full." xml:space="preserve">
+    <value>Nema minimalnog praga isplate; svaka sazrela narudžba se u potpunosti obračunava.</value>
+  </data>
+  <data name="No referral orders fall within {0}." xml:space="preserve">
+    <value>Nema referalnih narudžbi unutar {0}.</value>
+  </data>
+  <data name="No self-service promoters match the current filter." xml:space="preserve">
+    <value>Nijedan promotor s samoposlugom ne odgovara trenutnom filtru.</value>
+  </data>
+  <data name="Only paid, non-refunded single-tier referral orders that mature in {0} (Asia/Shanghai) are counted as settleable. Late-month orders still within the cooling-off period automatically roll into the next month." xml:space="preserve">
+    <value>Samo plaćene, nepovratne jednokaznene referal naručbe koje sazrijevaju u {0} (Asia/Shanghai) računaju se kao isplative. Naručbe iz kasnijeg dijela mjeseca koje su još uvijek u razdoblju hlađenja automatski prelaze u sljedeći mjesec.</value>
+  </data>
+  <data name="Order" xml:space="preserve">
+    <value>Naručivanje</value>
+  </data>
+  <data name="Order Settlement Breakdown" xml:space="preserve">
+    <value>Pregled isplate narudžbi</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>Plaćeno</value>
+  </data>
+  <data name="Paid At" xml:space="preserve">
+    <value>Plaćeno</value>
+  </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>WeChat ID za isplatu</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>Proizvod</value>
+  </data>
+  <data name="Promoter" xml:space="preserve">
+    <value>Promoter</value>
+  </data>
+  <data name="Promoter &amp; Code" xml:space="preserve">
+    <value>Promoter &amp; Code</value>
+  </data>
+  <data name="Promoter Monthly Payout Summary" xml:space="preserve">
+    <value>Mjesečni sažetak isplata promotorima</value>
+  </data>
+  <data name="Promoter, Referral Code or WeChat ID" xml:space="preserve">
+    <value>Promoter, referencijski kod ili WeChat ID</value>
+  </data>
+  <data name="Promoters exceeding monthly ¥{0} threshold" xml:space="preserve">
+    <value>Promoteri koji premašuju mjesečni prag od ¥{0}</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>Upit</value>
+  </data>
+  <data name="Referral Code" xml:space="preserve">
+    <value>Kod preporuke</value>
+  </data>
+  <data name="Refund Cooling-Off Period: {0} day(s)" xml:space="preserve">
+    <value>Razdoblje za povrat: {0} dana</value>
+  </data>
+  <data name="Refunded" xml:space="preserve">
+    <value>Povraćeno</value>
+  </data>
+  <data name="Refunded (Excluded)" xml:space="preserve">
+    <value>Vraćeno (Isključeno)</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Poništi</value>
+  </data>
+  <data name="Reward" xml:space="preserve">
+    <value>Nagrada</value>
+  </data>
+  <data name="Reward amounts are permanently snapshotted on each order at checkout." xml:space="preserve">
+    <value>Iznosi nagrada trajno se snimaju za svaku narudžbu pri završetku kupnje.</value>
+  </data>
+  <data name="Self-Service Promoters" xml:space="preserve">
+    <value>Promoteri s samoposlugom</value>
+  </data>
+  <data name="Settleable" xml:space="preserve">
+    <value>Plati</value>
+  </data>
+  <data name="Settleable Orders" xml:space="preserve">
+    <value>Nadoknadive narudžbe</value>
+  </data>
+  <data name="Settleable Payout" xml:space="preserve">
+    <value>Isplativa isplata</value>
+  </data>
+  <data name="Settleable Payout This Month" xml:space="preserve">
+    <value>Isplativa isplata ovog mjeseca</value>
+  </data>
+  <data name="Settlement Month" xml:space="preserve">
+    <value>Mjesec obračuna</value>
+  </data>
+  <data name="Settlement Status" xml:space="preserve">
+    <value>Status naplate</value>
+  </data>
+  <data name="Single-tier direct referral payout reconciliation with cooling-off protection and labor-income tax notices." xml:space="preserve">
+    <value>Pomirenje jednokutnih izravnih referalnih isplata s zaštitom od odustajanja i obavijestima o porezu na radni dohodak.</value>
+  </data>
+  <data name="Standard Price" xml:space="preserve">
+    <value>Standardna cijena</value>
+  </data>
+  <data name="Student" xml:space="preserve">
+    <value>Student</value>
+  </data>
+  <data name="Tax Compliance Reminder" xml:space="preserve">
+    <value>Podsjetnik o usklađenosti s poreznim obvezama</value>
+  </data>
+  <data name="Tax Withholding Notices (&gt; ¥{0})" xml:space="preserve">
+    <value>Obavijesti o zadržavanju poreza (&gt; ¥{0})</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>Pregled</value>
+  </data>
+  <data name="{0} order record(s) in report" xml:space="preserve">
+    <value>{0} zapisa narudžbi u izvještaju</value>
+  </data>
+  <data name="{0} order(s)" xml:space="preserve">
+    <value>{0} narudžba(e)</value>
+  </data>
+  <data name="{0} order(s) awaiting maturity" xml:space="preserve">
+    <value>{0} narudžbe/porudžbine u čekanju na zrenje</value>
+  </data>
+  <data name="{0} order(s) · {1} promoter(s)" xml:space="preserve">
+    <value>{0} narudžba(e) · {1} promotor(a)</value>
+  </data>
+  <data name="{0} promoter(s) have settleable monthly payouts exceeding ¥{1}. Please handle personal labor-income tax withholding and declaration before disbursing." xml:space="preserve">
+    <value>{0} promotor(a) ima/ima(m) isplative mjesečne isplate koje premašuju ¥{1}. Molimo obradite odbitak i prijavu poreza na dohodak od rada prije isplate.</value>
+  </data>
+
+</root>

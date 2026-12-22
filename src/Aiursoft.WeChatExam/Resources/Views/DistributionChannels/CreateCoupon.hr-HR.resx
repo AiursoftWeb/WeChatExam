@@ -30,6 +30,9 @@
   <data name="Create Coupon for {0}" xml:space="preserve">
     <value>Napravi kupon za {0}</value>
   </data>
+  <data name="Default discount for global coupons or checked products without a dedicated discount. If every checked product has its own tiered discount below, enter 0 here." xml:space="preserve">
+    <value>Zadana popust za globalne kupone ili označene proizvode bez posvećenog popusta. Ako svaki označeni proizvod ima vlastiti stepenasti popust ispod, unesite 0 ovdje.</value>
+  </data>
   <data name="Fen" xml:space="preserve">
     <value>Fen</value>
   </data>

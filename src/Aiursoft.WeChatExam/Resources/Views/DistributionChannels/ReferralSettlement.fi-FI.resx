@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="&gt; ¥{0} Tax Notice" xml:space="preserve">
+    <value>&gt; ¥{0} Verotusilmoitus</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Toiminnot</value>
+  </data>
+  <data name="Adjust Cooling-Off Days" xml:space="preserve">
+    <value>Mukauta jäähyajankauden päivämäärää</value>
+  </data>
+  <data name="Cooling Off" xml:space="preserve">
+    <value>Tauko</value>
+  </data>
+  <data name="Cooling-Off &amp; Deferred" xml:space="preserve">
+    <value>Jäähy &amp; siirretty</value>
+  </data>
+  <data name="Cooling-Off (This Month)" xml:space="preserve">
+    <value>Miettiä (tässä kuussa)</value>
+  </data>
+  <data name="Deferred to Next Month" xml:space="preserve">
+    <value>Jätetty seuraavalle kuukaudelle</value>
+  </data>
+  <data name="Deferred to {0}" xml:space="preserve">
+    <value>Siirretty {0}</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Tiedot</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Ei käytössä</value>
+  </data>
+  <data name="Discount" xml:space="preserve">
+    <value>Alennus</value>
+  </data>
+  <data name="Export Order Breakdown CSV" xml:space="preserve">
+    <value>Vie tilauksen erittely CSV</value>
+  </data>
+  <data name="Export Payout Summary CSV" xml:space="preserve">
+    <value>Vie maksuyhteenveto CSV</value>
+  </data>
+  <data name="Filter by promoter name, code, or WeChat ID..." xml:space="preserve">
+    <value>Suodata edistämisen nimen, koodin tai WeChat-tunnuksen mukaan...</value>
+  </data>
+  <data name="Matched Promoters" xml:space="preserve">
+    <value>Osoitetut edustajat</value>
+  </data>
+  <data name="Matures At" xml:space="preserve">
+    <value>Kypsymisaika</value>
+  </data>
+  <data name="Missing WeChat ID" xml:space="preserve">
+    <value>Puuttuva WeChat-tunnus</value>
+  </data>
+  <data name="Monthly Referral Settlement" xml:space="preserve">
+    <value>Kuukausittainen suosituslaskutus</value>
+  </data>
+  <data name="No minimum payout threshold; every matured order settles in full." xml:space="preserve">
+    <value>Ei minimi-erämäärää; jokainen kypsynyt tilaus maksetaan täytenä.</value>
+  </data>
+  <data name="No referral orders fall within {0}." xml:space="preserve">
+    <value>Ei viittauskysymyksiä ajalla {0}.</value>
+  </data>
+  <data name="No self-service promoters match the current filter." xml:space="preserve">
+    <value>Yksikään itsepalvelumarkkinoija ei vastaa nykyistä suodatinta.</value>
+  </data>
+  <data name="Only paid, non-refunded single-tier referral orders that mature in {0} (Asia/Shanghai) are counted as settleable. Late-month orders still within the cooling-off period automatically roll into the next month." xml:space="preserve">
+    <value>Vain maksetut, palautuksetta olevat yksitasoiset suosituslisäykset, jotka kypsyvät kuukaudessa {0} (Asia/Shanghai), lasketaan maksukelpoisiksi. Kuukauden loppupuolella tehdyt tilaukset, jotka ovat edelleen jäähyajalla, siirtyvät automaattisesti seuraavaan kuukauteen.</value>
+  </data>
+  <data name="Order" xml:space="preserve">
+    <value>Tilaus</value>
+  </data>
+  <data name="Order Settlement Breakdown" xml:space="preserve">
+    <value>Tilauksen asettelun erittely</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>Maksettu</value>
+  </data>
+  <data name="Paid At" xml:space="preserve">
+    <value>Maksettu</value>
+  </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>Maksun WeChat-tunnus</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>Tuote</value>
+  </data>
+  <data name="Promoter" xml:space="preserve">
+    <value>Edustaja</value>
+  </data>
+  <data name="Promoter &amp; Code" xml:space="preserve">
+    <value>Edustaja &amp; koodi</value>
+  </data>
+  <data name="Promoter Monthly Payout Summary" xml:space="preserve">
+    <value>Edistäjien kuukausimaksut yhteenveto</value>
+  </data>
+  <data name="Promoter, Referral Code or WeChat ID" xml:space="preserve">
+    <value>Edustaja, suosituskoodi tai WeChat-tunniste</value>
+  </data>
+  <data name="Promoters exceeding monthly ¥{0} threshold" xml:space="preserve">
+    <value>Edustajat, joiden kuukausimäärä ylittää ¥{0}</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>Hae</value>
+  </data>
+  <data name="Referral Code" xml:space="preserve">
+    <value>Suosittelukoodi</value>
+  </data>
+  <data name="Refund Cooling-Off Period: {0} day(s)" xml:space="preserve">
+    <value>Palautusjäähykausi: {0} päivää</value>
+  </data>
+  <data name="Refunded" xml:space="preserve">
+    <value>Palautettu</value>
+  </data>
+  <data name="Refunded (Excluded)" xml:space="preserve">
+    <value>Palautettu (poistettu)</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Nollaa</value>
+  </data>
+  <data name="Reward" xml:space="preserve">
+    <value>Palkkio</value>
+  </data>
+  <data name="Reward amounts are permanently snapshotted on each order at checkout." xml:space="preserve">
+    <value>Palkkiosummat tallennetaan pysyvästi jokaiseen tilaukseen kassalla.</value>
+  </data>
+  <data name="Self-Service Promoters" xml:space="preserve">
+    <value>Itsepalvelupromootorit</value>
+  </data>
+  <data name="Settleable" xml:space="preserve">
+    <value>Maksettavissa</value>
+  </data>
+  <data name="Settleable Orders" xml:space="preserve">
+    <value>Maksukelpoiset tilaukset</value>
+  </data>
+  <data name="Settleable Payout" xml:space="preserve">
+    <value>Maksettava palkkio</value>
+  </data>
+  <data name="Settleable Payout This Month" xml:space="preserve">
+    <value>Maksettava palkkio tällä kuukaudella</value>
+  </data>
+  <data name="Settlement Month" xml:space="preserve">
+    <value>Asennuskuukausi</value>
+  </data>
+  <data name="Settlement Status" xml:space="preserve">
+    <value>Maksun tila</value>
+  </data>
+  <data name="Single-tier direct referral payout reconciliation with cooling-off protection and labor-income tax notices." xml:space="preserve">
+    <value>Yksitasoiset suorat suosittelumaksutasonneet jäähykaudensuojauksella ja työtuloveroilmoituksilla.</value>
+  </data>
+  <data name="Standard Price" xml:space="preserve">
+    <value>Normaalihintaa</value>
+  </data>
+  <data name="Student" xml:space="preserve">
+    <value>Opiskelija</value>
+  </data>
+  <data name="Tax Compliance Reminder" xml:space="preserve">
+    <value>Muistutus veronmukaisesta noudattamisesta</value>
+  </data>
+  <data name="Tax Withholding Notices (&gt; ¥{0})" xml:space="preserve">
+    <value>Veronpidätysilmoitukset (&gt; ¥{0})</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>Näytä</value>
+  </data>
+  <data name="{0} order record(s) in report" xml:space="preserve">
+    <value>{0} tilausmerkintää raportissa</value>
+  </data>
+  <data name="{0} order(s)" xml:space="preserve">
+    <value>{0} tilaus/tilaukset</value>
+  </data>
+  <data name="{0} order(s) awaiting maturity" xml:space="preserve">
+    <value>{0} tilausta odottaa kypsymistä</value>
+  </data>
+  <data name="{0} order(s) · {1} promoter(s)" xml:space="preserve">
+    <value>{0} tilaus(ta) · {1} edustaja(a)</value>
+  </data>
+  <data name="{0} promoter(s) have settleable monthly payouts exceeding ¥{1}. Please handle personal labor-income tax withholding and declaration before disbursing." xml:space="preserve">
+    <value>{0} edustajalla on maksettavissa olevia kuukausimaksuja, jotka ylittävät summan ¥{1}. Hoitakaa henkilön työtuloveron ennakonpidätys ja ilmoitus ennen maksujen suorittamista.</value>
+  </data>
+
+</root>

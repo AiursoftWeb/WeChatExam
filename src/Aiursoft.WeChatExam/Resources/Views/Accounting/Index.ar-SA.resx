@@ -27,8 +27,23 @@
   <data name="Active VIPs" xml:space="preserve">
     <value>المشتركون النشطون في برنامج VIP</value>
   </data>
+  <data name="Apply" xml:space="preserve">
+    <value>تطبيق</value>
+  </data>
+  <data name="Bonus / Buyer (¥)" xml:space="preserve">
+    <value>المكافأة / المشتري (¥)</value>
+  </data>
+  <data name="Deduplicated paying buyers per Beijing-time month (refunds and ¥0 free claims excluded)." xml:space="preserve">
+    <value>المشترون المدفوعون المكررون شهرياً حسب توقيت بكين (باستثناء المبالغ المستردة والمطالبات المجانية بـ ¥0).</value>
+  </data>
   <data name="Details" xml:space="preserve">
     <value>التفاصيل</value>
+  </data>
+  <data name="Estimated Ops Incentive" xml:space="preserve">
+    <value>الحافز التشغيلي المقدر</value>
+  </data>
+  <data name="Export CSV" xml:space="preserve">
+    <value>تصدير CSV</value>
   </data>
   <data name="Finance Reports" xml:space="preserve">
     <value>التقارير المالية</value>
@@ -36,11 +51,23 @@
   <data name="Month" xml:space="preserve">
     <value>الشهر</value>
   </data>
+  <data name="Month (UTC+8)" xml:space="preserve">
+    <value>الشهر (UTC+8)</value>
+  </data>
+  <data name="Monthly Net Paying Buyers &amp; Ops Incentive" xml:space="preserve">
+    <value>المشترون الدافعون الصافي الشهري وحافز العمليات</value>
+  </data>
   <data name="Monthly Statistics" xml:space="preserve">
     <value>الإحصائيات الشهرية</value>
   </data>
   <data name="Monthly count of users who activated any VIP membership." xml:space="preserve">
     <value>العدد الشهري للمستخدمين الذين قاموا بتفعيل أي عضوية VIP.</value>
+  </data>
+  <data name="Net Paying Buyers" xml:space="preserve">
+    <value>المشترون الدافعون الصافي</value>
+  </data>
+  <data name="Net Receipts" xml:space="preserve">
+    <value>صافي الإيرادات</value>
   </data>
   <data name="New Users" xml:space="preserve">
     <value>مستخدمون جدد</value>
@@ -51,8 +78,14 @@
   <data name="New in 30 days" xml:space="preserve">
     <value>جديد خلال 30 يومًا</value>
   </data>
+  <data name="Paid Orders" xml:space="preserve">
+    <value>الطلبات المدفوعة</value>
+  </data>
   <data name="Recent Movement" xml:space="preserve">
     <value>الحركة الأخيرة</value>
+  </data>
+  <data name="Refunded / Free" xml:space="preserve">
+    <value>مستردة / مجانية</value>
   </data>
   <data name="Total Users" xml:space="preserve">
     <value>إجمالي المستخدمين</value>

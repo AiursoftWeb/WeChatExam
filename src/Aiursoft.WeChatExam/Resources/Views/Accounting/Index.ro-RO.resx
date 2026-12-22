@@ -27,8 +27,23 @@
   <data name="Active VIPs" xml:space="preserve">
     <value>VIP-uri active</value>
   </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Aplică</value>
+  </data>
+  <data name="Bonus / Buyer (¥)" xml:space="preserve">
+    <value>Bonus / Cumpărător (¥)</value>
+  </data>
+  <data name="Deduplicated paying buyers per Beijing-time month (refunds and ¥0 free claims excluded)." xml:space="preserve">
+    <value>Cumpărători plătitori deduplicați pe lună (ora Beijing), fără a include rambursările și cererile gratuite de ¥0.</value>
+  </data>
   <data name="Details" xml:space="preserve">
     <value>Detalii</value>
+  </data>
+  <data name="Estimated Ops Incentive" xml:space="preserve">
+    <value>Incentivă estimată pentru operațiuni</value>
+  </data>
+  <data name="Export CSV" xml:space="preserve">
+    <value>Export CSV</value>
   </data>
   <data name="Finance Reports" xml:space="preserve">
     <value>Rapoarte Financiare</value>
@@ -36,11 +51,23 @@
   <data name="Month" xml:space="preserve">
     <value>Lună</value>
   </data>
+  <data name="Month (UTC+8)" xml:space="preserve">
+    <value>Lună (UTC+8)</value>
+  </data>
+  <data name="Monthly Net Paying Buyers &amp; Ops Incentive" xml:space="preserve">
+    <value>Cumpărători net plătitori lunar și stimulente operaționale</value>
+  </data>
   <data name="Monthly Statistics" xml:space="preserve">
     <value>Statistici lunare</value>
   </data>
   <data name="Monthly count of users who activated any VIP membership." xml:space="preserve">
     <value>Numărul lunar de utilizatori care au activat orice abonament VIP.</value>
+  </data>
+  <data name="Net Paying Buyers" xml:space="preserve">
+    <value>Cumpărători plătitori net</value>
+  </data>
+  <data name="Net Receipts" xml:space="preserve">
+    <value>Venituri nete</value>
   </data>
   <data name="New Users" xml:space="preserve">
     <value>Utilizatori noi</value>
@@ -51,8 +78,14 @@
   <data name="New in 30 days" xml:space="preserve">
     <value>Noi în ultimele 30 de zile</value>
   </data>
+  <data name="Paid Orders" xml:space="preserve">
+    <value>Comenzi plătite</value>
+  </data>
   <data name="Recent Movement" xml:space="preserve">
     <value>Mișcări Recente</value>
+  </data>
+  <data name="Refunded / Free" xml:space="preserve">
+    <value>Rambursate / Gratuite</value>
   </data>
   <data name="Total Users" xml:space="preserve">
     <value>Total utilizatori</value>

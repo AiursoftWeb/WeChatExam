@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Applicable Products &amp; Tiered Discounts (Empty for all)" xml:space="preserve">
+    <value>Primjenjivi proizvodi i popusti po razinama (prazno za sve)</value>
+  </data>
+  <data name="Applies to all products" xml:space="preserve">
+    <value>Primjenjuje se na sve proizvode</value>
+  </data>
+  <data name="Bundle VIP" xml:space="preserve">
+    <value>Bundle VIP</value>
+  </data>
+  <data name="Check specific products to restrict this coupon, and optionally enter a dedicated discount (in Fen) per product — e.g. Bundle -8000, Annual -2500, Half-year -1500, School Real Exam -1000. Leave a product&apos;s box empty to inherit the default discount above; leave unchecked products excluded." xml:space="preserve">
+    <value>Označite određene proizvode za ograničavanje ovog kupona i, po želji, unesite poseban popust (u fenovima) za svaki proizvod — npr. Bundle -8000, Annual -2500, Half-year -1500, School Real Exam -1000. Ostavite polje proizvoda praznim kako bi se naslijedio zadani popust iznad; proizvodi bez označene kutice ostaju isključeni.</value>
+  </data>
+  <data name="Clear selection (apply to all)" xml:space="preserve">
+    <value>Očisti odabir (primijeni na sve)</value>
+  </data>
+  <data name="Dedicated discount {0} → Pay {1}" xml:space="preserve">
+    <value>Posvećeni popust {0} → Plaćate {1}</value>
+  </data>
+  <data name="Default discount exceeds {0}; set a per-product discount." xml:space="preserve">
+    <value>Zadani popust premašuje {0}; postavite popust po proizvodu.</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Onemogućeno</value>
+  </data>
+  <data name="Enter a non-negative integer (Fen)." xml:space="preserve">
+    <value>Unesite nenegativan cijeli broj (Fen).</value>
+  </data>
+  <data name="Exceeds product price {0}!" xml:space="preserve">
+    <value>Prevazilazi cijenu proizvoda {0}!</value>
+  </data>
+  <data name="Fen" xml:space="preserve">
+    <value>Fen</value>
+  </data>
+  <data name="Filter products by name or covered scope..." xml:space="preserve">
+    <value>Filtrirajte proizvode po nazivu ili opsegu pokrića...</value>
+  </data>
+  <data name="Inherits default {0} → Pay {1}" xml:space="preserve">
+    <value>Nasljeđuje zadano {0} → Plaća {1}</value>
+  </data>
+  <data name="Institution VIP" xml:space="preserve">
+    <value>Institucijski VIP</value>
+  </data>
+  <data name="Leave blank to use default" xml:space="preserve">
+    <value>Ostavite prazno za korištenje zadane vrijednosti</value>
+  </data>
+  <data name="Legacy" xml:space="preserve">
+    <value>Legacy</value>
+  </data>
+  <data name="Product Discount" xml:space="preserve">
+    <value>Popust na proizvod</value>
+  </data>
+  <data name="Total Category VIP" xml:space="preserve">
+    <value>Ukupna kategorija VIP</value>
+  </data>
+  <data name="days" xml:space="preserve">
+    <value>dana</value>
+  </data>
+  <data name="{0} product(s) selected" xml:space="preserve">
+    <value>{0} odabranih proizvoda</value>
+  </data>
+
+</root>
