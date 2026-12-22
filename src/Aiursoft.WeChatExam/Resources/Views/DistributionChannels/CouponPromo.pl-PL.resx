@@ -21,8 +21,14 @@
       <data name="Applicable Products &amp; Discounts" xml:space="preserve">
     <value>Odpowiednie produkty i zniżki</value>
   </data>
+  <data name="Applicable Products &amp; Referral Benefits" xml:space="preserve">
+    <value>Odpowiednie produkty i korzyści z poleceń</value>
+  </data>
   <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
     <value>Ponieważ ten kod kuponu zawiera znaki inne niż ASCII lub przekracza 30 znaków, automatycznie używany jest kompaktowy token sceny ASCII dla zgodności z WeChat.</value>
+  </data>
+  <data name="By Product Referral Rules" xml:space="preserve">
+    <value>Zgodnie z zasadami poleceń produktów</value>
   </data>
   <data name="Currently Unavailable" xml:space="preserve">
     <value>Obecnie niedostępne</value>
@@ -35,6 +41,9 @@
   </data>
   <data name="Final Price" xml:space="preserve">
     <value>Cena końcowa</value>
+  </data>
+  <data name="Friend Discount" xml:space="preserve">
+    <value>Rabat dla znajomego</value>
   </data>
   <data name="Home Page" xml:space="preserve">
     <value>Strona główna</value>
@@ -53,6 +62,9 @@
   </data>
   <data name="Product" xml:space="preserve">
     <value>Produkt</value>
+  </data>
+  <data name="Promoter Reward" xml:space="preserve">
+    <value>Nagroda dla promotorów</value>
   </data>
   <data name="Promotion Copy &amp; Parameters" xml:space="preserve">
     <value>Tekst promocyjny i parametry</value>
@@ -74,6 +86,12 @@
   </data>
   <data name="Release Version" xml:space="preserve">
     <value>Wersja wydania</value>
+  </data>
+  <data name="Self-Service Referral" xml:space="preserve">
+    <value>Rekomendacja w trybie self-service</value>
+  </data>
+  <data name="Standard Price" xml:space="preserve">
+    <value>Cena standardowa</value>
   </data>
   <data name="Students who scan this code are automatically bound to this channel and receive this coupon at checkout without typing it manually." xml:space="preserve">
     <value>Studenci, którzy zeskanują ten kod, są automatycznie przypisani do tego kanału i otrzymują ten kupon przy kasie bez konieczności ręcznego wpisywania.</value>

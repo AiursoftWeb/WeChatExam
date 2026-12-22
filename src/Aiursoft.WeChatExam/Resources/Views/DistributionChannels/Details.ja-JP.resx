@@ -36,6 +36,9 @@
   <data name="Back to List" xml:space="preserve">
     <value>リストへ戻る</value>
   </data>
+  <data name="By Product Referral Rules" xml:space="preserve">
+    <value>プロダクト紹介ルールによる</value>
+  </data>
   <data name="Channel Details" xml:space="preserve">
     <value>チャネル詳細</value>
   </data>
@@ -93,14 +96,23 @@
   <data name="Export Channel CSV" xml:space="preserve">
     <value>チャネルCSVをエクスポート</value>
   </data>
+  <data name="Follows VIP product settings" xml:space="preserve">
+    <value>VIP製品の設定に従います</value>
+  </data>
   <data name="Global" xml:space="preserve">
     <value>グローバル</value>
   </data>
   <data name="Multi Use" xml:space="preserve">
     <value>マルチ使用</value>
   </data>
+  <data name="Not Provided" xml:space="preserve">
+    <value>未提供</value>
+  </data>
   <data name="Not Used" xml:space="preserve">
     <value>未使用</value>
+  </data>
+  <data name="Owner Account" xml:space="preserve">
+    <value>オーナーアカウント</value>
   </data>
   <data name="Paid Orders" xml:space="preserve">
     <value>支払い済み注文</value>
@@ -111,6 +123,9 @@
   <data name="Payment statistics are not yet implemented." xml:space="preserve">
     <value>支払い統計はまだ実装されていません。</value>
   </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>出金用WeChat ID</value>
+  </data>
   <data name="Promo QR" xml:space="preserve">
     <value>プロモQR</value>
   </data>
@@ -119,6 +134,12 @@
   </data>
   <data name="Review Deletion" xml:space="preserve">
     <value>削除の確認</value>
+  </data>
+  <data name="Self-Service Promoter" xml:space="preserve">
+    <value>セルフサービスプロモーター</value>
+  </data>
+  <data name="Self-Service Referral" xml:space="preserve">
+    <value>セルフサービス紹介</value>
   </data>
   <data name="Single Use" xml:space="preserve">
     <value>1回使用</value>

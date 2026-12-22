@@ -21,6 +21,9 @@
       <data name="Actions" xml:space="preserve">
     <value>操作</value>
   </data>
+  <data name="Agency Channels" xml:space="preserve">
+    <value>代理管道</value>
+  </data>
   <data name="Agency Name" xml:space="preserve">
     <value>機構名稱</value>
   </data>
@@ -51,23 +54,50 @@
   <data name="Enabled" xml:space="preserve">
     <value>啟用</value>
   </data>
+  <data name="Enrolled At" xml:space="preserve">
+    <value>報名時間</value>
+  </data>
+  <data name="Monthly Referral Settlement" xml:space="preserve">
+    <value>每月推薦結算</value>
+  </data>
   <data name="No channels match your search query." xml:space="preserve">
     <value>沒有頻道符合您的搜尋條件。</value>
   </data>
   <data name="No distribution channels found. Click &apos;Create Channel&apos; to add one." xml:space="preserve">
     <value>未找到任何分銷管道。點選「建立管道」以新增一個。</value>
   </data>
+  <data name="No students have enrolled in the self-service referral program yet." xml:space="preserve">
+    <value>目前尚無學生報名自助推薦方案。</value>
+  </data>
+  <data name="Not Provided" xml:space="preserve">
+    <value>未提供</value>
+  </data>
   <data name="Paid Orders" xml:space="preserve">
     <value>已付款訂單</value>
   </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>派款微信 ID</value>
+  </data>
   <data name="Primary Coupon" xml:space="preserve">
     <value>主要優惠券</value>
+  </data>
+  <data name="Promoter" xml:space="preserve">
+    <value>推銷員</value>
+  </data>
+  <data name="Referral Code" xml:space="preserve">
+    <value>推薦碼</value>
   </data>
   <data name="Registrations" xml:space="preserve">
     <value>註冊人數</value>
   </data>
   <data name="Search by agency name or code..." xml:space="preserve">
     <value>依機構名稱或代碼搜尋...</value>
+  </data>
+  <data name="Search by promoter, WeChat ID or code..." xml:space="preserve">
+    <value>依推銷員、微信 ID 或代碼搜尋...</value>
+  </data>
+  <data name="Self-Service Promoters" xml:space="preserve">
+    <value>自助推廣員</value>
   </data>
   <data name="Status" xml:space="preserve">
     <value>狀態</value>

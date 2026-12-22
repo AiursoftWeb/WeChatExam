@@ -36,6 +36,9 @@
   <data name="Back to List" xml:space="preserve">
     <value>Quay lại danh sách</value>
   </data>
+  <data name="By Product Referral Rules" xml:space="preserve">
+    <value>Theo Quy Tắc Giới Thiệu Sản Phẩm</value>
+  </data>
   <data name="Channel Details" xml:space="preserve">
     <value>Chi tiết kênh</value>
   </data>
@@ -93,14 +96,23 @@
   <data name="Export Channel CSV" xml:space="preserve">
     <value>Xuất CSV Kênh</value>
   </data>
+  <data name="Follows VIP product settings" xml:space="preserve">
+    <value>Tuân theo cài đặt sản phẩm VIP</value>
+  </data>
   <data name="Global" xml:space="preserve">
     <value>Toàn cầu</value>
   </data>
   <data name="Multi Use" xml:space="preserve">
     <value>Sử dụng nhiều lần</value>
   </data>
+  <data name="Not Provided" xml:space="preserve">
+    <value>Chưa cung cấp</value>
+  </data>
   <data name="Not Used" xml:space="preserve">
     <value>Chưa sử dụng</value>
+  </data>
+  <data name="Owner Account" xml:space="preserve">
+    <value>Tài khoản chủ sở hữu</value>
   </data>
   <data name="Paid Orders" xml:space="preserve">
     <value>Đơn hàng đã thanh toán</value>
@@ -111,6 +123,9 @@
   <data name="Payment statistics are not yet implemented." xml:space="preserve">
     <value>Thống kê thanh toán chưa được triển khai.</value>
   </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>ID WeChat nhận thanh toán</value>
+  </data>
   <data name="Promo QR" xml:space="preserve">
     <value>Mã QR khuyến mãi</value>
   </data>
@@ -119,6 +134,12 @@
   </data>
   <data name="Review Deletion" xml:space="preserve">
     <value>Xóa</value>
+  </data>
+  <data name="Self-Service Promoter" xml:space="preserve">
+    <value>Người quảng bá tự phục vụ</value>
+  </data>
+  <data name="Self-Service Referral" xml:space="preserve">
+    <value>Giới thiệu tự phục vụ</value>
   </data>
   <data name="Single Use" xml:space="preserve">
     <value>Sử dụng một lần</value>

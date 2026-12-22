@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="&gt; ¥{0} Tax Notice" xml:space="preserve">
+    <value>&gt; إشعار ضريبة ¥{0}</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>إجراءات</value>
+  </data>
+  <data name="Adjust Cooling-Off Days" xml:space="preserve">
+    <value>تعديل أيام فترة التبريد</value>
+  </data>
+  <data name="Cooling Off" xml:space="preserve">
+    <value>فترة التبريد</value>
+  </data>
+  <data name="Cooling-Off &amp; Deferred" xml:space="preserve">
+    <value>فترة التبريد والمؤجلة</value>
+  </data>
+  <data name="Cooling-Off (This Month)" xml:space="preserve">
+    <value>فترة التبريد (هذا الشهر)</value>
+  </data>
+  <data name="Deferred to Next Month" xml:space="preserve">
+    <value>مؤجّل إلى الشهر القادم</value>
+  </data>
+  <data name="Deferred to {0}" xml:space="preserve">
+    <value>مؤجّل إلى {0}</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>التفاصيل</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>معطل</value>
+  </data>
+  <data name="Discount" xml:space="preserve">
+    <value>الخصم</value>
+  </data>
+  <data name="Export Order Breakdown CSV" xml:space="preserve">
+    <value>تصدير تفاصيل الطلبات بصيغة CSV</value>
+  </data>
+  <data name="Export Payout Summary CSV" xml:space="preserve">
+    <value>تصدير ملخص المدفوعات بصيغة CSV</value>
+  </data>
+  <data name="Filter by promoter name, code, or WeChat ID..." xml:space="preserve">
+    <value>تصفية حسب اسم المُروِّج أو الرمز أو معرف WeChat...</value>
+  </data>
+  <data name="Matched Promoters" xml:space="preserve">
+    <value>المروجون المطابقون</value>
+  </data>
+  <data name="Matures At" xml:space="preserve">
+    <value>تستحق في</value>
+  </data>
+  <data name="Missing WeChat ID" xml:space="preserve">
+    <value>معرف WeChat مفقود</value>
+  </data>
+  <data name="Monthly Referral Settlement" xml:space="preserve">
+    <value>تسوية الإحالات الشهرية</value>
+  </data>
+  <data name="No minimum payout threshold; every matured order settles in full." xml:space="preserve">
+    <value>لا يوجد حد أدنى لسداد الأرباح؛ يتم سداد كل طلب مستحق بالكامل.</value>
+  </data>
+  <data name="No referral orders fall within {0}." xml:space="preserve">
+    <value>لا توجد طلبات إحالة ضمن {0}.</value>
+  </data>
+  <data name="No self-service promoters match the current filter." xml:space="preserve">
+    <value>لا يوجد ممثلو خدمة ذاتية يطابقون المرشح الحالي.</value>
+  </data>
+  <data name="Only paid, non-refunded single-tier referral orders that mature in {0} (Asia/Shanghai) are counted as settleable. Late-month orders still within the cooling-off period automatically roll into the next month." xml:space="preserve">
+    <value>يتم احتساب الطلبات أحادية المستوى فقط المدفوعة وغير المستردة والتي تستحق في {0} (آسيا/شنغهاي) كقابلة للسداد. الطلبات المتأخرة في نهاية الشهر لا تزال ضمن فترة التبريد تُرحَّل تلقائيًا إلى الشهر التالي.</value>
+  </data>
+  <data name="Order" xml:space="preserve">
+    <value>طلب</value>
+  </data>
+  <data name="Order Settlement Breakdown" xml:space="preserve">
+    <value>تفاصيل تسوية الطلبات</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>مدفوع</value>
+  </data>
+  <data name="Paid At" xml:space="preserve">
+    <value>تاريخ الدفع</value>
+  </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>معرّف وي تشات للدفع</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>المنتج</value>
+  </data>
+  <data name="Promoter" xml:space="preserve">
+    <value>المروِّج</value>
+  </data>
+  <data name="Promoter &amp; Code" xml:space="preserve">
+    <value>المروّج والكود</value>
+  </data>
+  <data name="Promoter Monthly Payout Summary" xml:space="preserve">
+    <value>ملخص مدفوعات المروّجين الشهرية</value>
+  </data>
+  <data name="Promoter, Referral Code or WeChat ID" xml:space="preserve">
+    <value>المروّج أو رمز الإحالة أو معرّف WeChat</value>
+  </data>
+  <data name="Promoters exceeding monthly ¥{0} threshold" xml:space="preserve">
+    <value>المروّجون الذين تجاوزوا الحد الشهري ¥{0}</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>استعلام</value>
+  </data>
+  <data name="Referral Code" xml:space="preserve">
+    <value>رمز الإحالة</value>
+  </data>
+  <data name="Refund Cooling-Off Period: {0} day(s)" xml:space="preserve">
+    <value>فترة التبريد للإرجاع: {0} يوم(أيام)</value>
+  </data>
+  <data name="Refunded" xml:space="preserve">
+    <value>مُستَرَدّ</value>
+  </data>
+  <data name="Refunded (Excluded)" xml:space="preserve">
+    <value>مسترد (مستبعد)</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>إعادة تعيين</value>
+  </data>
+  <data name="Reward" xml:space="preserve">
+    <value>المكافأة</value>
+  </data>
+  <data name="Reward amounts are permanently snapshotted on each order at checkout." xml:space="preserve">
+    <value>تُثبَّت مبالغ المكافآت بشكل دائم على كل طلب عند إتمام عملية الشراء.</value>
+  </data>
+  <data name="Self-Service Promoters" xml:space="preserve">
+    <value>المروّجون ذاتي الخدمة</value>
+  </data>
+  <data name="Settleable" xml:space="preserve">
+    <value>قابلة للسداد</value>
+  </data>
+  <data name="Settleable Orders" xml:space="preserve">
+    <value>الطلبات القابلة للسداد</value>
+  </data>
+  <data name="Settleable Payout" xml:space="preserve">
+    <value>المبالغ القابلة للسداد</value>
+  </data>
+  <data name="Settleable Payout This Month" xml:space="preserve">
+    <value>المبالغ القابلة للاستحقاق لهذا الشهر</value>
+  </data>
+  <data name="Settlement Month" xml:space="preserve">
+    <value>شهر التسوية</value>
+  </data>
+  <data name="Settlement Status" xml:space="preserve">
+    <value>حالة التسوية</value>
+  </data>
+  <data name="Single-tier direct referral payout reconciliation with cooling-off protection and labor-income tax notices." xml:space="preserve">
+    <value>مطابقة مدفوعات الإحالة المباشرة من طبقة واحدة مع حماية فترة التبريد وإشعارات ضريبة الدخل من العمل.</value>
+  </data>
+  <data name="Standard Price" xml:space="preserve">
+    <value>السعر القياسي</value>
+  </data>
+  <data name="Student" xml:space="preserve">
+    <value>الطالب</value>
+  </data>
+  <data name="Tax Compliance Reminder" xml:space="preserve">
+    <value>تذكير بالامتثال الضريبي</value>
+  </data>
+  <data name="Tax Withholding Notices (&gt; ¥{0})" xml:space="preserve">
+    <value>إشعارات الحجز الضريبي (&gt; ¥{0})</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>عرض</value>
+  </data>
+  <data name="{0} order record(s) in report" xml:space="preserve">
+    <value>{0} سجل طلب في التقرير</value>
+  </data>
+  <data name="{0} order(s)" xml:space="preserve">
+    <value>{0} أمر(أوامر)</value>
+  </data>
+  <data name="{0} order(s) awaiting maturity" xml:space="preserve">
+    <value>{0} طلب(ات) في انتظار النضج</value>
+  </data>
+  <data name="{0} order(s) · {1} promoter(s)" xml:space="preserve">
+    <value>{0} طلب · {1} مروج</value>
+  </data>
+  <data name="{0} promoter(s) have settleable monthly payouts exceeding ¥{1}. Please handle personal labor-income tax withholding and declaration before disbursing." xml:space="preserve">
+    <value>يوجد {0} من المروّجين لديهم مدفوعات شهرية قابلة للسداد تتجاوز ¥{1}. يرجى معالجة استقطاع وإقرار ضريبة الدخل من العمل الشخصي قبل صرف المبالغ.</value>
+  </data>
+
+</root>

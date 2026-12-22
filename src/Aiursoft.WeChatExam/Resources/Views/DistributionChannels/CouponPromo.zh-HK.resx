@@ -21,8 +21,14 @@
       <data name="Applicable Products &amp; Discounts" xml:space="preserve">
     <value>適用產品及優惠</value>
   </data>
+  <data name="Applicable Products &amp; Referral Benefits" xml:space="preserve">
+    <value>適用產品及推薦獎勵</value>
+  </data>
   <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
     <value>由於此優惠碼包含非 ASCII 字元或超過 30 個字元，為確保與微信相容，已自動使用精簡的 ASCII 場景代碼。</value>
+  </data>
+  <data name="By Product Referral Rules" xml:space="preserve">
+    <value>按產品轉介規則</value>
   </data>
   <data name="Currently Unavailable" xml:space="preserve">
     <value>暫時無法使用</value>
@@ -35,6 +41,9 @@
   </data>
   <data name="Final Price" xml:space="preserve">
     <value>最終價格</value>
+  </data>
+  <data name="Friend Discount" xml:space="preserve">
+    <value>朋友折扣</value>
   </data>
   <data name="Home Page" xml:space="preserve">
     <value>主頁</value>
@@ -53,6 +62,9 @@
   </data>
   <data name="Product" xml:space="preserve">
     <value>產品</value>
+  </data>
+  <data name="Promoter Reward" xml:space="preserve">
+    <value>推廣員獎勵</value>
   </data>
   <data name="Promotion Copy &amp; Parameters" xml:space="preserve">
     <value>推廣文案及參數</value>
@@ -74,6 +86,12 @@
   </data>
   <data name="Release Version" xml:space="preserve">
     <value>正式版</value>
+  </data>
+  <data name="Self-Service Referral" xml:space="preserve">
+    <value>自助轉介</value>
+  </data>
+  <data name="Standard Price" xml:space="preserve">
+    <value>標準價</value>
   </data>
   <data name="Students who scan this code are automatically bound to this channel and receive this coupon at checkout without typing it manually." xml:space="preserve">
     <value>掃碼嘅學生會自動綁定到呢個渠道，結帳時自動收到呢張優惠券，唔使手動輸入。</value>

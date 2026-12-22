@@ -21,6 +21,9 @@
       <data name="Actions" xml:space="preserve">
     <value>Действия</value>
   </data>
+  <data name="Agency Channels" xml:space="preserve">
+    <value>Агентские каналы</value>
+  </data>
   <data name="Agency Name" xml:space="preserve">
     <value>Название агентства</value>
   </data>
@@ -51,23 +54,50 @@
   <data name="Enabled" xml:space="preserve">
     <value>Включено</value>
   </data>
+  <data name="Enrolled At" xml:space="preserve">
+    <value>Дата регистрации</value>
+  </data>
+  <data name="Monthly Referral Settlement" xml:space="preserve">
+    <value>Ежемесячный расчёт по рефералам</value>
+  </data>
   <data name="No channels match your search query." xml:space="preserve">
     <value>Совпадений по вашему запросу не найдено.</value>
   </data>
   <data name="No distribution channels found. Click &apos;Create Channel&apos; to add one." xml:space="preserve">
     <value>Распределительные каналы не найдены. Нажмите «Создать канал», чтобы добавить один.</value>
   </data>
+  <data name="No students have enrolled in the self-service referral program yet." xml:space="preserve">
+    <value>Пока ни один студент не зарегистрировался в программе самореферирования.</value>
+  </data>
+  <data name="Not Provided" xml:space="preserve">
+    <value>Не указано</value>
+  </data>
   <data name="Paid Orders" xml:space="preserve">
     <value>Оплаченные заказы</value>
   </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>WeChat ID для выплат</value>
+  </data>
   <data name="Primary Coupon" xml:space="preserve">
     <value>Основной купон</value>
+  </data>
+  <data name="Promoter" xml:space="preserve">
+    <value>Промоутер</value>
+  </data>
+  <data name="Referral Code" xml:space="preserve">
+    <value>Реферальный код</value>
   </data>
   <data name="Registrations" xml:space="preserve">
     <value>Регистрации</value>
   </data>
   <data name="Search by agency name or code..." xml:space="preserve">
     <value>Поиск по названию агентства или коду...</value>
+  </data>
+  <data name="Search by promoter, WeChat ID or code..." xml:space="preserve">
+    <value>Поиск по промоутеру, WeChat ID или коду...</value>
+  </data>
+  <data name="Self-Service Promoters" xml:space="preserve">
+    <value>Промоутеры самообслуживания</value>
   </data>
   <data name="Status" xml:space="preserve">
     <value>Статус</value>

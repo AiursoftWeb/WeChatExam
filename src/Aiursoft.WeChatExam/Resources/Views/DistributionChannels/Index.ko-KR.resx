@@ -21,6 +21,9 @@
       <data name="Actions" xml:space="preserve">
     <value>작업</value>
   </data>
+  <data name="Agency Channels" xml:space="preserve">
+    <value>대리점 채널</value>
+  </data>
   <data name="Agency Name" xml:space="preserve">
     <value>기관 이름</value>
   </data>
@@ -51,23 +54,50 @@
   <data name="Enabled" xml:space="preserve">
     <value>사용 중</value>
   </data>
+  <data name="Enrolled At" xml:space="preserve">
+    <value>가입일</value>
+  </data>
+  <data name="Monthly Referral Settlement" xml:space="preserve">
+    <value>월별 추천 정산</value>
+  </data>
   <data name="No channels match your search query." xml:space="preserve">
     <value>검색어와 일치하는 채널이 없습니다.</value>
   </data>
   <data name="No distribution channels found. Click &apos;Create Channel&apos; to add one." xml:space="preserve">
     <value>배포 채널을 찾을 수 없습니다. 하나를 추가하려면 &apos;채널 생성&apos;을 클릭하세요.</value>
   </data>
+  <data name="No students have enrolled in the self-service referral program yet." xml:space="preserve">
+    <value>아직 셀프 서비스 추천 프로그램에 등록한 학생이 없습니다.</value>
+  </data>
+  <data name="Not Provided" xml:space="preserve">
+    <value>미제공</value>
+  </data>
   <data name="Paid Orders" xml:space="preserve">
     <value>결제된 주문</value>
   </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>지급 WeChat ID</value>
+  </data>
   <data name="Primary Coupon" xml:space="preserve">
     <value>주요 쿠폰</value>
+  </data>
+  <data name="Promoter" xml:space="preserve">
+    <value>프로모터</value>
+  </data>
+  <data name="Referral Code" xml:space="preserve">
+    <value>추천 코드</value>
   </data>
   <data name="Registrations" xml:space="preserve">
     <value>등록 수</value>
   </data>
   <data name="Search by agency name or code..." xml:space="preserve">
     <value>기관 이름 또는 코드로 검색...</value>
+  </data>
+  <data name="Search by promoter, WeChat ID or code..." xml:space="preserve">
+    <value>프로모터, WeChat ID 또는 코드로 검색...</value>
+  </data>
+  <data name="Self-Service Promoters" xml:space="preserve">
+    <value>셀프 서비스 프로모터</value>
   </data>
   <data name="Status" xml:space="preserve">
     <value>상태</value>

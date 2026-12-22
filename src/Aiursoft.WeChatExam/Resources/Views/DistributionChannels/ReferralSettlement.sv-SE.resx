@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="&gt; ¥{0} Tax Notice" xml:space="preserve">
+    <value>&gt; Skatteintyg för ¥{0}</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Åtgärder</value>
+  </data>
+  <data name="Adjust Cooling-Off Days" xml:space="preserve">
+    <value>Justera avkylningsdagar</value>
+  </data>
+  <data name="Cooling Off" xml:space="preserve">
+    <value>Kylperiod</value>
+  </data>
+  <data name="Cooling-Off &amp; Deferred" xml:space="preserve">
+    <value>Avkylning &amp; utskjutna</value>
+  </data>
+  <data name="Cooling-Off (This Month)" xml:space="preserve">
+    <value>Avkylning (denna månad)</value>
+  </data>
+  <data name="Deferred to Next Month" xml:space="preserve">
+    <value>Uppskjuten till nästa månad</value>
+  </data>
+  <data name="Deferred to {0}" xml:space="preserve">
+    <value>Uppskjuten till {0}</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Detaljer</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Inaktiverad</value>
+  </data>
+  <data name="Discount" xml:space="preserve">
+    <value>Rabatt</value>
+  </data>
+  <data name="Export Order Breakdown CSV" xml:space="preserve">
+    <value>Exportera orderns detaljer CSV</value>
+  </data>
+  <data name="Export Payout Summary CSV" xml:space="preserve">
+    <value>Exportera utbetalningsöversikt CSV</value>
+  </data>
+  <data name="Filter by promoter name, code, or WeChat ID..." xml:space="preserve">
+    <value>Filtrera efter promotorns namn, kod eller WeChat-ID...</value>
+  </data>
+  <data name="Matched Promoters" xml:space="preserve">
+    <value>Matchade medarbetare</value>
+  </data>
+  <data name="Matures At" xml:space="preserve">
+    <value>Mognar vid</value>
+  </data>
+  <data name="Missing WeChat ID" xml:space="preserve">
+    <value>Saknad WeChat-ID</value>
+  </data>
+  <data name="Monthly Referral Settlement" xml:space="preserve">
+    <value>Månatlig avräkning av rekrytering</value>
+  </data>
+  <data name="No minimum payout threshold; every matured order settles in full." xml:space="preserve">
+    <value>Ingen minsta utbetalningströskel; varje mogen order betalas ut i fullt belopp.</value>
+  </data>
+  <data name="No referral orders fall within {0}." xml:space="preserve">
+    <value>Inga rekommendationsbeställningar finns inom {0}.</value>
+  </data>
+  <data name="No self-service promoters match the current filter." xml:space="preserve">
+    <value>Inga självbetjäningspromotörer matchar det aktuella filtret.</value>
+  </data>
+  <data name="Only paid, non-refunded single-tier referral orders that mature in {0} (Asia/Shanghai) are counted as settleable. Late-month orders still within the cooling-off period automatically roll into the next month." xml:space="preserve">
+    <value>Endast betalda, icke-återbetalningsbara enskilda nivås rekommendationsordrar som mognar i {0} (Asia/Shanghai) räknas som utbetalningsbara. Senmånadsordrar som fortfarande är inom ångerrakten rullas automatiskt över till nästa månad.</value>
+  </data>
+  <data name="Order" xml:space="preserve">
+    <value>Order</value>
+  </data>
+  <data name="Order Settlement Breakdown" xml:space="preserve">
+    <value>Orderns utbetalningsuppdelning</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>Betald</value>
+  </data>
+  <data name="Paid At" xml:space="preserve">
+    <value>Betalad datum</value>
+  </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>Utbetalning WeChat-ID</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>Produkt</value>
+  </data>
+  <data name="Promoter" xml:space="preserve">
+    <value>Promotör</value>
+  </data>
+  <data name="Promoter &amp; Code" xml:space="preserve">
+    <value>Ambassadör &amp; Kod</value>
+  </data>
+  <data name="Promoter Monthly Payout Summary" xml:space="preserve">
+    <value>Sammanfattning av månatliga utbetalningar till ambassadörer</value>
+  </data>
+  <data name="Promoter, Referral Code or WeChat ID" xml:space="preserve">
+    <value>Ambassadör, rekryteringskod eller WeChat-ID</value>
+  </data>
+  <data name="Promoters exceeding monthly ¥{0} threshold" xml:space="preserve">
+    <value>Ambassadörer som överskrider månadströskeln ¥{0}</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>Sök</value>
+  </data>
+  <data name="Referral Code" xml:space="preserve">
+    <value>Rekommendationskod</value>
+  </data>
+  <data name="Refund Cooling-Off Period: {0} day(s)" xml:space="preserve">
+    <value>Ångerrätt: {0} dag(ar)</value>
+  </data>
+  <data name="Refunded" xml:space="preserve">
+    <value>Återbetalad</value>
+  </data>
+  <data name="Refunded (Excluded)" xml:space="preserve">
+    <value>Återställd (Utesluten)</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Återställ</value>
+  </data>
+  <data name="Reward" xml:space="preserve">
+    <value>Belöning</value>
+  </data>
+  <data name="Reward amounts are permanently snapshotted on each order at checkout." xml:space="preserve">
+    <value>Belöningsbelopp är permanent fixerade för varje beställning vid kassan.</value>
+  </data>
+  <data name="Self-Service Promoters" xml:space="preserve">
+    <value>Självbetjänande ambassadörer</value>
+  </data>
+  <data name="Settleable" xml:space="preserve">
+    <value>Utbetalbar</value>
+  </data>
+  <data name="Settleable Orders" xml:space="preserve">
+    <value>Betalningsbara ordrar</value>
+  </data>
+  <data name="Settleable Payout" xml:space="preserve">
+    <value>Utbetalningsberättigat belopp</value>
+  </data>
+  <data name="Settleable Payout This Month" xml:space="preserve">
+    <value>Utbetalning som kan utbetalas i månad</value>
+  </data>
+  <data name="Settlement Month" xml:space="preserve">
+    <value>Settlingsmånad</value>
+  </data>
+  <data name="Settlement Status" xml:space="preserve">
+    <value>Avräkningsstatus</value>
+  </data>
+  <data name="Single-tier direct referral payout reconciliation with cooling-off protection and labor-income tax notices." xml:space="preserve">
+    <value>Försoning av utbetalningar för direkt rekommendationer i en nivå med avkylningsperiod och inkomstskattebesked för arbete.</value>
+  </data>
+  <data name="Standard Price" xml:space="preserve">
+    <value>Standardpris</value>
+  </data>
+  <data name="Student" xml:space="preserve">
+    <value>Student</value>
+  </data>
+  <data name="Tax Compliance Reminder" xml:space="preserve">
+    <value>Påminnelse om skatteregler</value>
+  </data>
+  <data name="Tax Withholding Notices (&gt; ¥{0})" xml:space="preserve">
+    <value>Skattehållningsaviseringar (&gt; ¥{0})</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>Visa</value>
+  </data>
+  <data name="{0} order record(s) in report" xml:space="preserve">
+    <value>{0} orderpost i rapporten</value>
+  </data>
+  <data name="{0} order(s)" xml:space="preserve">
+    <value>{0} order(er)</value>
+  </data>
+  <data name="{0} order(s) awaiting maturity" xml:space="preserve">
+    <value>{0} order(s) inväntande mognad</value>
+  </data>
+  <data name="{0} order(s) · {1} promoter(s)" xml:space="preserve">
+    <value>{0} order(er) · {1} promotare</value>
+  </data>
+  <data name="{0} promoter(s) have settleable monthly payouts exceeding ¥{1}. Please handle personal labor-income tax withholding and declaration before disbursing." xml:space="preserve">
+    <value>{0} ambassadör(er) har utbetalningsbara månatliga utbetalningar som överstiger ¥{1}. Se till att sköta källskatt och inlämning av inkomstdeklaration för personlig arbetsinkomst innan utbetalning.</value>
+  </data>
+
+</root>

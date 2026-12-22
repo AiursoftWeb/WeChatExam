@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="&gt; ¥{0} Tax Notice" xml:space="preserve">
+    <value>&gt; Avertisment fiscal ¥{0}</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Acțiuni</value>
+  </data>
+  <data name="Adjust Cooling-Off Days" xml:space="preserve">
+    <value>Ajustare zile de răcire</value>
+  </data>
+  <data name="Cooling Off" xml:space="preserve">
+    <value>Perioadă de răcire</value>
+  </data>
+  <data name="Cooling-Off &amp; Deferred" xml:space="preserve">
+    <value>Perioada de răcire și amânate</value>
+  </data>
+  <data name="Cooling-Off (This Month)" xml:space="preserve">
+    <value>Perioadă de așteptare (Luna curentă)</value>
+  </data>
+  <data name="Deferred to Next Month" xml:space="preserve">
+    <value>Amânat pentru luna următoare</value>
+  </data>
+  <data name="Deferred to {0}" xml:space="preserve">
+    <value>Amânat până la {0}</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Detalii</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Dezactivat</value>
+  </data>
+  <data name="Discount" xml:space="preserve">
+    <value>Reducere</value>
+  </data>
+  <data name="Export Order Breakdown CSV" xml:space="preserve">
+    <value>Exportă detalierea comenzilor CSV</value>
+  </data>
+  <data name="Export Payout Summary CSV" xml:space="preserve">
+    <value>Exportă rezumatul plăților CSV</value>
+  </data>
+  <data name="Filter by promoter name, code, or WeChat ID..." xml:space="preserve">
+    <value>Filtrează după numele promotorului, cod sau ID WeChat...</value>
+  </data>
+  <data name="Matched Promoters" xml:space="preserve">
+    <value>Promotori potrivit</value>
+  </data>
+  <data name="Matures At" xml:space="preserve">
+    <value>Se maturizează la</value>
+  </data>
+  <data name="Missing WeChat ID" xml:space="preserve">
+    <value>ID WeChat lipsă</value>
+  </data>
+  <data name="Monthly Referral Settlement" xml:space="preserve">
+    <value>Lichidare lunară a referitelor</value>
+  </data>
+  <data name="No minimum payout threshold; every matured order settles in full." xml:space="preserve">
+    <value>Fără prag minim de plată; fiecare comandă maturizată se achită integral.</value>
+  </data>
+  <data name="No referral orders fall within {0}." xml:space="preserve">
+    <value>Nu există comenzi de referință în {0}.</value>
+  </data>
+  <data name="No self-service promoters match the current filter." xml:space="preserve">
+    <value>Niciun promotor de autoserviciu nu corespunde filtrului curent.</value>
+  </data>
+  <data name="Only paid, non-refunded single-tier referral orders that mature in {0} (Asia/Shanghai) are counted as settleable. Late-month orders still within the cooling-off period automatically roll into the next month." xml:space="preserve">
+    <value>Doar comenzile de referire plătite, nerambursabile, de un singur nivel, care maturează în {0} (Asia/Shanghai), sunt considerate eligibile pentru plată. Comenzile de la sfârșitul lunii care se află încă în perioada de răcire sunt transferate automat în luna următoare.</value>
+  </data>
+  <data name="Order" xml:space="preserve">
+    <value>Comandă</value>
+  </data>
+  <data name="Order Settlement Breakdown" xml:space="preserve">
+    <value>Detalierea decontării comenzilor</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>Plătit</value>
+  </data>
+  <data name="Paid At" xml:space="preserve">
+    <value>Plătit la</value>
+  </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>ID WeChat pentru plata</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>Produs</value>
+  </data>
+  <data name="Promoter" xml:space="preserve">
+    <value>Promotor</value>
+  </data>
+  <data name="Promoter &amp; Code" xml:space="preserve">
+    <value>Promotor și cod</value>
+  </data>
+  <data name="Promoter Monthly Payout Summary" xml:space="preserve">
+    <value>Rezumatul plăților lunare pentru promotori</value>
+  </data>
+  <data name="Promoter, Referral Code or WeChat ID" xml:space="preserve">
+    <value>Promotor, cod de recomandare sau ID WeChat</value>
+  </data>
+  <data name="Promoters exceeding monthly ¥{0} threshold" xml:space="preserve">
+    <value>Promotori care depășesc pragul lunar de ¥{0}</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>Interogare</value>
+  </data>
+  <data name="Referral Code" xml:space="preserve">
+    <value>Cod de recomandare</value>
+  </data>
+  <data name="Refund Cooling-Off Period: {0} day(s)" xml:space="preserve">
+    <value>Perioada de răscumpărare pentru rambursare: {0} zi(zile)</value>
+  </data>
+  <data name="Refunded" xml:space="preserve">
+    <value>Rambursat</value>
+  </data>
+  <data name="Refunded (Excluded)" xml:space="preserve">
+    <value>Rambursat (Exclus)</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Resetează</value>
+  </data>
+  <data name="Reward" xml:space="preserve">
+    <value>Răspuns</value>
+  </data>
+  <data name="Reward amounts are permanently snapshotted on each order at checkout." xml:space="preserve">
+    <value>Sumele recompenselor sunt fixate permanent pentru fiecare comandă la finalizarea cumpărăturilor.</value>
+  </data>
+  <data name="Self-Service Promoters" xml:space="preserve">
+    <value>Promotori Self-Service</value>
+  </data>
+  <data name="Settleable" xml:space="preserve">
+    <value>De plată</value>
+  </data>
+  <data name="Settleable Orders" xml:space="preserve">
+    <value>Comenzi de plată</value>
+  </data>
+  <data name="Settleable Payout" xml:space="preserve">
+    <value>Plată realizabilă</value>
+  </data>
+  <data name="Settleable Payout This Month" xml:space="preserve">
+    <value>Plată cu drept de încasare în acest lună</value>
+  </data>
+  <data name="Settlement Month" xml:space="preserve">
+    <value>Luna de decontare</value>
+  </data>
+  <data name="Settlement Status" xml:space="preserve">
+    <value>Starea de regularizare</value>
+  </data>
+  <data name="Single-tier direct referral payout reconciliation with cooling-off protection and labor-income tax notices." xml:space="preserve">
+    <value>Reconcilierea plăților directe de recomandare pe un singur nivel, cu protecție de răcire și notificări fiscale pentru veniturile din muncă.</value>
+  </data>
+  <data name="Standard Price" xml:space="preserve">
+    <value>Preț standard</value>
+  </data>
+  <data name="Student" xml:space="preserve">
+    <value>Student</value>
+  </data>
+  <data name="Tax Compliance Reminder" xml:space="preserve">
+    <value>Memento privind conformitatea fiscală</value>
+  </data>
+  <data name="Tax Withholding Notices (&gt; ¥{0})" xml:space="preserve">
+    <value>Avertismente de reținere la sursă (&gt; ¥{0})</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>Vizualizare</value>
+  </data>
+  <data name="{0} order record(s) in report" xml:space="preserve">
+    <value>{0} înregistrare/i de comandă în raport</value>
+  </data>
+  <data name="{0} order(s)" xml:space="preserve">
+    <value>{0} comandă/comenzi</value>
+  </data>
+  <data name="{0} order(s) awaiting maturity" xml:space="preserve">
+    <value>{0} comandă/comenzi în așteptarea maturizării</value>
+  </data>
+  <data name="{0} order(s) · {1} promoter(s)" xml:space="preserve">
+    <value>{0} comandă/comenzi · {1} promotor/promotori</value>
+  </data>
+  <data name="{0} promoter(s) have settleable monthly payouts exceeding ¥{1}. Please handle personal labor-income tax withholding and declaration before disbursing." xml:space="preserve">
+    <value>{0} promotor(i) au plăți lunare de plată care depășesc ¥{1}. Vă rugăm să efectuați reținerea și declararea impozitului pe veniturile din muncă înainte de efectuarea plății.</value>
+  </data>
+
+</root>

@@ -36,6 +36,9 @@
   <data name="Back to List" xml:space="preserve">
     <value>返回列表</value>
   </data>
+  <data name="By Product Referral Rules" xml:space="preserve">
+    <value>依產品轉介規則</value>
+  </data>
   <data name="Channel Details" xml:space="preserve">
     <value>管道詳細資訊</value>
   </data>
@@ -93,14 +96,23 @@
   <data name="Export Channel CSV" xml:space="preserve">
     <value>匯出頻道 CSV</value>
   </data>
+  <data name="Follows VIP product settings" xml:space="preserve">
+    <value>遵循 VIP 產品設定</value>
+  </data>
   <data name="Global" xml:space="preserve">
     <value>全球</value>
   </data>
   <data name="Multi Use" xml:space="preserve">
     <value>多用途</value>
   </data>
+  <data name="Not Provided" xml:space="preserve">
+    <value>未提供</value>
+  </data>
   <data name="Not Used" xml:space="preserve">
     <value>未使用</value>
+  </data>
+  <data name="Owner Account" xml:space="preserve">
+    <value>所有權人帳號</value>
   </data>
   <data name="Paid Orders" xml:space="preserve">
     <value>已付款訂單</value>
@@ -111,6 +123,9 @@
   <data name="Payment statistics are not yet implemented." xml:space="preserve">
     <value>付款統計功能尚未實作。</value>
   </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>提現微信 ID</value>
+  </data>
   <data name="Promo QR" xml:space="preserve">
     <value>促銷 QR</value>
   </data>
@@ -119,6 +134,12 @@
   </data>
   <data name="Review Deletion" xml:space="preserve">
     <value>檢視刪除</value>
+  </data>
+  <data name="Self-Service Promoter" xml:space="preserve">
+    <value>自助推廣者</value>
+  </data>
+  <data name="Self-Service Referral" xml:space="preserve">
+    <value>自助推薦</value>
   </data>
   <data name="Single Use" xml:space="preserve">
     <value>單次使用</value>

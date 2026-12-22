@@ -21,8 +21,14 @@
       <data name="Applicable Products &amp; Discounts" xml:space="preserve">
     <value>対象商品と割引</value>
   </data>
+  <data name="Applicable Products &amp; Referral Benefits" xml:space="preserve">
+    <value>適用製品と紹介特典</value>
+  </data>
   <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
     <value>このクーポンコードに非ASCII文字が含まれているか、30文字を超えるため、WeChatとの互換性を確保するためにコンパクトなASCIIシーントークンが自動的に使用されます。</value>
+  </data>
+  <data name="By Product Referral Rules" xml:space="preserve">
+    <value>商品紹介ルールによる</value>
   </data>
   <data name="Currently Unavailable" xml:space="preserve">
     <value>現在利用不可</value>
@@ -35,6 +41,9 @@
   </data>
   <data name="Final Price" xml:space="preserve">
     <value>最終価格</value>
+  </data>
+  <data name="Friend Discount" xml:space="preserve">
+    <value>友人割引</value>
   </data>
   <data name="Home Page" xml:space="preserve">
     <value>ホーム</value>
@@ -53,6 +62,9 @@
   </data>
   <data name="Product" xml:space="preserve">
     <value>商品</value>
+  </data>
+  <data name="Promoter Reward" xml:space="preserve">
+    <value>紹介者報酬</value>
   </data>
   <data name="Promotion Copy &amp; Parameters" xml:space="preserve">
     <value>プロモーションコピーとパラメータ</value>
@@ -74,6 +86,12 @@
   </data>
   <data name="Release Version" xml:space="preserve">
     <value>本番環境</value>
+  </data>
+  <data name="Self-Service Referral" xml:space="preserve">
+    <value>セルフサービス紹介</value>
+  </data>
+  <data name="Standard Price" xml:space="preserve">
+    <value>標準価格</value>
   </data>
   <data name="Students who scan this code are automatically bound to this channel and receive this coupon at checkout without typing it manually." xml:space="preserve">
     <value>このコードをスキャンした学生は自動的にこのチャネルにバインドされ、手動で入力することなくチェックアウト時にこのクーポンを受け取れます。</value>

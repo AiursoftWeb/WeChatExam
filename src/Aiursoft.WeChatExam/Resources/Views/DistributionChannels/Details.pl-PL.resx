@@ -36,6 +36,9 @@
   <data name="Back to List" xml:space="preserve">
     <value>Powrót do listy</value>
   </data>
+  <data name="By Product Referral Rules" xml:space="preserve">
+    <value>Zgodnie z zasadami poleceń produktów</value>
+  </data>
   <data name="Channel Details" xml:space="preserve">
     <value>Szczegóły kanału</value>
   </data>
@@ -93,14 +96,23 @@
   <data name="Export Channel CSV" xml:space="preserve">
     <value>Eksportuj CSV kanału</value>
   </data>
+  <data name="Follows VIP product settings" xml:space="preserve">
+    <value>Zgodne z ustawieniami produktów VIP</value>
+  </data>
   <data name="Global" xml:space="preserve">
     <value>Global</value>
   </data>
   <data name="Multi Use" xml:space="preserve">
     <value>Wielokrotne użycie</value>
   </data>
+  <data name="Not Provided" xml:space="preserve">
+    <value>Nie podano</value>
+  </data>
   <data name="Not Used" xml:space="preserve">
     <value>Nie używany</value>
+  </data>
+  <data name="Owner Account" xml:space="preserve">
+    <value>Konto właściciela</value>
   </data>
   <data name="Paid Orders" xml:space="preserve">
     <value>Zamówienia opłacone</value>
@@ -111,6 +123,9 @@
   <data name="Payment statistics are not yet implemented." xml:space="preserve">
     <value>Statystyki płatności nie zostały jeszcze zaimplementowane.</value>
   </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>ID WeChat do wypłat</value>
+  </data>
   <data name="Promo QR" xml:space="preserve">
     <value>QR promocyjny</value>
   </data>
@@ -119,6 +134,12 @@
   </data>
   <data name="Review Deletion" xml:space="preserve">
     <value>Przegląd usunięcia</value>
+  </data>
+  <data name="Self-Service Promoter" xml:space="preserve">
+    <value>Promotor Samodzielnej Obsługi</value>
+  </data>
+  <data name="Self-Service Referral" xml:space="preserve">
+    <value>Polecanie przez samoobsługę</value>
   </data>
   <data name="Single Use" xml:space="preserve">
     <value>Pojedyncze użycie</value>

@@ -18,7 +18,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="&gt; ¥{0} Tax Notice" xml:space="preserve">
+      <data name="&gt; ¥{0} Tax Notice" xml:space="preserve">
     <value>超 ¥{0} 需代扣个税</value>
   </data>
   <data name="Actions" xml:space="preserve">
@@ -195,4 +195,5 @@
   <data name="{0} promoter(s) have settleable monthly payouts exceeding ¥{1}. Please handle personal labor-income tax withholding and declaration before disbursing." xml:space="preserve">
     <value>共有 {0} 位推广员本月可结算金额超过 ¥{1}，财务打款前请按劳务报酬所得依法履行个税代扣代缴及申报义务。</value>
   </data>
+
 </root>

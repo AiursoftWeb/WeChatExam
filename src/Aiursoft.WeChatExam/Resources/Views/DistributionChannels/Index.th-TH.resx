@@ -21,6 +21,9 @@
       <data name="Actions" xml:space="preserve">
     <value>การกระทำ</value>
   </data>
+  <data name="Agency Channels" xml:space="preserve">
+    <value>ช่องทางตัวแทน</value>
+  </data>
   <data name="Agency Name" xml:space="preserve">
     <value>ชื่อหน่วยงาน</value>
   </data>
@@ -51,23 +54,50 @@
   <data name="Enabled" xml:space="preserve">
     <value>เปิดใช้งาน</value>
   </data>
+  <data name="Enrolled At" xml:space="preserve">
+    <value>วันที่สมัคร</value>
+  </data>
+  <data name="Monthly Referral Settlement" xml:space="preserve">
+    <value>การชำระเงินค่าแนะนำรายเดือน</value>
+  </data>
   <data name="No channels match your search query." xml:space="preserve">
     <value>ไม่มีช่องทางใดที่ตรงกับคำค้นหาของคุณ</value>
   </data>
   <data name="No distribution channels found. Click &apos;Create Channel&apos; to add one." xml:space="preserve">
     <value>ไม่พบช่องทางการจัดจำหน่ายใด ๆ คลิกที่ &apos;สร้างช่องทาง&apos; เพื่อเพิ่มช่องทางหนึ่ง</value>
   </data>
+  <data name="No students have enrolled in the self-service referral program yet." xml:space="preserve">
+    <value>ยังไม่มีนักเรียนเข้าร่วมโครงการแนะนำแบบบริการตนเอง</value>
+  </data>
+  <data name="Not Provided" xml:space="preserve">
+    <value>ไม่ได้ระบุ</value>
+  </data>
   <data name="Paid Orders" xml:space="preserve">
     <value>คำสั่งที่ชำระเงินแล้ว</value>
   </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>WeChat ID สำหรับรับเงิน</value>
+  </data>
   <data name="Primary Coupon" xml:space="preserve">
     <value>คูปองหลัก</value>
+  </data>
+  <data name="Promoter" xml:space="preserve">
+    <value>ผู้ส่งเสริมการขาย</value>
+  </data>
+  <data name="Referral Code" xml:space="preserve">
+    <value>รหัสแนะนำ</value>
   </data>
   <data name="Registrations" xml:space="preserve">
     <value>การลงทะเบียน</value>
   </data>
   <data name="Search by agency name or code..." xml:space="preserve">
     <value>ค้นหาด้วยชื่อหน่วยงานหรือรหัส...</value>
+  </data>
+  <data name="Search by promoter, WeChat ID or code..." xml:space="preserve">
+    <value>ค้นหาตามผู้ส่งเสริม, ID WeChat หรือรหัส...</value>
+  </data>
+  <data name="Self-Service Promoters" xml:space="preserve">
+    <value>ผู้ส่งเสริมบริการตนเอง</value>
   </data>
   <data name="Status" xml:space="preserve">
     <value>สถานะ</value>

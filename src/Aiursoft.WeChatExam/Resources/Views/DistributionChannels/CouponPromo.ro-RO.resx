@@ -21,8 +21,14 @@
       <data name="Applicable Products &amp; Discounts" xml:space="preserve">
     <value>Produse și reduceri aplicabile</value>
   </data>
+  <data name="Applicable Products &amp; Referral Benefits" xml:space="preserve">
+    <value>Produse aplicabile și beneficii de recomandare</value>
+  </data>
   <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
     <value>Deoarece acest cod de cupon conține caractere non-ASCII sau depășește 30 de caractere, se utilizează automat un token compact ASCII de scenă pentru compatibilitate cu WeChat.</value>
+  </data>
+  <data name="By Product Referral Rules" xml:space="preserve">
+    <value>Conform regulilor de recomandare pe produs</value>
   </data>
   <data name="Currently Unavailable" xml:space="preserve">
     <value>Momentan indisponibil</value>
@@ -35,6 +41,9 @@
   </data>
   <data name="Final Price" xml:space="preserve">
     <value>Preț final</value>
+  </data>
+  <data name="Friend Discount" xml:space="preserve">
+    <value>Reducere prieteni</value>
   </data>
   <data name="Home Page" xml:space="preserve">
     <value>Pagina de start</value>
@@ -53,6 +62,9 @@
   </data>
   <data name="Product" xml:space="preserve">
     <value>Produs</value>
+  </data>
+  <data name="Promoter Reward" xml:space="preserve">
+    <value>Răspuns pentru promotor</value>
   </data>
   <data name="Promotion Copy &amp; Parameters" xml:space="preserve">
     <value>Text de promovare și parametri</value>
@@ -74,6 +86,12 @@
   </data>
   <data name="Release Version" xml:space="preserve">
     <value>Versiune de producție</value>
+  </data>
+  <data name="Self-Service Referral" xml:space="preserve">
+    <value>Recomandare în regim self-service</value>
+  </data>
+  <data name="Standard Price" xml:space="preserve">
+    <value>Preț standard</value>
   </data>
   <data name="Students who scan this code are automatically bound to this channel and receive this coupon at checkout without typing it manually." xml:space="preserve">
     <value>Studenții care scanează acest cod sunt legați automat de acest canal și primesc acest cupon la finalizarea comenzii, fără a-l introduce manual.</value>

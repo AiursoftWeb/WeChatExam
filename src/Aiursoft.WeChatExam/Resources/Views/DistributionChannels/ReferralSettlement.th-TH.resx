@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="&gt; ¥{0} Tax Notice" xml:space="preserve">
+    <value>&gt; ภาษีเมื่อเกิน ¥{0}</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>การดำเนินการ</value>
+  </data>
+  <data name="Adjust Cooling-Off Days" xml:space="preserve">
+    <value>ปรับจำนวนวันพักก่อนคืนเงิน</value>
+  </data>
+  <data name="Cooling Off" xml:space="preserve">
+    <value>อยู่ในช่วงพักการชำระเงิน</value>
+  </data>
+  <data name="Cooling-Off &amp; Deferred" xml:space="preserve">
+    <value>ช่วงพักก่อนกำหนด &amp; ผัดชำระ</value>
+  </data>
+  <data name="Cooling-Off (This Month)" xml:space="preserve">
+    <value>ช่วงพัก (เดือนนี้)</value>
+  </data>
+  <data name="Deferred to Next Month" xml:space="preserve">
+    <value>เลื่อนไปเดือนถัดไป</value>
+  </data>
+  <data name="Deferred to {0}" xml:space="preserve">
+    <value>เลื่อนไป {0}</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>รายละเอียด</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>ปิดใช้งาน</value>
+  </data>
+  <data name="Discount" xml:space="preserve">
+    <value>ส่วนลด</value>
+  </data>
+  <data name="Export Order Breakdown CSV" xml:space="preserve">
+    <value>ส่งออก CSV รายละเอียดคำสั่งซื้อ</value>
+  </data>
+  <data name="Export Payout Summary CSV" xml:space="preserve">
+    <value>ส่งออกสรุปการจ่ายเป็น CSV</value>
+  </data>
+  <data name="Filter by promoter name, code, or WeChat ID..." xml:space="preserve">
+    <value>กรองตามชื่อผู้ส่งเสริม รหัส หรือ WeChat ID...</value>
+  </data>
+  <data name="Matched Promoters" xml:space="preserve">
+    <value>ผู้ส่งเสริมที่ตรงตามเงื่อนไข</value>
+  </data>
+  <data name="Matures At" xml:space="preserve">
+    <value>ครบกำหนดเมื่อ</value>
+  </data>
+  <data name="Missing WeChat ID" xml:space="preserve">
+    <value>ไม่มี WeChat ID</value>
+  </data>
+  <data name="Monthly Referral Settlement" xml:space="preserve">
+    <value>การชำระเงินค่าแนะนำรายเดือน</value>
+  </data>
+  <data name="No minimum payout threshold; every matured order settles in full." xml:space="preserve">
+    <value>ไม่มีขั้นต่ำในการจ่าย; ทุกคำสั่งซื้อที่ครบกำหนดจะได้รับการชำระเงินเต็มจำนวน</value>
+  </data>
+  <data name="No referral orders fall within {0}." xml:space="preserve">
+    <value>ไม่พบคำสั่งซื้อจากการแนะนำใน {0}</value>
+  </data>
+  <data name="No self-service promoters match the current filter." xml:space="preserve">
+    <value>ไม่มีผู้ส่งเสริมการขายแบบบริการตนเองที่ตรงกับตัวกรองปัจจุบัน</value>
+  </data>
+  <data name="Only paid, non-refunded single-tier referral orders that mature in {0} (Asia/Shanghai) are counted as settleable. Late-month orders still within the cooling-off period automatically roll into the next month." xml:space="preserve">
+    <value>เฉพาะคำสั่งซื้อแนะนำแบบชั้นเดียวที่ชำระเงินแล้วและไม่ได้คืนเงิน ซึ่งครบกำหนดในเดือน {0} (Asia/Shanghai) จึงจะถูกรวมในการคำนวณยอดที่พร้อมจ่าย ส่วนคำสั่งซื้อท้ายเดือนที่ยังอยู่ในระยะพักการคืนเงินจะถูกเลื่อนไปรวมกับเดือนถัดไปโดยอัตโนมัติ</value>
+  </data>
+  <data name="Order" xml:space="preserve">
+    <value>คำสั่งซื้อ</value>
+  </data>
+  <data name="Order Settlement Breakdown" xml:space="preserve">
+    <value>สรุปการชำระเงินคำสั่งซื้อ</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>ชำระแล้ว</value>
+  </data>
+  <data name="Paid At" xml:space="preserve">
+    <value>วันที่ชำระ</value>
+  </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>ID WeChat สำหรับรับเงิน</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>ผลิตภัณฑ์</value>
+  </data>
+  <data name="Promoter" xml:space="preserve">
+    <value>ผู้ส่งเสริม</value>
+  </data>
+  <data name="Promoter &amp; Code" xml:space="preserve">
+    <value>ผู้ส่งเสริมและรหัส</value>
+  </data>
+  <data name="Promoter Monthly Payout Summary" xml:space="preserve">
+    <value>สรุปการจ่ายเงินรายเดือนให้ผู้ส่งเสริม</value>
+  </data>
+  <data name="Promoter, Referral Code or WeChat ID" xml:space="preserve">
+    <value>ผู้ส่งเสริม, รหัสแนะนำ หรือ WeChat ID</value>
+  </data>
+  <data name="Promoters exceeding monthly ¥{0} threshold" xml:space="preserve">
+    <value>ผู้ส่งเสริมที่เกินเกณฑ์ ¥{0} ต่อเดือน</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>ค้นหา</value>
+  </data>
+  <data name="Referral Code" xml:space="preserve">
+    <value>รหัสแนะนำ</value>
+  </data>
+  <data name="Refund Cooling-Off Period: {0} day(s)" xml:space="preserve">
+    <value>ระยะเวลาพักการคืนเงิน: {0} วัน</value>
+  </data>
+  <data name="Refunded" xml:space="preserve">
+    <value>คืนเงินแล้ว</value>
+  </data>
+  <data name="Refunded (Excluded)" xml:space="preserve">
+    <value>คืนเงิน (ไม่รวม)</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>รีเซ็ต</value>
+  </data>
+  <data name="Reward" xml:space="preserve">
+    <value>รางวัล</value>
+  </data>
+  <data name="Reward amounts are permanently snapshotted on each order at checkout." xml:space="preserve">
+    <value>จำนวนรางวัลจะถูกบันทึกถาวรในคำสั่งซื้อแต่ละรายการ ณ เวลาชำระเงิน</value>
+  </data>
+  <data name="Self-Service Promoters" xml:space="preserve">
+    <value>ผู้ส่งเสริมแบบบริการตนเอง</value>
+  </data>
+  <data name="Settleable" xml:space="preserve">
+    <value>ชำระได้</value>
+  </data>
+  <data name="Settleable Orders" xml:space="preserve">
+    <value>คำสั่งที่พร้อมชำระ</value>
+  </data>
+  <data name="Settleable Payout" xml:space="preserve">
+    <value>เงินจ่ายที่พร้อมชำระ</value>
+  </data>
+  <data name="Settleable Payout This Month" xml:space="preserve">
+    <value>ยอดจ่ายที่สามารถชำระได้ประจำเดือนนี้</value>
+  </data>
+  <data name="Settlement Month" xml:space="preserve">
+    <value>เดือนการชำระบัญชี</value>
+  </data>
+  <data name="Settlement Status" xml:space="preserve">
+    <value>สถานะการชำระเงิน</value>
+  </data>
+  <data name="Single-tier direct referral payout reconciliation with cooling-off protection and labor-income tax notices." xml:space="preserve">
+    <value>การตรวจสอบความถูกต้องของเงินค่าแนะนำโดยตรงระดับเดียวพร้อมการคุ้มครองระยะพักตัวและใบแจ้งภาษีเงินได้บุคคลธรรมดา</value>
+  </data>
+  <data name="Standard Price" xml:space="preserve">
+    <value>ราคาปกติ</value>
+  </data>
+  <data name="Student" xml:space="preserve">
+    <value>นักเรียน</value>
+  </data>
+  <data name="Tax Compliance Reminder" xml:space="preserve">
+    <value>คำเตือนเกี่ยวกับการปฏิบัติตามข้อกำหนดด้านภาษี</value>
+  </data>
+  <data name="Tax Withholding Notices (&gt; ¥{0})" xml:space="preserve">
+    <value>การแจ้งเตือนการหักภาษี ณ ที่จ่าย (&gt; ¥{0})</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>ดู</value>
+  </data>
+  <data name="{0} order record(s) in report" xml:space="preserve">
+    <value>บันทึกคำสั่งซื้อ {0} รายการในรายงาน</value>
+  </data>
+  <data name="{0} order(s)" xml:space="preserve">
+    <value>{0} รายการคำสั่งซื้อ</value>
+  </data>
+  <data name="{0} order(s) awaiting maturity" xml:space="preserve">
+    <value>{0} คำสั่งซื้อที่ยังไม่ถึงกำหนด</value>
+  </data>
+  <data name="{0} order(s) · {1} promoter(s)" xml:space="preserve">
+    <value>{0} คำสั่ง · {1} ผู้ส่งเสริม</value>
+  </data>
+  <data name="{0} promoter(s) have settleable monthly payouts exceeding ¥{1}. Please handle personal labor-income tax withholding and declaration before disbursing." xml:space="preserve">
+    <value>ผู้ส่งเสริม {0} รายมีรายได้รายเดือนที่พร้อมจ่ายเกิน ¥{1} กรุณาจัดการหักภาษีเงินได้บุคคลธรรมดาและยื่นภาษีก่อนการจ่ายเงิน</value>
+  </data>
+
+</root>

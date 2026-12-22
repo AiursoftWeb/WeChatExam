@@ -21,6 +21,9 @@
       <data name="Actions" xml:space="preserve">
     <value>إجراءات</value>
   </data>
+  <data name="Agency Channels" xml:space="preserve">
+    <value>قنوات الوكلاء</value>
+  </data>
   <data name="Agency Name" xml:space="preserve">
     <value>اسم الوكالة</value>
   </data>
@@ -51,23 +54,50 @@
   <data name="Enabled" xml:space="preserve">
     <value>مُفعّل</value>
   </data>
+  <data name="Enrolled At" xml:space="preserve">
+    <value>تاريخ التسجيل</value>
+  </data>
+  <data name="Monthly Referral Settlement" xml:space="preserve">
+    <value>تسوية الإحالات الشهرية</value>
+  </data>
   <data name="No channels match your search query." xml:space="preserve">
     <value>لا توجد قنوات تطابق استعلام البحث الخاص بك.</value>
   </data>
   <data name="No distribution channels found. Click &apos;Create Channel&apos; to add one." xml:space="preserve">
     <value>لم يتم العثور على قنوات توزيع. انقر على &quot;إنشاء قناة&quot; لإضافة واحدة.</value>
   </data>
+  <data name="No students have enrolled in the self-service referral program yet." xml:space="preserve">
+    <value>لم يتسجّل أي طلاب في برنامج الإحالة ذاتي الخدمة بعد.</value>
+  </data>
+  <data name="Not Provided" xml:space="preserve">
+    <value>غير متوفر</value>
+  </data>
   <data name="Paid Orders" xml:space="preserve">
     <value>الطلبات المدفوعة</value>
   </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>معرّف WeChat للدفع</value>
+  </data>
   <data name="Primary Coupon" xml:space="preserve">
     <value>القسيمة الرئيسية</value>
+  </data>
+  <data name="Promoter" xml:space="preserve">
+    <value>المرجِع</value>
+  </data>
+  <data name="Referral Code" xml:space="preserve">
+    <value>رمز الإحالة</value>
   </data>
   <data name="Registrations" xml:space="preserve">
     <value>التسجيلات</value>
   </data>
   <data name="Search by agency name or code..." xml:space="preserve">
     <value>بحث حسب اسم الوكالة أو الرمز...</value>
+  </data>
+  <data name="Search by promoter, WeChat ID or code..." xml:space="preserve">
+    <value>البحث بالوسيط أو معرف WeChat أو الرمز...</value>
+  </data>
+  <data name="Self-Service Promoters" xml:space="preserve">
+    <value>المروّجون للخدمة الذاتية</value>
   </data>
   <data name="Status" xml:space="preserve">
     <value>الحالة</value>

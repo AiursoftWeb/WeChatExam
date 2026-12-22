@@ -36,6 +36,9 @@
   <data name="Back to List" xml:space="preserve">
     <value>Listeye Dön</value>
   </data>
+  <data name="By Product Referral Rules" xml:space="preserve">
+    <value>Ürün Referans Kurallarına Göre</value>
+  </data>
   <data name="Channel Details" xml:space="preserve">
     <value>Kanal Detayları</value>
   </data>
@@ -93,14 +96,23 @@
   <data name="Export Channel CSV" xml:space="preserve">
     <value>Kanal CSV Dışa Aktar</value>
   </data>
+  <data name="Follows VIP product settings" xml:space="preserve">
+    <value>VIP ürün ayarlarını izler</value>
+  </data>
   <data name="Global" xml:space="preserve">
     <value>Genel</value>
   </data>
   <data name="Multi Use" xml:space="preserve">
     <value>Çoklu Kullanım</value>
   </data>
+  <data name="Not Provided" xml:space="preserve">
+    <value>Bulunamadı</value>
+  </data>
   <data name="Not Used" xml:space="preserve">
     <value>Kullanılmadı</value>
+  </data>
+  <data name="Owner Account" xml:space="preserve">
+    <value>Sahip Hesap</value>
   </data>
   <data name="Paid Orders" xml:space="preserve">
     <value>Ödeme Yapılan Siparişler</value>
@@ -111,6 +123,9 @@
   <data name="Payment statistics are not yet implemented." xml:space="preserve">
     <value>Ödeme istatistikleri henüz uygulanmamıştır.</value>
   </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>Ödeme WeChat Kimliği</value>
+  </data>
   <data name="Promo QR" xml:space="preserve">
     <value>Promosyon QR</value>
   </data>
@@ -119,6 +134,12 @@
   </data>
   <data name="Review Deletion" xml:space="preserve">
     <value>Silinmeyi İncele</value>
+  </data>
+  <data name="Self-Service Promoter" xml:space="preserve">
+    <value>Öz-Hizmet Tanıtıcı</value>
+  </data>
+  <data name="Self-Service Referral" xml:space="preserve">
+    <value>Kendin Yap Havale</value>
   </data>
   <data name="Single Use" xml:space="preserve">
     <value>Tek Kullanımlık</value>
