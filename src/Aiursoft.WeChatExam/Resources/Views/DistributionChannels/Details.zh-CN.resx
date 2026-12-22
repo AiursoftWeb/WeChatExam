@@ -105,11 +105,11 @@
   <data name="Multi Use" xml:space="preserve">
     <value>多次使用</value>
   </data>
-  <data name="Not Used" xml:space="preserve">
-    <value>未使用</value>
-  </data>
   <data name="Not Provided" xml:space="preserve">
     <value>未填写</value>
+  </data>
+  <data name="Not Used" xml:space="preserve">
+    <value>未使用</value>
   </data>
   <data name="Owner Account" xml:space="preserve">
     <value>归属学员账号</value>
@@ -117,14 +117,14 @@
   <data name="Paid Orders" xml:space="preserve">
     <value>已支付订单</value>
   </data>
-  <data name="Payout WeChat ID" xml:space="preserve">
-    <value>收款微信号</value>
-  </data>
   <data name="Payment permission required" xml:space="preserve">
     <value>需要支付权限</value>
   </data>
   <data name="Payment statistics are not yet implemented." xml:space="preserve">
     <value>支付统计功能尚未实现。</value>
+  </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>收款微信号</value>
   </data>
   <data name="Promo QR" xml:space="preserve">
     <value>推广太阳码</value>

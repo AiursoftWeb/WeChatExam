@@ -21,8 +21,14 @@
       <data name="Applicable Products &amp; Discounts" xml:space="preserve">
     <value>Применимые продукты и скидки</value>
   </data>
+  <data name="Applicable Products &amp; Referral Benefits" xml:space="preserve">
+    <value>Применимые продукты и преимущества реферальной программы</value>
+  </data>
   <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
     <value>Так как этот купонный код содержит не-ASCII-символы или превышает 30 символов, для совместимости с WeChat автоматически используется компактный ASCII-токен сцены.</value>
+  </data>
+  <data name="By Product Referral Rules" xml:space="preserve">
+    <value>По правилам реферального вознаграждения за продукт</value>
   </data>
   <data name="Currently Unavailable" xml:space="preserve">
     <value>Временно недоступно</value>
@@ -35,6 +41,9 @@
   </data>
   <data name="Final Price" xml:space="preserve">
     <value>Итоговая цена</value>
+  </data>
+  <data name="Friend Discount" xml:space="preserve">
+    <value>Скидка другу</value>
   </data>
   <data name="Home Page" xml:space="preserve">
     <value>Главная страница</value>
@@ -53,6 +62,9 @@
   </data>
   <data name="Product" xml:space="preserve">
     <value>Товар</value>
+  </data>
+  <data name="Promoter Reward" xml:space="preserve">
+    <value>Награда рефереру</value>
   </data>
   <data name="Promotion Copy &amp; Parameters" xml:space="preserve">
     <value>Промо-текст и параметры</value>
@@ -74,6 +86,12 @@
   </data>
   <data name="Release Version" xml:space="preserve">
     <value>Релизная версия</value>
+  </data>
+  <data name="Self-Service Referral" xml:space="preserve">
+    <value>Самостоятельная рекомендация</value>
+  </data>
+  <data name="Standard Price" xml:space="preserve">
+    <value>Стандартная цена</value>
   </data>
   <data name="Students who scan this code are automatically bound to this channel and receive this coupon at checkout without typing it manually." xml:space="preserve">
     <value>Студенты, сканирующие этот код, автоматически привязываются к этому каналу и получают этот купон при оформлении заказа без необходимости вводить его вручную.</value>

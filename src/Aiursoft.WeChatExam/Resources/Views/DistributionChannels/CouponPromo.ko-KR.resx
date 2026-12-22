@@ -21,8 +21,14 @@
       <data name="Applicable Products &amp; Discounts" xml:space="preserve">
     <value>적용 제품 및 할인</value>
   </data>
+  <data name="Applicable Products &amp; Referral Benefits" xml:space="preserve">
+    <value>적용 대상 제품 및 추천 혜택</value>
+  </data>
   <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
     <value>이 쿠폰 코드가 비-ASCII 문자를 포함하거나 30자를 초과하므로, WeChat 호환성을 위해 자동으로 압축된 ASCII 씬 토큰이 사용됩니다.</value>
+  </data>
+  <data name="By Product Referral Rules" xml:space="preserve">
+    <value>제품 추천 규칙에 따라</value>
   </data>
   <data name="Currently Unavailable" xml:space="preserve">
     <value>현재 사용 불가</value>
@@ -35,6 +41,9 @@
   </data>
   <data name="Final Price" xml:space="preserve">
     <value>최종 가격</value>
+  </data>
+  <data name="Friend Discount" xml:space="preserve">
+    <value>친구 할인</value>
   </data>
   <data name="Home Page" xml:space="preserve">
     <value>홈 페이지</value>
@@ -53,6 +62,9 @@
   </data>
   <data name="Product" xml:space="preserve">
     <value>제품</value>
+  </data>
+  <data name="Promoter Reward" xml:space="preserve">
+    <value>홍보자 보상</value>
   </data>
   <data name="Promotion Copy &amp; Parameters" xml:space="preserve">
     <value>프로모션 문구 및 매개변수</value>
@@ -74,6 +86,12 @@
   </data>
   <data name="Release Version" xml:space="preserve">
     <value>正式版</value>
+  </data>
+  <data name="Self-Service Referral" xml:space="preserve">
+    <value>셀프 서비스 추천</value>
+  </data>
+  <data name="Standard Price" xml:space="preserve">
+    <value>정가</value>
   </data>
   <data name="Students who scan this code are automatically bound to this channel and receive this coupon at checkout without typing it manually." xml:space="preserve">
     <value>이 코드를 스캔한 학생은 자동으로 해당 채널에 연결되며, 수동으로 입력하지 않아도 결제 시 이 쿠폰을 자동으로 적용받습니다.</value>

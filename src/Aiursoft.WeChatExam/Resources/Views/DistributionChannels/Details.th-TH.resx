@@ -36,6 +36,9 @@
   <data name="Back to List" xml:space="preserve">
     <value>กลับไปยังรายการ</value>
   </data>
+  <data name="By Product Referral Rules" xml:space="preserve">
+    <value>ตามกฎการแนะนำผลิตภัณฑ์</value>
+  </data>
   <data name="Channel Details" xml:space="preserve">
     <value>รายละเอียดช่องทาง</value>
   </data>
@@ -93,14 +96,23 @@
   <data name="Export Channel CSV" xml:space="preserve">
     <value>ส่งออก CSV ของช่องทาง</value>
   </data>
+  <data name="Follows VIP product settings" xml:space="preserve">
+    <value>ใช้ตามการตั้งค่าผลิตภัณฑ์ VIP</value>
+  </data>
   <data name="Global" xml:space="preserve">
     <value>ทั่วโลก</value>
   </data>
   <data name="Multi Use" xml:space="preserve">
     <value>ใช้หลายครั้ง</value>
   </data>
+  <data name="Not Provided" xml:space="preserve">
+    <value>ไม่ได้ระบุ</value>
+  </data>
   <data name="Not Used" xml:space="preserve">
     <value>ยังไม่ถูกใช้งาน</value>
+  </data>
+  <data name="Owner Account" xml:space="preserve">
+    <value>บัญชีผู้เป็นเจ้าของ</value>
   </data>
   <data name="Paid Orders" xml:space="preserve">
     <value>คำสั่งซื้อที่ชำระเงินแล้ว</value>
@@ -111,6 +123,9 @@
   <data name="Payment statistics are not yet implemented." xml:space="preserve">
     <value>สถิติการชำระเงินยังไม่ได้ถูกพัฒนา</value>
   </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>WeChat ID สำหรับจ่ายเงิน</value>
+  </data>
   <data name="Promo QR" xml:space="preserve">
     <value>QR โปรโมชัน</value>
   </data>
@@ -119,6 +134,12 @@
   </data>
   <data name="Review Deletion" xml:space="preserve">
     <value>ตรวจสอบการลบ</value>
+  </data>
+  <data name="Self-Service Promoter" xml:space="preserve">
+    <value>ผู้ส่งเสริมบริการตนเอง</value>
+  </data>
+  <data name="Self-Service Referral" xml:space="preserve">
+    <value>การแนะนำด้วยตนเอง</value>
   </data>
   <data name="Single Use" xml:space="preserve">
     <value>ใช้ครั้งเดียว</value>

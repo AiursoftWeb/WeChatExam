@@ -36,6 +36,9 @@
   <data name="Back to List" xml:space="preserve">
     <value>العودة إلى القائمة</value>
   </data>
+  <data name="By Product Referral Rules" xml:space="preserve">
+    <value>وفقاً لقواعد إحالة المنتج</value>
+  </data>
   <data name="Channel Details" xml:space="preserve">
     <value>تفاصيل القناة</value>
   </data>
@@ -93,14 +96,23 @@
   <data name="Export Channel CSV" xml:space="preserve">
     <value>تصدير CSV للقناة</value>
   </data>
+  <data name="Follows VIP product settings" xml:space="preserve">
+    <value>يتبع إعدادات منتجات VIP</value>
+  </data>
   <data name="Global" xml:space="preserve">
     <value>عالمي</value>
   </data>
   <data name="Multi Use" xml:space="preserve">
     <value>استخدام متعدد</value>
   </data>
+  <data name="Not Provided" xml:space="preserve">
+    <value>غير مُقدَّم</value>
+  </data>
   <data name="Not Used" xml:space="preserve">
     <value>غير مستخدم</value>
+  </data>
+  <data name="Owner Account" xml:space="preserve">
+    <value>حساب المالك</value>
   </data>
   <data name="Paid Orders" xml:space="preserve">
     <value>الطلبات المدفوعة</value>
@@ -111,6 +123,9 @@
   <data name="Payment statistics are not yet implemented." xml:space="preserve">
     <value>إحصائيات الدفع لم تُطبّق بعد.</value>
   </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>معرّف وي تشات للصرف</value>
+  </data>
   <data name="Promo QR" xml:space="preserve">
     <value>رمز QR الترويجي</value>
   </data>
@@ -119,6 +134,12 @@
   </data>
   <data name="Review Deletion" xml:space="preserve">
     <value>مراجعة الحذف</value>
+  </data>
+  <data name="Self-Service Promoter" xml:space="preserve">
+    <value>مروّج الخدمة الذاتية</value>
+  </data>
+  <data name="Self-Service Referral" xml:space="preserve">
+    <value>إحالة ذاتية الخدمة</value>
   </data>
   <data name="Single Use" xml:space="preserve">
     <value>استخدام واحد</value>

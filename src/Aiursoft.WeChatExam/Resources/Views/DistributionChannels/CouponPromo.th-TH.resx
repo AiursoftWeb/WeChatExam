@@ -21,8 +21,14 @@
       <data name="Applicable Products &amp; Discounts" xml:space="preserve">
     <value>ผลิตภัณฑ์และส่วนลดที่ใช้ได้</value>
   </data>
+  <data name="Applicable Products &amp; Referral Benefits" xml:space="preserve">
+    <value>ผลิตภัณฑ์ที่รองรับและสิทธิประโยชน์จากการแนะนำ</value>
+  </data>
   <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
     <value>เนื่องจากโค้ดคูปองนี้มีอักขระที่ไม่ใช่ ASCII หรือมีจำนวนตัวอักษรเกิน 30 ตัว จึงใช้โทเคนฉาก ASCII แบบกะทัดรัดโดยอัตโนมัติเพื่อรองรับความเข้ากันได้กับ WeChat</value>
+  </data>
+  <data name="By Product Referral Rules" xml:space="preserve">
+    <value>ตามกฎการแนะนำผลิตภัณฑ์</value>
   </data>
   <data name="Currently Unavailable" xml:space="preserve">
     <value>ไม่พร้อมใช้งานชั่วคราว</value>
@@ -35,6 +41,9 @@
   </data>
   <data name="Final Price" xml:space="preserve">
     <value>ราคาสุดท้าย</value>
+  </data>
+  <data name="Friend Discount" xml:space="preserve">
+    <value>ส่วนลดเพื่อน</value>
   </data>
   <data name="Home Page" xml:space="preserve">
     <value>หน้าแรก</value>
@@ -53,6 +62,9 @@
   </data>
   <data name="Product" xml:space="preserve">
     <value>สินค้า</value>
+  </data>
+  <data name="Promoter Reward" xml:space="preserve">
+    <value>รางวัลผู้แนะนำ</value>
   </data>
   <data name="Promotion Copy &amp; Parameters" xml:space="preserve">
     <value>ข้อความส่งเสริมการขายและพารามิเตอร์</value>
@@ -74,6 +86,12 @@
   </data>
   <data name="Release Version" xml:space="preserve">
     <value>เวอร์ชัน正式版</value>
+  </data>
+  <data name="Self-Service Referral" xml:space="preserve">
+    <value>การแนะนำด้วยตนเอง</value>
+  </data>
+  <data name="Standard Price" xml:space="preserve">
+    <value>ราคาปกติ</value>
   </data>
   <data name="Students who scan this code are automatically bound to this channel and receive this coupon at checkout without typing it manually." xml:space="preserve">
     <value>นักศึกษาที่สแกนโค้ดนี้จะถูกผูกกับช่องทางการขายนี้โดยอัตโนมัติ และรับคูปองนี้เมื่อชำระเงินโดยไม่ต้องพิมพ์เอง</value>

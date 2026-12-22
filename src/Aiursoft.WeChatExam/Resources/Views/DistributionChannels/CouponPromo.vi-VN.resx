@@ -21,8 +21,14 @@
       <data name="Applicable Products &amp; Discounts" xml:space="preserve">
     <value>Sản phẩm &amp; Giảm giá áp dụng</value>
   </data>
+  <data name="Applicable Products &amp; Referral Benefits" xml:space="preserve">
+    <value>Sản phẩm áp dụng &amp; Quyền lợi giới thiệu</value>
+  </data>
   <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
     <value>Vì mã giảm giá này chứa các ký tự không phải ASCII hoặc vượt quá 30 ký tự, một token cảnh ASCII ngắn gọn sẽ được sử dụng tự động để đảm bảo tương thích với WeChat.</value>
+  </data>
+  <data name="By Product Referral Rules" xml:space="preserve">
+    <value>Theo quy tắc giới thiệu sản phẩm</value>
   </data>
   <data name="Currently Unavailable" xml:space="preserve">
     <value>Hiện không khả dụng</value>
@@ -35,6 +41,9 @@
   </data>
   <data name="Final Price" xml:space="preserve">
     <value>Giá cuối cùng</value>
+  </data>
+  <data name="Friend Discount" xml:space="preserve">
+    <value>Giảm giá cho bạn bè</value>
   </data>
   <data name="Home Page" xml:space="preserve">
     <value>Trang chủ</value>
@@ -53,6 +62,9 @@
   </data>
   <data name="Product" xml:space="preserve">
     <value>Sản phẩm</value>
+  </data>
+  <data name="Promoter Reward" xml:space="preserve">
+    <value>Thưởng cho người giới thiệu</value>
   </data>
   <data name="Promotion Copy &amp; Parameters" xml:space="preserve">
     <value>Bản sao khuyến mãi &amp; Tham số</value>
@@ -74,6 +86,12 @@
   </data>
   <data name="Release Version" xml:space="preserve">
     <value>Phiên bản chính thức</value>
+  </data>
+  <data name="Self-Service Referral" xml:space="preserve">
+    <value>Giới thiệu tự phục vụ</value>
+  </data>
+  <data name="Standard Price" xml:space="preserve">
+    <value>Giá tiêu chuẩn</value>
   </data>
   <data name="Students who scan this code are automatically bound to this channel and receive this coupon at checkout without typing it manually." xml:space="preserve">
     <value>Sinh viên quét mã này sẽ tự động được liên kết với kênh này và nhận mã giảm giá khi thanh toán mà không cần nhập thủ công.</value>

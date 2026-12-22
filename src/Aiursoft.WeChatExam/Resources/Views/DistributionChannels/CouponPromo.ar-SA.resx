@@ -21,8 +21,14 @@
       <data name="Applicable Products &amp; Discounts" xml:space="preserve">
     <value>المنتجات والخصومات المطبقة</value>
   </data>
+  <data name="Applicable Products &amp; Referral Benefits" xml:space="preserve">
+    <value>المنتجات المؤهلة ومزايا الإحالة</value>
+  </data>
   <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
     <value>نظرًا لأن رمز القسيمة هذا يحتوي على أحرف غير ASCII أو يتجاوز 30 حرفًا، يتم استخدام رمز مشهد ASCII مضغوط تلقائيًا لضمان التوافق مع WeChat.</value>
+  </data>
+  <data name="By Product Referral Rules" xml:space="preserve">
+    <value>وفقًا لقواعد إحالة المنتجات</value>
   </data>
   <data name="Currently Unavailable" xml:space="preserve">
     <value>غير متوفر حالياً</value>
@@ -35,6 +41,9 @@
   </data>
   <data name="Final Price" xml:space="preserve">
     <value>السعر النهائي</value>
+  </data>
+  <data name="Friend Discount" xml:space="preserve">
+    <value>خصم الأصدقاء</value>
   </data>
   <data name="Home Page" xml:space="preserve">
     <value>الصف الرئيسي</value>
@@ -53,6 +62,9 @@
   </data>
   <data name="Product" xml:space="preserve">
     <value>المنتج</value>
+  </data>
+  <data name="Promoter Reward" xml:space="preserve">
+    <value>مكافأة المُروّج</value>
   </data>
   <data name="Promotion Copy &amp; Parameters" xml:space="preserve">
     <value>نص الترويج والبارامترات</value>
@@ -74,6 +86,12 @@
   </data>
   <data name="Release Version" xml:space="preserve">
     <value>الإصدار الرسمي</value>
+  </data>
+  <data name="Self-Service Referral" xml:space="preserve">
+    <value>إحالة ذاتية الخدمة</value>
+  </data>
+  <data name="Standard Price" xml:space="preserve">
+    <value>السعر القياسي</value>
   </data>
   <data name="Students who scan this code are automatically bound to this channel and receive this coupon at checkout without typing it manually." xml:space="preserve">
     <value>الطلاب الذين يمسحون هذا الرمز يتم ربطهم تلقائيًا بهذا القناة ويحصلون على هذا القسيمة عند إتمام عملية الشراء دون الحاجة إلى إدخالها يدويًا.</value>

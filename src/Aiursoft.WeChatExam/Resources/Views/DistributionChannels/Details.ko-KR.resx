@@ -36,6 +36,9 @@
   <data name="Back to List" xml:space="preserve">
     <value>목록으로 돌아가기</value>
   </data>
+  <data name="By Product Referral Rules" xml:space="preserve">
+    <value>제품 추천 규칙에 따라</value>
+  </data>
   <data name="Channel Details" xml:space="preserve">
     <value>채널 세부 정보</value>
   </data>
@@ -93,14 +96,23 @@
   <data name="Export Channel CSV" xml:space="preserve">
     <value>채널 CSV 내보내기</value>
   </data>
+  <data name="Follows VIP product settings" xml:space="preserve">
+    <value>VIP 상품 설정을 따름</value>
+  </data>
   <data name="Global" xml:space="preserve">
     <value>글로벌</value>
   </data>
   <data name="Multi Use" xml:space="preserve">
     <value>다중 사용</value>
   </data>
+  <data name="Not Provided" xml:space="preserve">
+    <value>미입력</value>
+  </data>
   <data name="Not Used" xml:space="preserve">
     <value>사용 안 함</value>
+  </data>
+  <data name="Owner Account" xml:space="preserve">
+    <value>소유자 계정</value>
   </data>
   <data name="Paid Orders" xml:space="preserve">
     <value>결제 완료 주문</value>
@@ -111,6 +123,9 @@
   <data name="Payment statistics are not yet implemented." xml:space="preserve">
     <value>결제 통계는 아직 구현되지 않았습니다.</value>
   </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>정산 WeChat ID</value>
+  </data>
   <data name="Promo QR" xml:space="preserve">
     <value>프로모 QR</value>
   </data>
@@ -119,6 +134,12 @@
   </data>
   <data name="Review Deletion" xml:space="preserve">
     <value>삭제 확인</value>
+  </data>
+  <data name="Self-Service Promoter" xml:space="preserve">
+    <value>셀프 서비스 프로모터</value>
+  </data>
+  <data name="Self-Service Referral" xml:space="preserve">
+    <value>셀프 서비스 추천</value>
   </data>
   <data name="Single Use" xml:space="preserve">
     <value>단일 사용</value>

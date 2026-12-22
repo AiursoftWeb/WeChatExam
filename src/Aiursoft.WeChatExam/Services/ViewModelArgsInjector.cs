@@ -197,6 +197,7 @@ public class ViewModelArgsInjector(
         _ = localizer["Internal Server Error"];
         _ = localizer["Not Found"];
         _ = localizer["Promotion QR Code"];
+        _ = localizer["Referral Settlement"];
     }
 
     public void InjectSimple(

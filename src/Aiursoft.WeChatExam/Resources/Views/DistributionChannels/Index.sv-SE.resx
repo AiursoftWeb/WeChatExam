@@ -21,6 +21,9 @@
       <data name="Actions" xml:space="preserve">
     <value>Åtgärder</value>
   </data>
+  <data name="Agency Channels" xml:space="preserve">
+    <value>Agentkanaler</value>
+  </data>
   <data name="Agency Name" xml:space="preserve">
     <value>Myndighetsnamn</value>
   </data>
@@ -51,23 +54,50 @@
   <data name="Enabled" xml:space="preserve">
     <value>Aktiverat</value>
   </data>
+  <data name="Enrolled At" xml:space="preserve">
+    <value>Registrerad den</value>
+  </data>
+  <data name="Monthly Referral Settlement" xml:space="preserve">
+    <value>Månadsvis uppdragssammanställning</value>
+  </data>
   <data name="No channels match your search query." xml:space="preserve">
     <value>Inga kanaler matchar din sökfråga.</value>
   </data>
   <data name="No distribution channels found. Click &apos;Create Channel&apos; to add one." xml:space="preserve">
     <value>Inga distributionskanaler hittades. Klicka på &quot;Skapa kanal&quot; för att lägga till en.</value>
   </data>
+  <data name="No students have enrolled in the self-service referral program yet." xml:space="preserve">
+    <value>Inga studenter har anmält sig till det självservicerelaterade rekryteringsprogrammet ännu.</value>
+  </data>
+  <data name="Not Provided" xml:space="preserve">
+    <value>Ej angiven</value>
+  </data>
   <data name="Paid Orders" xml:space="preserve">
     <value>Betalda beställningar</value>
   </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>Utbetalnings-WeChat-ID</value>
+  </data>
   <data name="Primary Coupon" xml:space="preserve">
     <value>Primär kupong</value>
+  </data>
+  <data name="Promoter" xml:space="preserve">
+    <value>Promotör</value>
+  </data>
+  <data name="Referral Code" xml:space="preserve">
+    <value>Vistelsesedel</value>
   </data>
   <data name="Registrations" xml:space="preserve">
     <value>Registreringar</value>
   </data>
   <data name="Search by agency name or code..." xml:space="preserve">
     <value>Sök på myndighetsnamn eller kod...</value>
+  </data>
+  <data name="Search by promoter, WeChat ID or code..." xml:space="preserve">
+    <value>Sök efter promotorn, WeChat-ID eller kod...</value>
+  </data>
+  <data name="Self-Service Promoters" xml:space="preserve">
+    <value>Självbetjäningsförsäljare</value>
   </data>
   <data name="Status" xml:space="preserve">
     <value>Status</value>

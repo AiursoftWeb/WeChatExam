@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="&gt; ¥{0} Tax Notice" xml:space="preserve">
+    <value>&gt; ¥{0} Aviso de Imposto</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Ações</value>
+  </data>
+  <data name="Adjust Cooling-Off Days" xml:space="preserve">
+    <value>Ajustar Dias de Carência</value>
+  </data>
+  <data name="Cooling Off" xml:space="preserve">
+    <value>Período de Carência</value>
+  </data>
+  <data name="Cooling-Off &amp; Deferred" xml:space="preserve">
+    <value>Período de Carência e Diferido</value>
+  </data>
+  <data name="Cooling-Off (This Month)" xml:space="preserve">
+    <value>Período de Carência (Este Mês)</value>
+  </data>
+  <data name="Deferred to Next Month" xml:space="preserve">
+    <value>Adiado para o Próximo Mês</value>
+  </data>
+  <data name="Deferred to {0}" xml:space="preserve">
+    <value>Adiado para {0}</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Detalhes</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Desativado</value>
+  </data>
+  <data name="Discount" xml:space="preserve">
+    <value>Desconto</value>
+  </data>
+  <data name="Export Order Breakdown CSV" xml:space="preserve">
+    <value>Exportar CSV com Detalhamento dos Pedidos</value>
+  </data>
+  <data name="Export Payout Summary CSV" xml:space="preserve">
+    <value>Exportar Resumo de Pagamentos em CSV</value>
+  </data>
+  <data name="Filter by promoter name, code, or WeChat ID..." xml:space="preserve">
+    <value>Filtrar por nome do promotor, código ou ID do WeChat...</value>
+  </data>
+  <data name="Matched Promoters" xml:space="preserve">
+    <value>Promotores Correspondentes</value>
+  </data>
+  <data name="Matures At" xml:space="preserve">
+    <value>Vencimento</value>
+  </data>
+  <data name="Missing WeChat ID" xml:space="preserve">
+    <value>ID do WeChat ausente</value>
+  </data>
+  <data name="Monthly Referral Settlement" xml:space="preserve">
+    <value>Liquidação Mensal de Indicações</value>
+  </data>
+  <data name="No minimum payout threshold; every matured order settles in full." xml:space="preserve">
+    <value>Sem valor mínimo de pagamento; todo pedido maduro é liquidado integralmente.</value>
+  </data>
+  <data name="No referral orders fall within {0}." xml:space="preserve">
+    <value>Nenhum pedido de indicação está dentro de {0}.</value>
+  </data>
+  <data name="No self-service promoters match the current filter." xml:space="preserve">
+    <value>Nenhum promotor de serviço próprio corresponde ao filtro atual.</value>
+  </data>
+  <data name="Only paid, non-refunded single-tier referral orders that mature in {0} (Asia/Shanghai) are counted as settleable. Late-month orders still within the cooling-off period automatically roll into the next month." xml:space="preserve">
+    <value>Apenas pedidos de indicação de nível único, pagos e sem reembolso, que amadurecem em {0} (Asia/Shanghai), são considerados elegíveis para liquidação. Pedidos do final do mês que ainda estão no período de carência são automaticamente transferidos para o mês seguinte.</value>
+  </data>
+  <data name="Order" xml:space="preserve">
+    <value>Pedido</value>
+  </data>
+  <data name="Order Settlement Breakdown" xml:space="preserve">
+    <value>Detalhamento do Pagamento do Pedido</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>Pago</value>
+  </data>
+  <data name="Paid At" xml:space="preserve">
+    <value>Pago Em</value>
+  </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>ID do WeChat para Pagamento</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>Produto</value>
+  </data>
+  <data name="Promoter" xml:space="preserve">
+    <value>Promotor</value>
+  </data>
+  <data name="Promoter &amp; Code" xml:space="preserve">
+    <value>Promotor e Código</value>
+  </data>
+  <data name="Promoter Monthly Payout Summary" xml:space="preserve">
+    <value>Resumo dos Pagamentos Mensais aos Promotores</value>
+  </data>
+  <data name="Promoter, Referral Code or WeChat ID" xml:space="preserve">
+    <value>Promotor, Código de Indicação ou ID do WeChat</value>
+  </data>
+  <data name="Promoters exceeding monthly ¥{0} threshold" xml:space="preserve">
+    <value>Promotores que excedem o limite mensal de ¥{0}</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>Consultar</value>
+  </data>
+  <data name="Referral Code" xml:space="preserve">
+    <value>Código de Indicação</value>
+  </data>
+  <data name="Refund Cooling-Off Period: {0} day(s)" xml:space="preserve">
+    <value>Período de Carência para Reembolso: {0} dia(s)</value>
+  </data>
+  <data name="Refunded" xml:space="preserve">
+    <value>Reembolsado</value>
+  </data>
+  <data name="Refunded (Excluded)" xml:space="preserve">
+    <value>Reembolsado (Excluído)</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Redefinir</value>
+  </data>
+  <data name="Reward" xml:space="preserve">
+    <value>Recompensa</value>
+  </data>
+  <data name="Reward amounts are permanently snapshotted on each order at checkout." xml:space="preserve">
+    <value>Os valores de recompensa são permanentemente registrados em cada pedido no momento do checkout.</value>
+  </data>
+  <data name="Self-Service Promoters" xml:space="preserve">
+    <value>Promotores de Autoatendimento</value>
+  </data>
+  <data name="Settleable" xml:space="preserve">
+    <value>Liquidável</value>
+  </data>
+  <data name="Settleable Orders" xml:space="preserve">
+    <value>Pedidos Liquidáveis</value>
+  </data>
+  <data name="Settleable Payout" xml:space="preserve">
+    <value>Pagamento Elegível</value>
+  </data>
+  <data name="Settleable Payout This Month" xml:space="preserve">
+    <value>Pagamento Liquidável Este Mês</value>
+  </data>
+  <data name="Settlement Month" xml:space="preserve">
+    <value>Mês de Liquidação</value>
+  </data>
+  <data name="Settlement Status" xml:space="preserve">
+    <value>Status do Liquidamento</value>
+  </data>
+  <data name="Single-tier direct referral payout reconciliation with cooling-off protection and labor-income tax notices." xml:space="preserve">
+    <value>Conciliação de pagamentos de indicação direta de um único nível com proteção de período de carência e avisos de imposto sobre renda do trabalho.</value>
+  </data>
+  <data name="Standard Price" xml:space="preserve">
+    <value>Preço Padrão</value>
+  </data>
+  <data name="Student" xml:space="preserve">
+    <value>Aluno</value>
+  </data>
+  <data name="Tax Compliance Reminder" xml:space="preserve">
+    <value>Lembrete de Conformidade Fiscal</value>
+  </data>
+  <data name="Tax Withholding Notices (&gt; ¥{0})" xml:space="preserve">
+    <value>Notificações de Retenção de Imposto (&gt; ¥{0})</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>Visualizar</value>
+  </data>
+  <data name="{0} order record(s) in report" xml:space="preserve">
+    <value>{0} registro(s) de pedido(s) no relatório</value>
+  </data>
+  <data name="{0} order(s)" xml:space="preserve">
+    <value>{0} pedido(s)</value>
+  </data>
+  <data name="{0} order(s) awaiting maturity" xml:space="preserve">
+    <value>{0} pedido(s) aguardando maturidade</value>
+  </data>
+  <data name="{0} order(s) · {1} promoter(s)" xml:space="preserve">
+    <value>{0} pedido(s) · {1} promotor(es)</value>
+  </data>
+  <data name="{0} promoter(s) have settleable monthly payouts exceeding ¥{1}. Please handle personal labor-income tax withholding and declaration before disbursing." xml:space="preserve">
+    <value>{0} promotor(es) têm pagamentos mensais a liquidar que excedem ¥{1}. Por favor, realize a retenção e a declaração do imposto de renda sobre rendimentos do trabalho antes do pagamento.</value>
+  </data>
+
+</root>

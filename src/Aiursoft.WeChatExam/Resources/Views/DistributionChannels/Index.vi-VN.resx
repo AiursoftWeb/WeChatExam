@@ -21,6 +21,9 @@
       <data name="Actions" xml:space="preserve">
     <value>Hành động</value>
   </data>
+  <data name="Agency Channels" xml:space="preserve">
+    <value>Kênh Đại lý</value>
+  </data>
   <data name="Agency Name" xml:space="preserve">
     <value>Tên đại lý</value>
   </data>
@@ -51,23 +54,50 @@
   <data name="Enabled" xml:space="preserve">
     <value>Đã bật</value>
   </data>
+  <data name="Enrolled At" xml:space="preserve">
+    <value>Ngày đăng ký</value>
+  </data>
+  <data name="Monthly Referral Settlement" xml:space="preserve">
+    <value>Thanh toán giới thiệu hàng tháng</value>
+  </data>
   <data name="No channels match your search query." xml:space="preserve">
     <value>Không có kênh nào phù hợp với truy vấn tìm kiếm của bạn.</value>
   </data>
   <data name="No distribution channels found. Click &apos;Create Channel&apos; to add one." xml:space="preserve">
     <value>Không tìm thấy kênh phân phối nào. Nhấn vào &apos;Tạo Kênh&apos; để thêm một kênh.</value>
   </data>
+  <data name="No students have enrolled in the self-service referral program yet." xml:space="preserve">
+    <value>Chưa có sinh viên nào đăng ký vào chương trình giới thiệu tự phục vụ.</value>
+  </data>
+  <data name="Not Provided" xml:space="preserve">
+    <value>Chưa cung cấp</value>
+  </data>
   <data name="Paid Orders" xml:space="preserve">
     <value>Đơn đã thanh toán</value>
   </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>ID WeChat nhận tiền</value>
+  </data>
   <data name="Primary Coupon" xml:space="preserve">
     <value>Phiếu giảm giá chính</value>
+  </data>
+  <data name="Promoter" xml:space="preserve">
+    <value>Nhà quảng bá</value>
+  </data>
+  <data name="Referral Code" xml:space="preserve">
+    <value>Mã giới thiệu</value>
   </data>
   <data name="Registrations" xml:space="preserve">
     <value>Đăng ký</value>
   </data>
   <data name="Search by agency name or code..." xml:space="preserve">
     <value>Tìm kiếm theo tên đại lý hoặc mã...</value>
+  </data>
+  <data name="Search by promoter, WeChat ID or code..." xml:space="preserve">
+    <value>Tìm kiếm theo nhà quảng bá, ID WeChat hoặc mã...</value>
+  </data>
+  <data name="Self-Service Promoters" xml:space="preserve">
+    <value>Nhà quảng cáo tự phục vụ</value>
   </data>
   <data name="Status" xml:space="preserve">
     <value>Trạng thái</value>
