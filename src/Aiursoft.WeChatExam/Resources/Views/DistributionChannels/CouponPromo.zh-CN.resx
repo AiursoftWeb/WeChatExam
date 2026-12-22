@@ -21,6 +21,12 @@
       <data name="Applicable Products &amp; Discounts" xml:space="preserve">
     <value>适用商品与分档立减明细</value>
   </data>
+  <data name="Applicable Products &amp; Referral Benefits" xml:space="preserve">
+    <value>适用商品与好友推荐礼遇明细</value>
+  </data>
+  <data name="By Product Referral Rules" xml:space="preserve">
+    <value>按商品礼遇规则</value>
+  </data>
   <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
     <value>由于该优惠码包含中文或超过 30 个字符，系统已自动生成符合微信限制的紧凑参数，扫码后可自动识别归属该渠道。</value>
   </data>
@@ -34,7 +40,10 @@
     <value>下载高清太阳码</value>
   </data>
   <data name="Final Price" xml:space="preserve">
-    <value>实付</value>
+    <value>好友实付</value>
+  </data>
+  <data name="Friend Discount" xml:space="preserve">
+    <value>好友立减</value>
   </data>
   <data name="Home Page" xml:space="preserve">
     <value>小程序首页</value>
@@ -49,10 +58,13 @@
     <value>小程序专属太阳码</value>
   </data>
   <data name="Original Price" xml:space="preserve">
-    <value>原价</value>
+    <value>标准价</value>
   </data>
   <data name="Product" xml:space="preserve">
     <value>商品</value>
+  </data>
+  <data name="Promoter Reward" xml:space="preserve">
+    <value>推荐人礼遇</value>
   </data>
   <data name="Promotion Copy &amp; Parameters" xml:space="preserve">
     <value>推荐话术与参数</value>
@@ -74,6 +86,12 @@
   </data>
   <data name="Release Version" xml:space="preserve">
     <value>正式版</value>
+  </data>
+  <data name="Self-Service Referral" xml:space="preserve">
+    <value>自助推荐码</value>
+  </data>
+  <data name="Standard Price" xml:space="preserve">
+    <value>标准价</value>
   </data>
   <data name="Students who scan this code are automatically bound to this channel and receive this coupon at checkout without typing it manually." xml:space="preserve">
     <value>学生扫码进入小程序后将自动归属该分销渠道，下单时无需手输优惠码即可自动立减。</value>

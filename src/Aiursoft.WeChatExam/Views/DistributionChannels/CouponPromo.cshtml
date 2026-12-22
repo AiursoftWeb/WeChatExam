@@ -2,18 +2,30 @@
 @model Aiursoft.WeChatExam.Models.DistributionChannelsViewModels.CouponPromoViewModel
 
 @{
-    var hasTiered = Model.Coupon.HasPerProductDiscounts;
+    var isSelfServiceRules = Model.Coupon.UseProductReferralRules;
+    var hasTiered = !isSelfServiceRules && Model.Coupon.HasPerProductDiscounts;
     var (minFen, maxFen) = Model.Coupon.GetDiscountRangeInFen();
+    var referralMaxDiscountFen = isSelfServiceRules && Model.ReferralEligibleProducts.Count > 0
+        ? Model.ReferralEligibleProducts.Max(p => p.ReferralDiscountInFen)
+        : 0;
     var discountYuan = (Model.Coupon.AmountInFen / 100m).ToString("F2", CultureInfo.CurrentCulture);
-    var discountBadgeText = hasTiered
-        ? (minFen == maxFen
-            ? $"¥{(maxFen / 100m):0.##}"
-            : $"¥{(minFen / 100m):0.##} ~ ¥{(maxFen / 100m):0.##}")
-        : $"¥{discountYuan}";
+    var discountBadgeText = isSelfServiceRules
+        ? (referralMaxDiscountFen > 0
+            ? $"最高立减 ¥{(referralMaxDiscountFen / 100m):0.##}"
+            : Localizer["By Product Referral Rules"].Value)
+        : hasTiered
+            ? (minFen == maxFen
+                ? $"¥{(maxFen / 100m):0.##}"
+                : $"¥{(minFen / 100m):0.##} ~ ¥{(maxFen / 100m):0.##}")
+            : $"¥{discountYuan}";
     var isAvailable = Model.Coupon.IsEnabled && (Model.Coupon.DistributionChannel?.IsEnabled ?? true);
-    var shareCopy = hasTiered
-        ? $"扫码或点击进入「乐府学堂」小程序，付款时最高立减 ¥{(maxFen / 100m):0.##}（专属优惠码：{Model.Coupon.Code}）！"
-        : $"扫码或点击进入「乐府学堂」小程序，付款时自动立减 ¥{discountYuan}（专属优惠码：{Model.Coupon.Code}）！";
+    var shareCopy = isSelfServiceRules
+        ? (referralMaxDiscountFen > 0
+            ? $"扫码或点击进入「乐府学堂」小程序，享好友学习推荐立减礼遇，最高立减 ¥{(referralMaxDiscountFen / 100m):0.##}（专属码：{Model.Coupon.Code}）！"
+            : $"扫码或点击进入「乐府学堂」小程序，享好友学习推荐立减礼遇（专属码：{Model.Coupon.Code}）！")
+        : hasTiered
+            ? $"扫码或点击进入「乐府学堂」小程序，付款时最高立减 ¥{(maxFen / 100m):0.##}（专属优惠码：{Model.Coupon.Code}）！"
+            : $"扫码或点击进入「乐府学堂」小程序，付款时自动立减 ¥{discountYuan}（专属优惠码：{Model.Coupon.Code}）！";
     var tieredRows = Model.Coupon.TargetVipProducts
         .Where(tp => tp.VipProduct != null)
         .Select(tp => new
@@ -33,7 +45,11 @@
 <div class="d-flex align-items-center flex-wrap gap-3 mb-3">
     <h1 class="h3 mb-0">@Localizer["Promotion QR Code"] · <code class="user-select-all">@Model.Coupon.Code</code></h1>
     <span class="badge bg-primary">@discountBadgeText</span>
-    @if (hasTiered)
+    @if (isSelfServiceRules)
+    {
+        <span class="badge bg-info text-dark">@Localizer["Self-Service Referral"]</span>
+    }
+    else if (hasTiered)
     {
         <span class="badge bg-info text-dark">@Localizer["Tiered Discounts"]</span>
     }
@@ -123,7 +139,42 @@
             </div>
         </div>
 
-        @if (tieredRows.Count > 0)
+        @if (isSelfServiceRules && Model.ReferralEligibleProducts.Count > 0)
+        {
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">@Localizer["Applicable Products & Referral Benefits"]</h5>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>@Localizer["Product"]</th>
+                                <th class="text-end">@Localizer["Standard Price"]</th>
+                                <th class="text-end">@Localizer["Friend Discount"]</th>
+                                <th class="text-end">@Localizer["Final Price"]</th>
+                                <th class="text-end">@Localizer["Promoter Reward"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var product in Model.ReferralEligibleProducts)
+                            {
+                                var actualDiscount = Math.Min(product.PriceInFen, Math.Max(0, product.ReferralDiscountInFen));
+                                var finalPrice = product.PriceInFen - actualDiscount;
+                                <tr>
+                                    <td>@product.Name <span class="text-muted small">(@product.DurationDays @Localizer["days"])</span></td>
+                                    <td class="text-end text-nowrap">¥@((product.PriceInFen / 100m).ToString("F2", CultureInfo.CurrentCulture))</td>
+                                    <td class="text-end text-nowrap text-success fw-semibold">−¥@((actualDiscount / 100m).ToString("F2", CultureInfo.CurrentCulture))</td>
+                                    <td class="text-end text-nowrap fw-bold">¥@((finalPrice / 100m).ToString("F2", CultureInfo.CurrentCulture))</td>
+                                    <td class="text-end text-nowrap text-primary fw-semibold">+¥@((product.ReferralRewardInFen / 100m).ToString("F2", CultureInfo.CurrentCulture))</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+        else if (tieredRows.Count > 0)
         {
             <div class="card mb-4">
                 <div class="card-header">
@@ -134,7 +185,7 @@
                         <thead>
                             <tr>
                                 <th>@Localizer["Product"]</th>
-                                <th class="text-end">@Localizer["Original Price"]</th>
+                                <th class="text-end">@Localizer["Standard Price"]</th>
                                 <th class="text-end">@Localizer["Discount"]</th>
                                 <th class="text-end">@Localizer["Final Price"]</th>
                             </tr>

@@ -191,6 +191,11 @@ namespace Aiursoft.WeChatExam.Sqlite.Migrations
                     b.Property<bool>("IsSingleUse")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("UseProductReferralRules")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasDefaultValue(false);
+
                     b.Property<DateTime?>("UsedAt")
                         .HasColumnType("TEXT");
 
@@ -284,7 +289,23 @@ namespace Aiursoft.WeChatExam.Sqlite.Migrations
                     b.Property<bool>("IsEnabled")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("IsSelfService")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasDefaultValue(false);
+
+                    b.Property<string>("OwnerUserId")
+                        .HasMaxLength(450)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PayoutContact")
+                        .HasMaxLength(128)
+                        .HasColumnType("TEXT");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("OwnerUserId")
+                        .IsUnique();
 
                     b.ToTable("DistributionChannels");
                 });
@@ -929,6 +950,11 @@ namespace Aiursoft.WeChatExam.Sqlite.Migrations
                         .HasMaxLength(128)
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("ReferralRewardInFen")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasDefaultValue(0);
+
                     b.Property<int>("Status")
                         .HasColumnType("INTEGER");
 
@@ -957,7 +983,10 @@ namespace Aiursoft.WeChatExam.Sqlite.Migrations
 
                     b.HasIndex("VipProductId");
 
-                    b.ToTable("PaymentOrders");
+                    b.ToTable("PaymentOrders", t =>
+                        {
+                            t.HasCheckConstraint("CK_PaymentOrders_ReferralRewardInFen", "`ReferralRewardInFen` >= 0");
+                        });
                 });
 
             modelBuilder.Entity("Aiursoft.WeChatExam.Entities.PracticeSession", b =>
@@ -2108,6 +2137,16 @@ namespace Aiursoft.WeChatExam.Sqlite.Migrations
                     b.Navigation("Coupon");
 
                     b.Navigation("VipProduct");
+                });
+
+            modelBuilder.Entity("Aiursoft.WeChatExam.Entities.DistributionChannel", b =>
+                {
+                    b.HasOne("Aiursoft.WeChatExam.Entities.User", "OwnerUser")
+                        .WithMany()
+                        .HasForeignKey("OwnerUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("OwnerUser");
                 });
 
             modelBuilder.Entity("Aiursoft.WeChatExam.Entities.Exam", b =>

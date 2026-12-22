@@ -13,9 +13,11 @@
     <h2 class="h4 text-break"><code>@Model.Coupon.Code</code></h2>
     @{
         var (minFen, maxFen) = Model.Coupon.GetDiscountRangeInFen();
-        var deleteDiscountSummary = Model.Coupon.HasPerProductDiscounts && minFen != maxFen
-            ? $"¥{(minFen / 100m).ToString("F2", CultureInfo.CurrentCulture)} ~ ¥{(maxFen / 100m).ToString("F2", CultureInfo.CurrentCulture)}"
-            : $"¥{(maxFen / 100m).ToString("F2", CultureInfo.CurrentCulture)}";
+        var deleteDiscountSummary = Model.Coupon.UseProductReferralRules
+            ? Localizer["By Product Referral Rules"].Value
+            : Model.Coupon.HasPerProductDiscounts && minFen != maxFen
+                ? $"¥{(minFen / 100m).ToString("F2", CultureInfo.CurrentCulture)} ~ ¥{(maxFen / 100m).ToString("F2", CultureInfo.CurrentCulture)}"
+                : $"¥{(maxFen / 100m).ToString("F2", CultureInfo.CurrentCulture)}";
     }
     <p>@Model.Coupon.DistributionChannel?.AgencyName · @deleteDiscountSummary</p>
     <div asp-validation-summary="All" class="text-danger" role="alert"></div>

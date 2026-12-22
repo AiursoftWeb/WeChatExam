@@ -26,17 +26,29 @@ public class VirtualPaymentSnapshotMigrationTests
 
         var user = new User { Id = "snapshot-buyer", UserName = "snapshot-buyer", DisplayName = "Historical buyer" };
         var product = new VipProduct { Name = "Course", TotalCategory = new TotalCategory { Title = "History" }, PriceInFen = 19800, DurationDays = 30 };
-        var coupon = new Coupon { Code = "HISTORY130", AmountInFen = 13000, DistributionChannel = new DistributionChannel { AgencyName = "Agency" } };
-        db.AddRange(user, product.TotalCategory!, coupon);
+        var channel = new DistributionChannel { AgencyName = "Agency" };
+        var coupon = new Coupon { Code = "HISTORY130", AmountInFen = 13000, DistributionChannelId = channel.Id };
+        db.AddRange(user, product.TotalCategory!);
         await db.SaveChangesAsync();
-        // Seed with the historical writer's columns; the new sync revision did not exist yet.
+        // Seed with the historical writer's columns; newer additive columns did not exist yet.
         await db.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO VipProducts (Id,Name,Type,TotalCategoryId,InstitutionId,PriceInFen,DurationDays,IsEnabled,CreationTime) VALUES ({product.Id},{product.Name},{(int)product.Type},{product.TotalCategory?.Id},{product.InstitutionId},{product.PriceInFen},{product.DurationDays},{product.IsEnabled},{product.CreationTime})");
+        await db.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO DistributionChannels (Id,AgencyName,IsEnabled,CreatedAt) VALUES ({channel.Id},{channel.AgencyName},{channel.IsEnabled},{channel.CreatedAt})");
+        await db.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO Coupons (Id,DistributionChannelId,Code,AmountInFen,IsSingleUse,IsEnabled,CreatedAt) VALUES ({coupon.Id},{channel.Id},{coupon.Code},{coupon.AmountInFen},{coupon.IsSingleUse},{coupon.IsEnabled},{coupon.CreatedAt})");
 
         var paidId = Guid.NewGuid();
+        var now = DateTime.UtcNow;
         foreach (var status in new[] { PaymentOrderStatus.Paid, PaymentOrderStatus.Pending, PaymentOrderStatus.Closed })
-            db.PaymentOrders.Add(new PaymentOrder { Id = status == PaymentOrderStatus.Paid ? paidId : Guid.NewGuid(),
-                OutTradeNo = "HISTORICAL-" + status, UserId = user.Id, VipProductId = product.Id, CouponId = coupon.Id,
-                DiscountInFen = 13000, AmountInFen = 6800, Status = status, Description = "Original order" });
+        {
+            var id = status == PaymentOrderStatus.Paid ? paidId : Guid.NewGuid();
+            var outTradeNo = "HISTORICAL-" + status;
+            await db.Database.ExecuteSqlInterpolatedAsync($"""
+                INSERT INTO PaymentOrders
+                    (Id, OutTradeNo, UserId, VipProductId, CouponId, DiscountInFen, Description,
+                     AmountInFen, Status, Channel, CreatedAt, ExpiredAt)
+                VALUES ({id}, {outTradeNo}, {user.Id}, {product.Id}, {coupon.Id}, 13000, {"Original order"},
+                        6800, {(int)status}, {(int)PaymentChannel.WeChatJsApi}, {now}, {now.AddMinutes(30)})
+                """);
+        }
         db.AddRange(new PaymentLog { PaymentOrderId = paidId, EventType = "Notified", RawData = "Original notification" },
             new VipMembership { UserId = user.Id, VipProductId = product.Id, LastPaymentOrderId = paidId,
                 StartTime = DateTime.UtcNow, EndTime = DateTime.UtcNow.AddDays(30) },
@@ -101,21 +113,32 @@ public class VirtualPaymentSnapshotMigrationTests
         var user = new User { Id = "reference-buyer", UserName = "reference-buyer", DisplayName = "Historical buyer" };
         var product = new VipProduct { Name = "Course", TotalCategory = new TotalCategory { Title = "History" }, PriceInFen = 19800, DurationDays = 30 };
         db.AddRange(user, product.TotalCategory!); await db.SaveChangesAsync();
-        // Seed with the historical writer's columns; the new sync revision did not exist yet.
+        // Seed with the historical writer's columns; newer additive columns did not exist yet.
         await db.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO VipProducts (Id,Name,Type,TotalCategoryId,InstitutionId,PriceInFen,DurationDays,IsEnabled,CreationTime) VALUES ({product.Id},{product.Name},{(int)product.Type},{product.TotalCategory?.Id},{product.InstitutionId},{product.PriceInFen},{product.DurationDays},{product.IsEnabled},{product.CreationTime})");
-        db.Attach(product);
-        var paid = new PaymentOrder { OutTradeNo = "OLD-VIRTUAL-PAID", UserId = user.Id, VipProduct = product,
-            Description = "Old paid order", AmountInFen = 19800, Status = PaymentOrderStatus.Paid,
-            Channel = PaymentChannel.WeChatVirtual, PaidAt = DateTime.UtcNow };
-        var pending = new PaymentOrder { OutTradeNo = "OLD-VIRTUAL-PENDING", UserId = user.Id,
-            Description = "Old pending order", Channel = PaymentChannel.WeChatVirtual };
-        db.AddRange(paid, pending,
-            new PaymentLog { PaymentOrderId = paid.Id, EventType = "VirtualPaymentConfirmed", RawData = "Old proof retained exactly" },
-            new VipMembership { UserId = user.Id, VipProduct = product, LastPaymentOrderId = paid.Id,
+        var now = DateTime.UtcNow;
+        var paidId = Guid.NewGuid();
+        var pendingId = Guid.NewGuid();
+        await db.Database.ExecuteSqlInterpolatedAsync($"""
+            INSERT INTO PaymentOrders
+                (Id, OutTradeNo, UserId, VipProductId, DiscountInFen, Description,
+                 AmountInFen, Status, Channel, CreatedAt, PaidAt, ExpiredAt)
+            VALUES ({paidId}, {"OLD-VIRTUAL-PAID"}, {user.Id}, {product.Id}, 0, {"Old paid order"},
+                    19800, {(int)PaymentOrderStatus.Paid}, {(int)PaymentChannel.WeChatVirtual}, {now}, {now}, {now.AddMinutes(30)})
+            """);
+        await db.Database.ExecuteSqlInterpolatedAsync($"""
+            INSERT INTO PaymentOrders
+                (Id, OutTradeNo, UserId, DiscountInFen, Description,
+                 AmountInFen, Status, Channel, CreatedAt, ExpiredAt)
+            VALUES ({pendingId}, {"OLD-VIRTUAL-PENDING"}, {user.Id}, 0, {"Old pending order"},
+                    0, {(int)PaymentOrderStatus.Pending}, {(int)PaymentChannel.WeChatVirtual}, {now}, {now.AddMinutes(30)})
+            """);
+        db.AddRange(
+            new PaymentLog { PaymentOrderId = paidId, EventType = "VirtualPaymentConfirmed", RawData = "Old proof retained exactly" },
+            new VipMembership { UserId = user.Id, VipProductId = product.Id, LastPaymentOrderId = paidId,
                 StartTime = DateTime.UtcNow, EndTime = DateTime.UtcNow.AddDays(30) });
         await db.SaveChangesAsync();
         const string signData = "{ \"productId\": \"课程\", \"env\": 1 }";
-        foreach (var id in new[] { paid.Id, pending.Id })
+        foreach (var id in new[] { paidId, pendingId })
             await db.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO VirtualPaymentSnapshots (PaymentOrderId,AppId,OpenId,SignData) VALUES ({id},{"app"},{"buyer"},{signData})");
         var before = await FinancialHistoryAsync(db);
         db.ChangeTracker.Clear();
@@ -134,9 +157,9 @@ public class VirtualPaymentSnapshotMigrationTests
         db.PaymentOrders.Add(oldWriter); await db.SaveChangesAsync();
         await db.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO VirtualPaymentSnapshots (PaymentOrderId,AppId,OpenId,SignData) VALUES ({oldWriter.Id},{"app"},{"buyer"},{signData})");
         Assert.IsNull((await db.VirtualPaymentSnapshots.AsNoTracking().SingleAsync(s => s.PaymentOrderId == oldWriter.Id)).PlatformOrderId);
-        await db.VirtualPaymentSnapshots.Where(s => s.PaymentOrderId == paid.Id)
+        await db.VirtualPaymentSnapshots.Where(s => s.PaymentOrderId == paidId)
             .ExecuteUpdateAsync(s => s.SetProperty(p => p.PlatformOrderId, "platform-paid"));
-        Assert.AreEqual(paid.Id, await db.VirtualPaymentSnapshots.Where(s => s.AppId == "app" && s.PlatformOrderId == "platform-paid")
+        Assert.AreEqual(paidId, await db.VirtualPaymentSnapshots.Where(s => s.AppId == "app" && s.PlatformOrderId == "platform-paid")
             .Select(s => s.PaymentOrderId).SingleAsync());
         await using var command = db.Database.GetDbConnection().CreateCommand();
         command.CommandText = "EXPLAIN QUERY PLAN SELECT PaymentOrderId FROM VirtualPaymentSnapshots WHERE AppId='app' AND PlatformOrderId='platform-paid'";
@@ -204,8 +227,14 @@ public class VirtualPaymentSnapshotMigrationTests
             await using var reader = await command.ExecuteReaderAsync();
             while (await reader.ReadAsync())
             {
-                var fields = new Dictionary<string, string?>();
-                for (var i = 0; i < reader.FieldCount; i++) fields.Add(reader.GetName(i), reader.GetValue(i).ToString());
+                var fields = new SortedDictionary<string, string?>(StringComparer.Ordinal);
+                for (var i = 0; i < reader.FieldCount; i++)
+                {
+                    var name = reader.GetName(i);
+                    if (table == "PaymentOrders" && name == "ReferralRewardInFen") continue;
+                    if (table == "Coupons" && name == "UseProductReferralRules") continue;
+                    fields.Add(name, reader.GetValue(i).ToString());
+                }
                 history.Add(table + JsonSerializer.Serialize(fields));
             }
         }

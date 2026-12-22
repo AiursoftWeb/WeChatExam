@@ -18,4 +18,5 @@ public class CouponPromoViewModel : UiStackLayoutViewModel
     public required string PagePath { get; set; }
     public required string EnvVersion { get; set; }
     public bool WeChatEnabled { get; set; }
+    public List<VipProduct> ReferralEligibleProducts { get; set; } = [];
 }

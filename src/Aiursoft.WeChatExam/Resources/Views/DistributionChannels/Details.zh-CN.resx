@@ -36,6 +36,9 @@
   <data name="Back to List" xml:space="preserve">
     <value>返回列表</value>
   </data>
+  <data name="By Product Referral Rules" xml:space="preserve">
+    <value>按商品返佣规则</value>
+  </data>
   <data name="Channel Details" xml:space="preserve">
     <value>渠道详情</value>
   </data>
@@ -93,6 +96,9 @@
   <data name="Export Channel CSV" xml:space="preserve">
     <value>导出渠道成交明细 (CSV)</value>
   </data>
+  <data name="Follows VIP product settings" xml:space="preserve">
+    <value>自动跟随各 VIP 商品的推荐立减与返佣设置</value>
+  </data>
   <data name="Global" xml:space="preserve">
     <value>通用</value>
   </data>
@@ -102,8 +108,17 @@
   <data name="Not Used" xml:space="preserve">
     <value>未使用</value>
   </data>
+  <data name="Not Provided" xml:space="preserve">
+    <value>未填写</value>
+  </data>
+  <data name="Owner Account" xml:space="preserve">
+    <value>归属学员账号</value>
+  </data>
   <data name="Paid Orders" xml:space="preserve">
     <value>已支付订单</value>
+  </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>收款微信号</value>
   </data>
   <data name="Payment permission required" xml:space="preserve">
     <value>需要支付权限</value>
@@ -119,6 +134,12 @@
   </data>
   <data name="Review Deletion" xml:space="preserve">
     <value>删除审核</value>
+  </data>
+  <data name="Self-Service Promoter" xml:space="preserve">
+    <value>自助推广员</value>
+  </data>
+  <data name="Self-Service Referral" xml:space="preserve">
+    <value>自助推荐码</value>
   </data>
   <data name="Single Use" xml:space="preserve">
     <value>一次性使用</value>

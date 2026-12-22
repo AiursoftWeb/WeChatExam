@@ -54,6 +54,11 @@ public class PaymentOrder
     public int DiscountInFen { get; set; }
 
     /// <summary>
+    /// 下单时快照的一级直接推荐返佣金额（单位：分，供月底冷静期结算；非自助推广或自用时为 0）
+    /// </summary>
+    public int ReferralRewardInFen { get; init; }
+
+    /// <summary>
     /// 订单描述
     /// </summary>
     [Required]

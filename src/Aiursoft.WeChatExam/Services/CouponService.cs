@@ -179,6 +179,10 @@ public class CouponService(WeChatExamDbContext context) : ICouponService
     {
         var coupon = await context.Coupons.Include(c => c.TargetVipProducts).FirstOrDefaultAsync(c => c.Id == id);
         if (coupon == null) return;
+        if (coupon.UseProductReferralRules)
+        {
+            throw new InvalidOperationException("Self-service referral coupons follow product referral rules and cannot edit fixed amounts.");
+        }
         var existingTargets = coupon.TargetVipProducts.Select(p => p.VipProductId).Distinct().ToList();
         var existingOverrides = coupon.TargetVipProducts
             .GroupBy(p => p.VipProductId)
@@ -198,6 +202,10 @@ public class CouponService(WeChatExamDbContext context) : ICouponService
     {
         var coupon = await context.Coupons.Include(c => c.TargetVipProducts).FirstOrDefaultAsync(c => c.Id == id);
         if (coupon == null) return;
+        if (coupon.UseProductReferralRules)
+        {
+            throw new InvalidOperationException("Self-service referral coupons follow product referral rules and cannot edit fixed amounts.");
+        }
 
         var distinctTargets = targetVipProductIds?.Distinct().ToList() ?? [];
         var normalizedOverrides = NormalizeOverrides(distinctTargets, productDiscountsInFen);
@@ -242,6 +250,10 @@ public class CouponService(WeChatExamDbContext context) : ICouponService
         await context.SaveChangesAsync();
     }
 
+    private static bool IsSelfReferral(Coupon coupon, string userId) =>
+        coupon.DistributionChannel is { IsSelfService: true, OwnerUserId: var ownerId } &&
+        string.Equals(ownerId, userId, StringComparison.Ordinal);
+
     public async Task<(bool IsValid, string? ErrorMessage, Coupon? Coupon)> ValidateCouponAsync(string code, Guid vipProductId, string userId)
     {
         var coupon = await GetByCodeAsync(code);
@@ -259,6 +271,11 @@ public class CouponService(WeChatExamDbContext context) : ICouponService
         if (coupon.DistributionChannel != null && !coupon.DistributionChannel.IsEnabled)
         {
             return (false, "该分销渠道已关闭", coupon);
+        }
+
+        if (IsSelfReferral(coupon, userId))
+        {
+            return (false, "不能使用自己的专属推广码", coupon);
         }
 
         if (coupon.IsSingleUse)
@@ -287,7 +304,15 @@ public class CouponService(WeChatExamDbContext context) : ICouponService
             }
         }
 
-        if (!coupon.AppliesToProduct(vipProductId))
+        if (coupon.UseProductReferralRules)
+        {
+            var product = await context.VipProducts.AsNoTracking().FirstOrDefaultAsync(p => p.Id == vipProductId);
+            if (product == null || !coupon.AppliesToProduct(product))
+            {
+                return (false, "该优惠码不适用于此商品", coupon);
+            }
+        }
+        else if (!coupon.AppliesToProduct(vipProductId))
         {
             return (false, "该优惠码不适用于此商品", coupon);
         }
@@ -307,6 +332,11 @@ public class CouponService(WeChatExamDbContext context) : ICouponService
         if (coupon.DistributionChannel is { IsEnabled: false })
         {
             return (false, "该分销渠道已关闭");
+        }
+
+        if (IsSelfReferral(coupon, userId))
+        {
+            return (false, "不能使用自己的专属推广码");
         }
 
         // --- 补强逻辑开始 ---
@@ -365,20 +395,23 @@ public class CouponService(WeChatExamDbContext context) : ICouponService
     {
         // Checkout must apply the same current eligibility as the available-benefits list.
         var available = await GetMyAvailableCouponsAsync(userId);
-        var productPrice = await context.VipProducts.AsNoTracking()
-            .Where(p => p.Id == vipProductId)
-            .Select(p => (int?)p.PriceInFen)
-            .FirstOrDefaultAsync();
+        var product = await context.VipProducts.AsNoTracking()
+            .FirstOrDefaultAsync(p => p.Id == vipProductId);
 
         var bestCoupon = available
-            .Where(c => c.AppliesToProduct(vipProductId))
+            .Where(c => !IsSelfReferral(c, userId) &&
+                        (product != null
+                            ? c.AppliesToProduct(product)
+                            : !c.UseProductReferralRules && c.AppliesToProduct(vipProductId)))
             .Select(c => new
             {
                 Coupon = c,
-                Configured = c.GetConfiguredDiscountInFen(vipProductId) ?? -1
+                Configured = product != null
+                    ? (c.GetConfiguredDiscountInFen(product) ?? -1)
+                    : (c.GetConfiguredDiscountInFen(vipProductId) ?? -1)
             })
             .Where(x => x.Configured >= 0)
-            .OrderByDescending(x => productPrice.HasValue ? Math.Min(productPrice.Value, x.Configured) : x.Configured)
+            .OrderByDescending(x => product != null ? Math.Min(product.PriceInFen, x.Configured) : x.Configured)
             .ThenByDescending(x => x.Configured) // 优先选择当前商品实际立减力度最大的优惠码
             .Select(x => x.Coupon)
             .FirstOrDefault();
@@ -390,11 +423,16 @@ public class CouponService(WeChatExamDbContext context) : ICouponService
     {
         var claimed = await context.UserClaimedCoupons
             .Include(c => c.Coupon)
+            .ThenInclude(co => co!.DistributionChannel)
+            .Include(c => c.Coupon)
             .ThenInclude(co => co!.TargetVipProducts)
             .Where(c => c.UserId == userId && !c.IsUsed && c.Coupon != null && c.Coupon.IsEnabled)
             // Claiming is not a permanent discount grant: channels can be stopped and
             // single-use coupons can be consumed after a claim was recorded.
-            .Where(c => (c.Coupon!.DistributionChannel == null || c.Coupon.DistributionChannel.IsEnabled) &&
+            // Self-service referral coupons cannot be redeemed by their own owner.
+            .Where(c => (c.Coupon!.DistributionChannel == null ||
+                         (c.Coupon.DistributionChannel.IsEnabled &&
+                          (!c.Coupon.DistributionChannel.IsSelfService || c.Coupon.DistributionChannel.OwnerUserId != userId))) &&
                         (!c.Coupon.IsSingleUse || c.Coupon.UsedByUserId == null))
             .ToListAsync();
 

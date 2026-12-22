@@ -1,48 +1,84 @@
 @using Aiursoft.WebTools
+@using Aiursoft.WeChatExam.Authorization
+@using Microsoft.AspNetCore.Authorization
+@inject IAuthorizationService Authorization
 @model Aiursoft.WeChatExam.Models.DistributionChannelsViewModels.IndexViewModel
 
-<h1 class="h3 mb-3">@Localizer["Distribution Channels"]</h1>
+@{
+    var isSelfService = string.Equals(Model.ActiveTab, "selfservice", StringComparison.OrdinalIgnoreCase);
+    var canReadOrders = (await Authorization.AuthorizeAsync(User, AppPermissionNames.CanReadPaymentOrders)).Succeeded;
+}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <h1 class="h3 mb-0">@Localizer["Distribution Channels"]</h1>
+    <div class="d-flex gap-2">
+        @if (canReadOrders)
+        {
+            <a asp-action="ReferralSettlement" class="btn btn-outline-success">
+                <i data-lucide="calculator" class="me-1"></i> @Localizer["Monthly Referral Settlement"]
+            </a>
+        }
+        <a asp-action="Create" class="btn btn-primary">
+            <i data-lucide="plus" class="me-1"></i> @Localizer["Create Channel"]
+        </a>
+    </div>
+</div>
 
 <div class="card">
     <div class="card-header">
-        <div class="row g-3 align-items-center">
-            <div class="col-auto">
-                <a asp-action="Create" class="btn btn-primary">
-                    <i data-lucide="plus"></i> @Localizer["Create Channel"]
-                </a>
-            </div>
-            <div class="col flex-grow-1">
-                <form method="get" asp-action="Index" class="d-flex">
-                    <input type="text" name="search" value="@Model.SearchQuery" class="form-control me-2"
-                        placeholder="@Localizer["Search by agency name or code..."]" />
-                    <button type="submit" class="btn btn-outline-primary">
-                        <i data-lucide="search"></i>
-                    </button>
-                    @if (!string.IsNullOrWhiteSpace(Model.SearchQuery))
-                    {
-                        <a asp-action="Index" class="btn btn-outline-secondary ms-2">
-                            <i data-lucide="x"></i>
-                        </a>
-                    }
-                </form>
-            </div>
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <ul class="nav nav-pills" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <a asp-action="Index" asp-route-tab="agency" asp-route-search="@Model.SearchQuery"
+                       class="nav-link @(!isSelfService ? "active" : "")">
+                        @Localizer["Agency Channels"]
+                        <span class="badge @(!isSelfService ? "bg-white text-primary" : "bg-secondary") ms-1">@Model.AgencyChannelCount</span>
+                    </a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a asp-action="Index" asp-route-tab="selfservice" asp-route-search="@Model.SearchQuery"
+                       class="nav-link @(isSelfService ? "active" : "")">
+                        @Localizer["Self-Service Promoters"]
+                        <span class="badge @(isSelfService ? "bg-white text-primary" : "bg-secondary") ms-1">@Model.SelfServiceChannelCount</span>
+                    </a>
+                </li>
+            </ul>
+
+            <form method="get" asp-action="Index" class="d-flex flex-grow-1" style="max-width: 28rem;">
+                <input type="hidden" name="tab" value="@Model.ActiveTab" />
+                <input type="text" name="search" value="@Model.SearchQuery" class="form-control me-2"
+                    placeholder="@(isSelfService ? Localizer["Search by promoter, WeChat ID or code..."] : Localizer["Search by agency name or code..."])" />
+                <button type="submit" class="btn btn-outline-primary">
+                    <i data-lucide="search"></i>
+                </button>
+                @if (!string.IsNullOrWhiteSpace(Model.SearchQuery))
+                {
+                    <a asp-action="Index" asp-route-tab="@Model.ActiveTab" class="btn btn-outline-secondary ms-2">
+                        <i data-lucide="x"></i>
+                    </a>
+                }
+            </form>
         </div>
     </div>
     <div class="card-body">
         @if (Model.Channels.Count == 0)
         {
-            <div class="alert alert-info" role="alert">
+            <div class="alert alert-info mb-0" role="alert">
                 <div class="alert-icon">
                     <i data-lucide="info"></i>
                 </div>
                 <div class="alert-message">
-                    @if (string.IsNullOrWhiteSpace(Model.SearchQuery))
+                    @if (!string.IsNullOrWhiteSpace(Model.SearchQuery))
                     {
-                        @Localizer["No distribution channels found. Click 'Create Channel' to add one."]
+                        @Localizer["No channels match your search query."]
+                    }
+                    else if (isSelfService)
+                    {
+                        @Localizer["No students have enrolled in the self-service referral program yet."]
                     }
                     else
                     {
-                        @Localizer["No channels match your search query."]
+                        @Localizer["No distribution channels found. Click 'Create Channel' to add one."]
                     }
                 </div>
             </div>
@@ -50,15 +86,19 @@
         else
         {
             <div class="table-responsive">
-                <table class="table table-hover">
+                <table class="table table-hover align-middle">
                     <thead>
                         <tr>
-                            <th>@Localizer["Primary Coupon"]</th>
-                            <th>@Localizer["Agency Name"]</th>
+                            <th>@(isSelfService ? Localizer["Referral Code"] : Localizer["Primary Coupon"])</th>
+                            <th>@(isSelfService ? Localizer["Promoter"] : Localizer["Agency Name"])</th>
+                            @if (isSelfService)
+                            {
+                                <th>@Localizer["Payout WeChat ID"]</th>
+                            }
                             <th>@Localizer["Status"]</th>
                             <th>@Localizer["Registrations"]</th>
                             <th>@Localizer["Paid Orders"]</th>
-                            <th>@Localizer["Created At"]</th>
+                            <th>@(isSelfService ? Localizer["Enrolled At"] : Localizer["Created At"])</th>
                             <th class="text-end">@Localizer["Actions"]</th>
                         </tr>
                     </thead>
@@ -66,7 +106,13 @@
                         @foreach (var channel in Model.Channels)
                         {
                             var stats = Model.ChannelStats[channel.Id];
-                            var primaryCoupon = channel.Coupons.FirstOrDefault()?.Code ?? "N/A";
+                            var primaryCoupon = channel.Coupons
+                                .OrderByDescending(c => c.UseProductReferralRules)
+                                .ThenByDescending(c => c.CreatedAt)
+                                .FirstOrDefault()?.Code ?? "N/A";
+                            var displayName = isSelfService && !string.IsNullOrWhiteSpace(channel.OwnerUser?.DisplayName)
+                                ? channel.OwnerUser!.DisplayName
+                                : channel.AgencyName;
                             <tr id="channel-@channel.Id">
                                 <td>
                                     <code class="user-select-all">@primaryCoupon</code>
@@ -75,7 +121,26 @@
                                         <span class="badge bg-secondary ms-1">+@(channel.Coupons.Count() - 1)</span>
                                     }
                                 </td>
-                                <td>@channel.AgencyName</td>
+                                <td>
+                                    <div class="fw-semibold">@displayName</div>
+                                    @if (isSelfService)
+                                    {
+                                        <small class="text-muted">@channel.AgencyName</small>
+                                    }
+                                </td>
+                                @if (isSelfService)
+                                {
+                                    <td>
+                                        @if (!string.IsNullOrWhiteSpace(channel.PayoutContact))
+                                        {
+                                            <code class="user-select-all text-dark">@channel.PayoutContact</code>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">@Localizer["Not Provided"]</span>
+                                        }
+                                    </td>
+                                }
                                 <td>
                                     @if (channel.IsEnabled)
                                     {

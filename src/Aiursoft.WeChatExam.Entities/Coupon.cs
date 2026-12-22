@@ -44,6 +44,12 @@ public class Coupon
     public bool IsEnabled { get; set; } = true;
 
     /// <summary>
+    /// 是否按商品自身的推荐立减/返佣规则动态生效（用于「好友学习推荐礼遇」自助推广码）。
+    /// 为 true 时，结账立减读取 <see cref="VipProduct.ReferralDiscountInFen"/>，返佣读取 <see cref="VipProduct.ReferralRewardInFen"/>。
+    /// </summary>
+    public bool UseProductReferralRules { get; set; }
+
+    /// <summary>
     /// 创建时间
     /// </summary>
     public DateTime CreatedAt { get; init; } = DateTime.UtcNow;
@@ -113,6 +119,61 @@ public class Coupon
         }
 
         return Math.Min(productPriceInFen, configured.Value);
+    }
+
+    /// <summary>
+    /// 判断该优惠券是否适用于指定 VIP 商品（完整版，同时支持按商品推荐规则动态生效的自助推广码）。
+    /// </summary>
+    public bool AppliesToProduct(VipProduct product)
+    {
+        if (UseProductReferralRules)
+        {
+            return product.ReferralDiscountInFen > 0 || product.ReferralRewardInFen > 0;
+        }
+
+        return AppliesToProduct(product.Id);
+    }
+
+    /// <summary>
+    /// 获取该优惠券对指定商品配置的立减金额（单位：分），未按商品售价截断。
+    /// 支持自助推广码动态读取 <see cref="VipProduct.ReferralDiscountInFen"/>。
+    /// </summary>
+    public int? GetConfiguredDiscountInFen(VipProduct product)
+    {
+        if (UseProductReferralRules)
+        {
+            return AppliesToProduct(product) ? product.ReferralDiscountInFen : null;
+        }
+
+        return GetConfiguredDiscountInFen(product.Id);
+    }
+
+    /// <summary>
+    /// 计算该优惠券对指定商品的实际立减金额（单位：分），结果严格落在 [0, product.PriceInFen]。
+    /// </summary>
+    public int ResolveDiscountInFen(VipProduct product)
+    {
+        var configured = GetConfiguredDiscountInFen(product);
+        if (!configured.HasValue || configured.Value <= 0 || product.PriceInFen <= 0)
+        {
+            return 0;
+        }
+
+        return Math.Min(product.PriceInFen, configured.Value);
+    }
+
+    /// <summary>
+    /// 计算该优惠券在指定商品成交后应给予推广人的返佣金额（单位：分）。
+    /// 仅开启 <see cref="UseProductReferralRules"/> 且商品配置了有效推荐规则时返回正数。
+    /// </summary>
+    public int ResolveReferralRewardInFen(VipProduct product)
+    {
+        if (!UseProductReferralRules || !AppliesToProduct(product))
+        {
+            return 0;
+        }
+
+        return Math.Max(0, product.ReferralRewardInFen);
     }
 
     /// <summary>

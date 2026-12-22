@@ -10,7 +10,13 @@
     var canReadOrders = (await Authorization.AuthorizeAsync(User, AppPermissionNames.CanReadPaymentOrders)).Succeeded;
 }
 
-<h1 class="h3 mb-3">@Localizer["Channel Details"]</h1>
+<div class="d-flex align-items-center flex-wrap gap-2 mb-3">
+    <h1 class="h3 mb-0">@Localizer["Channel Details"]</h1>
+    @if (Model.Channel.IsSelfService)
+    {
+        <span class="badge bg-info text-dark">@Localizer["Self-Service Promoter"]</span>
+    }
+</div>
 @if (TempData["SuccessMessage"] is string message)
 {
     <div class="alert @(Model.Channel.IsEnabled ? "alert-success" : "alert-warning")" role="status"><div class="alert-message">@message</div></div>
@@ -26,6 +32,24 @@
                 <dl class="row mb-0">
                     <dt class="col-sm-4">@Localizer["Agency Name"]</dt>
                     <dd class="col-sm-8">@Model.Channel.AgencyName</dd>
+
+                    @if (Model.Channel.IsSelfService)
+                    {
+                        <dt class="col-sm-4">@Localizer["Owner Account"]</dt>
+                        <dd class="col-sm-8">@(!string.IsNullOrWhiteSpace(Model.Channel.OwnerUser?.DisplayName) ? Model.Channel.OwnerUser!.DisplayName : Model.Channel.OwnerUserId)</dd>
+
+                        <dt class="col-sm-4">@Localizer["Payout WeChat ID"]</dt>
+                        <dd class="col-sm-8">
+                            @if (!string.IsNullOrWhiteSpace(Model.Channel.PayoutContact))
+                            {
+                                <code class="user-select-all text-dark">@Model.Channel.PayoutContact</code>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">@Localizer["Not Provided"]</span>
+                            }
+                        </dd>
+                    }
 
                     <dt class="col-sm-4">@Localizer["Status"]</dt>
                     <dd class="col-sm-8">
@@ -81,9 +105,12 @@
 <div class="card mb-4">
     <div class="card-header d-flex justify-content-between align-items-center">
         <h5 class="card-title mb-0">@Localizer["Coupons"]</h5>
-        <a asp-action="CreateCoupon" asp-route-channelId="@Model.Channel.Id" class="btn btn-sm btn-primary">
-            <i data-lucide="plus"></i> @Localizer["Add Coupon"]
-        </a>
+        @if (!Model.Channel.IsSelfService)
+        {
+            <a asp-action="CreateCoupon" asp-route-channelId="@Model.Channel.Id" class="btn btn-sm btn-primary">
+                <i data-lucide="plus"></i> @Localizer["Add Coupon"]
+            </a>
+        }
     </div>
     <div class="card-body">
         <p class="px-3 pt-3 mb-0 text-muted">@Localizer["Disabling a coupon stops new claims and new orders using it. Already-created payment orders may still complete. Existing memberships and history are kept."]</p>
@@ -106,7 +133,11 @@
                         <tr>
                             <td><code class="user-select-all">@coupon.Code</code></td>
                             <td>
-                                @if (coupon.IsSingleUse)
+                                @if (coupon.UseProductReferralRules)
+                                {
+                                    <span class="badge bg-info text-dark">@Localizer["Self-Service Referral"]</span>
+                                }
+                                else if (coupon.IsSingleUse)
                                 {
                                     <span class="badge bg-info">@Localizer["Single Use"]</span>
                                 }
@@ -116,7 +147,12 @@
                                 }
                             </td>
                             <td>
-                                @if (coupon.HasPerProductDiscounts)
+                                @if (coupon.UseProductReferralRules)
+                                {
+                                    <span class="fw-semibold">@Localizer["By Product Referral Rules"]</span>
+                                    <div class="small text-muted">@Localizer["Follows VIP product settings"]</div>
+                                }
+                                else if (coupon.HasPerProductDiscounts)
                                 {
                                     var (minFen, maxFen) = coupon.GetDiscountRangeInFen();
                                     <span class="fw-semibold">
@@ -180,7 +216,10 @@
                                 }
                                 @if (canEditCoupons)
                                 {
-                                    <a asp-action="EditCouponAmount" asp-route-id="@coupon.Id" asp-route-channelId="@Model.Channel.Id" class="btn btn-sm btn-outline-primary me-2 mb-1">@Localizer["Edit Amount"]</a>
+                                    @if (!coupon.UseProductReferralRules)
+                                    {
+                                        <a asp-action="EditCouponAmount" asp-route-id="@coupon.Id" asp-route-channelId="@Model.Channel.Id" class="btn btn-sm btn-outline-primary me-2 mb-1">@Localizer["Edit Amount"]</a>
+                                    }
                                     <form method="post" asp-action="SetCouponEnabled" asp-route-id="@coupon.Id" asp-route-channelId="@Model.Channel.Id" class="d-inline-block me-2 mb-1">
                                         <input type="hidden" name="isEnabled" value="@(coupon.IsEnabled ? "false" : "true")" />
                                         @if (coupon.IsEnabled)

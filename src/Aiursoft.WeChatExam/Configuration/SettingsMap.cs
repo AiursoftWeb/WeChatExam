@@ -15,6 +15,7 @@ public class SettingsMap
     public const string PublicSupportEmail = "PublicSupportEmail";
     public const string PublicSupportWechat = "PublicSupportWechat";
     public const string OrderNotificationWebhookUrl = "OrderNotificationWebhookUrl";
+    public const string ReferralSettlementCoolingOffDays = "ReferralSettlementCoolingOffDays";
     public const string AllowUserAdjustNickname = "Allow_User_Adjust_Nickname";
     public const string Icp = "Icp";
     public const string EnableEmbeddingBasedSearch = "EnableEmbeddingBasedSearch";
@@ -97,6 +98,14 @@ public class SettingsMap
             Description = "可选。填写企业微信、飞书、钉钉群机器人或 Server酱等 HTTPS Webhook 地址，每笔订单支付成功后自动推送通知。留空则不发送。",
             Type = SettingType.Text,
             DefaultValue = ""
+        },
+        new GlobalSettingDefinition
+        {
+            Key = ReferralSettlementCoolingOffDays,
+            Name = "推荐奖励退款冷静期（天）",
+            Description = "推荐订单支付满指定天数且未发生退款后，才计入当月可结算明细；月末尚在冷静期内的订单自动顺延至次月结算（建议 7 或 15 天）。",
+            Type = SettingType.Number,
+            DefaultValue = "7"
         },
         new GlobalSettingDefinition
         {

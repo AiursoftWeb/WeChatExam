@@ -77,6 +77,24 @@ public abstract class WeChatExamDbContext(DbContextOptions options) : IdentityDb
         // The database default also protects inserts made by the previous app version.
         builder.Entity<PaymentOrder>().Property(o => o.Channel)
             .HasDefaultValue(PaymentChannel.WeChatJsApi);
+        builder.Entity<PaymentOrder>().Property(o => o.ReferralRewardInFen)
+            .HasDefaultValue(0);
+        builder.Entity<PaymentOrder>().ToTable(t =>
+            t.HasCheckConstraint(
+                "CK_PaymentOrders_ReferralRewardInFen",
+                "`ReferralRewardInFen` >= 0"));
+
+        builder.Entity<DistributionChannel>().Property(c => c.IsSelfService)
+            .HasDefaultValue(false);
+        builder.Entity<DistributionChannel>().HasIndex(c => c.OwnerUserId).IsUnique();
+        builder.Entity<DistributionChannel>()
+            .HasOne(c => c.OwnerUser)
+            .WithMany()
+            .HasForeignKey(c => c.OwnerUserId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Entity<Coupon>().Property(c => c.UseProductReferralRules)
+            .HasDefaultValue(false);
         builder.Entity<VirtualPaymentSnapshot>().HasIndex(s => new { s.AppId, s.PlatformOrderId });
         builder.Entity<VirtualPaymentSnapshot>().HasOne(s => s.PaymentOrder).WithOne(o => o.VirtualPaymentSnapshot)
             .HasForeignKey<VirtualPaymentSnapshot>(s => s.PaymentOrderId).OnDelete(DeleteBehavior.Restrict);
