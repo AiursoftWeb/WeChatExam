@@ -21,6 +21,9 @@
       <data name="Cancel" xml:space="preserve">
     <value>取消</value>
   </data>
+  <data name="Default discount for global coupons or checked products without a dedicated discount. If every checked product has its own tiered discount below, enter 0 here." xml:space="preserve">
+    <value>適用於全域優惠券或無專屬折扣之已勾選產品的預設折扣。若每個已勾選產品皆於下方設有專屬階梯折扣，請於此輸入 0。</value>
+  </data>
   <data name="Edit Coupon Amount" xml:space="preserve">
     <value>編輯優惠券金額</value>
   </data>

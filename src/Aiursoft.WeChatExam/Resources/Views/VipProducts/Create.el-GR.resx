@@ -42,14 +42,32 @@
   <data name="Annual Pass ¥198.00" xml:space="preserve">
     <value>Ετήσιο Δικαιώμα ¥198.00</value>
   </data>
+  <data name="Annual ¥69.90 (-¥15/+¥15)" xml:space="preserve">
+    <value>Ετήσιο ¥69,90 (-¥15/+¥15)</value>
+  </data>
+  <data name="Bundle Covered Content" xml:space="preserve">
+    <value>Περιεχόμενο που καλύπτει το Πακέτο</value>
+  </data>
+  <data name="Bundle VIP (Combo Pass)" xml:space="preserve">
+    <value>Δέσμευση VIP (Προπέρασμα Συνδυασμού)</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>Ακύρωση</value>
+  </data>
+  <data name="Cash reward settled to the promoter at month-end per paid order." xml:space="preserve">
+    <value>Τα σε μετρητά καταβάλλονται στον προωθητή στο τέλος του μήνα ανά πληρωμένη παραγγελία.</value>
   </data>
   <data name="Category" xml:space="preserve">
     <value>Κατηγορία</value>
   </data>
   <data name="Category VIP" xml:space="preserve">
     <value>Κατηγορία VIP</value>
+  </data>
+  <data name="Combo Pass ¥198.00 (-¥50/+¥50)" xml:space="preserve">
+    <value>Combo Pass ¥198.00 (-¥50/+¥50)</value>
+  </data>
+  <data name="Courses (Total Categories)" xml:space="preserve">
+    <value>Μαθήματα (Συνολικές Κατηγορίες)</value>
   </data>
   <data name="Create" xml:space="preserve">
     <value>Δημιουργία</value>
@@ -66,11 +84,23 @@
   <data name="Fen (1/100 Yuan)" xml:space="preserve">
     <value>Φεν (1/100 Γουάν)</value>
   </data>
+  <data name="Filter courses or institutions..." xml:space="preserve">
+    <value>Φιλτράρετε μαθήματα ή ιδρύματα...</value>
+  </data>
+  <data name="Friend Referral Discount (Yuan)" xml:space="preserve">
+    <value>Έκπτωση Σύστασης Φίλου (Γιουάν)</value>
+  </data>
+  <data name="Half-Year ¥39.90 (-¥10/+¥10)" xml:space="preserve">
+    <value>Εξάμηνο ¥39.90 (-¥10/+¥10)</value>
+  </data>
   <data name="Heads up: daily cost exceeds ¥5.00/day. Double-check whether the price or duration is intentional." xml:space="preserve">
     <value>Προσοχή: το ημερήσιο κόστος υπερβαίνει τα ¥5,00/ημέρα. Επαληθεύστε αν η τιμή ή η διάρκεια είναι εν γνώσει σας.</value>
   </data>
   <data name="Includes this institution&apos;s real papers, not independent course practice." xml:space="preserve">
     <value>Περιλαμβάνει τα πραγματικά θέματα εξετάσεων αυτού του ιδρύματος, όχι ανεξάρτητες ασκήσεις μαθημάτων.</value>
+  </data>
+  <data name="Instant discount when a friend uses a self-service referral code. Set 0 to exclude this product." xml:space="preserve">
+    <value>Άμεση έκπτωση όταν ένας φίλος χρησιμοποιεί έναν κωδικό παραπομπής αυτοεξυπηρέτησης. Ορίστε 0 για να αποκλείσετε αυτό το προϊόν.</value>
   </data>
   <data name="Institution" xml:space="preserve">
     <value>Ίδρυμα</value>
@@ -78,11 +108,17 @@
   <data name="Institution VIP" xml:space="preserve">
     <value>VIP Ιδρύματος</value>
   </data>
+  <data name="Institutions (Real Papers)" xml:space="preserve">
+    <value>Ιδρύματα (Πραγματικά Έργα)</value>
+  </data>
   <data name="Leave blank for unlimited purchases." xml:space="preserve">
     <value>Αφήστε κενό για απεριόριστες αγορές.</value>
   </data>
   <data name="Mini Program Card Preview" xml:space="preserve">
     <value>Προεπισκόπηση κάρτας Μικρού Προγράμματος</value>
+  </data>
+  <data name="Monthly ¥9.90 (1x)" xml:space="preserve">
+    <value>Μηνιαίως ¥9,90 (1x)</value>
   </data>
   <data name="Price (Fen)" xml:space="preserve">
     <value>Τιμή (Φέν)</value>
@@ -93,14 +129,23 @@
   <data name="Product Name" xml:space="preserve">
     <value>Όνομα Προϊόντος</value>
   </data>
+  <data name="Promoter Monthly Reward (Yuan)" xml:space="preserve">
+    <value>Μηνιαίο Βραβείο Προωθητή (Yuan)</value>
+  </data>
   <data name="Purchase limit per user" xml:space="preserve">
     <value>Όριο αγοράς ανά χρήστη</value>
   </data>
   <data name="Quick Pricing Presets" xml:space="preserve">
     <value>Προεπιλογές Ταχείας Τιμολόγησης</value>
   </data>
+  <data name="Real Exam Annual ¥39.90" xml:space="preserve">
+    <value>Ετήσια Πραγματικού Εξετάστου ¥39.90</value>
+  </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>Διαγωνιστικό Εξεταστικό VIP</value>
+  </data>
+  <data name="Select one or more courses and/or institutions unlocked together by this combo pass." xml:space="preserve">
+    <value>Επιλέξτε ένα ή περισσότερα μαθήματα και/ή ιδρύματα που αποκλειδώνονται μαζί από αυτόν τον συνδυαστικό διαβατήριο.</value>
   </data>
   <data name="Times" xml:space="preserve">
     <value>Φορές</value>

@@ -45,14 +45,32 @@
   <data name="Annual Pass ¥198.00" xml:space="preserve">
     <value>الاشتراك السنوي ¥198.00</value>
   </data>
+  <data name="Annual ¥69.90 (-¥15/+¥15)" xml:space="preserve">
+    <value>سنوي ¥69.90 (-¥15/+¥15)</value>
+  </data>
+  <data name="Bundle Covered Content" xml:space="preserve">
+    <value>المحتوى المشمول في الحزمة</value>
+  </data>
+  <data name="Bundle VIP (Combo Pass)" xml:space="preserve">
+    <value>باقة VIP (تذكرة مجمعة)</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>إلغاء</value>
+  </data>
+  <data name="Cash reward settled to the promoter at month-end per paid order." xml:space="preserve">
+    <value>مكافأة نقدية تُسدد إلى المُروّج في نهاية الشهر عن كل طلب مدفوع.</value>
   </data>
   <data name="Category" xml:space="preserve">
     <value>الفئة</value>
   </data>
   <data name="Category VIP" xml:space="preserve">
     <value>VIP الفئات</value>
+  </data>
+  <data name="Combo Pass ¥198.00 (-¥50/+¥50)" xml:space="preserve">
+    <value>تذكرة مجمّعة ¥198.00 (-¥50/+¥50)</value>
+  </data>
+  <data name="Courses (Total Categories)" xml:space="preserve">
+    <value>الدورات (الفئات الكلية)</value>
   </data>
   <data name="Days" xml:space="preserve">
     <value>أيام</value>
@@ -69,11 +87,23 @@
   <data name="Fen (1/100 Yuan)" xml:space="preserve">
     <value>فِن (1/100 يوان)</value>
   </data>
+  <data name="Filter courses or institutions..." xml:space="preserve">
+    <value>تصفية الدورات أو المؤسسات...</value>
+  </data>
+  <data name="Friend Referral Discount (Yuan)" xml:space="preserve">
+    <value>خصم إحالة الأصدقاء (يوان)</value>
+  </data>
+  <data name="Half-Year ¥39.90 (-¥10/+¥10)" xml:space="preserve">
+    <value>نصف سنة ¥39.90 (-¥10/+¥10)</value>
+  </data>
   <data name="Heads up: daily cost exceeds ¥5.00/day. Double-check whether the price or duration is intentional." xml:space="preserve">
     <value>تنبيه: يتجاوز التكلفة اليومية ¥5.00/يوم. تأكد من أن السعر أو المدة مقصودان.</value>
   </data>
   <data name="Includes this institution&apos;s real papers, not independent course practice." xml:space="preserve">
     <value>يشمل الاختبارات الفعلية لهذه المؤسسة، وليس التدريبات المستقلة للدورات.</value>
+  </data>
+  <data name="Instant discount when a friend uses a self-service referral code. Set 0 to exclude this product." xml:space="preserve">
+    <value>خصم فوري عند استخدام صديق لكود إحالة ذاتي. اضبط 0 لاستبعاد هذا المنتج.</value>
   </data>
   <data name="Institution" xml:space="preserve">
     <value>مؤسسة</value>
@@ -81,11 +111,17 @@
   <data name="Institution VIP" xml:space="preserve">
     <value>اشتراك كبار الشخصيات للمؤسسة</value>
   </data>
+  <data name="Institutions (Real Papers)" xml:space="preserve">
+    <value>المؤسسات (الورقات الحقيقية)</value>
+  </data>
   <data name="Leave blank for unlimited purchases." xml:space="preserve">
     <value>اتركه فارغًا للحصول على عدد غير محدود من عمليات الشراء.</value>
   </data>
   <data name="Mini Program Card Preview" xml:space="preserve">
     <value>معاينة بطاقة البرنامج المصغّر</value>
+  </data>
+  <data name="Monthly ¥9.90 (1x)" xml:space="preserve">
+    <value>شهري ¥9.90 (مرة واحدة)</value>
   </data>
   <data name="Price (Fen)" xml:space="preserve">
     <value>السعر (فان)</value>
@@ -96,11 +132,17 @@
   <data name="Product Name" xml:space="preserve">
     <value>اسم المنتج</value>
   </data>
+  <data name="Promoter Monthly Reward (Yuan)" xml:space="preserve">
+    <value>المكافأة الشهرية للمروّج (يوان)</value>
+  </data>
   <data name="Purchase limit per user" xml:space="preserve">
     <value>حد الشراء لكل مستخدم</value>
   </data>
   <data name="Quick Pricing Presets" xml:space="preserve">
     <value>إعدادات التسعير السريع</value>
+  </data>
+  <data name="Real Exam Annual ¥39.90" xml:space="preserve">
+    <value>الاختبار الحقيقي سنوي ¥39.90</value>
   </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>VIP امتحان حقيقي</value>
@@ -113,6 +155,9 @@
   </data>
   <data name="Save and return to content checks" xml:space="preserve">
     <value>حفظ والعودة إلى فحوصات المحتوى</value>
+  </data>
+  <data name="Select one or more courses and/or institutions unlocked together by this combo pass." xml:space="preserve">
+    <value>حدد دورة واحدة أو أكثر و/أو مؤسسات يتم فتحها معًا بواسطة هذا التمرير المدمج.</value>
   </data>
   <data name="Times" xml:space="preserve">
     <value>مرات</value>

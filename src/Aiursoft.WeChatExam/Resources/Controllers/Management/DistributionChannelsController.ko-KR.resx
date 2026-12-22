@@ -33,6 +33,9 @@
   <data name="Coupon enabled. Single-use history has not been reset." xml:space="preserve">
     <value>쿠폰이 활성화되었습니다. 단회 사용 기록은 초기화되지 않았습니다.</value>
   </data>
+  <data name="Discount amount cannot be negative." xml:space="preserve">
+    <value>할인 금액은 음수일 수 없습니다.</value>
+  </data>
   <data name="The date range or time zone is not valid." xml:space="preserve">
     <value>날짜 범위 또는 시간대가 유효하지 않습니다.</value>
   </data>

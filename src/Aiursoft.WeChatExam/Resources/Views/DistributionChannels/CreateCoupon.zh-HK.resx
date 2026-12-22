@@ -33,6 +33,9 @@
   <data name="Create Coupon for {0}" xml:space="preserve">
     <value>為 {0} 建立優惠券</value>
   </data>
+  <data name="Default discount for global coupons or checked products without a dedicated discount. If every checked product has its own tiered discount below, enter 0 here." xml:space="preserve">
+    <value>全局優惠券或無專屬折扣嘅已選商品嘅預設折扣。如果每個已選商品喺下面都有自己嘅階梯式折扣，請喺度輸入 0。</value>
+  </data>
   <data name="Disabled" xml:space="preserve">
     <value>已停用</value>
   </data>

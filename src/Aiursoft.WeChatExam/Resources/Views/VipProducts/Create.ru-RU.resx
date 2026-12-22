@@ -42,14 +42,32 @@
   <data name="Annual Pass ¥198.00" xml:space="preserve">
     <value>Годовой абонемент ¥198.00</value>
   </data>
+  <data name="Annual ¥69.90 (-¥15/+¥15)" xml:space="preserve">
+    <value>Годовой ¥69.90 (-¥15/+¥15)</value>
+  </data>
+  <data name="Bundle Covered Content" xml:space="preserve">
+    <value>Содержимое набора</value>
+  </data>
+  <data name="Bundle VIP (Combo Pass)" xml:space="preserve">
+    <value>Комплексный VIP (Комбо-пропуск)</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>Отмена</value>
+  </data>
+  <data name="Cash reward settled to the promoter at month-end per paid order." xml:space="preserve">
+    <value>Наличное вознаграждение выплачивается промоутеру в конце месяца за каждый оплаченный заказ.</value>
   </data>
   <data name="Category" xml:space="preserve">
     <value>Категория</value>
   </data>
   <data name="Category VIP" xml:space="preserve">
     <value>Категория VIP</value>
+  </data>
+  <data name="Combo Pass ¥198.00 (-¥50/+¥50)" xml:space="preserve">
+    <value>Комбо-пропуск ¥198.00 (-¥50/+¥50)</value>
+  </data>
+  <data name="Courses (Total Categories)" xml:space="preserve">
+    <value>Курсы (общие категории)</value>
   </data>
   <data name="Create" xml:space="preserve">
     <value>Создать</value>
@@ -66,11 +84,23 @@
   <data name="Fen (1/100 Yuan)" xml:space="preserve">
     <value>Фэнь (1/100 юаня)</value>
   </data>
+  <data name="Filter courses or institutions..." xml:space="preserve">
+    <value>Фильтр курсов или учреждений...</value>
+  </data>
+  <data name="Friend Referral Discount (Yuan)" xml:space="preserve">
+    <value>Скидка за реферал (юани)</value>
+  </data>
+  <data name="Half-Year ¥39.90 (-¥10/+¥10)" xml:space="preserve">
+    <value>Полгода ¥39,90 (-¥10/+¥10)</value>
+  </data>
   <data name="Heads up: daily cost exceeds ¥5.00/day. Double-check whether the price or duration is intentional." xml:space="preserve">
     <value>Внимание: ежедневная стоимость превышает ¥5,00/день. Убедитесь, что цена или срок указаны намеренно.</value>
   </data>
   <data name="Includes this institution&apos;s real papers, not independent course practice." xml:space="preserve">
     <value>Включает оригинальные экзаменационные работы этого учебного заведения, но не самостоятельные упражнения по курсу.</value>
+  </data>
+  <data name="Instant discount when a friend uses a self-service referral code. Set 0 to exclude this product." xml:space="preserve">
+    <value>Мгновенная скидка, когда друг использует код самореферального приглашения. Установите 0, чтобы исключить этот продукт.</value>
   </data>
   <data name="Institution" xml:space="preserve">
     <value>Учреждение</value>
@@ -78,11 +108,17 @@
   <data name="Institution VIP" xml:space="preserve">
     <value>VIP учреждения</value>
   </data>
+  <data name="Institutions (Real Papers)" xml:space="preserve">
+    <value>Учреждения (Реальные работы)</value>
+  </data>
   <data name="Leave blank for unlimited purchases." xml:space="preserve">
     <value>Оставьте пустым для неограниченного количества покупок.</value>
   </data>
   <data name="Mini Program Card Preview" xml:space="preserve">
     <value>Предпросмотр карточки мини-программы</value>
+  </data>
+  <data name="Monthly ¥9.90 (1x)" xml:space="preserve">
+    <value>Ежемесячно ¥9,90 (1 раз)</value>
   </data>
   <data name="Price (Fen)" xml:space="preserve">
     <value>Цена (фэны)</value>
@@ -93,14 +129,23 @@
   <data name="Product Name" xml:space="preserve">
     <value>Название продукта</value>
   </data>
+  <data name="Promoter Monthly Reward (Yuan)" xml:space="preserve">
+    <value>Ежемесячная награда промоутеру (юань)</value>
+  </data>
   <data name="Purchase limit per user" xml:space="preserve">
     <value>Лимит покупок на пользователя</value>
   </data>
   <data name="Quick Pricing Presets" xml:space="preserve">
     <value>Быстрые пресеты цен</value>
   </data>
+  <data name="Real Exam Annual ¥39.90" xml:space="preserve">
+    <value>Реальные экзамены, годовой, ¥39.90</value>
+  </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>Реальные экзамены VIP</value>
+  </data>
+  <data name="Select one or more courses and/or institutions unlocked together by this combo pass." xml:space="preserve">
+    <value>Выберите один или несколько курсов и/или институтов, доступ к которым открывается этим комбо-пропуском.</value>
   </data>
   <data name="Times" xml:space="preserve">
     <value>Раз</value>

@@ -21,6 +21,9 @@
       <data name="Cancel" xml:space="preserve">
     <value>Annuler</value>
   </data>
+  <data name="Default discount for global coupons or checked products without a dedicated discount. If every checked product has its own tiered discount below, enter 0 here." xml:space="preserve">
+    <value>Remise par défaut pour les coupons globaux ou les produits sélectionnés sans remise dédiée. Si chaque produit sélectionné possède sa propre remise par paliers ci-dessous, saisissez 0 ici.</value>
+  </data>
   <data name="Edit Coupon Amount" xml:space="preserve">
     <value>Modifier le montant du coupon</value>
   </data>

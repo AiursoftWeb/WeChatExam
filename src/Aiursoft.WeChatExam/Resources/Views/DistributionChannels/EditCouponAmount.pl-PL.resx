@@ -21,6 +21,9 @@
       <data name="Cancel" xml:space="preserve">
     <value>Anuluj</value>
   </data>
+  <data name="Default discount for global coupons or checked products without a dedicated discount. If every checked product has its own tiered discount below, enter 0 here." xml:space="preserve">
+    <value>Domyślna zniżka dla kuponów globalnych lub zaznaczonych produktów bez dedykowanej zniżki. Jeśli każdy zaznaczony produkt ma poniżej własną zniżkę progresywną, wpisz tutaj 0.</value>
+  </data>
   <data name="Edit Coupon Amount" xml:space="preserve">
     <value>Edytuj kwotę kuponu</value>
   </data>

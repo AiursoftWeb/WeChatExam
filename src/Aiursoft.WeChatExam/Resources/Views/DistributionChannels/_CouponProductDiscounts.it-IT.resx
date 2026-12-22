@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Applicable Products &amp; Tiered Discounts (Empty for all)" xml:space="preserve">
+    <value>Prodotti applicabili e Sconti a scaglioni (Vuoto per tutti)</value>
+  </data>
+  <data name="Applies to all products" xml:space="preserve">
+    <value>Si applica a tutti i prodotti</value>
+  </data>
+  <data name="Bundle VIP" xml:space="preserve">
+    <value>Bundle VIP</value>
+  </data>
+  <data name="Check specific products to restrict this coupon, and optionally enter a dedicated discount (in Fen) per product — e.g. Bundle -8000, Annual -2500, Half-year -1500, School Real Exam -1000. Leave a product&apos;s box empty to inherit the default discount above; leave unchecked products excluded." xml:space="preserve">
+    <value>Seleziona i prodotti specifici per limitare questo coupon e, facoltativamente, inserisci uno sconto dedicato (in Fen) per prodotto — ad es. Bundle -8000, Annuale -2500, Semestrale -1500, Esame Reale Scuola -1000. Lascia vuoto il campo di un prodotto per ereditare lo sconto predefinito sopra; lascia non selezionati i prodotti da escludere.</value>
+  </data>
+  <data name="Clear selection (apply to all)" xml:space="preserve">
+    <value>Annulla selezione (applica a tutti)</value>
+  </data>
+  <data name="Dedicated discount {0} → Pay {1}" xml:space="preserve">
+    <value>Sconto dedicato {0} → Paga {1}</value>
+  </data>
+  <data name="Default discount exceeds {0}; set a per-product discount." xml:space="preserve">
+    <value>Lo sconto predefinito supera {0}; imposta uno sconto per prodotto.</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Disabilitato</value>
+  </data>
+  <data name="Enter a non-negative integer (Fen)." xml:space="preserve">
+    <value>Inserisci un intero non negativo (Fen).</value>
+  </data>
+  <data name="Exceeds product price {0}!" xml:space="preserve">
+    <value>Supera il prezzo del prodotto {0}!</value>
+  </data>
+  <data name="Fen" xml:space="preserve">
+    <value>Fen</value>
+  </data>
+  <data name="Filter products by name or covered scope..." xml:space="preserve">
+    <value>Filtra i prodotti per nome o ambito coperto...</value>
+  </data>
+  <data name="Inherits default {0} → Pay {1}" xml:space="preserve">
+    <value>Erede predefinito {0} → Paga {1}</value>
+  </data>
+  <data name="Institution VIP" xml:space="preserve">
+    <value>VIP Istituzionale</value>
+  </data>
+  <data name="Leave blank to use default" xml:space="preserve">
+    <value>Lascia vuoto per usare il valore predefinito</value>
+  </data>
+  <data name="Legacy" xml:space="preserve">
+    <value>Legacy</value>
+  </data>
+  <data name="Product Discount" xml:space="preserve">
+    <value>Sconto prodotto</value>
+  </data>
+  <data name="Total Category VIP" xml:space="preserve">
+    <value>VIP Categoria Totale</value>
+  </data>
+  <data name="days" xml:space="preserve">
+    <value>giorni</value>
+  </data>
+  <data name="{0} product(s) selected" xml:space="preserve">
+    <value>{0} prodotto/i selezionato/i</value>
+  </data>
+
+</root>

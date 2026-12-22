@@ -33,6 +33,9 @@
   <data name="Create Coupon for {0}" xml:space="preserve">
     <value>Create Coupon for {0}</value>
   </data>
+  <data name="Default discount for global coupons or checked products without a dedicated discount. If every checked product has its own tiered discount below, enter 0 here." xml:space="preserve">
+    <value>Default discount for global coupons or checked products without a dedicated discount. If every checked product has its own tiered discount below, enter 0 here.</value>
+  </data>
   <data name="Disabled" xml:space="preserve">
     <value>Disabled</value>
   </data>

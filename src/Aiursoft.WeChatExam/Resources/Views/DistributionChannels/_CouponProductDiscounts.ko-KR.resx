@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Applicable Products &amp; Tiered Discounts (Empty for all)" xml:space="preserve">
+    <value>적용 대상 제품 및 단계별 할인 (비어 있으면 전체 적용)</value>
+  </data>
+  <data name="Applies to all products" xml:space="preserve">
+    <value>모든 제품에 적용됩니다</value>
+  </data>
+  <data name="Bundle VIP" xml:space="preserve">
+    <value>번들 VIP</value>
+  </data>
+  <data name="Check specific products to restrict this coupon, and optionally enter a dedicated discount (in Fen) per product — e.g. Bundle -8000, Annual -2500, Half-year -1500, School Real Exam -1000. Leave a product&apos;s box empty to inherit the default discount above; leave unchecked products excluded." xml:space="preserve">
+    <value>이 쿠폰의 적용 범위를 제한할 특정 상품을 선택하고, 상품별 전용 할인액(분)을 선택적으로 입력할 수 있습니다 — 예: 번들 -8000, 연간 -2500, 반기 -1500, 학교 실전 모의고사 -1000. 상품 입력란을 비워두면 위의 기본 할인이 상속되며, 선택되지 않은 상품은 제외됩니다.</value>
+  </data>
+  <data name="Clear selection (apply to all)" xml:space="preserve">
+    <value>선택 해제 (전체 적용)</value>
+  </data>
+  <data name="Dedicated discount {0} → Pay {1}" xml:space="preserve">
+    <value>전용 할인 {0} → 결제 {1}</value>
+  </data>
+  <data name="Default discount exceeds {0}; set a per-product discount." xml:space="preserve">
+    <value>기본 할인 금액이 {0}을(를) 초과합니다. 상품별 할인을 설정하세요.</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>비활성</value>
+  </data>
+  <data name="Enter a non-negative integer (Fen)." xml:space="preserve">
+    <value>음수가 아닌 정수를 입력하세요(분).</value>
+  </data>
+  <data name="Exceeds product price {0}!" xml:space="preserve">
+    <value>제품 가격 {0}을(를) 초과합니다!</value>
+  </data>
+  <data name="Fen" xml:space="preserve">
+    <value>Fen</value>
+  </data>
+  <data name="Filter products by name or covered scope..." xml:space="preserve">
+    <value>이름 또는 적용 범위로 제품 필터링...</value>
+  </data>
+  <data name="Inherits default {0} → Pay {1}" xml:space="preserve">
+    <value>기본 {0} 상속 → 결제 {1}</value>
+  </data>
+  <data name="Institution VIP" xml:space="preserve">
+    <value>기관 VIP</value>
+  </data>
+  <data name="Leave blank to use default" xml:space="preserve">
+    <value>비워두면 기본값 사용</value>
+  </data>
+  <data name="Legacy" xml:space="preserve">
+    <value>레거시</value>
+  </data>
+  <data name="Product Discount" xml:space="preserve">
+    <value>제품 할인</value>
+  </data>
+  <data name="Total Category VIP" xml:space="preserve">
+    <value>전체 카테고리 VIP</value>
+  </data>
+  <data name="days" xml:space="preserve">
+    <value>일</value>
+  </data>
+  <data name="{0} product(s) selected" xml:space="preserve">
+    <value>{0}개 상품 선택됨</value>
+  </data>
+
+</root>

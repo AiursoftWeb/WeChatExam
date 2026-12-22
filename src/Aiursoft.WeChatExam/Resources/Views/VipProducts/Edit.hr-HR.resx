@@ -39,8 +39,26 @@
   <data name="Annual Pass ¥198.00" xml:space="preserve">
     <value>Godišnja kartica ¥198.00</value>
   </data>
+  <data name="Annual ¥69.90 (-¥15/+¥15)" xml:space="preserve">
+    <value>Godišnje ¥69.90 (-¥15/+¥15)</value>
+  </data>
+  <data name="Bundle Covered Content" xml:space="preserve">
+    <value>Sadržaj obuhvaćenog paketa</value>
+  </data>
+  <data name="Bundle VIP (Combo Pass)" xml:space="preserve">
+    <value>VIP paket (kombinirana kartica)</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>Odustani</value>
+  </data>
+  <data name="Cash reward settled to the promoter at month-end per paid order." xml:space="preserve">
+    <value>Gotovinski bonus isplaćuje se promotoru na kraju mjeseca za svaku plaćenu narudžbu.</value>
+  </data>
+  <data name="Combo Pass ¥198.00 (-¥50/+¥50)" xml:space="preserve">
+    <value>Combo Pass ¥198.00 (-¥50/+¥50)</value>
+  </data>
+  <data name="Courses (Total Categories)" xml:space="preserve">
+    <value>Kursevi (Ukupne kategorije)</value>
   </data>
   <data name="Days" xml:space="preserve">
     <value>Dana</value>
@@ -57,11 +75,23 @@
   <data name="Fen (1/100 Yuan)" xml:space="preserve">
     <value>Fen (1/100 juana)</value>
   </data>
+  <data name="Filter courses or institutions..." xml:space="preserve">
+    <value>Filtrirajte tečajeve ili ustanove...</value>
+  </data>
+  <data name="Friend Referral Discount (Yuan)" xml:space="preserve">
+    <value>Popust na preporuku prijatelja (Yuan)</value>
+  </data>
+  <data name="Half-Year ¥39.90 (-¥10/+¥10)" xml:space="preserve">
+    <value>Polugodišnje ¥39.90 (-¥10/+¥10)</value>
+  </data>
   <data name="Heads up: daily cost exceeds ¥5.00/day. Double-check whether the price or duration is intentional." xml:space="preserve">
     <value>Pazite: dnevni trošak premašuje ¥5,00/dan. Provjerite je li cijena ili trajanje namjerno postavljeno.</value>
   </data>
   <data name="Includes this institution&apos;s real papers, not independent course practice." xml:space="preserve">
     <value>Uključuje stvarne ispite ove institucije, a ne nezavisne vježbe iz tečaja.</value>
+  </data>
+  <data name="Instant discount when a friend uses a self-service referral code. Set 0 to exclude this product." xml:space="preserve">
+    <value>Trenutni popust kada prijatelj koristi kod za preporuku. Postavite 0 da biste isključili ovaj proizvod.</value>
   </data>
   <data name="Institution" xml:space="preserve">
     <value>Ustanova</value>
@@ -69,11 +99,17 @@
   <data name="Institution VIP" xml:space="preserve">
     <value>VIP institucije</value>
   </data>
+  <data name="Institutions (Real Papers)" xml:space="preserve">
+    <value>Ustanove (Pravi ispitni zadaci)</value>
+  </data>
   <data name="Leave blank for unlimited purchases." xml:space="preserve">
     <value>Ostavite prazno za neograničene kupnje.</value>
   </data>
   <data name="Mini Program Card Preview" xml:space="preserve">
     <value>Pregled kartice mini programa</value>
+  </data>
+  <data name="Monthly ¥9.90 (1x)" xml:space="preserve">
+    <value>Mjesečno ¥9.90 (1x)</value>
   </data>
   <data name="Price (Fen)" xml:space="preserve">
     <value>Cijena (fen)</value>
@@ -84,11 +120,17 @@
   <data name="Product Name" xml:space="preserve">
     <value>Naziv proizvoda</value>
   </data>
+  <data name="Promoter Monthly Reward (Yuan)" xml:space="preserve">
+    <value>Mjesečna nagrada promotoru (Yuan)</value>
+  </data>
   <data name="Purchase limit per user" xml:space="preserve">
     <value>Ograničenje kupnje po korisniku</value>
   </data>
   <data name="Quick Pricing Presets" xml:space="preserve">
     <value>Brzi preseti cijena</value>
+  </data>
+  <data name="Real Exam Annual ¥39.90" xml:space="preserve">
+    <value>Pravi ispit Godišnje ¥39.90</value>
   </data>
   <data name="Retry synchronization" xml:space="preserve">
     <value>Ponovi sinkronizaciju</value>
@@ -98,6 +140,9 @@
   </data>
   <data name="Save and return to content checks" xml:space="preserve">
     <value>Spremi i vrati se na provjere sadržaja</value>
+  </data>
+  <data name="Select one or more courses and/or institutions unlocked together by this combo pass." xml:space="preserve">
+    <value>Odaberite jedan ili više tečajeva i/ili ustanova koje se zajednički otključavaju ovom kombinacijskom karticom.</value>
   </data>
   <data name="Times" xml:space="preserve">
     <value>Put</value>

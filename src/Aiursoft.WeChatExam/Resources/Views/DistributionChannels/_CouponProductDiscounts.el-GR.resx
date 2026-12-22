@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Applicable Products &amp; Tiered Discounts (Empty for all)" xml:space="preserve">
+    <value>Εφαρμόσιμα Προϊόντα &amp; Διεργασίες Κλιμάκωσης (Κενό για όλα)</value>
+  </data>
+  <data name="Applies to all products" xml:space="preserve">
+    <value>Ισχύει για όλα τα προϊόντα</value>
+  </data>
+  <data name="Bundle VIP" xml:space="preserve">
+    <value>VIP Δέσμευση</value>
+  </data>
+  <data name="Check specific products to restrict this coupon, and optionally enter a dedicated discount (in Fen) per product — e.g. Bundle -8000, Annual -2500, Half-year -1500, School Real Exam -1000. Leave a product&apos;s box empty to inherit the default discount above; leave unchecked products excluded." xml:space="preserve">
+    <value>Επιλέξτε συγκεκριμένα προϊόντα για να περιορίσετε αυτό το κουπόνι και, εφόσον θέλετε, εισαγάγετε μια ειδική έκπτωση (σε Φεν) ανά προϊόν — π.χ. Bundle -8000, Ετήσιο -2500, Ημιετήσιο -1500, Πραγματικό Σχολικό Εξεταστικό -1000. Αφήστε το πεδίο ενός προϊόντος κενό για να κληρονομήσει την προεπιλεγμένη έκπτωση παραπάνω· τα μη επιλεγμένα προϊόντα αποκλείονται.</value>
+  </data>
+  <data name="Clear selection (apply to all)" xml:space="preserve">
+    <value>Καθαρισμός επιλογής (εφαρμογή σε όλα)</value>
+  </data>
+  <data name="Dedicated discount {0} → Pay {1}" xml:space="preserve">
+    <value>Ειδικό έκπτωση {0} → Πληρωμή {1}</value>
+  </data>
+  <data name="Default discount exceeds {0}; set a per-product discount." xml:space="preserve">
+    <value>Η προεπιλεγμένη έκπτωση υπερβαίνει το {0}. Ορίστε έκπτωση ανά προϊόν.</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Απενεργοποιημένο</value>
+  </data>
+  <data name="Enter a non-negative integer (Fen)." xml:space="preserve">
+    <value>Εισάγετε έναν μη αρνητικό ακέραιο (Fen).</value>
+  </data>
+  <data name="Exceeds product price {0}!" xml:space="preserve">
+    <value>Υπερβαίνει την τιμή του προϊόντος {0}!</value>
+  </data>
+  <data name="Fen" xml:space="preserve">
+    <value>Fen</value>
+  </data>
+  <data name="Filter products by name or covered scope..." xml:space="preserve">
+    <value>Φιλτράρετε προϊόντα ανά όνομα ή πεδίο κάλυψης...</value>
+  </data>
+  <data name="Inherits default {0} → Pay {1}" xml:space="preserve">
+    <value>Κληρονομεί προεπιλογή {0} → Πληρωμή {1}</value>
+  </data>
+  <data name="Institution VIP" xml:space="preserve">
+    <value>VIP Ιδρύματος</value>
+  </data>
+  <data name="Leave blank to use default" xml:space="preserve">
+    <value>Αφήστε κενό για χρήση προεπιλογής</value>
+  </data>
+  <data name="Legacy" xml:space="preserve">
+    <value>Λεγεθαριό</value>
+  </data>
+  <data name="Product Discount" xml:space="preserve">
+    <value>Έκπτωση Προϊόντος</value>
+  </data>
+  <data name="Total Category VIP" xml:space="preserve">
+    <value>VIP Σύνολο Κατηγορίας</value>
+  </data>
+  <data name="days" xml:space="preserve">
+    <value>ημέρες</value>
+  </data>
+  <data name="{0} product(s) selected" xml:space="preserve">
+    <value>Επιλέχθηκαν {0} προϊόντα</value>
+  </data>
+
+</root>

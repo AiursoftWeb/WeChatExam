@@ -21,6 +21,9 @@
       <data name="Cancel" xml:space="preserve">
     <value>Ακύρωση</value>
   </data>
+  <data name="Default discount for global coupons or checked products without a dedicated discount. If every checked product has its own tiered discount below, enter 0 here." xml:space="preserve">
+    <value>Προεπιλεγμένη έκπτωση για παγκόσμιες κούπες ή επιλεγμένα προϊόντα χωρίς εξειδικευμένη έκπτωση. Αν κάθε επιλεγμένο προϊόν έχει τη δική του ιεραρχημένη έκπτωση παρακάτω, εισάγετε 0 εδώ.</value>
+  </data>
   <data name="Edit Coupon Amount" xml:space="preserve">
     <value>Επεξεργασία Ποσού Κουπονιού</value>
   </data>

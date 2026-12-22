@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Applicable Products &amp; Tiered Discounts (Empty for all)" xml:space="preserve">
+    <value>Käytettävät tuotteet ja porrastetut alennukset (Tyhjä = kaikki)</value>
+  </data>
+  <data name="Applies to all products" xml:space="preserve">
+    <value>Käytössä kaikki tuotteet</value>
+  </data>
+  <data name="Bundle VIP" xml:space="preserve">
+    <value>VIP-paketti</value>
+  </data>
+  <data name="Check specific products to restrict this coupon, and optionally enter a dedicated discount (in Fen) per product — e.g. Bundle -8000, Annual -2500, Half-year -1500, School Real Exam -1000. Leave a product&apos;s box empty to inherit the default discount above; leave unchecked products excluded." xml:space="preserve">
+    <value>Merkitse tiettyjä tuotteita rajataksesi tämän kuponin käytön ja anna tarvittaessa tuotteekohtainen alennus (feneissä) — esim. Bundle -8000, Annual -2500, Half-year -1500, School Real Exam -1000. Jätä tuotteen kenttä tyhjäksi perittääksesi yllä olevan oletusalennuksen; ei merkityt tuotteet jätetään pois.</value>
+  </data>
+  <data name="Clear selection (apply to all)" xml:space="preserve">
+    <value>Tyhjennä valinta (sovelletaan kaikkiin)</value>
+  </data>
+  <data name="Dedicated discount {0} → Pay {1}" xml:space="preserve">
+    <value>Omistettu alennus {0} → Maksetaan {1}</value>
+  </data>
+  <data name="Default discount exceeds {0}; set a per-product discount." xml:space="preserve">
+    <value>Oletusale exceeds {0}; aseta tuotekohtainen alennus.</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Ei käytössä</value>
+  </data>
+  <data name="Enter a non-negative integer (Fen)." xml:space="preserve">
+    <value>Syötä ei-negatiivinen kokonaisluku (Fen).</value>
+  </data>
+  <data name="Exceeds product price {0}!" xml:space="preserve">
+    <value>Ylittää tuotteen hinnan {0}!</value>
+  </data>
+  <data name="Fen" xml:space="preserve">
+    <value>Fen</value>
+  </data>
+  <data name="Filter products by name or covered scope..." xml:space="preserve">
+    <value>Suodata tuotteita nimellä tai kattavuusalueella...</value>
+  </data>
+  <data name="Inherits default {0} → Pay {1}" xml:space="preserve">
+    <value>Perii oletusarvon {0} → Maksa {1}</value>
+  </data>
+  <data name="Institution VIP" xml:space="preserve">
+    <value>Instituutio-VIP</value>
+  </data>
+  <data name="Leave blank to use default" xml:space="preserve">
+    <value>Jätä tyhjäksi käyttääksesi oletusarvoa</value>
+  </data>
+  <data name="Legacy" xml:space="preserve">
+    <value>Legacy</value>
+  </data>
+  <data name="Product Discount" xml:space="preserve">
+    <value>Tuotteen alennus</value>
+  </data>
+  <data name="Total Category VIP" xml:space="preserve">
+    <value>Kokonaiskategoria VIP</value>
+  </data>
+  <data name="days" xml:space="preserve">
+    <value>päivää</value>
+  </data>
+  <data name="{0} product(s) selected" xml:space="preserve">
+    <value>{0} tuotetta valittu</value>
+  </data>
+
+</root>

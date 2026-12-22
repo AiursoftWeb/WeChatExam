@@ -45,14 +45,32 @@
   <data name="Annual Pass ¥198.00" xml:space="preserve">
     <value>Gói năm ¥198.00</value>
   </data>
+  <data name="Annual ¥69.90 (-¥15/+¥15)" xml:space="preserve">
+    <value>Hàng năm ¥69.90 (-¥15/+¥15)</value>
+  </data>
+  <data name="Bundle Covered Content" xml:space="preserve">
+    <value>Nội dung được bao gồm trong Gói</value>
+  </data>
+  <data name="Bundle VIP (Combo Pass)" xml:space="preserve">
+    <value>VIP Gói (Vé Combo)</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>Hủy</value>
+  </data>
+  <data name="Cash reward settled to the promoter at month-end per paid order." xml:space="preserve">
+    <value>Phần thưởng tiền mặt được thanh toán cho người giới thiệu vào cuối tháng cho mỗi đơn hàng đã thanh toán.</value>
   </data>
   <data name="Category" xml:space="preserve">
     <value>Danh mục</value>
   </data>
   <data name="Category VIP" xml:space="preserve">
     <value>Danh mục VIP</value>
+  </data>
+  <data name="Combo Pass ¥198.00 (-¥50/+¥50)" xml:space="preserve">
+    <value>Combo Pass ¥198.00 (-¥50/+¥50)</value>
+  </data>
+  <data name="Courses (Total Categories)" xml:space="preserve">
+    <value>Khóa học (Các danh mục tổng)</value>
   </data>
   <data name="Days" xml:space="preserve">
     <value>Ngày</value>
@@ -69,11 +87,23 @@
   <data name="Fen (1/100 Yuan)" xml:space="preserve">
     <value>Phân (1/100 Nhân dân tệ)</value>
   </data>
+  <data name="Filter courses or institutions..." xml:space="preserve">
+    <value>Lọc khóa học hoặc cơ sở...</value>
+  </data>
+  <data name="Friend Referral Discount (Yuan)" xml:space="preserve">
+    <value>Giảm giá giới thiệu bạn bè (Yuan)</value>
+  </data>
+  <data name="Half-Year ¥39.90 (-¥10/+¥10)" xml:space="preserve">
+    <value>Nửa năm ¥39.90 (-¥10/+¥10)</value>
+  </data>
   <data name="Heads up: daily cost exceeds ¥5.00/day. Double-check whether the price or duration is intentional." xml:space="preserve">
     <value>Cảnh báo: chi phí hàng ngày vượt quá ¥5.00/ngày. Hãy kiểm tra lại xem giá hoặc thời hạn có phải là cố ý không.</value>
   </data>
   <data name="Includes this institution&apos;s real papers, not independent course practice." xml:space="preserve">
     <value>Bao gồm các đề thi chính thức của cơ sở này, không bao gồm bài luyện tập trong các khóa học độc lập.</value>
+  </data>
+  <data name="Instant discount when a friend uses a self-service referral code. Set 0 to exclude this product." xml:space="preserve">
+    <value>Giảm giá ngay khi bạn bè sử dụng mã giới thiệu tự phục vụ. Đặt 0 để loại trừ sản phẩm này.</value>
   </data>
   <data name="Institution" xml:space="preserve">
     <value>Cơ sở giáo dục</value>
@@ -81,11 +111,17 @@
   <data name="Institution VIP" xml:space="preserve">
     <value>VIP dành cho tổ chức</value>
   </data>
+  <data name="Institutions (Real Papers)" xml:space="preserve">
+    <value>Các tổ chức (Bài thi thực tế)</value>
+  </data>
   <data name="Leave blank for unlimited purchases." xml:space="preserve">
     <value>Để trống để mua không giới hạn.</value>
   </data>
   <data name="Mini Program Card Preview" xml:space="preserve">
     <value>Xem trước thẻ Mini Program</value>
+  </data>
+  <data name="Monthly ¥9.90 (1x)" xml:space="preserve">
+    <value>Hàng tháng ¥9.90 (1 lần)</value>
   </data>
   <data name="Price (Fen)" xml:space="preserve">
     <value>Giá (Phân)</value>
@@ -96,11 +132,17 @@
   <data name="Product Name" xml:space="preserve">
     <value>Tên sản phẩm</value>
   </data>
+  <data name="Promoter Monthly Reward (Yuan)" xml:space="preserve">
+    <value>Thưởng hàng tháng cho người giới thiệu (Nhân dân tệ)</value>
+  </data>
   <data name="Purchase limit per user" xml:space="preserve">
     <value>Giới hạn mua cho mỗi người dùng</value>
   </data>
   <data name="Quick Pricing Presets" xml:space="preserve">
     <value>Cài đặt nhanh giá</value>
+  </data>
+  <data name="Real Exam Annual ¥39.90" xml:space="preserve">
+    <value>Thi thực tế Hàng năm ¥39.90</value>
   </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>VIP Thi Thật</value>
@@ -113,6 +155,9 @@
   </data>
   <data name="Save and return to content checks" xml:space="preserve">
     <value>Lưu và quay lại mục kiểm tra nội dung</value>
+  </data>
+  <data name="Select one or more courses and/or institutions unlocked together by this combo pass." xml:space="preserve">
+    <value>Chọn một hoặc nhiều khóa học và/hoặc tổ chức được mở khóa cùng nhau bằng vé combo này.</value>
   </data>
   <data name="Times" xml:space="preserve">
     <value>Lần</value>

@@ -18,14 +18,23 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
+      <data name="Applicable Products &amp; Discounts" xml:space="preserve">
+    <value>लागू उत्पाद और छूट</value>
+  </data>
+  <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
     <value>चूँकि यह कूपन कोड non-ASCII अक्षरों को शामिल करता है या 30 अक्षरों से अधिक लंबा है, WeChat संगतता के लिए स्वतः एक संक्षिप्त ASCII सीन टोकन का उपयोग किया जाता है।</value>
   </data>
   <data name="Currently Unavailable" xml:space="preserve">
     <value>वर्तमान में उपलब्ध नहीं</value>
   </data>
+  <data name="Discount" xml:space="preserve">
+    <value>छूट</value>
+  </data>
   <data name="Download HD PNG" xml:space="preserve">
     <value>HD PNG डाउनलोड करें</value>
+  </data>
+  <data name="Final Price" xml:space="preserve">
+    <value>अंतिम मूल्य</value>
   </data>
   <data name="Home Page" xml:space="preserve">
     <value>होम पेज</value>
@@ -38,6 +47,12 @@
   </data>
   <data name="Mini Program Sun Code" xml:space="preserve">
     <value>मिनी प्रोग्राम सन कोड</value>
+  </data>
+  <data name="Original Price" xml:space="preserve">
+    <value>मूल मूल्य</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>उत्पाद</value>
   </data>
   <data name="Promotion Copy &amp; Parameters" xml:space="preserve">
     <value>प्रचार कॉपी और पैरामीटर</value>
@@ -72,11 +87,17 @@
   <data name="This coupon or its channel is currently disabled. Enable both before distributing this QR code to students." xml:space="preserve">
     <value>यह कूपन या उसका चैनल वर्तमान में निष्क्रिय है। छात्रों को यह QR कोड वितरित करने से पहले दोनों को सक्षम करें।</value>
   </data>
+  <data name="Tiered Discounts" xml:space="preserve">
+    <value>पदानुक्रमित छूट</value>
+  </data>
   <data name="Trial Version" xml:space="preserve">
     <value>प्रायोगिक संस्करण</value>
   </data>
   <data name="WeChat Mini Program integration is not enabled on this server." xml:space="preserve">
     <value>इस सर्वर पर WeChat मिनी प्रोग्राम इंटीग्रेशन सक्षम नहीं है।</value>
+  </data>
+  <data name="days" xml:space="preserve">
+    <value>दिन</value>
   </data>
 
 </root>

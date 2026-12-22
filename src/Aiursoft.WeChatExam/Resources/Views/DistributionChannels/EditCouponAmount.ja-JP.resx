@@ -21,6 +21,9 @@
       <data name="Cancel" xml:space="preserve">
     <value>キャンセル</value>
   </data>
+  <data name="Default discount for global coupons or checked products without a dedicated discount. If every checked product has its own tiered discount below, enter 0 here." xml:space="preserve">
+    <value>グローバルクーポンまたは個別割引が設定されていない選択済み商品に対する既定の割引額。すべての選択済み商品に個別の段階別割引が設定されている場合は、ここに0を入力してください。</value>
+  </data>
   <data name="Edit Coupon Amount" xml:space="preserve">
     <value>クーポン金額を編集</value>
   </data>

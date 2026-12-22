@@ -132,6 +132,9 @@
   <data name="Swipe the coupon list sideways to see all actions." xml:space="preserve">
     <value>Pyyhkäise kuponkilistaa sivuttain nähdäksesi kaikki toiminnot.</value>
   </data>
+  <data name="Tiered" xml:space="preserve">
+    <value>Tasotettu</value>
+  </data>
   <data name="Total Amount" xml:space="preserve">
     <value>Yhteensä</value>
   </data>
@@ -149,6 +152,9 @@
   </data>
   <data name="{0} completed purchases" xml:space="preserve">
     <value>{0} suoritettua ostoja</value>
+  </data>
+  <data name="{0} product(s)" xml:space="preserve">
+    <value>{0} tuotetta</value>
   </data>
 
 </root>

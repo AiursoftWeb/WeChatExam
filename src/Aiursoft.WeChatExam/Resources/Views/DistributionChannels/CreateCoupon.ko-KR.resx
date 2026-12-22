@@ -30,6 +30,9 @@
   <data name="Create Coupon for {0}" xml:space="preserve">
     <value>{0} 쿠폰 생성</value>
   </data>
+  <data name="Default discount for global coupons or checked products without a dedicated discount. If every checked product has its own tiered discount below, enter 0 here." xml:space="preserve">
+    <value>전체 쿠폰 또는 전용 할인이 없는 선택된 상품에 대한 기본 할인입니다. 모든 선택된 상품에 아래에 개별 단계별 할인이 지정되어 있다면 여기에는 0을 입력하세요.</value>
+  </data>
   <data name="Fen" xml:space="preserve">
     <value>분</value>
   </data>

@@ -21,6 +21,9 @@
       <data name="Cancel" xml:space="preserve">
     <value>रद्द करें</value>
   </data>
+  <data name="Default discount for global coupons or checked products without a dedicated discount. If every checked product has its own tiered discount below, enter 0 here." xml:space="preserve">
+    <value>वैश्विक कूपन या उन चुने गए उत्पादों के लिए डिफ़ॉल्ट छूट, जिनके लिए कोई समर्पित छूट नहीं है। यदि हर चुना गया उत्पाद नीचे अपनी अपनी टियरड छूट रखता है, तो यहाँ 0 दर्ज करें।</value>
+  </data>
   <data name="Edit Coupon Amount" xml:space="preserve">
     <value>कूपन राशि संपादित करें</value>
   </data>

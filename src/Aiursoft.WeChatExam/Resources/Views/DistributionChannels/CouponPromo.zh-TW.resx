@@ -18,14 +18,23 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
+      <data name="Applicable Products &amp; Discounts" xml:space="preserve">
+    <value>適用產品與折扣</value>
+  </data>
+  <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
     <value>因為此優惠券代碼包含非 ASCII 字元或超過 30 個字元，系統會自動使用精簡的 ASCII 場景代碼以確保與 WeChat 的相容性。</value>
   </data>
   <data name="Currently Unavailable" xml:space="preserve">
     <value>目前無法使用</value>
   </data>
+  <data name="Discount" xml:space="preserve">
+    <value>折扣</value>
+  </data>
   <data name="Download HD PNG" xml:space="preserve">
     <value>下載高畫質 PNG</value>
+  </data>
+  <data name="Final Price" xml:space="preserve">
+    <value>最終價格</value>
   </data>
   <data name="Home Page" xml:space="preserve">
     <value>首頁</value>
@@ -38,6 +47,12 @@
   </data>
   <data name="Mini Program Sun Code" xml:space="preserve">
     <value>小程序日程式碼</value>
+  </data>
+  <data name="Original Price" xml:space="preserve">
+    <value>原價</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>產品</value>
   </data>
   <data name="Promotion Copy &amp; Parameters" xml:space="preserve">
     <value>推廣文案與參數</value>
@@ -72,11 +87,17 @@
   <data name="This coupon or its channel is currently disabled. Enable both before distributing this QR code to students." xml:space="preserve">
     <value>此優惠券或其對應的發布管道目前已被停用。請先啟用兩者，再將此 QR 碼分發給學生。</value>
   </data>
+  <data name="Tiered Discounts" xml:space="preserve">
+    <value>分級折扣</value>
+  </data>
   <data name="Trial Version" xml:space="preserve">
     <value>體驗版</value>
   </data>
   <data name="WeChat Mini Program integration is not enabled on this server." xml:space="preserve">
     <value>此伺服器尚未啟用 WeChat 小程式整合。</value>
+  </data>
+  <data name="days" xml:space="preserve">
+    <value>天</value>
   </data>
 
 </root>

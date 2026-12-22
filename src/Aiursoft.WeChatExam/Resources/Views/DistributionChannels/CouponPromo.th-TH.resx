@@ -18,14 +18,23 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
+      <data name="Applicable Products &amp; Discounts" xml:space="preserve">
+    <value>ผลิตภัณฑ์และส่วนลดที่ใช้ได้</value>
+  </data>
+  <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
     <value>เนื่องจากโค้ดคูปองนี้มีอักขระที่ไม่ใช่ ASCII หรือมีจำนวนตัวอักษรเกิน 30 ตัว จึงใช้โทเคนฉาก ASCII แบบกะทัดรัดโดยอัตโนมัติเพื่อรองรับความเข้ากันได้กับ WeChat</value>
   </data>
   <data name="Currently Unavailable" xml:space="preserve">
     <value>ไม่พร้อมใช้งานชั่วคราว</value>
   </data>
+  <data name="Discount" xml:space="preserve">
+    <value>ส่วนลด</value>
+  </data>
   <data name="Download HD PNG" xml:space="preserve">
     <value>ดาวน์โหลด PNG ความละเอียดสูง</value>
+  </data>
+  <data name="Final Price" xml:space="preserve">
+    <value>ราคาสุดท้าย</value>
   </data>
   <data name="Home Page" xml:space="preserve">
     <value>หน้าแรก</value>
@@ -38,6 +47,12 @@
   </data>
   <data name="Mini Program Sun Code" xml:space="preserve">
     <value>โค้ดมินิโปรแกรม</value>
+  </data>
+  <data name="Original Price" xml:space="preserve">
+    <value>ราคาเดิม</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>สินค้า</value>
   </data>
   <data name="Promotion Copy &amp; Parameters" xml:space="preserve">
     <value>ข้อความส่งเสริมการขายและพารามิเตอร์</value>
@@ -72,11 +87,17 @@
   <data name="This coupon or its channel is currently disabled. Enable both before distributing this QR code to students." xml:space="preserve">
     <value>คูปองนี้หรือช่องทางของคูปองนี้ถูกปิดใช้งานอยู่ กรุณาเปิดใช้งานทั้งสองก่อนแจกจ่ายรหัส QR นี้ให้นักเรียน</value>
   </data>
+  <data name="Tiered Discounts" xml:space="preserve">
+    <value>ส่วนลดแบบขั้นบันได</value>
+  </data>
   <data name="Trial Version" xml:space="preserve">
     <value>เวอร์ชันทดลองใช้</value>
   </data>
   <data name="WeChat Mini Program integration is not enabled on this server." xml:space="preserve">
     <value>การรวมระบบ WeChat Mini Program ยังไม่เปิดใช้งานบนเซิร์ฟเวอร์นี้</value>
+  </data>
+  <data name="days" xml:space="preserve">
+    <value>วัน</value>
   </data>
 
 </root>

@@ -21,6 +21,9 @@
       <data name="Cancel" xml:space="preserve">
     <value>Anulare</value>
   </data>
+  <data name="Default discount for global coupons or checked products without a dedicated discount. If every checked product has its own tiered discount below, enter 0 here." xml:space="preserve">
+    <value>Reducerea implicită pentru cupoane globale sau pentru produsele bifate fără o reducere dedicată. Dacă fiecare produs bifat are propria sa reducere pe trepte mai jos, introduceți 0 aici.</value>
+  </data>
   <data name="Edit Coupon Amount" xml:space="preserve">
     <value>Editare suma cuponului</value>
   </data>
