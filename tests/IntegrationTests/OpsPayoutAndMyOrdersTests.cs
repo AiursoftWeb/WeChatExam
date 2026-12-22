@@ -20,9 +20,9 @@ public class OpsPayoutAndMyOrdersTests : TestBase
         var directory = Directory.CreateTempSubdirectory("MyOrdersApi-").FullName;
         IHost? customServer = null;
         var weChatStub = new StubWeChatService();
-        var payStub = new StubWeChatPayService();
         TestStartupWithMockWeChat.MockWeChatService = weChatStub;
-        TestStartupWithMockWeChat.MockWeChatPayService = payStub;
+        // Explicitly omit IWeChatPayService to verify /api/payment/my-orders works on pure Virtual Payment deployments.
+        TestStartupWithMockWeChat.MockWeChatPayService = null;
         try
         {
             using var reservation = new TestPortReservation();

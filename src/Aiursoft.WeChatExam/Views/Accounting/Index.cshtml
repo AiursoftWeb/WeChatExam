@@ -156,63 +156,6 @@
 
 <script>
     document.addEventListener("DOMContentLoaded", function() {
-        new Chart(document.getElementById("accounting-chart"), {
-            type: "line",
-            data: {
-                labels: @Html.Raw(JsonSerializer.Serialize(Model.ChartLabels)),
-                datasets: [{
-                    label: "@Localizer["New Users"]",
-                    fill: true,
-                    backgroundColor: "transparent",
-                    borderColor: window.theme.primary,
-                    data: @JsonSerializer.Serialize(Model.NewUsersData)
-                }, {
-                    label: "@Localizer["New VIPs"]",
-                    fill: true,
-                    backgroundColor: "transparent",
-                    borderColor: window.theme.tertiary,
-                    borderDash: [4, 4],
-                    data: @JsonSerializer.Serialize(Model.NewVipData)
-                }]
-            },
-            options: {
-                maintainAspectRatio: false,
-                legend: {
-                    display: false
-                },
-                tooltips: {
-                    intersect: false
-                },
-                hover: {
-                    intersect: true
-                },
-                plugins: {
-                    filler: {
-                        propagate: false
-                    }
-                },
-                scales: {
-                    xAxes: [{
-                        reverse: true,
-                        gridLines: {
-                            color: "rgba(0,0,0,0.05)"
-                        }
-                    }],
-                    yAxes: [{
-                        ticks: {
-                            stepSize: 500
-                        },
-                        display: true,
-                        borderDash: [5, 5],
-                        gridLines: {
-                            color: "rgba(0,0,0,0)",
-                            fontColor: "#fff"
-                        }
-                    }]
-                }
-            }
-        });
-
         var bonusInput = document.getElementById("ops-bonus-input");
         var exportBtn = document.getElementById("ops-export-csv-btn");
         if (bonusInput) {
@@ -231,6 +174,66 @@
                 }
             };
             bonusInput.addEventListener("input", refreshPayout);
+        }
+
+        var chartCanvas = document.getElementById("accounting-chart");
+        if (chartCanvas && typeof Chart !== "undefined" && window.theme) {
+            new Chart(chartCanvas, {
+                type: "line",
+                data: {
+                    labels: @Html.Raw(JsonSerializer.Serialize(Model.ChartLabels)),
+                    datasets: [{
+                        label: "@Localizer["New Users"]",
+                        fill: true,
+                        backgroundColor: "transparent",
+                        borderColor: window.theme.primary,
+                        data: @JsonSerializer.Serialize(Model.NewUsersData)
+                    }, {
+                        label: "@Localizer["New VIPs"]",
+                        fill: true,
+                        backgroundColor: "transparent",
+                        borderColor: window.theme.tertiary,
+                        borderDash: [4, 4],
+                        data: @JsonSerializer.Serialize(Model.NewVipData)
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    legend: {
+                        display: false
+                    },
+                    tooltips: {
+                        intersect: false
+                    },
+                    hover: {
+                        intersect: true
+                    },
+                    plugins: {
+                        filler: {
+                            propagate: false
+                        }
+                    },
+                    scales: {
+                        xAxes: [{
+                            reverse: true,
+                            gridLines: {
+                                color: "rgba(0,0,0,0.05)"
+                            }
+                        }],
+                        yAxes: [{
+                            ticks: {
+                                stepSize: 500
+                            },
+                            display: true,
+                            borderDash: [5, 5],
+                            gridLines: {
+                                color: "rgba(0,0,0,0)",
+                                fontColor: "#fff"
+                            }
+                        }]
+                    }
+                }
+            });
         }
     });
 </script>
