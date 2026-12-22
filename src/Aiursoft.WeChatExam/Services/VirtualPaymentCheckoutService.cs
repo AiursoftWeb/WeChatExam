@@ -215,10 +215,17 @@ public class VirtualPaymentCheckoutService(WeChatExamDbContext db, ICouponServic
                 var validation = await coupons.ValidateCouponAsync(coupon.Code, productId, userId);
                 if (!validation.IsValid) throw new VirtualPaymentCheckoutException(validation.ErrorMessage ?? "Invalid coupon.");
                 coupon = validation.Coupon ?? coupon;
-                if (coupon.GetConfiguredDiscountInFen(productId) is not >= 0) throw new VirtualPaymentCheckoutException("Invalid coupon amount.");
+                if (coupon.GetConfiguredDiscountInFen(product) is not >= 0) throw new VirtualPaymentCheckoutException("Invalid coupon amount.");
             }
-            var discount = coupon == null ? 0 : coupon.ResolveDiscountInFen(product.PriceInFen, productId);
+            var discount = coupon == null ? 0 : coupon.ResolveDiscountInFen(product);
             var payable = product.PriceInFen - discount;
+            // Snapshot single-tier direct referral reward immutably at order creation.
+            // Zero-yuan fully discounted orders and self-referrals never accrue cash rewards.
+            var referralReward = payable > 0 &&
+                coupon is { UseProductReferralRules: true, DistributionChannel: { IsSelfService: true, OwnerUserId: var ownerId } } &&
+                !string.Equals(ownerId, userId, StringComparison.Ordinal)
+                ? coupon.ResolveReferralRewardInFen(product)
+                : 0;
             // Apple supports live payments of at least 1 yuan. Reject an
             // unsupported positive amount before persisting any reservation;
             // otherwise the rejected native attempt could strand its coupon.
@@ -234,7 +241,7 @@ public class VirtualPaymentCheckoutService(WeChatExamDbContext db, ICouponServic
             var order = new PaymentOrder
             {
                 Id = id, OutTradeNo = number, UserId = userId, VipProductId = productId, Channel = PaymentChannel.WeChatVirtual,
-                CouponId = coupon?.Id, Coupon = coupon, DiscountInFen = discount, AmountInFen = payable,
+                CouponId = coupon?.Id, Coupon = coupon, DiscountInFen = discount, ReferralRewardInFen = referralReward, AmountInFen = payable,
                 Description = product.BuildOrderDescription(),
                 ExpiredAt = now.AddMinutes(30)
             };

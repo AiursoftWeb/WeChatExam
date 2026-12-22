@@ -21,6 +21,9 @@
       <data name="Actions" xml:space="preserve">
     <value>操作</value>
   </data>
+  <data name="Agency Channels" xml:space="preserve">
+    <value>机构 / 运营渠道</value>
+  </data>
   <data name="Agency Name" xml:space="preserve">
     <value>机构名称</value>
   </data>
@@ -51,17 +54,38 @@
   <data name="Enabled" xml:space="preserve">
     <value>已启用</value>
   </data>
+  <data name="Enrolled At" xml:space="preserve">
+    <value>报名时间</value>
+  </data>
+  <data name="Monthly Referral Settlement" xml:space="preserve">
+    <value>返佣月度结算</value>
+  </data>
   <data name="No channels match your search query." xml:space="preserve">
     <value>没有渠道匹配您的搜索条件。</value>
   </data>
   <data name="No distribution channels found. Click &apos;Create Channel&apos; to add one." xml:space="preserve">
     <value>未找到分销渠道。点击“创建渠道”以添加一个。</value>
   </data>
+  <data name="No students have enrolled in the self-service referral program yet." xml:space="preserve">
+    <value>暂未有学员报名参与自助推荐活动。</value>
+  </data>
+  <data name="Not Provided" xml:space="preserve">
+    <value>未填写</value>
+  </data>
   <data name="Paid Orders" xml:space="preserve">
     <value>已支付订单</value>
   </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>收款微信号</value>
+  </data>
   <data name="Primary Coupon" xml:space="preserve">
     <value>主优惠券</value>
+  </data>
+  <data name="Promoter" xml:space="preserve">
+    <value>推广员</value>
+  </data>
+  <data name="Referral Code" xml:space="preserve">
+    <value>专属推广码</value>
   </data>
   <data name="Registrations" xml:space="preserve">
     <value>注册数</value>
@@ -69,11 +93,17 @@
   <data name="Search by agency name or code..." xml:space="preserve">
     <value>按机构名称或代码搜索...</value>
   </data>
+  <data name="Search by promoter, WeChat ID or code..." xml:space="preserve">
+    <value>按推广员姓名、微信号或推广码搜索...</value>
+  </data>
+  <data name="Self-Service Promoters" xml:space="preserve">
+    <value>自助推广员</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>状态</value>
   </data>
   <data name="Total: {0} channel(s)" xml:space="preserve">
-    <value>总计：{0} 个频道</value>
+    <value>总计：{0} 个渠道</value>
   </data>
   <data name="detail" xml:space="preserve">
     <value>详情</value>

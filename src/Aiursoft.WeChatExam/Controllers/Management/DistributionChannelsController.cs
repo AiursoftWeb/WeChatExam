@@ -1,3 +1,4 @@
+using System.Globalization;
 using Aiursoft.UiStack.Navigation;
 using Aiursoft.WebTools.Attributes;
 using Aiursoft.WeChatExam.Authorization;
@@ -20,6 +21,7 @@ public class DistributionChannelsController(
     IDistributionChannelService distributionChannelService,
     ICouponService couponService,
     IVipProductService vipProductService,
+    SelfServiceReferralService selfServiceReferralService,
     IMiniProgramQrCodeService qrCodeService,
     IOptions<AppSettings> appSettings,
     WeChatExamDbContext dbContext,
@@ -36,15 +38,27 @@ public class DistributionChannelsController(
         CascadedLinksOrder = 80,
         LinkText = "Distribution Channels",
         LinkOrder = 1)]
-    public async Task<IActionResult> Index(string? search)
+    public async Task<IActionResult> Index(string? search, string tab = "agency")
     {
-        var channels = await distributionChannelService.GetAllAsync();
+        var activeTab = string.Equals(tab, "selfservice", StringComparison.OrdinalIgnoreCase)
+            ? "selfservice"
+            : "agency";
+        var allChannels = await distributionChannelService.GetAllAsync();
+        var agencyCount = allChannels.Count(c => !c.IsSelfService);
+        var selfServiceCount = allChannels.Count(c => c.IsSelfService);
+
+        var channels = allChannels
+            .Where(c => activeTab == "selfservice" ? c.IsSelfService : !c.IsSelfService)
+            .ToList();
 
         if (!string.IsNullOrWhiteSpace(search))
         {
+            var trimmed = search.Trim();
             channels = channels
-                .Where(c => c.AgencyName.Contains(search, StringComparison.OrdinalIgnoreCase) ||
-                            c.Coupons.Any(co => co.Code.Contains(search, StringComparison.OrdinalIgnoreCase)))
+                .Where(c => c.AgencyName.Contains(trimmed, StringComparison.OrdinalIgnoreCase) ||
+                            (c.OwnerUser?.DisplayName.Contains(trimmed, StringComparison.OrdinalIgnoreCase) ?? false) ||
+                            (c.PayoutContact?.Contains(trimmed, StringComparison.OrdinalIgnoreCase) ?? false) ||
+                            c.Coupons.Any(co => co.Code.Contains(trimmed, StringComparison.OrdinalIgnoreCase)))
                 .ToList();
         }
 
@@ -58,8 +72,73 @@ public class DistributionChannelsController(
         {
             Channels = channels,
             ChannelStats = channelStats,
-            SearchQuery = search
+            SearchQuery = search,
+            ActiveTab = activeTab,
+            AgencyChannelCount = agencyCount,
+            SelfServiceChannelCount = selfServiceCount
         });
+    }
+
+    [HttpGet]
+    [Authorize(Policy = AppPermissionNames.CanReadDistributionChannels)]
+    [RenderInNavBar(
+        NavGroupName = "Administration",
+        NavGroupOrder = 9999,
+        CascadedLinksGroupName = "Marketing Management",
+        CascadedLinksIcon = "megaphone",
+        CascadedLinksOrder = 80,
+        LinkText = "Referral Settlement",
+        LinkOrder = 2)]
+    public async Task<IActionResult> ReferralSettlement(string? month, string? search)
+    {
+        if (!(await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanReadPaymentOrders)).Succeeded)
+        {
+            return Forbid();
+        }
+
+        var (year, monthNum, monthLabel) = ResolveSettlementMonth(month);
+        var report = await selfServiceReferralService.BuildMonthlySettlementAsync(year, monthNum, search);
+        return this.StackView(new ReferralSettlementViewModel
+        {
+            Report = report,
+            Month = monthLabel,
+            Search = search?.Trim()
+        });
+    }
+
+    [HttpGet]
+    [Authorize(Policy = AppPermissionNames.CanReadDistributionChannels)]
+    [Authorize(Policy = AppPermissionNames.CanReadPaymentOrders)]
+    public async Task<IActionResult> ExportReferralSettlementSummary(string? month, string? search)
+    {
+        var (year, monthNum, monthLabel) = ResolveSettlementMonth(month);
+        var report = await selfServiceReferralService.BuildMonthlySettlementAsync(year, monthNum, search);
+        var bytes = CsvExportHelper.BuildReferralSettlementSummaryCsv(report);
+        return File(bytes, "text/csv; charset=utf-8", $"referral-settlement-summary-{monthLabel}.csv");
+    }
+
+    [HttpGet]
+    [Authorize(Policy = AppPermissionNames.CanReadDistributionChannels)]
+    [Authorize(Policy = AppPermissionNames.CanReadPaymentOrders)]
+    public async Task<IActionResult> ExportReferralSettlementOrders(string? month, string? search)
+    {
+        var (year, monthNum, monthLabel) = ResolveSettlementMonth(month);
+        var report = await selfServiceReferralService.BuildMonthlySettlementAsync(year, monthNum, search);
+        var bytes = CsvExportHelper.BuildReferralSettlementOrdersCsv(report);
+        return File(bytes, "text/csv; charset=utf-8", $"referral-settlement-orders-{monthLabel}.csv");
+    }
+
+    private static (int Year, int Month, string MonthLabel) ResolveSettlementMonth(string? month)
+    {
+        if (!string.IsNullOrWhiteSpace(month) &&
+            DateOnly.TryParseExact(month.Trim() + "-01", "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsed) &&
+            parsed.Year is >= 2000 and <= 2100)
+        {
+            return (parsed.Year, parsed.Month, $"{parsed.Year:D4}-{parsed.Month:D2}");
+        }
+
+        var localNow = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, SelfServiceReferralService.ShanghaiTimeZone);
+        return (localNow.Year, localNow.Month, $"{localNow.Year:D4}-{localNow.Month:D2}");
     }
 
     [Authorize(Policy = AppPermissionNames.CanAddDistributionChannels)]
@@ -263,6 +342,15 @@ public class DistributionChannelsController(
         var scene = ReferralSceneCodec.BuildScene(coupon);
         var usesShortToken = !ReferralSceneCodec.CanEncodeDirectCode(coupon.Code);
         var miniProgramPath = $"{normalizedPage}?code={Uri.EscapeDataString(coupon.Code.Trim())}";
+        var referralEligibleProducts = coupon.UseProductReferralRules
+            ? (await vipProductService.GetAllAsync())
+                .Where(p => p.IsEnabled &&
+                            p.HasValidTarget() &&
+                            (p.ReferralDiscountInFen > 0 || p.ReferralRewardInFen > 0))
+                .OrderByDescending(p => p.ReferralRewardInFen)
+                .ThenByDescending(p => p.PriceInFen)
+                .ToList()
+            : [];
 
         return this.StackView(new CouponPromoViewModel
         {
@@ -273,7 +361,8 @@ public class DistributionChannelsController(
             MiniProgramPath = miniProgramPath,
             PagePath = normalizedPage,
             EnvVersion = normalizedEnv,
-            WeChatEnabled = appSettings.Value.WeChatEnabled
+            WeChatEnabled = appSettings.Value.WeChatEnabled,
+            ReferralEligibleProducts = referralEligibleProducts
         });
     }
 
@@ -471,6 +560,12 @@ public class DistributionChannelsController(
     {
         var coupon = await couponService.GetByIdAsync(id);
         if (coupon == null || coupon.DistributionChannelId != channelId) return NotFound();
+        if (coupon.UseProductReferralRules)
+        {
+            TempData["SuccessMessage"] = localizer["Self-service referral codes automatically follow each VIP product's referral discount and reward rules. Edit the VIP products to adjust them."].Value;
+            return RedirectToAction(nameof(Details), new { id = channelId });
+        }
+
         var products = await vipProductService.GetAllAsync();
         return this.StackView(new EditCouponAmountViewModel
         {
@@ -494,6 +589,11 @@ public class DistributionChannelsController(
     {
         var coupon = await couponService.GetByIdAsync(id);
         if (coupon == null || coupon.DistributionChannelId != channelId) return NotFound();
+        if (coupon.UseProductReferralRules)
+        {
+            TempData["SuccessMessage"] = localizer["Self-service referral codes automatically follow each VIP product's referral discount and reward rules. Edit the VIP products to adjust them."].Value;
+            return RedirectToAction(nameof(Details), new { id = channelId });
+        }
         if (ModelState.IsValid)
         {
             try

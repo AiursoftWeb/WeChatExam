@@ -11,7 +11,11 @@
 </a>
 <div class="d-flex align-items-center flex-wrap gap-3 mb-3">
     <h1 class="h3 mb-0">@Localizer["Coupon Usage Details"] · <code class="user-select-all text-break">@Model.Coupon.Code</code></h1>
-    @if (Model.Coupon.IsSingleUse)
+    @if (Model.Coupon.UseProductReferralRules)
+    {
+        <span class="badge bg-info text-dark">@Localizer["Self-Service Referral"]</span>
+    }
+    else if (Model.Coupon.IsSingleUse)
     {
         <span class="badge bg-info">@Localizer["Single Use"]</span>
     }

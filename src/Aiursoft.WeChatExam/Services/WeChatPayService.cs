@@ -194,14 +194,20 @@ public class WeChatPayService(
             var validation = await couponService.ValidateCouponAsync(coupon.Code, productId, userId);
             if (!validation.IsValid) return (null, validation.ErrorMessage ?? "Invalid coupon.");
             coupon = validation.Coupon ?? coupon;
-            if (coupon.GetConfiguredDiscountInFen(productId) is not >= 0)
+            if (coupon.GetConfiguredDiscountInFen(product) is not >= 0)
                 return (null, "Invalid coupon amount.");
         }
-        var discount = coupon == null ? 0 : coupon.ResolveDiscountInFen(product.PriceInFen, productId);
+        var discount = coupon == null ? 0 : coupon.ResolveDiscountInFen(product);
+        var payable = product.PriceInFen - discount;
+        var referralReward = payable > 0 &&
+            coupon is { UseProductReferralRules: true, DistributionChannel: { IsSelfService: true, OwnerUserId: var ownerId } } &&
+            !string.Equals(ownerId, userId, StringComparison.Ordinal)
+            ? coupon.ResolveReferralRewardInFen(product)
+            : 0;
         var order = new PaymentOrder
         {
             UserId = userId, VipProductId = productId, OutTradeNo = outTradeNo, Channel = PaymentChannel.WeChatJsApi,
-            CouponId = coupon?.Id, DiscountInFen = discount, AmountInFen = product.PriceInFen - discount,
+            CouponId = coupon?.Id, DiscountInFen = discount, ReferralRewardInFen = referralReward, AmountInFen = payable,
             Description = product.BuildOrderDescription(),
             ExpiredAt = DateTime.UtcNow.AddMinutes(30)
         };

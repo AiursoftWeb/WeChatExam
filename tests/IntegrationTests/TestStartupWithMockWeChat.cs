@@ -31,6 +31,7 @@ public class TestStartupWithMockWeChat : IWebStartup
     public static StubDistributionChannelService? MockDistributionChannelService { get; set; }
     public static StubOllamaService? MockOllamaService { get; set; }
     public static StubVipProductService? MockVipProductService { get; set; }
+    public static IMiniProgramQrCodeService? MockQrCodeService { get; set; }
     public static string? SqliteConnectionString { get; set; }
     public static IHttpClientFactory? VirtualPaymentHttpClientFactory { get; set; }
 
@@ -110,6 +111,10 @@ public class TestStartupWithMockWeChat : IWebStartup
         {
             services.AddScoped<IDistributionChannelService>(_ => MockDistributionChannelService);
         }
+        else
+        {
+            services.AddScoped<IDistributionChannelService, DistributionChannelService>();
+        }
 
         if (MockOllamaService != null)
         {
@@ -127,6 +132,11 @@ public class TestStartupWithMockWeChat : IWebStartup
         else
         {
             services.AddScoped<IVipProductService, VipProductService>();
+        }
+
+        if (MockQrCodeService != null)
+        {
+            services.AddScoped<IMiniProgramQrCodeService>(_ => MockQrCodeService);
         }
 
         // Add Razor Pages and MVC for admin web interface

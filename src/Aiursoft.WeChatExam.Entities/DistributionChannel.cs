@@ -24,6 +24,26 @@ public class DistributionChannel
     public bool IsEnabled { get; set; } = true;
 
     /// <summary>
+    /// 是否为用户自助报名的「好友推荐」渠道（与机构/小红书人工渠道区分）
+    /// </summary>
+    public bool IsSelfService { get; set; }
+
+    /// <summary>
+    /// 自助推广渠道归属用户 ID（每名用户最多一个自助渠道；机构渠道为 null）
+    /// </summary>
+    [MaxLength(450)]
+    public string? OwnerUserId { get; set; }
+
+    [ForeignKey(nameof(OwnerUserId))]
+    public User? OwnerUser { get; set; }
+
+    /// <summary>
+    /// 推广人留存的收款联系方式（如微信号），供运营月底核销打款
+    /// </summary>
+    [MaxLength(128)]
+    public string? PayoutContact { get; set; }
+
+    /// <summary>
     /// 渠道创建时间
     /// </summary>
     public DateTime CreatedAt { get; init; } = DateTime.UtcNow;

@@ -38,6 +38,7 @@ public class DistributionChannelService(WeChatExamDbContext context) : IDistribu
     public async Task<List<DistributionChannel>> GetAllAsync()
     {
         return await context.DistributionChannels
+            .Include(c => c.OwnerUser)
             .Include(c => c.Coupons)
             .OrderByDescending(c => c.CreatedAt)
             .ToListAsync();
@@ -46,6 +47,7 @@ public class DistributionChannelService(WeChatExamDbContext context) : IDistribu
     public async Task<DistributionChannel?> GetByIdAsync(Guid id)
     {
         return await context.DistributionChannels
+            .Include(c => c.OwnerUser)
             .Include(c => c.Coupons)
             .ThenInclude(co => co.TargetVipProducts)
             .ThenInclude(tp => tp.VipProduct)
@@ -96,6 +98,13 @@ public class DistributionChannelService(WeChatExamDbContext context) : IDistribu
         }
 
         if (!coupon.IsEnabled || !coupon.DistributionChannel.IsEnabled)
+        {
+            return false;
+        }
+
+        // Prevent a user from binding themselves to their own self-service referral channel.
+        if (coupon.DistributionChannel.IsSelfService &&
+            string.Equals(coupon.DistributionChannel.OwnerUserId, userId, StringComparison.Ordinal))
         {
             return false;
         }

@@ -70,7 +70,7 @@
     <value>订单</value>
   </data>
   <data name="Order Original Price" xml:space="preserve">
-    <value>订单原价</value>
+    <value>订单标准价</value>
   </data>
   <data name="Paid" xml:space="preserve">
     <value>已支付</value>
@@ -89,6 +89,9 @@
   </data>
   <data name="Reset" xml:space="preserve">
     <value>重置</value>
+  </data>
+  <data name="Self-Service Referral" xml:space="preserve">
+    <value>自助推荐码</value>
   </data>
   <data name="Single Use" xml:space="preserve">
     <value>一次性使用</value>

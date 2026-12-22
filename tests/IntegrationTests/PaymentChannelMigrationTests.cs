@@ -25,11 +25,14 @@ public class PaymentChannelMigrationTests
 
         var user = new User { UserName = "channel-migration", DisplayName = "Historical buyer" };
         var product = new VipProduct { Name = "Historical course", TotalCategory = new TotalCategory { Title = "History" }, PriceInFen = 19800, DurationDays = 30 };
-        var coupon = new Coupon { Code = "HISTORICAL130", AmountInFen = 13000, DistributionChannel = new DistributionChannel { AgencyName = "Historical agency" } };
-        db.AddRange(user, product.TotalCategory!, coupon);
+        var channel = new DistributionChannel { AgencyName = "Historical agency" };
+        var coupon = new Coupon { Code = "HISTORICAL130", AmountInFen = 13000, DistributionChannelId = channel.Id };
+        db.AddRange(user, product.TotalCategory!);
         await db.SaveChangesAsync();
-        // Seed with the historical writer's columns; the new sync revision did not exist yet.
+        // Seed with the historical writer's columns; newer additive columns did not exist yet.
         await db.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO VipProducts (Id,Name,Type,TotalCategoryId,InstitutionId,PriceInFen,DurationDays,IsEnabled,CreationTime) VALUES ({product.Id},{product.Name},{(int)product.Type},{product.TotalCategory?.Id},{product.InstitutionId},{product.PriceInFen},{product.DurationDays},{product.IsEnabled},{product.CreationTime})");
+        await db.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO DistributionChannels (Id,AgencyName,IsEnabled,CreatedAt) VALUES ({channel.Id},{channel.AgencyName},{channel.IsEnabled},{channel.CreatedAt})");
+        await db.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO Coupons (Id,DistributionChannelId,Code,AmountInFen,IsSingleUse,IsEnabled,CreatedAt) VALUES ({coupon.Id},{channel.Id},{coupon.Code},{coupon.AmountInFen},{coupon.IsSingleUse},{coupon.IsEnabled},{coupon.CreatedAt})");
 
 
         var now = new DateTime(2026, 11, 1, 12, 0, 0, DateTimeKind.Utc);
@@ -92,12 +95,13 @@ public class PaymentChannelMigrationTests
             await using var reader = await command.ExecuteReaderAsync();
             while (await reader.ReadAsync())
             {
-                // Compare every historical field; only the newly added discriminator is excluded.
-                var values = new Dictionary<string, string?>();
+                // Compare every historical field; only later additive columns are excluded.
+                var values = new SortedDictionary<string, string?>(StringComparer.Ordinal);
                 for (var i = 0; i < reader.FieldCount; i++)
                 {
                     var name = reader.GetName(i);
-                    if (table == "PaymentOrders" && name == "Channel") continue;
+                    if (table == "PaymentOrders" && name is "Channel" or "ReferralRewardInFen") continue;
+                    if (table == "Coupons" && name == "UseProductReferralRules") continue;
                     values.Add(name, reader.GetValue(i).ToString());
                 }
                 history.Add(table + JsonSerializer.Serialize(values));

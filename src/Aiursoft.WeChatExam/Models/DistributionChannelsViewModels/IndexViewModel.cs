@@ -14,4 +14,7 @@ public class IndexViewModel : UiStackLayoutViewModel
     public List<DistributionChannel> Channels { get; set; } = [];
     public Dictionary<Guid, ChannelStats> ChannelStats { get; set; } = [];
     public string? SearchQuery { get; set; }
+    public string ActiveTab { get; set; } = "agency";
+    public int AgencyChannelCount { get; set; }
+    public int SelfServiceChannelCount { get; set; }
 }
