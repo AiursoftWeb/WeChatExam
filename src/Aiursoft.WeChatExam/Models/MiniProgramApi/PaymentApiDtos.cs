@@ -88,3 +88,20 @@ public class VipMembershipDto
     public bool IsActive { get; set; }
     public DateTime? EndTime { get; set; }
 }
+
+/// <summary>
+/// 学生个人支付订单摘要（只读，供小程序「我的订单」展示与复制单号售后核查）
+/// </summary>
+public sealed class MyPaymentOrderDto
+{
+    public string OutTradeNo { get; set; } = string.Empty;
+    public string ProductName { get; set; } = string.Empty;
+    public string Status { get; set; } = string.Empty;
+    public string Channel { get; set; } = string.Empty;
+    public int OriginalAmountInFen { get; set; }
+    public int DiscountInFen { get; set; }
+    public int AmountInFen { get; set; }
+    public string? AppliedCouponCode { get; set; }
+    public DateTime CreatedAt { get; set; }
+    public DateTime? PaidAt { get; set; }
+}
