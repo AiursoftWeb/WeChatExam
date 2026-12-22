@@ -27,11 +27,17 @@
   <data name="All Real Exams VIP (Legacy)" xml:space="preserve">
     <value>所有實際考試 VIP（舊版）</value>
   </data>
+  <data name="All enabled paid products are active on WeChat Virtual Payment." xml:space="preserve">
+    <value>所有已啟用的付費產品均已啟用微信虛擬支付。</value>
+  </data>
   <data name="All time · current filters" xml:space="preserve">
     <value>全部時間 · 目前篩選</value>
   </data>
   <data name="At a glance" xml:space="preserve">
     <value>總覽</value>
+  </data>
+  <data name="Attention needed" xml:space="preserve">
+    <value>需要處理</value>
   </data>
   <data name="Average paid price" xml:space="preserve">
     <value>平均支付價格</value>
@@ -135,11 +141,17 @@
   <data name="Products without paid sales" xml:space="preserve">
     <value>無付費銷售的商品</value>
   </data>
+  <data name="Ready" xml:space="preserve">
+    <value>就緒</value>
+  </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>真實考試 VIP</value>
   </data>
   <data name="Receipts per paid order" xml:space="preserve">
     <value>每筆已付款訂單的金額</value>
+  </data>
+  <data name="Referral eligible" xml:space="preserve">
+    <value>符合推薦資格</value>
   </data>
   <data name="Referral:" xml:space="preserve">
     <value>推薦：</value>
@@ -177,6 +189,9 @@
   <data name="Status" xml:space="preserve">
     <value>狀態</value>
   </data>
+  <data name="Syncing / 10-min buffer" xml:space="preserve">
+    <value>同步中 / 10 分鐘緩衝</value>
+  </data>
   <data name="Top 5 products · share of filtered receipts" xml:space="preserve">
     <value>前五大商品 · 篩選後營收占比</value>
   </data>
@@ -191,6 +206,12 @@
   </data>
   <data name="VIP Products" xml:space="preserve">
     <value>VIP 產品</value>
+  </data>
+  <data name="Wait until all target products show Ready before disabling legacy tiers." xml:space="preserve">
+    <value>請等待所有目標產品顯示「就緒」後，再停用舊版等級。</value>
+  </data>
+  <data name="WeChat Virtual Payment Readiness:" xml:space="preserve">
+    <value>WeChat 虛擬支付就緒狀態：</value>
   </data>
   <data name="Where receipts come from" xml:space="preserve">
     <value>收入來源</value>

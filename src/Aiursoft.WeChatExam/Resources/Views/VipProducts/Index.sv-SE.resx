@@ -27,11 +27,17 @@
   <data name="All Real Exams VIP (Legacy)" xml:space="preserve">
     <value>VIP för alla riktiga prov (äldre)</value>
   </data>
+  <data name="All enabled paid products are active on WeChat Virtual Payment." xml:space="preserve">
+    <value>Alla aktiverade betaldes produkter är aktiva i WeChat Virtual Payment.</value>
+  </data>
   <data name="All time · current filters" xml:space="preserve">
     <value>Hela perioden · aktuella filter</value>
   </data>
   <data name="At a glance" xml:space="preserve">
     <value>Överblick</value>
+  </data>
+  <data name="Attention needed" xml:space="preserve">
+    <value>Åtgärd krävs</value>
   </data>
   <data name="Average paid price" xml:space="preserve">
     <value>Genomsnittligt pris för betalda köp</value>
@@ -135,11 +141,17 @@
   <data name="Products without paid sales" xml:space="preserve">
     <value>Produkter utan betald försäljning</value>
   </data>
+  <data name="Ready" xml:space="preserve">
+    <value>Klar</value>
+  </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>Riktig examinations-VIP</value>
   </data>
   <data name="Receipts per paid order" xml:space="preserve">
     <value>Intäkter per betald order</value>
+  </data>
+  <data name="Referral eligible" xml:space="preserve">
+    <value>Kvalificerad för remiss</value>
   </data>
   <data name="Referral:" xml:space="preserve">
     <value>Vidarebefordran:</value>
@@ -177,6 +189,9 @@
   <data name="Status" xml:space="preserve">
     <value>Status</value>
   </data>
+  <data name="Syncing / 10-min buffer" xml:space="preserve">
+    <value>Synkroniserar / 10-minutersbuffert</value>
+  </data>
   <data name="Top 5 products · share of filtered receipts" xml:space="preserve">
     <value>Topp 5 produkter · andel av filtrerade kvitton</value>
   </data>
@@ -191,6 +206,12 @@
   </data>
   <data name="VIP Products" xml:space="preserve">
     <value>VIP-produkter</value>
+  </data>
+  <data name="Wait until all target products show Ready before disabling legacy tiers." xml:space="preserve">
+    <value>Vänta tills alla målprodukter visar Redo innan du inaktiverar de äldre nivåerna.</value>
+  </data>
+  <data name="WeChat Virtual Payment Readiness:" xml:space="preserve">
+    <value>WeChat virtuell betalningsklarhet:</value>
   </data>
   <data name="Where receipts come from" xml:space="preserve">
     <value>Varifrån intäkterna kommer</value>

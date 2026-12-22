@@ -36,6 +36,9 @@
   <data name="Back to List" xml:space="preserve">
     <value>सूची पर वापस जाएं</value>
   </data>
+  <data name="By Product Referral Rules" xml:space="preserve">
+    <value>उत्पाद रेफरल नियमों के अनुसार</value>
+  </data>
   <data name="Channel Details" xml:space="preserve">
     <value>चैनल विवरण</value>
   </data>
@@ -93,14 +96,23 @@
   <data name="Export Channel CSV" xml:space="preserve">
     <value>चैनल CSV निर्यात करें</value>
   </data>
+  <data name="Follows VIP product settings" xml:space="preserve">
+    <value>VIP उत्पाद सेटिंग्स का पालन करता है</value>
+  </data>
   <data name="Global" xml:space="preserve">
     <value>सर्वव्यापी</value>
   </data>
   <data name="Multi Use" xml:space="preserve">
     <value>बहु-उपयोग</value>
   </data>
+  <data name="Not Provided" xml:space="preserve">
+    <value>प्रदान नहीं किया गया</value>
+  </data>
   <data name="Not Used" xml:space="preserve">
     <value>उपयोग नहीं हुआ</value>
+  </data>
+  <data name="Owner Account" xml:space="preserve">
+    <value>मालिक खाता</value>
   </data>
   <data name="Paid Orders" xml:space="preserve">
     <value>भुगतान किए गए आदेश</value>
@@ -111,6 +123,9 @@
   <data name="Payment statistics are not yet implemented." xml:space="preserve">
     <value>भुगतान सांख्यिकी अभी तक कार्यान्वित नहीं की गई है।</value>
   </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>भुगतान WeChat ID</value>
+  </data>
   <data name="Promo QR" xml:space="preserve">
     <value>प्रोमो QR</value>
   </data>
@@ -119,6 +134,12 @@
   </data>
   <data name="Review Deletion" xml:space="preserve">
     <value>हटाई की समीक्षा</value>
+  </data>
+  <data name="Self-Service Promoter" xml:space="preserve">
+    <value>स्व-सेवा प्रमोटर</value>
+  </data>
+  <data name="Self-Service Referral" xml:space="preserve">
+    <value>स्व-सेवा संदर्भ</value>
   </data>
   <data name="Single Use" xml:space="preserve">
     <value>एक बार उपयोग</value>

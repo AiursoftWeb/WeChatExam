@@ -27,8 +27,23 @@
   <data name="Active VIPs" xml:space="preserve">
     <value>Aktif VIP&apos;ler</value>
   </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Uygula</value>
+  </data>
+  <data name="Bonus / Buyer (¥)" xml:space="preserve">
+    <value>Bonus / Alıcı (¥)</value>
+  </data>
+  <data name="Deduplicated paying buyers per Beijing-time month (refunds and ¥0 free claims excluded)." xml:space="preserve">
+    <value>Beijing saatine göre aylık bazda yinelenen ödeme yapan alıcılar (iade ve ¥0 ücretsiz talepler hariç).</value>
+  </data>
   <data name="Details" xml:space="preserve">
     <value>Detaylar</value>
+  </data>
+  <data name="Estimated Ops Incentive" xml:space="preserve">
+    <value>Tahmini Operasyon Teşviki</value>
+  </data>
+  <data name="Export CSV" xml:space="preserve">
+    <value>CSV Dışa Aktar</value>
   </data>
   <data name="Finance Reports" xml:space="preserve">
     <value>Finans Raporları</value>
@@ -36,11 +51,23 @@
   <data name="Month" xml:space="preserve">
     <value>Ay</value>
   </data>
+  <data name="Month (UTC+8)" xml:space="preserve">
+    <value>Ay (UTC+8)</value>
+  </data>
+  <data name="Monthly Net Paying Buyers &amp; Ops Incentive" xml:space="preserve">
+    <value>Aylık Net Ödeyen Alıcılar ve Operasyon Teşviki</value>
+  </data>
   <data name="Monthly Statistics" xml:space="preserve">
     <value>Aylık İstatistikler</value>
   </data>
   <data name="Monthly count of users who activated any VIP membership." xml:space="preserve">
     <value>Herhangi bir VIP üyeliğini etkinleştiren kullanıcıların aylık sayısı.</value>
+  </data>
+  <data name="Net Paying Buyers" xml:space="preserve">
+    <value>Net Ödeyen Alıcılar</value>
+  </data>
+  <data name="Net Receipts" xml:space="preserve">
+    <value>Net Tahsilatlar</value>
   </data>
   <data name="New Users" xml:space="preserve">
     <value>Yeni Kullanıcılar</value>
@@ -51,8 +78,14 @@
   <data name="New in 30 days" xml:space="preserve">
     <value>Son 30 günde yeni</value>
   </data>
+  <data name="Paid Orders" xml:space="preserve">
+    <value>Ödenen Siparişler</value>
+  </data>
   <data name="Recent Movement" xml:space="preserve">
     <value>Son Hareketler</value>
+  </data>
+  <data name="Refunded / Free" xml:space="preserve">
+    <value>İade Edilen / Ücretsiz</value>
   </data>
   <data name="Total Users" xml:space="preserve">
     <value>Toplam Kullanıcı</value>

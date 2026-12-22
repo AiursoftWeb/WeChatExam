@@ -27,11 +27,17 @@
   <data name="All Real Exams VIP (Legacy)" xml:space="preserve">
     <value>VIP สำหรับข้อสอบจริงทั้งหมด (แบบเดิม)</value>
   </data>
+  <data name="All enabled paid products are active on WeChat Virtual Payment." xml:space="preserve">
+    <value>ผลิตภัณฑ์แบบชำระเงินที่เปิดใช้งานทั้งหมดทำงานบน WeChat Virtual Payment แล้ว</value>
+  </data>
   <data name="All time · current filters" xml:space="preserve">
     <value>ทั้งหมด · ตัวกรองปัจจุบัน</value>
   </data>
   <data name="At a glance" xml:space="preserve">
     <value>ภาพรวม</value>
+  </data>
+  <data name="Attention needed" xml:space="preserve">
+    <value>ต้องดำเนินการ</value>
   </data>
   <data name="Average paid price" xml:space="preserve">
     <value>ราคาเฉลี่ยที่ชำระแล้ว</value>
@@ -135,11 +141,17 @@
   <data name="Products without paid sales" xml:space="preserve">
     <value>สินค้าที่ไม่มียอดขายจากการชำระเงิน</value>
   </data>
+  <data name="Ready" xml:space="preserve">
+    <value>พร้อม</value>
+  </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>VIP การสอบจริง</value>
   </data>
   <data name="Receipts per paid order" xml:space="preserve">
     <value>ยอดรับชำระต่อคำสั่งซื้อที่ชำระเงินแล้ว</value>
+  </data>
+  <data name="Referral eligible" xml:space="preserve">
+    <value>มีสิทธิ์แนะนำ</value>
   </data>
   <data name="Referral:" xml:space="preserve">
     <value>การแนะนำ:</value>
@@ -177,6 +189,9 @@
   <data name="Status" xml:space="preserve">
     <value>สถานะ</value>
   </data>
+  <data name="Syncing / 10-min buffer" xml:space="preserve">
+    <value>กำลังซิงค์ / บัฟเฟอร์ 10 นาที</value>
+  </data>
   <data name="Top 5 products · share of filtered receipts" xml:space="preserve">
     <value>ผลิตภัณฑ์ 5 อันดับแรก · สัดส่วนของยอดรับชำระหลังกรอง</value>
   </data>
@@ -191,6 +206,12 @@
   </data>
   <data name="VIP Products" xml:space="preserve">
     <value>ผลิตภัณฑ์ VIP</value>
+  </data>
+  <data name="Wait until all target products show Ready before disabling legacy tiers." xml:space="preserve">
+    <value>รอจนกว่าผลิตภัณฑ์เป้าหมายทั้งหมดจะแสดงสถานะพร้อมใช้งานก่อนปิดใช้งานระดับเดิม</value>
+  </data>
+  <data name="WeChat Virtual Payment Readiness:" xml:space="preserve">
+    <value>สถานะความพร้อมของ WeChat Virtual Payment:</value>
   </data>
   <data name="Where receipts come from" xml:space="preserve">
     <value>รายได้มาจากไหน</value>

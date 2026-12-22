@@ -27,11 +27,17 @@
   <data name="All Real Exams VIP (Legacy)" xml:space="preserve">
     <value>Tüm Gerçek Sınavlar VIP (Eski Sürüm)</value>
   </data>
+  <data name="All enabled paid products are active on WeChat Virtual Payment." xml:space="preserve">
+    <value>Tüm etkin ücretli ürünler WeChat Sanal Ödeme üzerinde aktiftir.</value>
+  </data>
   <data name="All time · current filters" xml:space="preserve">
     <value>Tüm zamanlar · mevcut filtreler</value>
   </data>
   <data name="At a glance" xml:space="preserve">
     <value>Genel Bakış</value>
+  </data>
+  <data name="Attention needed" xml:space="preserve">
+    <value>Dikkat gerekli</value>
   </data>
   <data name="Average paid price" xml:space="preserve">
     <value>Ortalama ödenen fiyat</value>
@@ -135,11 +141,17 @@
   <data name="Products without paid sales" xml:space="preserve">
     <value>Ücretli satışı olmayan ürünler</value>
   </data>
+  <data name="Ready" xml:space="preserve">
+    <value>Hazır</value>
+  </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>Gerçek Sınav VIP</value>
   </data>
   <data name="Receipts per paid order" xml:space="preserve">
     <value>Ücretli sipariş başına tahsilat</value>
+  </data>
+  <data name="Referral eligible" xml:space="preserve">
+    <value>Yönlendirme uygun</value>
   </data>
   <data name="Referral:" xml:space="preserve">
     <value>Yönlendirme:</value>
@@ -177,6 +189,9 @@
   <data name="Status" xml:space="preserve">
     <value>Durum</value>
   </data>
+  <data name="Syncing / 10-min buffer" xml:space="preserve">
+    <value>Senkronize ediliyor / 10 dk tampon</value>
+  </data>
   <data name="Top 5 products · share of filtered receipts" xml:space="preserve">
     <value>En çok satan 5 ürün · filtrelenmiş makbuzların payı</value>
   </data>
@@ -191,6 +206,12 @@
   </data>
   <data name="VIP Products" xml:space="preserve">
     <value>Özel Ürünler</value>
+  </data>
+  <data name="Wait until all target products show Ready before disabling legacy tiers." xml:space="preserve">
+    <value>Eski kademeleri devre dışı bırakmadan önce tüm hedef ürünlerin Hazır durumunu göstermesini bekleyin.</value>
+  </data>
+  <data name="WeChat Virtual Payment Readiness:" xml:space="preserve">
+    <value>WeChat Sanal Ödeme Hazırlığı:</value>
   </data>
   <data name="Where receipts come from" xml:space="preserve">
     <value>Gelirlerin Kaynağı</value>

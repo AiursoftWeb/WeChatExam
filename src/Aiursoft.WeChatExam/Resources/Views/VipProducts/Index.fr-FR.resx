@@ -27,11 +27,17 @@
   <data name="All Real Exams VIP (Legacy)" xml:space="preserve">
     <value>VIP pour tous les examens réels (ancienne version)</value>
   </data>
+  <data name="All enabled paid products are active on WeChat Virtual Payment." xml:space="preserve">
+    <value>Tous les produits payants activés sont actifs sur le paiement virtuel WeChat.</value>
+  </data>
   <data name="All time · current filters" xml:space="preserve">
     <value>Période totale · filtres actuels</value>
   </data>
   <data name="At a glance" xml:space="preserve">
     <value>En un coup d&apos;œil</value>
+  </data>
+  <data name="Attention needed" xml:space="preserve">
+    <value>Attention requise</value>
   </data>
   <data name="Average paid price" xml:space="preserve">
     <value>Prix moyen payé</value>
@@ -135,11 +141,17 @@
   <data name="Products without paid sales" xml:space="preserve">
     <value>Produits sans ventes payées</value>
   </data>
+  <data name="Ready" xml:space="preserve">
+    <value>Prêt</value>
+  </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>VIP Examen Réel</value>
   </data>
   <data name="Receipts per paid order" xml:space="preserve">
     <value>Revenus par commande payée</value>
+  </data>
+  <data name="Referral eligible" xml:space="preserve">
+    <value>Éligible à la recommandation</value>
   </data>
   <data name="Referral:" xml:space="preserve">
     <value>Parrainage :</value>
@@ -177,6 +189,9 @@
   <data name="Status" xml:space="preserve">
     <value>Statut</value>
   </data>
+  <data name="Syncing / 10-min buffer" xml:space="preserve">
+    <value>Synchronisation / tampon de 10 min</value>
+  </data>
   <data name="Top 5 products · share of filtered receipts" xml:space="preserve">
     <value>Top 5 produits · part des reçus filtrés</value>
   </data>
@@ -191,6 +206,12 @@
   </data>
   <data name="VIP Products" xml:space="preserve">
     <value>Produits VIP</value>
+  </data>
+  <data name="Wait until all target products show Ready before disabling legacy tiers." xml:space="preserve">
+    <value>Attendez que tous les produits cibles affichent « Prêt » avant de désactiver les niveaux hérités.</value>
+  </data>
+  <data name="WeChat Virtual Payment Readiness:" xml:space="preserve">
+    <value>Prêt pour le paiement virtuel WeChat :</value>
   </data>
   <data name="Where receipts come from" xml:space="preserve">
     <value>Origine des encaissements</value>

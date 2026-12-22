@@ -27,8 +27,23 @@
   <data name="Active VIPs" xml:space="preserve">
     <value>सक्रिय VIP</value>
   </data>
+  <data name="Apply" xml:space="preserve">
+    <value>लागू करें</value>
+  </data>
+  <data name="Bonus / Buyer (¥)" xml:space="preserve">
+    <value>बोनस / खरीदार (¥)</value>
+  </data>
+  <data name="Deduplicated paying buyers per Beijing-time month (refunds and ¥0 free claims excluded)." xml:space="preserve">
+    <value>बीजिंग-समय मासिक पर डीडुप्लिकेटेड भुगतान करने वाले खरीदार (रिफंड और ¥0 मुफ्त दावे बाहर)।</value>
+  </data>
   <data name="Details" xml:space="preserve">
     <value>विवरण</value>
+  </data>
+  <data name="Estimated Ops Incentive" xml:space="preserve">
+    <value>अनुमानित ऑप्स प्रोत्साहन</value>
+  </data>
+  <data name="Export CSV" xml:space="preserve">
+    <value>CSV निर्यात करें</value>
   </data>
   <data name="Finance Reports" xml:space="preserve">
     <value>वित्तीय रिपोर्ट्स</value>
@@ -36,11 +51,23 @@
   <data name="Month" xml:space="preserve">
     <value>महीना</value>
   </data>
+  <data name="Month (UTC+8)" xml:space="preserve">
+    <value>महीना (UTC+8)</value>
+  </data>
+  <data name="Monthly Net Paying Buyers &amp; Ops Incentive" xml:space="preserve">
+    <value>मासिक शुद्ध भुगतान करने वाले खरीदार और ऑप्स प्रोत्साहन</value>
+  </data>
   <data name="Monthly Statistics" xml:space="preserve">
     <value>मासिक आँकड़े</value>
   </data>
   <data name="Monthly count of users who activated any VIP membership." xml:space="preserve">
     <value>मासिक गणना उन उपयोगकर्ताओं की जो किसी भी VIP सदस्यता को सक्रिय किए।</value>
+  </data>
+  <data name="Net Paying Buyers" xml:space="preserve">
+    <value>शुद्ध भुगतान करने वाले खरीदार</value>
+  </data>
+  <data name="Net Receipts" xml:space="preserve">
+    <value>शुद्ध प्राप्तियाँ</value>
   </data>
   <data name="New Users" xml:space="preserve">
     <value>नए उपयोगकर्ता</value>
@@ -51,8 +78,14 @@
   <data name="New in 30 days" xml:space="preserve">
     <value>पिछले 30 दिनों में नए</value>
   </data>
+  <data name="Paid Orders" xml:space="preserve">
+    <value>भुगतान किए गए ऑर्डर</value>
+  </data>
   <data name="Recent Movement" xml:space="preserve">
     <value>हाल की गतिविधि</value>
+  </data>
+  <data name="Refunded / Free" xml:space="preserve">
+    <value>रिफंड / फ्री</value>
   </data>
   <data name="Total Users" xml:space="preserve">
     <value>कुल उपयोगकर्ता</value>

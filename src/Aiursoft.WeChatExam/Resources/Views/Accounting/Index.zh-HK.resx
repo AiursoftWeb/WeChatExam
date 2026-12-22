@@ -27,8 +27,23 @@
   <data name="Active VIPs" xml:space="preserve">
     <value>活躍VIP</value>
   </data>
+  <data name="Apply" xml:space="preserve">
+    <value>套用</value>
+  </data>
+  <data name="Bonus / Buyer (¥)" xml:space="preserve">
+    <value>獎金 / 買家（¥）</value>
+  </data>
+  <data name="Deduplicated paying buyers per Beijing-time month (refunds and ¥0 free claims excluded)." xml:space="preserve">
+    <value>按北京時間月份計算的去重付費買家（不計退款及 ¥0 免費訂單）。</value>
+  </data>
   <data name="Details" xml:space="preserve">
     <value>詳細資料</value>
+  </data>
+  <data name="Estimated Ops Incentive" xml:space="preserve">
+    <value>預計營運獎勵</value>
+  </data>
+  <data name="Export CSV" xml:space="preserve">
+    <value>匯出 CSV</value>
   </data>
   <data name="Finance Reports" xml:space="preserve">
     <value>財務報告</value>
@@ -36,11 +51,23 @@
   <data name="Month" xml:space="preserve">
     <value>月份</value>
   </data>
+  <data name="Month (UTC+8)" xml:space="preserve">
+    <value>月份（UTC+8）</value>
+  </data>
+  <data name="Monthly Net Paying Buyers &amp; Ops Incentive" xml:space="preserve">
+    <value>每月淨付費買家及營運獎勵</value>
+  </data>
   <data name="Monthly Statistics" xml:space="preserve">
     <value>每月統計</value>
   </data>
   <data name="Monthly count of users who activated any VIP membership." xml:space="preserve">
     <value>每月啟用任何VIP會籍的用戶數量。</value>
+  </data>
+  <data name="Net Paying Buyers" xml:space="preserve">
+    <value>淨付費買家</value>
+  </data>
+  <data name="Net Receipts" xml:space="preserve">
+    <value>淨收入</value>
   </data>
   <data name="New Users" xml:space="preserve">
     <value>新用戶</value>
@@ -51,8 +78,14 @@
   <data name="New in 30 days" xml:space="preserve">
     <value>過去30日新增</value>
   </data>
+  <data name="Paid Orders" xml:space="preserve">
+    <value>已付款訂單</value>
+  </data>
   <data name="Recent Movement" xml:space="preserve">
     <value>近期動態</value>
+  </data>
+  <data name="Refunded / Free" xml:space="preserve">
+    <value>已退款 / 免費</value>
   </data>
   <data name="Total Users" xml:space="preserve">
     <value>總用戶數</value>

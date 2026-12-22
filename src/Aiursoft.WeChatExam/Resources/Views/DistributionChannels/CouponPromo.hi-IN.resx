@@ -21,8 +21,14 @@
       <data name="Applicable Products &amp; Discounts" xml:space="preserve">
     <value>लागू उत्पाद और छूट</value>
   </data>
+  <data name="Applicable Products &amp; Referral Benefits" xml:space="preserve">
+    <value>लागू उत्पाद और रेफ़रल लाभ</value>
+  </data>
   <data name="Because this coupon code contains non-ASCII characters or exceeds 30 characters, a compact ASCII scene token is used automatically for WeChat compatibility." xml:space="preserve">
     <value>चूँकि यह कूपन कोड non-ASCII अक्षरों को शामिल करता है या 30 अक्षरों से अधिक लंबा है, WeChat संगतता के लिए स्वतः एक संक्षिप्त ASCII सीन टोकन का उपयोग किया जाता है।</value>
+  </data>
+  <data name="By Product Referral Rules" xml:space="preserve">
+    <value>उत्पाद संदर्भ नियमों के अनुसार</value>
   </data>
   <data name="Currently Unavailable" xml:space="preserve">
     <value>वर्तमान में उपलब्ध नहीं</value>
@@ -35,6 +41,9 @@
   </data>
   <data name="Final Price" xml:space="preserve">
     <value>अंतिम मूल्य</value>
+  </data>
+  <data name="Friend Discount" xml:space="preserve">
+    <value>मित्र छूट</value>
   </data>
   <data name="Home Page" xml:space="preserve">
     <value>होम पेज</value>
@@ -53,6 +62,9 @@
   </data>
   <data name="Product" xml:space="preserve">
     <value>उत्पाद</value>
+  </data>
+  <data name="Promoter Reward" xml:space="preserve">
+    <value>प्रमोटर पुरस्कार</value>
   </data>
   <data name="Promotion Copy &amp; Parameters" xml:space="preserve">
     <value>प्रचार कॉपी और पैरामीटर</value>
@@ -74,6 +86,12 @@
   </data>
   <data name="Release Version" xml:space="preserve">
     <value>रिलीज़ संस्करण</value>
+  </data>
+  <data name="Self-Service Referral" xml:space="preserve">
+    <value>स्वयं-सेवा संदर्भ</value>
+  </data>
+  <data name="Standard Price" xml:space="preserve">
+    <value>मानक मूल्य</value>
   </data>
   <data name="Students who scan this code are automatically bound to this channel and receive this coupon at checkout without typing it manually." xml:space="preserve">
     <value>जो छात्र इस कोड को स्कैन करते हैं, वे स्वतः इस चैनल से जुड़ जाते हैं और चेकआउट पर इसे मैनुअल रूप से टाइप किए बिना यह कूपन प्राप्त करते हैं।</value>

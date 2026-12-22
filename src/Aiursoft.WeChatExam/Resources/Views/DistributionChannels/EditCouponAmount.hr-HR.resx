@@ -21,6 +21,9 @@
       <data name="Cancel" xml:space="preserve">
     <value>Odustani</value>
   </data>
+  <data name="Default discount for global coupons or checked products without a dedicated discount. If every checked product has its own tiered discount below, enter 0 here." xml:space="preserve">
+    <value>Zadana popust za globalne kupone ili označene proizvode bez posvećenog popusta. Ako svaki označeni proizvod ima vlastiti popust po razinama ispod, ovdje unesite 0.</value>
+  </data>
   <data name="Edit Coupon Amount" xml:space="preserve">
     <value>Uredi iznos kupona</value>
   </data>

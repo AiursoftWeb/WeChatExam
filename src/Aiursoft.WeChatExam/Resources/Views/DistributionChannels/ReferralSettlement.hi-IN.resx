@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="&gt; ¥{0} Tax Notice" xml:space="preserve">
+    <value>&gt; ¥{0} कर सूचना</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>क्रियाएँ</value>
+  </data>
+  <data name="Adjust Cooling-Off Days" xml:space="preserve">
+    <value>कूलिंग-ऑफ़ दिनों को समायोजित करें</value>
+  </data>
+  <data name="Cooling Off" xml:space="preserve">
+    <value>ठंडा होना</value>
+  </data>
+  <data name="Cooling-Off &amp; Deferred" xml:space="preserve">
+    <value>ठंडा होने की अवधि और स्थगित</value>
+  </data>
+  <data name="Cooling-Off (This Month)" xml:space="preserve">
+    <value>ठंडा-होना (इस महीने)</value>
+  </data>
+  <data name="Deferred to Next Month" xml:space="preserve">
+    <value>अगले महीने के लिए टाला गया</value>
+  </data>
+  <data name="Deferred to {0}" xml:space="preserve">
+    <value>{0} में स्थगित</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>विवरण</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>अक्षम</value>
+  </data>
+  <data name="Discount" xml:space="preserve">
+    <value>छूट</value>
+  </data>
+  <data name="Export Order Breakdown CSV" xml:space="preserve">
+    <value>ऑर्डर विवरण CSV निर्यात करें</value>
+  </data>
+  <data name="Export Payout Summary CSV" xml:space="preserve">
+    <value>पेआउट सारांश CSV निर्यात करें</value>
+  </data>
+  <data name="Filter by promoter name, code, or WeChat ID..." xml:space="preserve">
+    <value>प्रोमोटर नाम, कोड या WeChat ID से फ़िल्टर करें...</value>
+  </data>
+  <data name="Matched Promoters" xml:space="preserve">
+    <value>मिले प्रमोटर</value>
+  </data>
+  <data name="Matures At" xml:space="preserve">
+    <value>पकने की तिथि</value>
+  </data>
+  <data name="Missing WeChat ID" xml:space="preserve">
+    <value>WeChat ID अनुपस्थित</value>
+  </data>
+  <data name="Monthly Referral Settlement" xml:space="preserve">
+    <value>मासिक रेफ़रल सेटलमेंट</value>
+  </data>
+  <data name="No minimum payout threshold; every matured order settles in full." xml:space="preserve">
+    <value>न्यूनतम भुगतान सीमा नहीं; हर परिपक्व ऑर्डर पूर्ण रूप से निपटाया जाता है।</value>
+  </data>
+  <data name="No referral orders fall within {0}." xml:space="preserve">
+    <value>{0} के भीतर कोई रेफ़रल ऑर्डर नहीं हैं।</value>
+  </data>
+  <data name="No self-service promoters match the current filter." xml:space="preserve">
+    <value>कोई स्व-सेवा प्रमोटर वर्तमान फ़िल्टर से मेल नहीं खाते।</value>
+  </data>
+  <data name="Only paid, non-refunded single-tier referral orders that mature in {0} (Asia/Shanghai) are counted as settleable. Late-month orders still within the cooling-off period automatically roll into the next month." xml:space="preserve">
+    <value>केवल वे भुगतान किए गए, गैर-वापसी योग्य एक-स्तरीय रेफ़रल ऑर्डर जो {0} (Asia/Shanghai) में परिपक्व होते हैं, उन्हें बटवारा योग्य माना जाता है। महीने के अंत में ऐसे ऑर्डर जो अभी भी कूलिंग-ऑफ अवधि के भीतर हैं, स्वतः अगले महीने में स्थानांतरित हो जाते हैं।</value>
+  </data>
+  <data name="Order" xml:space="preserve">
+    <value>ऑर्डर</value>
+  </data>
+  <data name="Order Settlement Breakdown" xml:space="preserve">
+    <value>ऑर्डल सेटलमेंट ब्रेकडाउन</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>भुगतान किया</value>
+  </data>
+  <data name="Paid At" xml:space="preserve">
+    <value>भुगतान तिथि</value>
+  </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>भुगतान WeChat ID</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>उत्पाद</value>
+  </data>
+  <data name="Promoter" xml:space="preserve">
+    <value>प्रोमोटर</value>
+  </data>
+  <data name="Promoter &amp; Code" xml:space="preserve">
+    <value>प्रोमोटर और कोड</value>
+  </data>
+  <data name="Promoter Monthly Payout Summary" xml:space="preserve">
+    <value>प्रमोटर मासिक भुगतान सारांश</value>
+  </data>
+  <data name="Promoter, Referral Code or WeChat ID" xml:space="preserve">
+    <value>प्रोमोटर, रेफरल कोड या WeChat ID</value>
+  </data>
+  <data name="Promoters exceeding monthly ¥{0} threshold" xml:space="preserve">
+    <value>मासिक ¥{0} सीमा से अधिक के प्रोमोटर</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>खोजें</value>
+  </data>
+  <data name="Referral Code" xml:space="preserve">
+    <value>रेफ़रल कोड</value>
+  </data>
+  <data name="Refund Cooling-Off Period: {0} day(s)" xml:space="preserve">
+    <value>रिफंड कूलिंग-ऑफ अवधि: {0} दिन(एक/अधिक)</value>
+  </data>
+  <data name="Refunded" xml:space="preserve">
+    <value>वापस किया गया</value>
+  </data>
+  <data name="Refunded (Excluded)" xml:space="preserve">
+    <value>वापस किया गया (बहिष्कृत)</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>रीसेट</value>
+  </data>
+  <data name="Reward" xml:space="preserve">
+    <value>इनाम</value>
+  </data>
+  <data name="Reward amounts are permanently snapshotted on each order at checkout." xml:space="preserve">
+    <value>रिवॉर्ड राशि चेकआउट के समय प्रत्येक ऑर्डर पर स्थायी रूप से स्नैपशॉट की जाती है।</value>
+  </data>
+  <data name="Self-Service Promoters" xml:space="preserve">
+    <value>स्वयं-सेवा प्रोमोटर</value>
+  </data>
+  <data name="Settleable" xml:space="preserve">
+    <value>वितरणीय</value>
+  </data>
+  <data name="Settleable Orders" xml:space="preserve">
+    <value>भुगतान योग्य ऑर्डर</value>
+  </data>
+  <data name="Settleable Payout" xml:space="preserve">
+    <value>भुगतान योग्य राशि</value>
+  </data>
+  <data name="Settleable Payout This Month" xml:space="preserve">
+    <value>इस माह का वितरणीय भुगतान</value>
+  </data>
+  <data name="Settlement Month" xml:space="preserve">
+    <value>समाधान माह</value>
+  </data>
+  <data name="Settlement Status" xml:space="preserve">
+    <value>भुगतान स्थिति</value>
+  </data>
+  <data name="Single-tier direct referral payout reconciliation with cooling-off protection and labor-income tax notices." xml:space="preserve">
+    <value>ठोस-स्तरीय सीधी रेफ़रल भुगतान समन्वय, कूलिंग-ऑफ़ सुरक्षा और श्रम-आय कर सूचनाओं के साथ।</value>
+  </data>
+  <data name="Standard Price" xml:space="preserve">
+    <value>मानक मूल्य</value>
+  </data>
+  <data name="Student" xml:space="preserve">
+    <value>छात्र</value>
+  </data>
+  <data name="Tax Compliance Reminder" xml:space="preserve">
+    <value>कर अनुपालन अनुस्मारक</value>
+  </data>
+  <data name="Tax Withholding Notices (&gt; ¥{0})" xml:space="preserve">
+    <value>कर विलोकन सूचनाएँ (&gt; ¥{0})</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>देखें</value>
+  </data>
+  <data name="{0} order record(s) in report" xml:space="preserve">
+    <value>{0} ऑर्डर रिकॉर्ड रिपोर्ट में</value>
+  </data>
+  <data name="{0} order(s)" xml:space="preserve">
+    <value>{0} ऑर्डर(स)</value>
+  </data>
+  <data name="{0} order(s) awaiting maturity" xml:space="preserve">
+    <value>{0} ऑर्डर(स) परिपक्वता की प्रतीक्षा में</value>
+  </data>
+  <data name="{0} order(s) · {1} promoter(s)" xml:space="preserve">
+    <value>{0} ऑर्डर · {1} प्रमोटर</value>
+  </data>
+  <data name="{0} promoter(s) have settleable monthly payouts exceeding ¥{1}. Please handle personal labor-income tax withholding and declaration before disbursing." xml:space="preserve">
+    <value>{0} प्रोमोटर(प्रोमोटर) के पास ¥{1} से अधिक मासिक भुगतान योग्य राशि है। भुगतान करने से पहले व्यक्तिगत श्रम-आय कर वसूली और घोषणा का प्रबंधन करें।</value>
+  </data>
+
+</root>

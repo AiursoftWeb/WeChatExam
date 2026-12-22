@@ -27,11 +27,17 @@
   <data name="All Real Exams VIP (Legacy)" xml:space="preserve">
     <value>所有真實考試 VIP（舊版）</value>
   </data>
+  <data name="All enabled paid products are active on WeChat Virtual Payment." xml:space="preserve">
+    <value>所有已啟用的付費產品均已於微信虛擬支付上啟用。</value>
+  </data>
   <data name="All time · current filters" xml:space="preserve">
     <value>全部時間 · 目前篩選</value>
   </data>
   <data name="At a glance" xml:space="preserve">
     <value>一覽</value>
+  </data>
+  <data name="Attention needed" xml:space="preserve">
+    <value>需要關注</value>
   </data>
   <data name="Average paid price" xml:space="preserve">
     <value>平均實付價格</value>
@@ -135,11 +141,17 @@
   <data name="Products without paid sales" xml:space="preserve">
     <value>無已付款銷售的產品</value>
   </data>
+  <data name="Ready" xml:space="preserve">
+    <value>就緒</value>
+  </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>真實考試 VIP</value>
   </data>
   <data name="Receipts per paid order" xml:space="preserve">
     <value>每筆已付訂單收入</value>
+  </data>
+  <data name="Referral eligible" xml:space="preserve">
+    <value>符合轉介資格</value>
   </data>
   <data name="Referral:" xml:space="preserve">
     <value>轉介：</value>
@@ -177,6 +189,9 @@
   <data name="Status" xml:space="preserve">
     <value>狀態</value>
   </data>
+  <data name="Syncing / 10-min buffer" xml:space="preserve">
+    <value>同步中 / 10分鐘緩衝</value>
+  </data>
   <data name="Top 5 products · share of filtered receipts" xml:space="preserve">
     <value>前5大產品 · 過濾後營收佔比</value>
   </data>
@@ -191,6 +206,12 @@
   </data>
   <data name="VIP Products" xml:space="preserve">
     <value>VIP 產品</value>
+  </data>
+  <data name="Wait until all target products show Ready before disabling legacy tiers." xml:space="preserve">
+    <value>請等待所有目標產品顯示為「Ready」後，再停用舊版等級。</value>
+  </data>
+  <data name="WeChat Virtual Payment Readiness:" xml:space="preserve">
+    <value>微信虛擬支付就緒狀態：</value>
   </data>
   <data name="Where receipts come from" xml:space="preserve">
     <value>收入來源</value>

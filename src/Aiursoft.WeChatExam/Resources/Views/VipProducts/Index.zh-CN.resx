@@ -27,6 +27,9 @@
   <data name="All Real Exams VIP (Legacy)" xml:space="preserve">
     <value>全部真题 VIP（旧版）</value>
   </data>
+  <data name="All enabled paid products are active on WeChat Virtual Payment." xml:space="preserve">
+    <value>所有启用付费商品均已在微信虚拟支付就绪，可安全开放售卖。</value>
+  </data>
   <data name="All time · current filters" xml:space="preserve">
     <value>全部历史 · 当前筛选</value>
   </data>
@@ -35,6 +38,9 @@
   </data>
   <data name="At a glance" xml:space="preserve">
     <value>成交概况</value>
+  </data>
+  <data name="Attention needed" xml:space="preserve">
+    <value>需排查</value>
   </data>
   <data name="Average paid price" xml:space="preserve">
     <value>平均实付价格</value>
@@ -138,11 +144,17 @@
   <data name="Products without paid sales" xml:space="preserve">
     <value>尚无付费成交</value>
   </data>
+  <data name="Ready" xml:space="preserve">
+    <value>已就绪</value>
+  </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>真实考试 VIP</value>
   </data>
   <data name="Receipts per paid order" xml:space="preserve">
     <value>每套商品的平均实付金额</value>
+  </data>
+  <data name="Referral eligible" xml:space="preserve">
+    <value>参与推荐礼遇</value>
   </data>
   <data name="Referral:" xml:space="preserve">
     <value>推广：</value>
@@ -180,6 +192,9 @@
   <data name="Status" xml:space="preserve">
     <value>状态</value>
   </data>
+  <data name="Syncing / 10-min buffer" xml:space="preserve">
+    <value>同步中 / 10分钟缓冲</value>
+  </data>
   <data name="Top 5 products · share of filtered receipts" xml:space="preserve">
     <value>实收前五 · 占当前筛选商品总实收的比例</value>
   </data>
@@ -195,6 +210,12 @@
   <data name="VIP Products" xml:space="preserve">
     <value>VIP 产品</value>
   </data>
+  <data name="Wait until all target products show Ready before disabling legacy tiers." xml:space="preserve">
+    <value>请待全部目标商品显示“已就绪”后再停用旧价商品。</value>
+  </data>
+  <data name="WeChat Virtual Payment Readiness:" xml:space="preserve">
+    <value>微信虚拟支付就绪状态：</value>
+  </data>
   <data name="Where receipts come from" xml:space="preserve">
     <value>商品实收贡献</value>
   </data>
@@ -206,27 +227,6 @@
   </data>
   <data name="units" xml:space="preserve">
     <value>套</value>
-  </data>
-  <data name="WeChat Virtual Payment Readiness:" xml:space="preserve">
-    <value>微信虚拟支付就绪状态：</value>
-  </data>
-  <data name="Ready" xml:space="preserve">
-    <value>已就绪</value>
-  </data>
-  <data name="Syncing / 10-min buffer" xml:space="preserve">
-    <value>同步中 / 10分钟缓冲</value>
-  </data>
-  <data name="Attention needed" xml:space="preserve">
-    <value>需排查</value>
-  </data>
-  <data name="Referral eligible" xml:space="preserve">
-    <value>参与推荐礼遇</value>
-  </data>
-  <data name="All enabled paid products are active on WeChat Virtual Payment." xml:space="preserve">
-    <value>所有启用付费商品均已在微信虚拟支付就绪，可安全开放售卖。</value>
-  </data>
-  <data name="Wait until all target products show Ready before disabling legacy tiers." xml:space="preserve">
-    <value>请待全部目标商品显示“已就绪”后再停用旧价商品。</value>
   </data>
 
 </root>

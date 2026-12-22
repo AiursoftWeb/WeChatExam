@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="&gt; ¥{0} Tax Notice" xml:space="preserve">
+    <value>&gt; ¥{0} Έγγραφο Φορολογίας</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Ενέργειες</value>
+  </data>
+  <data name="Adjust Cooling-Off Days" xml:space="preserve">
+    <value>Ρύθμιση Ημερών Περίοδου Κρυολιπής</value>
+  </data>
+  <data name="Cooling Off" xml:space="preserve">
+    <value>Περίοδος κρυοσυντήρησης</value>
+  </data>
+  <data name="Cooling-Off &amp; Deferred" xml:space="preserve">
+    <value>Περίοδος Απόσυρσης &amp; Καθυστέρηση</value>
+  </data>
+  <data name="Cooling-Off (This Month)" xml:space="preserve">
+    <value>Αναστολή (Τρέχων Μήνας)</value>
+  </data>
+  <data name="Deferred to Next Month" xml:space="preserve">
+    <value>Αναβολή για τον επόμενο μήνα</value>
+  </data>
+  <data name="Deferred to {0}" xml:space="preserve">
+    <value>Καθυστέρηση έως {0}</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Λεπτομέρειες</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Μη ενεργό</value>
+  </data>
+  <data name="Discount" xml:space="preserve">
+    <value>Έκπτωση</value>
+  </data>
+  <data name="Export Order Breakdown CSV" xml:space="preserve">
+    <value>Εξαγωγή CSV Αναλυτικών Παραγγελιών</value>
+  </data>
+  <data name="Export Payout Summary CSV" xml:space="preserve">
+    <value>Εξαγωγή Συνοπτικού CSV Αποζημίωσης</value>
+  </data>
+  <data name="Filter by promoter name, code, or WeChat ID..." xml:space="preserve">
+    <value>Φιλτράρισμα με όνομα προωθητή, κωδικό ή WeChat ID...</value>
+  </data>
+  <data name="Matched Promoters" xml:space="preserve">
+    <value>Συμμετέχοντες προωθητές</value>
+  </data>
+  <data name="Matures At" xml:space="preserve">
+    <value>Λήγει Στις</value>
+  </data>
+  <data name="Missing WeChat ID" xml:space="preserve">
+    <value>Λείπει το ID WeChat</value>
+  </data>
+  <data name="Monthly Referral Settlement" xml:space="preserve">
+    <value>Μηνιαία Εξόφληση Παραπομπών</value>
+  </data>
+  <data name="No minimum payout threshold; every matured order settles in full." xml:space="preserve">
+    <value>Χωρίς ελάχιστο όριο πληρωμής· κάθε ωρίματη παραγγελία εξοφλείται πλήρως.</value>
+  </data>
+  <data name="No referral orders fall within {0}." xml:space="preserve">
+    <value>Δεν υπάρχουν παραγγελίες αναφορών εντός του {0}.</value>
+  </data>
+  <data name="No self-service promoters match the current filter." xml:space="preserve">
+    <value>Κανένας προωθητής αυτοεξυπηρέσεως δεν αντιστοιχεί στον τρέχοντα φίλτρο.</value>
+  </data>
+  <data name="Only paid, non-refunded single-tier referral orders that mature in {0} (Asia/Shanghai) are counted as settleable. Late-month orders still within the cooling-off period automatically roll into the next month." xml:space="preserve">
+    <value>Μόνο οι πληρωμένες, μη επιστρεπτέες ενιαίας βαθμίδας παραγγελίες αναφοράς που ωριμάζουν το {0} (Asia/Shanghai) λαμβάνονται υπόψη ως εξοφλητέες. Οι παραγγελίες προς το τέλος του μήνα που βρίσκονται ακόμα εντός της περιόδου ψύξης μεταφέρονται αυτόματα στον επόμενο μήνα.</value>
+  </data>
+  <data name="Order" xml:space="preserve">
+    <value>Παραγγελία</value>
+  </data>
+  <data name="Order Settlement Breakdown" xml:space="preserve">
+    <value>Αναλυτικό Κατανομή Εξοφλήσεων Παραγγελιών</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>Πληρωμένο</value>
+  </data>
+  <data name="Paid At" xml:space="preserve">
+    <value>Ημερομηνία Πληρωμής</value>
+  </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>WeChat ID πληρωμής</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>Προϊόν</value>
+  </data>
+  <data name="Promoter" xml:space="preserve">
+    <value>Προωθητής</value>
+  </data>
+  <data name="Promoter &amp; Code" xml:space="preserve">
+    <value>Προωθητής &amp; Κωδικός</value>
+  </data>
+  <data name="Promoter Monthly Payout Summary" xml:space="preserve">
+    <value>Σύνοψη Μηνιαίων Πληρωμών Προωθητών</value>
+  </data>
+  <data name="Promoter, Referral Code or WeChat ID" xml:space="preserve">
+    <value>Προωθητής, Κωδικός Παραπομπής ή WeChat ID</value>
+  </data>
+  <data name="Promoters exceeding monthly ¥{0} threshold" xml:space="preserve">
+    <value>Προωθητές που υπερβαίνουν το μηνιαίο όριο ¥{0}</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>Ερώτηση</value>
+  </data>
+  <data name="Referral Code" xml:space="preserve">
+    <value>Κωδικός Παραπομπής</value>
+  </data>
+  <data name="Refund Cooling-Off Period: {0} day(s)" xml:space="preserve">
+    <value>Περίοδος Απόσυρσης Επιστροφής: {0} ημέρα(ες)</value>
+  </data>
+  <data name="Refunded" xml:space="preserve">
+    <value>Επιστρεφόμενα</value>
+  </data>
+  <data name="Refunded (Excluded)" xml:space="preserve">
+    <value>Επιστροφή (Αποκλεισμένο)</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Επαναφορά</value>
+  </data>
+  <data name="Reward" xml:space="preserve">
+    <value>Βραβείο</value>
+  </data>
+  <data name="Reward amounts are permanently snapshotted on each order at checkout." xml:space="preserve">
+    <value>Τα ποσά ανταμοιβής καταγράφονται οριστικά σε κάθε παραγγελία κατά την ολοκλήρωση της αγοράς.</value>
+  </data>
+  <data name="Self-Service Promoters" xml:space="preserve">
+    <value>Προωθητές Αυτοεξυπηρέτησης</value>
+  </data>
+  <data name="Settleable" xml:space="preserve">
+    <value>Εκκαθαρίσιμο</value>
+  </data>
+  <data name="Settleable Orders" xml:space="preserve">
+    <value>Παραγγέλματα προς εξόφληση</value>
+  </data>
+  <data name="Settleable Payout" xml:space="preserve">
+    <value>Εκκαθάριση Εκπληρωμών</value>
+  </data>
+  <data name="Settleable Payout This Month" xml:space="preserve">
+    <value>Πληρωμές που μπορούν να εκκαθαριστούν αυτόν τον μήνα</value>
+  </data>
+  <data name="Settlement Month" xml:space="preserve">
+    <value>Μήνας Επικύρωσης</value>
+  </data>
+  <data name="Settlement Status" xml:space="preserve">
+    <value>Κατάσταση Εξόφλησης</value>
+  </data>
+  <data name="Single-tier direct referral payout reconciliation with cooling-off protection and labor-income tax notices." xml:space="preserve">
+    <value>Συμφωνητικό πληρωμών άμεσης παραπομπής ενός επιπέδου με προστασία περίοδου ψύξης και ειδοποιήσεις φορολογίας εισοδήματος από εργασία.</value>
+  </data>
+  <data name="Standard Price" xml:space="preserve">
+    <value>Κανονική Τιμή</value>
+  </data>
+  <data name="Student" xml:space="preserve">
+    <value>Φοιτητής</value>
+  </data>
+  <data name="Tax Compliance Reminder" xml:space="preserve">
+    <value>Υπενθύμιση Συμμόρφωσης Φορολογίας</value>
+  </data>
+  <data name="Tax Withholding Notices (&gt; ¥{0})" xml:space="preserve">
+    <value>Ειδοποιήσεις Παρακράτησης Φόρου (&gt; ¥{0})</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>Προβολή</value>
+  </data>
+  <data name="{0} order record(s) in report" xml:space="preserve">
+    <value>{0} εγγραφή/εγγραφές παραγγελιών στο αναλυτικό</value>
+  </data>
+  <data name="{0} order(s)" xml:space="preserve">
+    <value>{0} παραγγελία/ες</value>
+  </data>
+  <data name="{0} order(s) awaiting maturity" xml:space="preserve">
+    <value>{0} παραγγελία/παραγγελίες σε αναμονή ωρίμανσης</value>
+  </data>
+  <data name="{0} order(s) · {1} promoter(s)" xml:space="preserve">
+    <value>{0} παραγγελία/ες · {1} προωθητής/ες</value>
+  </data>
+  <data name="{0} promoter(s) have settleable monthly payouts exceeding ¥{1}. Please handle personal labor-income tax withholding and declaration before disbursing." xml:space="preserve">
+    <value>Οι {0} προωθητές έχουν μηνιαίες πληρωμές που υπερβαίνουν τα ¥{1}. Παρακαλώ διαχειριστείτε την παρακράτηση και τη δήλωση του φόρου εισοδήματος από εργασία πριν από την πληρωμή.</value>
+  </data>
+
+</root>

@@ -27,11 +27,17 @@
   <data name="All Real Exams VIP (Legacy)" xml:space="preserve">
     <value>VIP tất cả đề thi chính thức (cũ)</value>
   </data>
+  <data name="All enabled paid products are active on WeChat Virtual Payment." xml:space="preserve">
+    <value>Tất cả các sản phẩm trả phí đã bật đang hoạt động trên Thanh toán Ảo WeChat.</value>
+  </data>
   <data name="All time · current filters" xml:space="preserve">
     <value>Toàn bộ thời gian · bộ lọc hiện tại</value>
   </data>
   <data name="At a glance" xml:space="preserve">
     <value>Nhìn tổng quan</value>
+  </data>
+  <data name="Attention needed" xml:space="preserve">
+    <value>Cần chú ý</value>
   </data>
   <data name="Average paid price" xml:space="preserve">
     <value>Giá bán trung bình</value>
@@ -135,11 +141,17 @@
   <data name="Products without paid sales" xml:space="preserve">
     <value>Sản phẩm không có doanh thu trả phí</value>
   </data>
+  <data name="Ready" xml:space="preserve">
+    <value>Sẵn sàng</value>
+  </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>VIP Đề Thi Thật</value>
   </data>
   <data name="Receipts per paid order" xml:space="preserve">
     <value>Doanh thu trên mỗi đơn hàng đã thanh toán</value>
+  </data>
+  <data name="Referral eligible" xml:space="preserve">
+    <value>Đủ điều kiện giới thiệu</value>
   </data>
   <data name="Referral:" xml:space="preserve">
     <value>Giới thiệu:</value>
@@ -177,6 +189,9 @@
   <data name="Status" xml:space="preserve">
     <value>Trạng thái</value>
   </data>
+  <data name="Syncing / 10-min buffer" xml:space="preserve">
+    <value>Đang đồng bộ / Bộ đệm 10 phút</value>
+  </data>
   <data name="Top 5 products · share of filtered receipts" xml:space="preserve">
     <value>5 sản phẩm hàng đầu · tỷ lệ doanh thu đã lọc</value>
   </data>
@@ -191,6 +206,12 @@
   </data>
   <data name="VIP Products" xml:space="preserve">
     <value>Sản phẩm VIP</value>
+  </data>
+  <data name="Wait until all target products show Ready before disabling legacy tiers." xml:space="preserve">
+    <value>Hãy chờ cho đến khi tất cả các sản phẩm mục tiêu hiển thị Sẵn sàng trước khi vô hiệu hóa các cấp độ cũ.</value>
+  </data>
+  <data name="WeChat Virtual Payment Readiness:" xml:space="preserve">
+    <value>Sẵn sàng Thanh toán Ảo WeChat:</value>
   </data>
   <data name="Where receipts come from" xml:space="preserve">
     <value>Nguồn doanh thu</value>

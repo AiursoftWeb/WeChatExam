@@ -27,11 +27,17 @@
   <data name="All Real Exams VIP (Legacy)" xml:space="preserve">
     <value>VIP για όλες τις πραγματικές εξετάσεις (παλαιού τύπου)</value>
   </data>
+  <data name="All enabled paid products are active on WeChat Virtual Payment." xml:space="preserve">
+    <value>Όλα τα ενεργοποιημένα προϊόντα με χρέωση είναι ενεργά στο WeChat Virtual Payment.</value>
+  </data>
   <data name="All time · current filters" xml:space="preserve">
     <value>Όλος ο χρόνος · τρέχουσες φίλτρα</value>
   </data>
   <data name="At a glance" xml:space="preserve">
     <value>Σε μια ματιά</value>
+  </data>
+  <data name="Attention needed" xml:space="preserve">
+    <value>Απαιτείται προσοχή</value>
   </data>
   <data name="Average paid price" xml:space="preserve">
     <value>Μέση τιμή πληρωμής</value>
@@ -135,11 +141,17 @@
   <data name="Products without paid sales" xml:space="preserve">
     <value>Προϊόντα χωρίς πληρωμένες πωλήσεις</value>
   </data>
+  <data name="Ready" xml:space="preserve">
+    <value>Έτοιμο</value>
+  </data>
   <data name="Real Exam VIP" xml:space="preserve">
     <value>Πραγματική Εξεταστική VIP</value>
   </data>
   <data name="Receipts per paid order" xml:space="preserve">
     <value>Έσοδα ανά πληρωμένο παραγγελία</value>
+  </data>
+  <data name="Referral eligible" xml:space="preserve">
+    <value>Ικανό για παραπομπή</value>
   </data>
   <data name="Referral:" xml:space="preserve">
     <value>Προσφορές:</value>
@@ -177,6 +189,9 @@
   <data name="Status" xml:space="preserve">
     <value>Κατάσταση</value>
   </data>
+  <data name="Syncing / 10-min buffer" xml:space="preserve">
+    <value>Συγχρονισμός / Μεταβίβαση 10 λεπτών</value>
+  </data>
   <data name="Top 5 products · share of filtered receipts" xml:space="preserve">
     <value>Κορυφαία 5 προϊόντα · μερίδιο των φιλτραρισμένων εισοδημάτων</value>
   </data>
@@ -191,6 +206,12 @@
   </data>
   <data name="VIP Products" xml:space="preserve">
     <value>Προϊόντα VIP</value>
+  </data>
+  <data name="Wait until all target products show Ready before disabling legacy tiers." xml:space="preserve">
+    <value>Αναμονή μέχρι όλοι οι στόχοι προϊόντων να εμφανίζουν «Έτοιμο» πριν από την απενεργοποίηση των κλιμάκων παλαιάς τεχνολογίας.</value>
+  </data>
+  <data name="WeChat Virtual Payment Readiness:" xml:space="preserve">
+    <value>Έτοιμότητα Εικονικών Πληρωμών WeChat:</value>
   </data>
   <data name="Where receipts come from" xml:space="preserve">
     <value>Πού προέρχονται τα έσοδα</value>

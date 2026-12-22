@@ -27,8 +27,23 @@
   <data name="Active VIPs" xml:space="preserve">
     <value>Aktive VIPs</value>
   </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Anwenden</value>
+  </data>
+  <data name="Bonus / Buyer (¥)" xml:space="preserve">
+    <value>Bonus / Käufer (¥)</value>
+  </data>
+  <data name="Deduplicated paying buyers per Beijing-time month (refunds and ¥0 free claims excluded)." xml:space="preserve">
+    <value>Deduplizierte zahlende Käufer pro Monat (Beijing-Zeit) (Rückerstattungen und Gratisansprüche über ¥0 ausgeschlossen).</value>
+  </data>
   <data name="Details" xml:space="preserve">
     <value>Details</value>
+  </data>
+  <data name="Estimated Ops Incentive" xml:space="preserve">
+    <value>Geschätzte Ops-Bonuszahlung</value>
+  </data>
+  <data name="Export CSV" xml:space="preserve">
+    <value>CSV exportieren</value>
   </data>
   <data name="Finance Reports" xml:space="preserve">
     <value>Finanzberichte</value>
@@ -36,11 +51,23 @@
   <data name="Month" xml:space="preserve">
     <value>Monat</value>
   </data>
+  <data name="Month (UTC+8)" xml:space="preserve">
+    <value>Monat (UTC+8)</value>
+  </data>
+  <data name="Monthly Net Paying Buyers &amp; Ops Incentive" xml:space="preserve">
+    <value>Monatliche Netto zahlende Käufer &amp; Betriebsanreiz</value>
+  </data>
   <data name="Monthly Statistics" xml:space="preserve">
     <value>Monatliche Statistiken</value>
   </data>
   <data name="Monthly count of users who activated any VIP membership." xml:space="preserve">
     <value>Monatliche Anzahl der Benutzer, die eine VIP-Mitgliedschaft aktiviert haben.</value>
+  </data>
+  <data name="Net Paying Buyers" xml:space="preserve">
+    <value>Netto zahlende Käufer</value>
+  </data>
+  <data name="Net Receipts" xml:space="preserve">
+    <value>Nettoeinnahmen</value>
   </data>
   <data name="New Users" xml:space="preserve">
     <value>Neue Benutzer</value>
@@ -51,8 +78,14 @@
   <data name="New in 30 days" xml:space="preserve">
     <value>Neu in 30 Tagen</value>
   </data>
+  <data name="Paid Orders" xml:space="preserve">
+    <value>Bezahlte Bestellungen</value>
+  </data>
   <data name="Recent Movement" xml:space="preserve">
     <value>Letzte Bewegungen</value>
+  </data>
+  <data name="Refunded / Free" xml:space="preserve">
+    <value>Erstattet / Kostenlos</value>
   </data>
   <data name="Total Users" xml:space="preserve">
     <value>Gesamte Benutzer</value>

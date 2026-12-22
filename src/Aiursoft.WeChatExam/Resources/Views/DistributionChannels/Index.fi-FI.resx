@@ -21,6 +21,9 @@
       <data name="Actions" xml:space="preserve">
     <value>Toiminnot</value>
   </data>
+  <data name="Agency Channels" xml:space="preserve">
+    <value>Agenttikanaalit</value>
+  </data>
   <data name="Agency Name" xml:space="preserve">
     <value>Organisaation nimi</value>
   </data>
@@ -51,23 +54,50 @@
   <data name="Enabled" xml:space="preserve">
     <value>Käytössä</value>
   </data>
+  <data name="Enrolled At" xml:space="preserve">
+    <value>Rekisteröity</value>
+  </data>
+  <data name="Monthly Referral Settlement" xml:space="preserve">
+    <value>Kuukausittainen suositusmaksu</value>
+  </data>
   <data name="No channels match your search query." xml:space="preserve">
     <value>Ei kanavia vastaa hakuehtojasi.</value>
   </data>
   <data name="No distribution channels found. Click &apos;Create Channel&apos; to add one." xml:space="preserve">
     <value>Jäljityskanavia ei löytynyt. Klikkaa &apos;Luo kanava&apos; lisätäksesi yhden.</value>
   </data>
+  <data name="No students have enrolled in the self-service referral program yet." xml:space="preserve">
+    <value>Yksi opiskelija ei ole vielä ilmoittautunut itsepalvelukutsuohjelmaan.</value>
+  </data>
+  <data name="Not Provided" xml:space="preserve">
+    <value>Ei annettu</value>
+  </data>
   <data name="Paid Orders" xml:space="preserve">
     <value>Maksetut tilaukset</value>
   </data>
+  <data name="Payout WeChat ID" xml:space="preserve">
+    <value>Maksun WeChat-tunnus</value>
+  </data>
   <data name="Primary Coupon" xml:space="preserve">
     <value>Ensisijainen kuponi</value>
+  </data>
+  <data name="Promoter" xml:space="preserve">
+    <value>Edustaja</value>
+  </data>
+  <data name="Referral Code" xml:space="preserve">
+    <value>Suosituskoodi</value>
   </data>
   <data name="Registrations" xml:space="preserve">
     <value>Rekisteröinnit</value>
   </data>
   <data name="Search by agency name or code..." xml:space="preserve">
     <value>Hae toimistokoodilla tai nimen mukaan...</value>
+  </data>
+  <data name="Search by promoter, WeChat ID or code..." xml:space="preserve">
+    <value>Hae edustajan, WeChat-tunnuksen tai koodin mukaan...</value>
+  </data>
+  <data name="Self-Service Promoters" xml:space="preserve">
+    <value>Itsepalvelupromootorit</value>
   </data>
   <data name="Status" xml:space="preserve">
     <value>Tila</value>
