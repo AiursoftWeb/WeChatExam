@@ -4,13 +4,17 @@ using Aiursoft.WeChatExam.Models.MiniProgramApi;
 using Aiursoft.WeChatExam.Services;
 using Aiursoft.WeChatExam.Services.Authentication;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace Aiursoft.WeChatExam.Controllers.MiniProgramApi;
 
-/// <summary>Membership and catalog reads do not require a payment gateway.</summary>
+/// <summary>Membership, catalog and order-history reads do not require a payment gateway.</summary>
 [ApiController]
 [Route("api/payment")]
-public class VipController(IVipMembershipService membershipService, IVipProductService vipProductService) : ControllerBase
+public class VipController(
+    IVipMembershipService membershipService,
+    IVipProductService vipProductService,
+    WeChatExamDbContext dbContext) : ControllerBase
 {
     /// <summary>
     /// 获取用户的 VIP 状态列表
@@ -86,5 +90,43 @@ public class VipController(IVipMembershipService membershipService, IVipProductS
         }).ToList();
 
         return Ok(dtos);
+    }
+
+    /// <summary>
+    /// 查询当前登录学生的个人历史订单（跨 JSAPI 与虚拟支付渠道，只读，不依赖旧版微信支付网关）
+    /// </summary>
+    [HttpGet("my-orders")]
+    [WeChatUserOnly]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    [ProducesResponseType(typeof(List<MyPaymentOrderDto>), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetMyOrders()
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrEmpty(userId))
+        {
+            return Unauthorized();
+        }
+
+        var orders = await dbContext.PaymentOrders.AsNoTracking()
+            .Where(o => o.UserId == userId)
+            .OrderByDescending(o => o.PaidAt ?? o.CreatedAt)
+            .ThenByDescending(o => o.CreatedAt)
+            .Take(50)
+            .Select(o => new MyPaymentOrderDto
+            {
+                OutTradeNo = o.OutTradeNo,
+                ProductName = o.VipProduct != null ? o.VipProduct.Name : o.Description,
+                Status = o.Status.ToString(),
+                Channel = o.Channel.ToString(),
+                OriginalAmountInFen = o.AmountInFen + o.DiscountInFen,
+                DiscountInFen = o.DiscountInFen,
+                AmountInFen = o.AmountInFen,
+                AppliedCouponCode = o.Coupon != null ? o.Coupon.Code : null,
+                CreatedAt = o.CreatedAt,
+                PaidAt = o.PaidAt
+            })
+            .ToListAsync(HttpContext.RequestAborted);
+
+        return Ok(orders);
     }
 }
