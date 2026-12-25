@@ -35,6 +35,7 @@
         htmlAttributes: new { style = "width:0;height:0;padding:0;border:none;" });
 }
 
+<div data-file-upload>
 <input
     form="fakeForm"
     type="file"
@@ -68,46 +69,8 @@
      data-err-image-format="@Localizer["The image format is not allowed ({{ value }} only)."]"
      data-err-file-extension="@Localizer["The file is not allowed ({{ value }} only)."]">
 </div>
-
-<script type="module">
-    import Uploader from "/scripts/uploader.js";
-    window.addEventListener('load', function () {
-        const config = document.getElementById('fileupload-config-@Model.UniqueId').dataset;
-
-        const fileInput = $(`#${config.fileInputId}`);
-        const progress = $(`#${config.progressId}`);
-        const progressbar = $(`#${config.progressbarId}`);
-
-        const addressInput = $(`[name="${config.fieldName}"]`);
-
-        new Uploader({
-            fileInput: fileInput,
-            progress: progress,
-            progressbar: progressbar,
-            addressInput: addressInput,
-
-            sizeInMb: parseFloat(config.sizeInMb),
-            validExtensions: (config.validExtensions || '').split(' ').filter(Boolean),
-            uploadUrl: config.uploadUrl
-        }).init({
-            messages: {
-                'default': config.msgDefault,
-                'replace': config.msgReplace,
-                'remove':  config.msgRemove,
-                'error':   config.msgError
-            },
-            error: {
-                'fileSize': config.errFileSize,
-                'minWidth': config.errMinWidth,
-                'maxWidth': config.errMaxWidth,
-                'minHeight': config.errMinHeight,
-                'maxHeight': config.errMaxHeight,
-                'imageFormat': config.errImageFormat,
-                'fileExtension': config.errFileExtension
-            }
-        });
-    })
-</script>
+</div>
+<script type="module" src="~/scripts/file-upload.js" asp-append-version="true"></script>
 
 @* @Localizer["Drag and drop a file here or click"] *@
 @* @Localizer["Drag and drop or click to replace"] *@
