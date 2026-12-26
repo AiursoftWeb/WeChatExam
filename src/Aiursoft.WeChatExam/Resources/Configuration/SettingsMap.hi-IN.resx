@@ -52,13 +52,13 @@
     <value>AI प्रॉम्प्ट: उत्तर उत्पन्न करें (वैयक्तिक)</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
-    <value>उपयोगकर्ता नाम एडजस्ट करने की अनुमति दें</value>
+    <value>उपयोगकर्ता को उपनाम समायोजित करने की अनुमति दें</value>
   </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>प्रोफ़ाइल प्रबंधन पृष्ठ पर उपयोगकर्ताओं को अपना निकनेम समायोजित करने की अनुमति दें।</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
-    <value>ब्रांड होम यूआरएल</value>
+    <value>ब्रांड होम URL</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>ब्रांड नाम</value>
@@ -79,7 +79,7 @@
     <value>प्रश्नों और ज्ञान बिंदुओं के लिए बैकग्राउंड में एम्बेडिंग जनरेशन सक्षम करें।</value>
   </data>
   <data name="ICP Number" xml:space="preserve">
-    <value>आईसीपी नंबर</value>
+    <value>ICP संख्या</value>
   </data>
   <data name="Optional bearer token for the embedding endpoint. Falls back to the OpenAI token when empty." xml:space="preserve">
     <value>एम्बेडिंग एंडपॉइंट के लिए वैकल्पिक बियरर टोकन। खाली होने पर OpenAI टोकन का उपयोग किया जाएगा।</value>
@@ -118,13 +118,13 @@
     <value>प्रश्नों को अंक देने के लिए एआई प्रॉम्प्ट। सामग्री के लिए {0} का उपयोग करें, मानक उत्तर के लिए {1}, व्याख्या के लिए {2}, छात्र के उत्तर के लिए {3}, और अधिकतम अंक के लिए {4}।</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
-    <value>चीन मुख्यभूमि के उपयोगकर्ताओं के लिए ICP लाइसेंस संख्या। छिपाने के लिए खाली छोड़ें।</value>
+    <value>चीन मुख्यभूमि के उपयोगकर्ताओं के लिए ICP लाइसेंस संख्या। छिपाने के लिए खाली छोड़ दें।</value>
   </data>
   <data name="The Ollama API base URL for embeddings. Only the host is used; /api/embed is appended automatically. Falls back to the OpenAI completion endpoint when empty." xml:space="preserve">
     <value>एम्बेडिंग के लिए Ollama API का बेस URL। केवल होस्ट का उपयोग किया जाता है; /api/embed अपने आप जोड़ दिया जाता है। खाली होने पर OpenAI completion endpoint का उपयोग किया जाता है।</value>
   </data>
   <data name="The brand name displayed in the footer." xml:space="preserve">
-    <value>फुटर में प्रदर्शित ब्रांड का नाम</value>
+    <value>फुटर में दिखाई देने वाला ब्रांड नाम</value>
   </data>
   <data name="The default system prompt for extracting knowledge from material." xml:space="preserve">
     <value>सामग्री से ज्ञान निकालने के लिए डिफ़ॉल्ट सिस्टम प्रॉम्प्ट।</value>
@@ -136,7 +136,7 @@
     <value>प्रोजेक्ट का लोगो नेवबार और फुटर में प्रदर्शित किया जाता है। jpg, png, svg समर्थित हैं।</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
-    <value>फ्रंटएंड में दिखाए जाने वाले प्रोजेक्ट का नाम।</value>
+    <value>फ्रंटएंड में प्रदर्शित प्रोजेक्ट का नाम।</value>
   </data>
 
 </root>

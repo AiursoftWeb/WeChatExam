@@ -19,7 +19,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name=" The link to the brand&apos;s home page." xml:space="preserve">
-    <value>品牌官方網站連結</value>
+    <value>品牌主頁的連結。</value>
   </data>
   <data name="AI Prompt: Auto Categorize" xml:space="preserve">
     <value>AI 提示：自動分類</value>
@@ -43,7 +43,7 @@
     <value>AI 提示：生成答案（填空）</value>
   </data>
   <data name="AI Prompt: Generate Answer (Bool)" xml:space="preserve">
-    <value>AI 提示：生成答案（真/假）</value>
+    <value>AI 提示：生成答案（是非題）</value>
   </data>
   <data name="AI Prompt: Generate Answer (Choice)" xml:space="preserve">
     <value>AI 提示：生成答案（選擇題）</value>
@@ -52,10 +52,10 @@
     <value>AI 提示：生成答案（主觀題）</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
-    <value>允許使用者修改暱稱</value>
+    <value>允許用戶更改暱稱</value>
   </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
-    <value>容許用戶在個人資料管理頁面調整其暱稱。</value>
+    <value>允許用戶在個人資料管理頁面調整其暱稱。</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>品牌首頁網址</value>
@@ -118,13 +118,13 @@
     <value>用於評分問題的 AI 提示詞。使用 {0} 代表內容，{1} 代表標準答案，{2} 代表解析，{3} 代表學生答案，{4} 代表滿分。</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
-    <value>適用於中國內地用戶的ICP備案號碼。留空則隱藏。</value>
+    <value>適用於中國內地用戶的ICP許可證編號。留空則隱藏。</value>
   </data>
   <data name="The Ollama API base URL for embeddings. Only the host is used; /api/embed is appended automatically. Falls back to the OpenAI completion endpoint when empty." xml:space="preserve">
     <value>用於嵌入的 Ollama API 基礎網址。只會使用主機部分，並會自動附加 /api/embed。若留空，則會使用 OpenAI completion 端點。</value>
   </data>
   <data name="The brand name displayed in the footer." xml:space="preserve">
-    <value>顯示於頁尾的品牌名稱</value>
+    <value>顯示於頁尾的品牌名稱。</value>
   </data>
   <data name="The default system prompt for extracting knowledge from material." xml:space="preserve">
     <value>從資料中提取知識的預設系統提示。</value>

@@ -19,19 +19,19 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="Cancelled" xml:space="preserve">
-    <value>Afkort</value>
+    <value>Annulleret</value>
   </data>
   <data name="Failed" xml:space="preserve">
     <value>Mislykket</value>
   </data>
   <data name="Pending" xml:space="preserve">
-    <value>Venter</value>
+    <value>Afventer</value>
   </data>
   <data name="Processing" xml:space="preserve">
-    <value>Processing</value>
+    <value>Behandles</value>
   </data>
   <data name="Success" xml:space="preserve">
-    <value>Success</value>
+    <value>Lykkedes</value>
   </data>
 
 </root>

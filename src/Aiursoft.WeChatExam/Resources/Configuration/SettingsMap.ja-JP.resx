@@ -55,7 +55,7 @@
     <value>ユーザーがニックネームを変更できるようにする</value>
   </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
-    <value>プロフィール管理ページでユーザーがニックネームを変更できるようにする。</value>
+    <value>プロフィール管理ページでユーザーがニックネームを調整できるようにする。</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>ブランド ホーム URL</value>
@@ -118,7 +118,7 @@
     <value>採点用 AI プロンプト。{0} は問題内容、{1} は正解、{2} は解説、{3} は生徒の回答、{4} は最大得点に使用します。</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
-    <value>中国本土ユーザー向けのICPライセンス番号。空欄の場合は非表示になります。</value>
+    <value>中国本土ユーザー向けのICPライセンス番号。空欄のままにすると非表示になります。</value>
   </data>
   <data name="The Ollama API base URL for embeddings. Only the host is used; /api/embed is appended automatically. Falls back to the OpenAI completion endpoint when empty." xml:space="preserve">
     <value>埋め込み用のOllama APIベースURLです。ホスト部分のみが使用され、/api/embedが自動的に追加されます。空の場合はOpenAIの補完エンドポイントにフォールバックします。</value>
@@ -133,10 +133,10 @@
     <value>質問およびナレッジポイント用の埋め込みモデルです。既存のベクトルは、bge-m3の1024次元インデックス仕様を使用します。</value>
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
-    <value>ナビゲーションバーおよびフッターに表示されるプロジェクトのロゴ。jpg、png、svg形式をサポート。</value>
+    <value>ナビゲーションバーとフッターに表示されるプロジェクトのロゴ。jpg、png、svg形式をサポート。</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
-    <value>フロントエンドに表示されるプロジェクト名です。</value>
+    <value>フロントエンドに表示されるプロジェクト名</value>
   </data>
 
 </root>

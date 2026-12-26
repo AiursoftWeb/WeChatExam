@@ -19,7 +19,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name=" The link to the brand&apos;s home page." xml:space="preserve">
-    <value>브랜드 홈페이지의 링크입니다.</value>
+    <value>브랜드 홈페이지 링크</value>
   </data>
   <data name="AI Prompt: Auto Categorize" xml:space="preserve">
     <value>AI 프롬프트: 자동 분류</value>
@@ -52,10 +52,10 @@
     <value>AI 프롬프트: 답변 생성 (주관식)</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
-    <value>사용자 닉네임 수정 허용</value>
+    <value>사용자 닉네임 조정 허용</value>
   </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
-    <value>사용자가 프로필 관리 페이지에서 닉네임을 수정할 수 있도록 허용합니다.</value>
+    <value>프로필 관리 페이지에서 사용자가 닉네임을 수정할 수 있도록 허용합니다.</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>브랜드 홈 URL</value>
@@ -118,13 +118,13 @@
     <value>문제 채점을 위한 AI 프롬프트입니다. {0}은(는) 내용, {1}은(는) 정답, {2}은(는) 해설, {3}은(는) 학생의 답변, {4}은(는) 최대 점수를 나타냅니다.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
-    <value>중국 대륙 사용자를 위한 ICP 라이선스 번호입니다. 숨기려면 비워 두세요.</value>
+    <value>중국 대륙 사용자를 위한 ICP 라이선스 번호. 비워두면 숨깁니다.</value>
   </data>
   <data name="The Ollama API base URL for embeddings. Only the host is used; /api/embed is appended automatically. Falls back to the OpenAI completion endpoint when empty." xml:space="preserve">
     <value>임베딩을 위한 Ollama API 기본 URL입니다. 호스트만 사용되며, /api/embed가 자동으로 추가됩니다. 비어 있으면 OpenAI completion 엔드포인트를 사용합니다.</value>
   </data>
   <data name="The brand name displayed in the footer." xml:space="preserve">
-    <value>푸터에 표시되는 브랜드 이름입니다.</value>
+    <value>푸터에 표시되는 브랜드 이름</value>
   </data>
   <data name="The default system prompt for extracting knowledge from material." xml:space="preserve">
     <value>자료에서 지식을 추출하기 위한 기본 시스템 프롬프트입니다.</value>
@@ -136,7 +136,7 @@
     <value>네비게이션 바와 푸터에 표시되는 프로젝트의 로고입니다. jpg, png, svg 형식을 지원합니다.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
-    <value>프론트엔드에 표시되는 프로젝트 이름입니다.</value>
+    <value>프론트엔드에 표시되는 프로젝트 이름</value>
   </data>
 
 </root>

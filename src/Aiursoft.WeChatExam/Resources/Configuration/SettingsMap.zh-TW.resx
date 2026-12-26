@@ -19,7 +19,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name=" The link to the brand&apos;s home page." xml:space="preserve">
-    <value>品牌的首頁連結</value>
+    <value>品牌首頁的連結。</value>
   </data>
   <data name="AI Prompt: Auto Categorize" xml:space="preserve">
     <value>AI 提示：自動分類</value>
@@ -55,7 +55,7 @@
     <value>允許使用者修改暱稱</value>
   </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
-    <value>允許使用者在個人資料管理頁面調整其暱稱。</value>
+    <value>允許使用者在個人檔案管理頁面中調整其暱稱。</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>品牌首頁網址</value>
@@ -85,7 +85,7 @@
     <value>嵌入端點的選用 Bearer 權杖。若留空，則使用 OpenAI 權杖。</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
-    <value>專案圖示</value>
+    <value>專案標誌</value>
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>專案名稱</value>
@@ -118,13 +118,13 @@
     <value>用於評分問題的 AI 提示。使用 {0} 代表內容，{1} 代表標準答案，{2} 代表解析，{3} 代表學生答案，{4} 代表最高分。</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
-    <value>適用於中國大陸使用者的 ICP 備案號碼。留空以隱藏。</value>
+    <value>適用於中國大陸使用者的 ICP 備案號碼。留空則隱藏。</value>
   </data>
   <data name="The Ollama API base URL for embeddings. Only the host is used; /api/embed is appended automatically. Falls back to the OpenAI completion endpoint when empty." xml:space="preserve">
     <value>用於嵌入的 Ollama API 基底 URL。僅使用主機位址；系統會自動附加 /api/embed。若留空，則改用 OpenAI completion 端點。</value>
   </data>
   <data name="The brand name displayed in the footer." xml:space="preserve">
-    <value>顯示於頁尾的品牌名稱</value>
+    <value>頁尾顯示的品牌名稱。</value>
   </data>
   <data name="The default system prompt for extracting knowledge from material." xml:space="preserve">
     <value>從素材中提取知識的預設系統提示。</value>
@@ -133,7 +133,7 @@
     <value>用於題目與知識點的嵌入模型。現有向量使用 bge-m3 的 1024 維索引規格。</value>
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
-    <value>專案的圖示會顯示於導覽列與頁尾。支援 jpg、png、svg 格式。</value>
+    <value>專案的標誌顯示於導覽列與頁尾。支援 jpg、png、svg 格式。</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>專案在前端顯示的名稱。</value>

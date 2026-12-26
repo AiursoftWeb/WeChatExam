@@ -52,13 +52,13 @@
     <value>AI upit: Generiranje odgovora (subjektivno)</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
-    <value>Dozvoli korisniku prilagodbu nadimka</value>
+    <value>Dozvoli korisniku promjenu nadimka</value>
   </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
-    <value>Dozvolite korisnicima da prilagode svoje nadimke na stranici za upravljanje profilom.</value>
+    <value>Dozvoli korisnicima da prilagode svoje nadimke na stranici za upravljanje profilom.</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
-    <value>URL početne stranice brenda</value>
+    <value>Početna URL adresa brenda</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Naziv brenda</value>
@@ -85,7 +85,7 @@
     <value>Izborni bearer token za endpoint za ugrađivanje. Ako je prazan, koristi se OpenAI token.</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
-    <value>Logo projekta</value>
+    <value>Logotip projekta</value>
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>Naziv projekta</value>
@@ -118,7 +118,7 @@
     <value>AI uputstvo za ocjenjivanje pitanja. Koristite {0} za sadržaj, {1} za standardni odgovor, {2} za objašnjenje, {3} za odgovor učenika i {4} za maksimalni broj bodova.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
-    <value>ICP broj licence za korisnike iz kontinentalne Kine. Ostavite prazno za skrivanje.</value>
+    <value>ICP broj licence za korisnike u kontinentalnoj Kini. Ostavite prazno za sakrivanje.</value>
   </data>
   <data name="The Ollama API base URL for embeddings. Only the host is used; /api/embed is appended automatically. Falls back to the OpenAI completion endpoint when empty." xml:space="preserve">
     <value>Osnovna URL adresa Ollama API-ja za ugrađivanja. Koristi se samo domaćin; /api/embed se automatski dodaje. Ako je prazno, koristi se OpenAI završna točka.</value>
@@ -133,10 +133,10 @@
     <value>Model za ugradnje pitanja i točaka znanja. Postojeći vektori koriste ugovor o indeksu od 1024 dimenzije bge-m3.</value>
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
-    <value>Logo projekta prikazan u navigacijskoj traci i podnožju. Podržava jpg, png, svg.</value>
+    <value>Logotip projekta prikazan u navigacijskoj traci i podnožju. Podržava jpg, png, svg.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
-    <value>Naziv projekta prikazan u sučelju.</value>
+    <value>Naziv projekta prikazan u korisničkom sučelju.</value>
   </data>
 
 </root>

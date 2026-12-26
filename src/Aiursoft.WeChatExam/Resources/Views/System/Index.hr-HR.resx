@@ -19,10 +19,10 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name=".NET Version" xml:space="preserve">
-    <value>Verzija .NET</value>
+    <value>.NET verzija</value>
   </data>
   <data name="An overview of the application&apos;s server environment, process, and current request context." xml:space="preserve">
-    <value>Pregled poslužiteljskog okruženja, procesa i konteksta trenutnog zahtjeva aplikacije.</value>
+    <value>Pregled poslužiteljskog okruženja aplikacije, procesa i konteksta trenutnog zahtjeva.</value>
   </data>
   <data name="Applied / Defined" xml:space="preserve">
     <value>Primijenjeno / Definirano</value>
@@ -40,7 +40,7 @@
     <value>Odustani</value>
   </data>
   <data name="Confirm Application Restart" xml:space="preserve">
-    <value>Potvrdite ponovno pokretanje aplikacije</value>
+    <value>Potvrdi ponovno pokretanje aplikacije</value>
   </data>
   <data name="Created" xml:space="preserve">
     <value>Kreirano</value>
@@ -61,7 +61,7 @@
     <value>Docker spremnik</value>
   </data>
   <data name="Environment" xml:space="preserve">
-    <value>Environment</value>
+    <value>Okruženje</value>
   </data>
   <data name="GC Memory" xml:space="preserve">
     <value>GC memorija</value>
@@ -70,7 +70,7 @@
     <value>Način GC</value>
   </data>
   <data name="Handle Count" xml:space="preserve">
-    <value>Broj ručki</value>
+    <value>Broj handleova</value>
   </data>
   <data name="Header" xml:space="preserve">
     <value>Zaglavlje</value>
@@ -88,7 +88,7 @@
     <value>Naziv stroja</value>
   </data>
   <data name="Memory Usage" xml:space="preserve">
-    <value>Potrošnja memorije</value>
+    <value>Korištenje memorije</value>
   </data>
   <data name="Method" xml:space="preserve">
     <value>Metoda</value>
@@ -100,7 +100,7 @@
     <value>Putanja</value>
   </data>
   <data name="Pending: {0}" xml:space="preserve">
-    <value>Zaduženo: {0}</value>
+    <value>Na čekanju: {0}</value>
   </data>
   <data name="Process Architecture" xml:space="preserve">
     <value>Arhitektura procesa</value>
@@ -148,7 +148,7 @@
     <value>Vrijeme poslužitelja</value>
   </data>
   <data name="Start Time" xml:space="preserve">
-    <value>Vrijeme pokretanja</value>
+    <value>Vrijeme početka</value>
   </data>
   <data name="System" xml:space="preserve">
     <value>Sustav</value>
@@ -160,7 +160,7 @@
     <value>Tablica</value>
   </data>
   <data name="This will gracefully shut down the application. A process manager is expected to restart it." xml:space="preserve">
-    <value>Ovo će uredno zatvoriti aplikaciju. Procesni upravitelj će je ponovno pokrenuti.</value>
+    <value>Ovo će uredno zatvoriti aplikaciju. Procesni menadžer trebao bi je ponovno pokrenuti.</value>
   </data>
   <data name="Thread Count" xml:space="preserve">
     <value>Broj niti</value>

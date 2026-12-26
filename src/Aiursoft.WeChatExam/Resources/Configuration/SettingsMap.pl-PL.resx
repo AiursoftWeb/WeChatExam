@@ -52,10 +52,10 @@
     <value>Polecenie AI: Generuj odpowiedź (subiektywna)</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
-    <value>Zezwalaj użytkownikom na zmianę pseudonimu</value>
+    <value>Zezwól użytkownikowi na zmianę pseudonimu</value>
   </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
-    <value>Zezwalaj użytkownikom na dostosowanie swojego pseudonimu na stronie zarządzania profilem.</value>
+    <value>Zezwól użytkownikom na zmianę swojego pseudonimu na stronie zarządzania profilem.</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>Adres URL strony głównej marki</value>
@@ -118,7 +118,7 @@
     <value>Prompt AI do oceniania pytań. Użyj {0} dla treści, {1} dla prawidłowej odpowiedzi, {2} dla wyjaśnienia, {3} dla odpowiedzi ucznia oraz {4} dla maksymalnej liczby punktów.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
-    <value>Numer licencji ICP dla użytkowników z Chin kontynentalnych. Pozostaw puste, aby ukryć.</value>
+    <value>Numer licencji ICP dla użytkowników z Chin. Pozostaw puste, aby ukryć.</value>
   </data>
   <data name="The Ollama API base URL for embeddings. Only the host is used; /api/embed is appended automatically. Falls back to the OpenAI completion endpoint when empty." xml:space="preserve">
     <value>Bazowy adres URL API Ollama dla osadzeń. Wykorzystywana jest tylko nazwa hosta; ścieżka /api/embed jest dołączana automatycznie. W przypadku pustej wartości używany jest punkt końcowy uzupełniania OpenAI.</value>
@@ -133,10 +133,10 @@
     <value>Model osadzający dla pytań i punktów wiedzy. Istniejące wektory korzystają z kontraktu indeksu bge-m3 o wymiarze 1024.</value>
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
-    <value>Logo projektu wyświetlany w pasku nawigacyjnym i stopce. Obsługiwane formaty: jpg, png, svg.</value>
+    <value>Logo projektu wyświetlane w pasku nawigacyjnym i stopce. Obsługiwane formaty: jpg, png, svg.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
-    <value>Nazwa projektu wyświetlana w interfejsie użytkownika.</value>
+    <value>Nazwa projektu wyświetlana w interfejsie użytkownika</value>
   </data>
 
 </root>

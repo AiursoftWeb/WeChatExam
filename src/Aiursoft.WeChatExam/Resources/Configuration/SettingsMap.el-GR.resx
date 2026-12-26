@@ -52,13 +52,13 @@
     <value>Εντολή Τεχνητής Νοημοσύνης: Δημιουργία Απάντησης (Ευρηματική)</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
-    <value>Επιτρέψτε στον Χρήστη Να Τροποποιήσει το Όνομα Χρήστη</value>
+    <value>Να Επιτρέπεται στον Χρήστη η Αλλαγή Ψευδωνύμου</value>
   </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Επιτρέψτε στους χρήστες να τροποποιήσουν το ψευδώνυμό τους στη σελίδα διαχείρισης προφίλ.</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
-    <value>URL Αρχικής Σελίδας Μάρκας</value>
+    <value>URL αρχικής σελίδας εμπορικού σήματος</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Όνομα Εταιρείας</value>
@@ -79,7 +79,7 @@
     <value>Ενεργοποίηση της δημιουργίας διανυσματικών αναπαραστάσεων στο παρασκήνιο για ερωτήσεις και σημεία γνώσης.</value>
   </data>
   <data name="ICP Number" xml:space="preserve">
-    <value>Αριθμός ΑΔΚ</value>
+    <value>Αριθμός ICP</value>
   </data>
   <data name="Optional bearer token for the embedding endpoint. Falls back to the OpenAI token when empty." xml:space="preserve">
     <value>Προαιρετικό διακριτικό bearer για το endpoint ενσωματώσεων. Αν είναι κενό, χρησιμοποιείται το διακριτικό OpenAI.</value>
@@ -103,7 +103,7 @@
     <value>Η εντολή AI για τη δημιουργία απαντήσεων σε ερωτήσεις πολλαπλής επιλογής.</value>
   </data>
   <data name="The AI prompt for generating answers for subjective questions (Short Answer, Essay, Noun Explanation)." xml:space="preserve">
-    <value>Η εντολή AI για τη δημιουργία απαντήσεων σε υποκειμενικά ερωτήματα (Σύντομη Απάντηση, Διέγερση, Εξήγηση Ουσιαστικού).</value>
+    <value>Η εντολή AI για τη δημιουργία απαντήσεων σε ερωτήσεις ανοικτού τύπου (Σύντομη απάντηση, Έκθεση, Επεξήγηση όρου).</value>
   </data>
   <data name="The AI prompt for generating answers for true/false questions." xml:space="preserve">
     <value>Η εντολή AI για τη δημιουργία απαντήσεων σε ερωτήσεις σωστό/λάθος.</value>
@@ -118,13 +118,13 @@
     <value>Η εντολή AI για βαθμολόγηση ερωτήσεων. Χρησιμοποιήστε το {0} για το περιεχόμενο, το {1} για τη σωστή απάντηση, το {2} για την εξήγηση, το {3} για την απάντηση του μαθητή και το {4} για τη μέγιστη βαθμολογία.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
-    <value>Ο αριθμός άδειας ICP για χρήστες της Κίνας. Αφήστε κενό για να κρυφτεί.</value>
+    <value>Ο αριθμός άδειας ICP για χρήστες της κυρίως Κίνας. Αφήστε κενό για να κρυφτεί.</value>
   </data>
   <data name="The Ollama API base URL for embeddings. Only the host is used; /api/embed is appended automatically. Falls back to the OpenAI completion endpoint when empty." xml:space="preserve">
     <value>Ο βασικός URL της API του Ollama για ενσωματώσεις. Χρησιμοποιείται μόνο ο υπολογιστής; το /api/embed προστίθεται αυτόματα. Επιστρέφει στο τελικό σημείο συμπλήρωσης της OpenAI όταν είναι κενό.</value>
   </data>
   <data name="The brand name displayed in the footer." xml:space="preserve">
-    <value>Το όνομα της εταιρείας που εμφανίζεται στον ποδόσκαλο.</value>
+    <value>Το όνομα της εταιρείας που εμφανίζεται στο υποσέλιδο.</value>
   </data>
   <data name="The default system prompt for extracting knowledge from material." xml:space="preserve">
     <value>Η προεπιλεγμένη εντολή συστήματος για την εξαγωγή γνώσης από το υλικό.</value>
@@ -133,10 +133,10 @@
     <value>Το μοντέλο ενσωμάτωσης για τις ερωτήσεις και τα σημεία γνώσης. Τα υπάρχοντα διανύσματα ακολουθούν τη σύμβαση ευρετηρίου 1024 διαστάσεων του bge-m3.</value>
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
-    <value>Το λογότυπο του έργου που εμφανίζεται στην ναβιγατόρια και τον πόδα. Υποστήριξη jpg, png, svg.</value>
+    <value>Το λογότυπο του έργου που εμφανίζεται στη γραμμή πλοήγησης και στο υποσέλιδο. Υποστηρίζει jpg, png, svg.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
-    <value>Το όνομα του έργου που εμφανίζεται στην εμπρόσθια όψη.</value>
+    <value>Το όνομα του έργου που εμφανίζεται στο frontend.</value>
   </data>
 
 </root>

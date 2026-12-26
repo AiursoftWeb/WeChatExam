@@ -61,7 +61,7 @@
     <value>إنشاء أسئلة مُنظمة حسب الفئات الهرمية ونقاط المعرفة. وسمها بالتصنيفات لتمكين الفلترة المتقدمة.</value>
   </data>
   <data name="Create reusable paper templates. When an exam starts, a snapshot freezes the content so every student sees the same questions even if the template is updated later." xml:space="preserve">
-    <value>إنشاء قوالب ورقية قابلة لإعادة الاستخدام. عند بدء الامتحان، يقوم لقطة بتجميد المحتوى بحيث يرى كل الطلاب نفس الأسئلة حتى إذا تم تحديث القالب لاحقًا.</value>
+    <value>أنشئ قوالب اختبارات قابلة لإعادة الاستخدام. عند بدء الامتحان، تقوم لقطة ثابتة بتجميد المحتوى بحيث يرى جميع الطلاب نفس الأسئلة حتى إذا تم تحديث القالب لاحقًا.</value>
   </data>
   <data name="Do I need a WeChat Official Account to use it?" xml:space="preserve">
     <value>هل أحتاج إلى حساب رسمي على وي تشات لاستخدامه؟</value>
@@ -130,7 +130,7 @@
     <value>كيف تضمن لقطات الورقة العدالة؟</value>
   </data>
   <data name="Integrated WeChat Pay (TenpayV3) for monetizing exams. Charge for premium exam access, certifications, or course materials directly through WeChat." xml:space="preserve">
-    <value>تكامل مع الدفع عبر وي تشات (TenpayV3) لتجنيب الامتحانات. احصل على رسوم للوصول إلى الامتحانات المميزة، والشهادات، أو مواد الدورة التدريبية مباشرةً عبر وي تشات.</value>
+    <value>تكامل مع WeChat Pay (TenpayV3) لتحقيق الدخل من الامتحانات. افرض رسومًا للوصول إلى الامتحانات المميزة أو الشهادات أو مواد الدورات مباشرةً عبر WeChat.</value>
   </data>
   <data name="Integrated with Ollama for AI-powered question assistance. Get help generating questions, explaining answers, or reviewing exam content." xml:space="preserve">
     <value>متكامل مع Ollama لتقديم مساعدة في الأسئلة مدعومة بالذكاء الاصطناعي. احصل على مساعدة في إنشاء الأسئلة، وشرح الإجابات، أو مراجعة محتوى الامتحان.</value>
@@ -169,7 +169,7 @@
     <value>الاندماج مع منصات الدورات عبر الإنترنت لتقديم اختبارات الدروس، واختبارات الفصول، والاختبارات النهائية مع التقييم والتغذية الراجعة التلقائيين.</value>
   </data>
   <data name="Paper Templates &amp; Snapshots" xml:space="preserve">
-    <value>قوالب الورق ولقطات الشاشة</value>
+    <value>قوالب الاختبارات واللقطات الثابتة</value>
   </data>
   <data name="Powered by WeChat" xml:space="preserve">
     <value>مدعوم من WeChat</value>

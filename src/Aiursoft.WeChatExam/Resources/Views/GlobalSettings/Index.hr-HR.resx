@@ -19,7 +19,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="Actions" xml:space="preserve">
-    <value>Radnje</value>
+    <value>Akcije</value>
   </data>
   <data name="Configured" xml:space="preserve">
     <value>Konfigurirano</value>
@@ -40,10 +40,10 @@
     <value>Unesite tajnu</value>
   </data>
   <data name="Global Settings" xml:space="preserve">
-    <value>Globalna postavka</value>
+    <value>Globalne postavke</value>
   </data>
   <data name="Manage global application settings. Configuration overrides are read-only." xml:space="preserve">
-    <value>Upravljajte globalnim postavkama aplikacije. Zamjene postavki su samo za čitanje.</value>
+    <value>Upravljajte globalnim postavkama aplikacije. Izvori nadjačavanja konfiguracije su samo za čitanje.</value>
   </data>
   <data name="Not configured" xml:space="preserve">
     <value>Nije konfigurirano</value>
@@ -52,7 +52,7 @@
     <value>Poništi</value>
   </data>
   <data name="Reset to default" xml:space="preserve">
-    <value>Poništi na zadano</value>
+    <value>Vrati na zadano</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>Spremi</value>
@@ -70,7 +70,7 @@
     <value>Vrijednost</value>
   </data>
   <data name="View Current File" xml:space="preserve">
-    <value>Prikaži trenutnu datoteku</value>
+    <value>Pogledaj trenutnu datoteku</value>
   </data>
 
 </root>

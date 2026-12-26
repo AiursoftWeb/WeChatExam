@@ -28,7 +28,7 @@
     <value>7일 활성 학습자</value>
   </data>
   <data name="7-Day New Users" xml:space="preserve">
-    <value>7일 내新用户</value>
+    <value>7일 신규 사용자</value>
   </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>세분화된 권한 관리를 위한 내장형 역할 기반 접근 제어(RBAC) 시스템.</value>
@@ -76,10 +76,10 @@
     <value>평균 점수</value>
   </data>
   <data name="Blank" xml:space="preserve">
-    <value>공백</value>
+    <value>빈칸 채우기</value>
   </data>
   <data name="Bool" xml:space="preserve">
-    <value>논리값</value>
+    <value>참/거짓</value>
   </data>
   <data name="Built-in User Management" xml:space="preserve">
     <value>내장된 사용자 관리</value>
@@ -232,7 +232,7 @@
     <value>질문</value>
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
-    <value>RBAC 인증</value>
+    <value>RBAC 권한 부여</value>
   </data>
   <data name="Read the document" xml:space="preserve">
     <value>문서 읽기</value>

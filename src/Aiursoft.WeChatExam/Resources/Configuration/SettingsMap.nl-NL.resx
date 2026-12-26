@@ -19,7 +19,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name=" The link to the brand&apos;s home page." xml:space="preserve">
-    <value>De link naar de homepage van het merk.</value>
+    <value>De link naar de homepagina van het merk.</value>
   </data>
   <data name="AI Prompt: Auto Categorize" xml:space="preserve">
     <value>AI-prompt: Automatische categorisering</value>
@@ -52,16 +52,16 @@
     <value>AI Prompt: Antwoord Genereren (Subjectief)</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
-    <value>Gebruiker mag nickname aanpassen</value>
+    <value>Gebruiker toestaan om bijnaam aan te passen</value>
   </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
-    <value>Gebruikers toestaan hun bijnaam aan te passen op de pagina voor profielbeheer.</value>
+    <value>Gebruikers toestaan om hun bijnaam aan te passen op de pagina voor profielbeheer.</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
-    <value>Brand Startpagina URL</value>
+    <value>Merk-startpagina-URL</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
-    <value>Merkenaam</value>
+    <value>Merknaam</value>
   </data>
   <data name="Embedding API Token" xml:space="preserve">
     <value>Embedding-API-token</value>
@@ -118,7 +118,7 @@
     <value>De AI-prompt voor het beoordelen van vragen. Gebruik {0} voor de inhoud, {1} voor het standaardantwoord, {2} voor de uitleg, {3} voor het antwoord van de student en {4} voor de maximale score.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
-    <value>Het ICP-licentienummer voor gebruikers in het Chinese vasteland. Leeg laten om te verbergen.</value>
+    <value>Het ICP-licentienummer voor gebruikers uit het Chinese vasteland. Leeg laten om te verbergen.</value>
   </data>
   <data name="The Ollama API base URL for embeddings. Only the host is used; /api/embed is appended automatically. Falls back to the OpenAI completion endpoint when empty." xml:space="preserve">
     <value>De basis-URL van de Ollama API voor embeddings. Alleen de host wordt gebruikt; /api/embed wordt automatisch toegevoegd. Als deze leeg is, wordt teruggevallen op het OpenAI-completionendpoint.</value>
@@ -136,7 +136,7 @@
     <value>Het logo van het project dat wordt weergegeven in de navigatiebalk en voettekst. Ondersteunt jpg, png, svg.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
-    <value>De naam van het project die wordt weergegeven in de frontend.</value>
+    <value>De naam van het project dat wordt weergegeven in de frontend.</value>
   </data>
 
 </root>

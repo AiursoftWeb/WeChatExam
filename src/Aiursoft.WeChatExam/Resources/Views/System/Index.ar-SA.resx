@@ -25,13 +25,13 @@
     <value>نظرة عامة على بيئة الخادم للتطبيق، وعملية التشغيل، وسياق الطلب الحالي.</value>
   </data>
   <data name="Applied / Defined" xml:space="preserve">
-    <value>مُطبَّق / مُعَرَّف</value>
+    <value>مُطبَّق / مُعرَّف</value>
   </data>
   <data name="Are you sure you want to restart the application? This action is irreversible and will terminate all active connections." xml:space="preserve">
     <value>هل أنت متأكد أنك تريد إعادة تشغيل التطبيق؟ هذا الإجراء لا يمكن التراجع عنه وسيؤدي إلى إنهاء جميع الاتصالات النشطة.</value>
   </data>
   <data name="CPU Architecture" xml:space="preserve">
-    <value>بنية وحدة المعالجة المركزية</value>
+    <value>بنية المعالج</value>
   </data>
   <data name="CPU Cores" xml:space="preserve">
     <value>أنوية وحدة المعالجة المركزية</value>
@@ -49,7 +49,7 @@
     <value>منطقة الخطر</value>
   </data>
   <data name="Database Migrations" xml:space="preserve">
-    <value>هجرة قاعدة البيانات</value>
+    <value>ترحيلات قاعدة البيانات</value>
   </data>
   <data name="Database Table Counts" xml:space="preserve">
     <value>عدد جداول قاعدة البيانات</value>
@@ -64,13 +64,13 @@
     <value>البيئة</value>
   </data>
   <data name="GC Memory" xml:space="preserve">
-    <value>ذاكرة GC</value>
+    <value>ذاكرة وحدة تجميع القمامة</value>
   </data>
   <data name="GC Mode" xml:space="preserve">
-    <value>وضع GC</value>
+    <value>وضع جامع القمامة</value>
   </data>
   <data name="Handle Count" xml:space="preserve">
-    <value>عدد المقابض</value>
+    <value>عدد المقابض (Handles)</value>
   </data>
   <data name="Header" xml:space="preserve">
     <value>رأس</value>
@@ -118,7 +118,7 @@
     <value>IP البعيد</value>
   </data>
   <data name="Remote Port" xml:space="preserve">
-    <value>البورت البعيد</value>
+    <value>المنفذ البعيد</value>
   </data>
   <data name="Request HTTP Headers" xml:space="preserve">
     <value>رؤوس HTTP للطلب</value>
@@ -166,7 +166,7 @@
     <value>عدد الخيوط</value>
   </data>
   <data name="Uptime" xml:space="preserve">
-    <value>وقت التشغيل</value>
+    <value>مدة التشغيل</value>
   </data>
   <data name="User Name" xml:space="preserve">
     <value>اسم المستخدم</value>

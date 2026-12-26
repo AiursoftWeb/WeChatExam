@@ -34,7 +34,7 @@
     <value>CPU 아키텍처</value>
   </data>
   <data name="CPU Cores" xml:space="preserve">
-    <value>CPU 코어 수</value>
+    <value>CPU 코어</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>취소</value>
@@ -52,7 +52,7 @@
     <value>데이터베이스 마이그레이션</value>
   </data>
   <data name="Database Table Counts" xml:space="preserve">
-    <value>데이터베이스 테이블 카운트</value>
+    <value>데이터베이스 테이블 수</value>
   </data>
   <data name="Directory" xml:space="preserve">
     <value>작업 디렉터리</value>
@@ -100,7 +100,7 @@
     <value>경로</value>
   </data>
   <data name="Pending: {0}" xml:space="preserve">
-    <value>보류: {0}</value>
+    <value>대기 중: {0}</value>
   </data>
   <data name="Process Architecture" xml:space="preserve">
     <value>프로세스 아키텍처</value>
@@ -136,10 +136,10 @@
     <value>재시작 중...</value>
   </data>
   <data name="Rows" xml:space="preserve">
-    <value>행</value>
+    <value>행 수</value>
   </data>
   <data name="Scheme" xml:space="preserve">
-    <value>스키마</value>
+    <value>스킴</value>
   </data>
   <data name="Server &amp; Process Information" xml:space="preserve">
     <value>서버 및 프로세스 정보</value>

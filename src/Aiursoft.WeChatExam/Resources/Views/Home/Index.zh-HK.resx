@@ -70,7 +70,7 @@
     <value>Docker Hub</value>
   </data>
   <data name="Docker-Ready Deployment" xml:space="preserve">
-    <value>已準備好 Docker 的部署</value>
+    <value>支援 Docker 部署</value>
   </data>
   <data name="Easily switch between SQLite, MySQL, SQL Server, and in-memory database providers to match your deployment needs from development to production." xml:space="preserve">
     <value>輕鬆切換 SQLite、MySQL、SQL Server 及記憶體資料庫提供者，以配合從開發到生產環境的部署需求。</value>
@@ -100,7 +100,7 @@
     <value>常見問題</value>
   </data>
   <data name="From Questions to Exams in Minutes" xml:space="preserve">
-    <value>分鐘內由問題生成試卷</value>
+    <value>數分鐘內由題目建立試卷</value>
   </data>
   <data name="Full Docker support with pre-built images on Docker Hub. Deploy with a single command, or use the install script for Ubuntu servers with systemd integration." xml:space="preserve">
     <value>全面支援 Docker，Docker Hub 提供預先建構的映像檔。只需輸入單一指令即可部署，或使用適用於 Ubuntu 伺服器的安裝指令碼，並整合 systemd。</value>
@@ -115,7 +115,7 @@
     <value>按難度、來源或年份等分類法對標籤進行分組。為每道題目應用多個標籤，以實現靈活的分類和高級篩選。</value>
   </data>
   <data name="Here are some of the answers you might be looking for." xml:space="preserve">
-    <value>以下係一啲你可能想搵嘅答案。</value>
+    <value>以下是一些您可能想了解的解答。</value>
   </data>
   <data name="Hierarchical Knowledge Points" xml:space="preserve">
     <value>層級知識點</value>
@@ -136,13 +136,13 @@
     <value>與 Ollama 整合，提供 AI 驅動的題目輔助。協助生成題目、解釋答案或複習考試內容。</value>
   </data>
   <data name="Is WeChatExam free to use?" xml:space="preserve">
-    <value>WeChatExam 係咪免費使用？</value>
+    <value>WeChatExam 是否免費使用？</value>
   </data>
   <data name="MIT Licence" xml:space="preserve">
     <value>MIT 許可證</value>
   </data>
   <data name="MTQL (Mark-to-Query Language) is a domain-specific language for filtering questions by their tags. You write expressions like &quot;(difficulty:hard &amp;&amp; source:textbook) || knowledge_point:calculus&quot; to precisely select which questions appear in a paper. It supports AND, OR, NOT, and parenthesized grouping." xml:space="preserve">
-    <value>MTQL（Mark-to-Query Language）係一種用於根據標籤篩選問題嘅領域特定語言。你可以寫類似 &quot;(difficulty:hard &amp;&amp; source:textbook) || knowledge_point:calculus&quot; 嘅表達式，精確選擇試卷入面出現嘅問題。佢支援 AND、OR、NOT 同括號分組。</value>
+    <value>MTQL（Mark-to-Query Language）是一種用於根據標籤篩選題目的領域特定語言。您可以撰寫類似 "(difficulty:hard &amp;&amp; source:textbook) || knowledge_point:calculus" 的運算式，精準挑選試卷題目，並支援 AND、OR、NOT 及括號分組。</value>
   </data>
   <data name="MTQL Query Language" xml:space="preserve">
     <value>MTQL 查詢語言</value>
@@ -178,7 +178,7 @@
     <value>專業認證</value>
   </data>
   <data name="Publish exams with start/end times. Students access via WeChat or web, answer with frozen snapshots ensuring fairness." xml:space="preserve">
-    <value>發佈考試並設定開始/結束時間。學生可透過 WeChat 或網頁進入，以凍結截圖作答，確保公平性。</value>
+    <value>發佈附帶開始與結束時間的考試。學生可透過微信或網頁存取，並以凍結快照作答以確保公平性。</value>
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
     <value>基於角色的存取控制授權</value>
@@ -211,7 +211,7 @@
     <value>使用 Mark-to-Query Language (MTQL) 這個強大的領域特定語言，以布爾邏輯（例如 &quot;(difficulty:hard || source:textbook) &amp;&amp; not year:2020&quot;）篩選題目，從而精確選取題目。</value>
   </data>
   <data name="View on GitHub" xml:space="preserve">
-    <value>在 GitHub 上查看</value>
+    <value>在 GitHub 查看</value>
   </data>
   <data name="WeChat Integration" xml:space="preserve">
     <value>微信整合</value>

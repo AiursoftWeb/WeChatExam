@@ -22,7 +22,7 @@
     <value>Βοηθός τεχνητής νοημοσύνης</value>
   </data>
   <data name="Access Denied" xml:space="preserve">
-    <value>Απαγόρευση Πρόσβασης</value>
+    <value>Πρόσβαση απαγορευμένη</value>
   </data>
   <data name="Accounting Reports" xml:space="preserve">
     <value>Λογιστικές Αναφορές</value>
@@ -49,7 +49,7 @@
     <value>Ανάθεση περιόδου</value>
   </data>
   <data name="Background Jobs" xml:space="preserve">
-    <value>Ημίκαρα Εργασιών</value>
+    <value>Εργασίες Παρασκηνίου</value>
   </data>
   <data name="Bad Request" xml:space="preserve">
     <value>Λάθος Αίτημα</value>
@@ -88,7 +88,7 @@
     <value>Δημιουργία Κουπονιού</value>
   </data>
   <data name="Create Distribution Channel" xml:space="preserve">
-    <value>Δημιουργία Kanála Διανομής</value>
+    <value>Δημιουργία καναλιού διανομής</value>
   </data>
   <data name="Create Institution" xml:space="preserve">
     <value>Δημιουργία Ιδρύματος</value>
@@ -142,7 +142,7 @@
     <value>Διαγραφή Κουπονιού</value>
   </data>
   <data name="Delete Distribution Channel" xml:space="preserve">
-    <value>Διαγραφή Kanála Διανομής</value>
+    <value>Διαγραφή καναλιού διανομής</value>
   </data>
   <data name="Delete Feedback" xml:space="preserve">
     <value>Διαγραφή Σχολίων</value>
@@ -253,7 +253,7 @@
     <value>Ιδρύματα</value>
   </data>
   <data name="Internal Server Error" xml:space="preserve">
-    <value>Εσωτερικό Σφάλμα Διακομιστικού</value>
+    <value>Εσωτερικό Σφάλμα Διακομιστή</value>
   </data>
   <data name="Join Official Exam" xml:space="preserve">
     <value>Συμμετοχή στις Επίσημες Εξετάσεις</value>
@@ -277,7 +277,7 @@
     <value>Αρχείο παλαιών γραπτών εξετάσεων</value>
   </data>
   <data name="Lockout" xml:space="preserve">
-    <value>Κλείδωμα</value>
+    <value>Μπλοκάρισμα</value>
   </data>
   <data name="Login" xml:space="preserve">
     <value>Σύνδεση</value>
@@ -448,7 +448,7 @@
     <value>Ιστορικό Αλλαγών VIP</value>
   </data>
   <data name="VIP Members" xml:space="preserve">
-    <value>Αστέρες VIP</value>
+    <value>Μέλη VIP</value>
   </data>
   <data name="VIP Products" xml:space="preserve">
     <value>Προϊόντα VIP</value>

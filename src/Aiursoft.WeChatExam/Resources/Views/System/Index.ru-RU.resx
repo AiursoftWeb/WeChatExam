@@ -34,7 +34,7 @@
     <value>Архитектура процессора</value>
   </data>
   <data name="CPU Cores" xml:space="preserve">
-    <value>Ядра ЦП</value>
+    <value>Ядра процессора</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Отмена</value>
@@ -64,10 +64,10 @@
     <value>Окружение</value>
   </data>
   <data name="GC Memory" xml:space="preserve">
-    <value>Память сборщика мусора</value>
+    <value>Память GC</value>
   </data>
   <data name="GC Mode" xml:space="preserve">
-    <value>Режим GC</value>
+    <value>Режим сборщика мусора</value>
   </data>
   <data name="Handle Count" xml:space="preserve">
     <value>Количество дескрипторов</value>
@@ -100,7 +100,7 @@
     <value>Путь</value>
   </data>
   <data name="Pending: {0}" xml:space="preserve">
-    <value>Ожидают: {0}</value>
+    <value>В ожидании: {0}</value>
   </data>
   <data name="Process Architecture" xml:space="preserve">
     <value>Архитектура процесса</value>

@@ -31,7 +31,7 @@
     <value>Опис</value>
   </data>
   <data name="Disabled" xml:space="preserve">
-    <value>Вимкнено</value>
+    <value>Відключено</value>
   </data>
   <data name="Enabled" xml:space="preserve">
     <value>Увімкнено</value>
@@ -43,7 +43,7 @@
     <value>Глобальні налаштування</value>
   </data>
   <data name="Manage global application settings. Configuration overrides are read-only." xml:space="preserve">
-    <value>Керування глобальними налаштуваннями додатку. Налаштування, перевизначені конфігурацією, доступні лише для читання.</value>
+    <value>Керування глобальними параметрами застосунку. Перевизначення конфігурації доступні лише для читання.</value>
   </data>
   <data name="Not configured" xml:space="preserve">
     <value>Не налаштовано</value>
@@ -61,10 +61,10 @@
     <value>Налаштування</value>
   </data>
   <data name="System Configuration" xml:space="preserve">
-    <value>Налаштування системи</value>
+    <value>Конфігурація системи</value>
   </data>
   <data name="This setting is overridden by configuration." xml:space="preserve">
-    <value>Цей параметр перевизначається конфігурацією.</value>
+    <value>Цей параметр перекрито конфігурацією.</value>
   </data>
   <data name="Value" xml:space="preserve">
     <value>Значення</value>

@@ -31,16 +31,16 @@
     <value>說明</value>
   </data>
   <data name="Disabled" xml:space="preserve">
-    <value>停用</value>
+    <value>已停用</value>
   </data>
   <data name="Enabled" xml:space="preserve">
     <value>啟用</value>
   </data>
   <data name="Enter secret" xml:space="preserve">
-    <value>輸入密碼</value>
+    <value>輸入密鑰</value>
   </data>
   <data name="Global Settings" xml:space="preserve">
-    <value>全球設定</value>
+    <value>全域設定</value>
   </data>
   <data name="Manage global application settings. Configuration overrides are read-only." xml:space="preserve">
     <value>管理全域應用程式設定。設定覆蓋項為唯讀。</value>
@@ -64,13 +64,13 @@
     <value>系統設定</value>
   </data>
   <data name="This setting is overridden by configuration." xml:space="preserve">
-    <value>此設定已由設定覆蓋。</value>
+    <value>此設定已被設定檔覆蓋。</value>
   </data>
   <data name="Value" xml:space="preserve">
     <value>值</value>
   </data>
   <data name="View Current File" xml:space="preserve">
-    <value>檢視現有檔案</value>
+    <value>查看現有檔案</value>
   </data>
 
 </root>

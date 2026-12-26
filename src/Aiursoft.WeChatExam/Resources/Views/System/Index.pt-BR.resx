@@ -64,13 +64,13 @@
     <value>Ambiente</value>
   </data>
   <data name="GC Memory" xml:space="preserve">
-    <value>Memória GC</value>
+    <value>Memória do GC</value>
   </data>
   <data name="GC Mode" xml:space="preserve">
     <value>Modo GC</value>
   </data>
   <data name="Handle Count" xml:space="preserve">
-    <value>Contagem de Alças</value>
+    <value>Contagem de Handles</value>
   </data>
   <data name="Header" xml:space="preserve">
     <value>Cabeçalho</value>
@@ -100,7 +100,7 @@
     <value>Caminho</value>
   </data>
   <data name="Pending: {0}" xml:space="preserve">
-    <value>Pendente: {0}</value>
+    <value>Pendentes: {0}</value>
   </data>
   <data name="Process Architecture" xml:space="preserve">
     <value>Arquitetura do Processo</value>
