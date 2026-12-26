@@ -103,7 +103,7 @@
     <value>От вопросов к экзаменам за минуты</value>
   </data>
   <data name="Full Docker support with pre-built images on Docker Hub. Deploy with a single command, or use the install script for Ubuntu servers with systemd integration." xml:space="preserve">
-    <value>Полная поддержка Docker с готовыми образами на Docker Hub. Разверните одним командой или используйте скрипт установки для серверов Ubuntu с интеграцией systemd.</value>
+    <value>Полная поддержка Docker с готовыми образами на Docker Hub. Разверните одной командой или используйте скрипт установки для серверов Ubuntu с интеграцией systemd.</value>
   </data>
   <data name="Get started with WeChatExam today. Deploy in minutes with Docker." xml:space="preserve">
     <value>Начните использовать WeChatExam уже сегодня. Разверните за несколько минут с помощью Docker.</value>
@@ -178,7 +178,7 @@
     <value>Профессиональные сертификаты</value>
   </data>
   <data name="Publish exams with start/end times. Students access via WeChat or web, answer with frozen snapshots ensuring fairness." xml:space="preserve">
-    <value>Опубликуйте экзамены с указанием времени начала и окончания. Студенты получают доступ через WeChat или веб-интерфейс, отвечают на вопросы, используя замороженные снимки экрана, что обеспечивает честность.</value>
+    <value>Публикуйте экзамены с указанием времени начала и окончания. Студенты получают доступ через WeChat или веб-интерфейс и отвечают по зафиксированным снимкам работы, что обеспечивает честность.</value>
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
     <value>Авторизация RBAC</value>
@@ -211,7 +211,7 @@
     <value>Используйте язык запросов Mark-to-Query (MTQL) — мощный DSL — для фильтрации вопросов с помощью булевой логики, например &quot;(difficulty:hard || source:textbook) &amp;&amp; not year:2020&quot;, для точного выбора вопросов.</value>
   </data>
   <data name="View on GitHub" xml:space="preserve">
-    <value>Посмотреть на GitHub</value>
+    <value>Просмотреть на GitHub</value>
   </data>
   <data name="WeChat Integration" xml:space="preserve">
     <value>Интеграция с WeChat</value>

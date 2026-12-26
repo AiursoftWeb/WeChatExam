@@ -121,7 +121,7 @@
     <value>Omogućuje izmjenu detalja distribucijskih kanala te aktiviranje/deaktiviranje kanala.</value>
   </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
-    <value>Omogućuje izmjenu imena uloga i njihovih dodijeljenih dopuštenja.</value>
+    <value>Omogućuje izmjenu imena uloga i njihovih dodijeljenih dozvola.</value>
   </data>
   <data name="Allows modification of user details like email and roles, and can also reset user passwords." xml:space="preserve">
     <value>Omogućuje izmjenu korisničkih podataka poput e-pošte i uloga, te omogućuje i ponovno postavljanje korisničkih lozinki.</value>
@@ -166,7 +166,7 @@
     <value>Omogućuje pregled naplatnih naloga, detalja naplate i povijesti korisničkih naplata.</value>
   </data>
   <data name="Allows viewing system-level information and settings." xml:space="preserve">
-    <value>Omogućuje pregled informacija i postavki sustavne razine.</value>
+    <value>Omogućuje pregled informacija i postavki na razini sustava.</value>
   </data>
   <data name="Allows viewing the list of all users." xml:space="preserve">
     <value>Omogućuje pregled popisa svih korisnika.</value>
@@ -247,7 +247,7 @@
     <value>Uredi informacije o ulozi</value>
   </data>
   <data name="Edit User Information" xml:space="preserve">
-    <value>Uredi korisničke podatke</value>
+    <value>Uređivanje korisničkih informacija</value>
   </data>
   <data name="Edit VIP Products" xml:space="preserve">
     <value>Uredi VIP proizvode</value>
@@ -256,13 +256,13 @@
     <value>Odobrava ovlast za kreiranje novih distribucijskih kanala.</value>
   </data>
   <data name="Grants permission to create new roles." xml:space="preserve">
-    <value>Odobrava dopuštenje za stvaranje novih uloga.</value>
+    <value>Daje dopuštenje za stvaranje novih uloga.</value>
   </data>
   <data name="Grants permission to create new user accounts." xml:space="preserve">
-    <value>Daje dopuštenje za stvaranje novih korisničkih računa.</value>
+    <value>Odobrava dopuštenje za stvaranje novih korisničkih računa.</value>
   </data>
   <data name="Grants permission to restart the application instance. May cause availability interruptions but all settings and cache will be reloaded." xml:space="preserve">
-    <value>Daje dopuštenje za ponovno pokretanje instance aplikacije. Može uzrokovati prekide dostupnosti, ali će se sve postavke i keš ponovno učitati.</value>
+    <value>Dodjeljuje dopuštenje za ponovno pokretanje instance aplikacije. Može uzrokovati prekide dostupnosti, ali će se sve postavke i predmemorija ponovno učitati.</value>
   </data>
   <data name="Manage Accounting" xml:space="preserve">
     <value>Upravljanje knjigovodstvom</value>
@@ -313,10 +313,10 @@
     <value>Koristi AI ekstraktor</value>
   </data>
   <data name="View Background Jobs" xml:space="preserve">
-    <value>Prikaz pozadinskih poslova</value>
+    <value>Pregled pozadinskih poslova</value>
   </data>
   <data name="View System Context" xml:space="preserve">
-    <value>Prikaz konteksta sustava</value>
+    <value>Pregled konteksta sustava</value>
   </data>
 
 </root>

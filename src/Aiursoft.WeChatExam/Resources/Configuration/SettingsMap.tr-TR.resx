@@ -52,13 +52,13 @@
     <value>Yapay Zeka İsteği: Yanıt Oluştur (Öznelli)</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
-    <value>Kullanıcı Adını Ayarlamaya İzin Ver</value>
+    <value>Kullanıcının Takma Adını Değiştirmesine İzin Ver</value>
   </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
-    <value>Kullanıcıların profil yönetimi sayfasında takma isimlerini ayarlamasına izin verin.</value>
+    <value>Kullanıcıların profil yönetimi sayfasında takma isimlerini ayarlamasına izin ver.</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
-    <value>Marka Ana Sayfası URL&apos;si</value>
+    <value>Marka Ana Sayfa URL'si</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Marka Adı</value>
@@ -118,7 +118,7 @@
     <value>Soru değerlendirme için AI istemi. İçerik için {0}, standart cevap için {1}, açıklama için {2}, öğrenci cevabı için {3} ve maksimum puan için {4} kullanın.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
-    <value>Çin ana karasında kullanıcılar için ICP lisans numarası. Gizlemek için boş bırakın.</value>
+    <value>Çin ana karasındaki kullanıcılar için ICP lisans numarası. Gizlemek için boş bırakın.</value>
   </data>
   <data name="The Ollama API base URL for embeddings. Only the host is used; /api/embed is appended automatically. Falls back to the OpenAI completion endpoint when empty." xml:space="preserve">
     <value>Gömme işlemleri için Ollama API temel URL’si. Yalnızca ana makine kullanılır; /api/embed otomatik olarak eklenir. Boş bırakıldığında OpenAI tamamlama uç noktasına geri dönülür.</value>
@@ -133,10 +133,10 @@
     <value>Sorular ve bilgi noktaları için gömme modeli. Mevcut vektörler, bge-m3 1024 boyutlu dizin sözleşmesini kullanır.</value>
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
-    <value>Projenin navbar ve footer&apos;da gösterilen logosu. jpg, png, svg desteklenir.</value>
+    <value>Projenin logosu navbar ve footer'da gösterilir. jpg, png, svg desteklenir.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
-    <value>Ön yüzte görüntülenen proje adı.</value>
+    <value>Frontend'de görüntülenen proje adı.</value>
   </data>
 
 </root>

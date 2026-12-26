@@ -64,7 +64,7 @@
     <value>再利用可能なペーパーテンプレートを作成します。試験開始時にスナップショットが内容を固定されるため、後でテンプレートが更新されても、すべての学生が同じ問題を見ることができます。</value>
   </data>
   <data name="Do I need a WeChat Official Account to use it?" xml:space="preserve">
-    <value>それを使用するにはWeChat公式アカウントが必要です吗？</value>
+    <value>利用するにはWeChat公式アカウントが必要ですか？</value>
   </data>
   <data name="Docker Hub" xml:space="preserve">
     <value>Docker Hub</value>
@@ -130,7 +130,7 @@
     <value>ペーパーのスナップショットはどのように公平性を確保しますか？</value>
   </data>
   <data name="Integrated WeChat Pay (TenpayV3) for monetizing exams. Charge for premium exam access, certifications, or course materials directly through WeChat." xml:space="preserve">
-    <value>examsの収益化のためにWeChat Pay (TenpayV3)を統合。WeChat経由でプレミアム試験アクセス、認定、または教材への課金を行います。</value>
+    <value>試験の収益化のためにWeChat Pay (TenpayV3)を統合。WeChat経由でプレミアム試験へのアクセス、認定資格、または教材への課金を行えます。</value>
   </data>
   <data name="Integrated with Ollama for AI-powered question assistance. Get help generating questions, explaining answers, or reviewing exam content." xml:space="preserve">
     <value>Ollamaと連携し、AIを活用した問題作成支援を行います。問題の生成、回答の解説、試験内容のレビューなど、各種サポートをご利用いただけます。</value>
@@ -169,7 +169,7 @@
     <value>オンラインコースプラットフォームと連携し、自動採点とフィードバック付きのレッスン小テスト、章末テスト、最終評価を提供します。</value>
   </data>
   <data name="Paper Templates &amp; Snapshots" xml:space="preserve">
-    <value>紙テンプレートとスナップショット</value>
+    <value>試験問題テンプレートとスナップショット</value>
   </data>
   <data name="Powered by WeChat" xml:space="preserve">
     <value>WeChat 搭載</value>
@@ -178,7 +178,7 @@
     <value>専門資格</value>
   </data>
   <data name="Publish exams with start/end times. Students access via WeChat or web, answer with frozen snapshots ensuring fairness." xml:space="preserve">
-    <value>開始・終了時間を設定して試験を公開します。学生はWeChatまたはウェブ経由でアクセスし、画面をフリーズさせたスナップショットで回答するため、公平性が確保されます。</value>
+    <value>開始・終了時間を設定して試験を公開します。学生はWeChatまたはWebからアクセスし、内容が固定されたスナップショットで回答するため、公平性が確保されます。</value>
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
     <value>RBAC認可</value>
@@ -211,7 +211,7 @@
     <value>強力なDSLであるMark-to-Query Language (MTQL) を使用し、&quot;(difficulty:hard || source:textbook) &amp;&amp; not year:2020&quot; のようなブール論理で質問をフィルタリングして、正確な問題選択を実現します。</value>
   </data>
   <data name="View on GitHub" xml:space="preserve">
-    <value>GitHub で見る</value>
+    <value>GitHubで表示</value>
   </data>
   <data name="WeChat Integration" xml:space="preserve">
     <value>WeChat連携</value>

@@ -19,7 +19,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name=" The link to the brand&apos;s home page." xml:space="preserve">
-    <value>Link til mærkens hjemmeside.</value>
+    <value>Link til mærkets hjemmeside</value>
   </data>
   <data name="AI Prompt: Auto Categorize" xml:space="preserve">
     <value>AI-prompt: Automatisk kategorisering</value>
@@ -52,16 +52,16 @@
     <value>AI-prompt: Generer svar (subjektivt)</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
-    <value>Tillad bruger at justere apel</value>
+    <value>Tillad bruger at ændre kælenavn</value>
   </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
-    <value>Tillad brugere at ændre deres kælenavn på siden til profilhåndtering.</value>
+    <value>Tillad brugere at ændre deres kælenavn på profiladministrationssiden.</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
-    <value>Brand- hjemmeside-URL</value>
+    <value>Brandets hjemmeside-URL</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
-    <value>Brands navn</value>
+    <value>Varenavn</value>
   </data>
   <data name="Embedding API Token" xml:space="preserve">
     <value>Indlejrings-API-token</value>
@@ -85,7 +85,7 @@
     <value>Valgfrit bearer-token til embedding-endpointet. Bruger OpenAI-tokenet, hvis feltet er tomt.</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
-    <value>Projekttegn</value>
+    <value>Projektlogo</value>
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>Projektnavn</value>
@@ -118,13 +118,13 @@
     <value>AI-prompten til bedømmelse af spørgsmål. Brug {0} til indhold, {1} til standard svar, {2} til forklaring, {3} til elevens svar og {4} til maksimal score.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
-    <value>ICP-licensenr. for brugere i Kina (fastland). Lad stå tomt for at skjule.</value>
+    <value>ICP-licensenr. for brugere i Kina. Lad stå tomt for at skjule.</value>
   </data>
   <data name="The Ollama API base URL for embeddings. Only the host is used; /api/embed is appended automatically. Falls back to the OpenAI completion endpoint when empty." xml:space="preserve">
     <value>Basis-URL&apos;en til Ollamas API for embeddings. Kun værtsnavnet bruges; /api/embed tilføjes automatisk. Hvis feltet er tomt, bruges OpenAI&apos;s completion-endpoint.</value>
   </data>
   <data name="The brand name displayed in the footer." xml:space="preserve">
-    <value>Det brandnavn, der vises i foden.</value>
+    <value>Brandnavnet, der vises i sidefoden.</value>
   </data>
   <data name="The default system prompt for extracting knowledge from material." xml:space="preserve">
     <value>Standard systemprompt til udtrækning af viden fra materiale.</value>
@@ -133,7 +133,7 @@
     <value>Indlejningsmodellen til spørgsmål og videnspunkter. Eksisterende vektorer bruger bge-m3 1024-dimensionelle indekskontrakt.</value>
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
-    <value>Logoet for projektet vises i navigationsbaren og foden. Støtter jpg, png, svg.</value>
+    <value>Projektlogoet, der vises i navigationslinjen og sidefoden. Understøtter jpg, png, svg.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Navnet på projektet, der vises i brugergrænsefladen.</value>

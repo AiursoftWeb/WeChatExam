@@ -49,7 +49,7 @@
     <value>교육을 위해 설계됨</value>
   </data>
   <data name="Built-in OpenID Connect support for seamless authentication. Integrate with any OIDC provider alongside WeChat login, with automatic role synchronization." xml:space="preserve">
-    <value>원내장형 OpenID Connect 지원으로 원활한 인증을 제공합니다. WeChat 로그인과 함께 모든 OIDC 공급자와 통합하며, 역할 자동 동기화를 지원합니다.</value>
+    <value>내장형 OpenID Connect 지원으로 원활한 인증을 제공합니다. WeChat 로그인과 함께 모든 OIDC 공급자와 통합하며, 역할 자동 동기화를 지원합니다.</value>
   </data>
   <data name="Corporate Training" xml:space="preserve">
     <value>기업 교육</value>
@@ -61,7 +61,7 @@
     <value>계층적 카테고리 및 지식 포인트별로 조직화된 문제를 생성하세요. 고급 필터링을 위해 분류 체계를 태그로 지정하세요.</value>
   </data>
   <data name="Create reusable paper templates. When an exam starts, a snapshot freezes the content so every student sees the same questions even if the template is updated later." xml:space="preserve">
-    <value>재사용 가능한 종이 템플릿을 만드세요. 시험이 시작되면 스냅샷이 내용을 고정하여 템플릿이 나중에 업데이트되더라도 모든 학생이 동일한 문제를 보게 됩니다.</value>
+    <value>재사용 가능한 시험지 템플릿을 만드세요. 시험이 시작되면 스냅샷이 내용을 고정하여 템플릿이 나중에 업데이트되더라도 모든 학생이 동일한 문제를 보게 됩니다.</value>
   </data>
   <data name="Do I need a WeChat Official Account to use it?" xml:space="preserve">
     <value>사용하려면 위챗 공식 계정이 필요합니까?</value>
@@ -130,7 +130,7 @@
     <value>페이퍼 스냅샷이 공정성을 어떻게 보장합니까?</value>
   </data>
   <data name="Integrated WeChat Pay (TenpayV3) for monetizing exams. Charge for premium exam access, certifications, or course materials directly through WeChat." xml:space="preserve">
-    <value>중국어 결제(텐페이V3)를 통합하여 시험 수익화를 지원합니다. 위챗을 통해 프리미엄 시험 접근, 인증서 또는 강의 자료에 대한 결제를 직접 처리하세요.</value>
+    <value>WeChat Pay(TenpayV3)를 통합하여 시험 수익화를 지원합니다. WeChat을 통해 프리미엄 시험 접근, 자격증 또는 강의 자료에 대한 결제를 직접 처리하세요.</value>
   </data>
   <data name="Integrated with Ollama for AI-powered question assistance. Get help generating questions, explaining answers, or reviewing exam content." xml:space="preserve">
     <value>Ollama와 통합되어 AI 기반 질문 도움을 제공합니다. 질문 생성, 답변 설명, 시험 내용 검토에 도움을 받으세요.</value>
@@ -181,7 +181,7 @@
     <value>시작/종료 시간을 설정하여 시험을 발행합니다. 학생은 WeChat 또는 웹을 통해 접속하고, 공정성을 보장하기 위해 고정된 스냅샷으로 답변합니다.</value>
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
-    <value>RBAC 인증</value>
+    <value>RBAC 권한 부여</value>
   </data>
   <data name="Ready to build your exam platform?" xml:space="preserve">
     <value>시험 플랫폼을 구축할 준비가 되셨나요?</value>
@@ -235,7 +235,7 @@
     <value>시험이 시작되면 시스템은 시험지와 그 문제들의 변경 불가능한 스냅샷을 생성합니다. 원본 시험지 템플릿이나 문제가 나중에 수정되더라도 모든 학생은 동일한 콘텐츠를 정확하게 확인하게 됩니다. 이는 공정하고 일관된 평가 경험을 보장합니다.</value>
   </data>
   <data name="Why use WeChatExam?" xml:space="preserve">
-    <value>왜 위챗익스엄을 사용해야 하나요?</value>
+    <value>왜 WeChatExam을 사용해야 하나요?</value>
   </data>
   <data name="Yes, WeChatExam is completely free and open-source under the MIT License. You can use it for personal, educational, and commercial purposes without any cost." xml:space="preserve">
     <value>네, WeChatExam은 MIT 라이선스 하에 완전히 무료이며 오픈소스입니다. 개인, 교육, 상업적 목적으로 비용을 지불하지 않고 사용할 수 있습니다.</value>

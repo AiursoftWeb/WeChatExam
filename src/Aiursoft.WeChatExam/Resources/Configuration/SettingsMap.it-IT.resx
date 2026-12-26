@@ -88,7 +88,7 @@
     <value>Logo del Progetto</value>
   </data>
   <data name="Project Name" xml:space="preserve">
-    <value>Nome del progetto</value>
+    <value>Nome progetto</value>
   </data>
   <data name="The AI prompt for auto categorizing questions. Use {0} for content, {1} for metadata, {2} for answer, {3} for tags, {4} for explanation, and {5} for categories list." xml:space="preserve">
     <value>Il prompt AI per la categorizzazione automatica delle domande. Usa {0} per il contenuto, {1} per i metadati, {2} per la risposta, {3} per i tag, {4} per la spiegazione e {5} per l&apos;elenco delle categorie.</value>
@@ -133,7 +133,7 @@
     <value>Il modello di embedding per le domande e i punti di conoscenza. I vettori esistenti utilizzano il contratto dell’indice bge-m3 a 1024 dimensioni.</value>
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
-    <value>Il logo del progetto visualizzato nella navbar e nel footer. Supporta jpg, png, svg.</value>
+    <value>Il logo del progetto visualizzato nella barra di navigazione e nel piè di pagina. Supporta jpg, png, svg.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Il nome del progetto visualizzato nel frontend.</value>

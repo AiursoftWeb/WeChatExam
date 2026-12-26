@@ -52,7 +52,7 @@
     <value>Prompt de IA: Generar respuesta (subjetiva)</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
-    <value>Permitir que el usuario ajuste el apodo</value>
+    <value>Permitir al usuario modificar el apodo</value>
   </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Permitir a los usuarios ajustar su apodo en la página de gestión de perfil.</value>
@@ -79,7 +79,7 @@
     <value>Activar la generación de incrustaciones en segundo plano para preguntas y puntos de conocimiento.</value>
   </data>
   <data name="ICP Number" xml:space="preserve">
-    <value>Número de licencia ICP</value>
+    <value>Número ICP</value>
   </data>
   <data name="Optional bearer token for the embedding endpoint. Falls back to the OpenAI token when empty." xml:space="preserve">
     <value>Token de portador opcional para el endpoint de embeddings. Si se deja vacío, se utiliza el token de OpenAI.</value>
@@ -118,7 +118,7 @@
     <value>La instrucción de IA para calificar preguntas. Utilice {0} para el contenido, {1} para la respuesta correcta, {2} para la explicación, {3} para la respuesta del estudiante y {4} para la puntuación máxima.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
-    <value>El número de licencia ICP para usuarios de la región principal de China. Deje en blanco para ocultarlo.</value>
+    <value>El número de licencia ICP para usuarios de China continental. Déjelo en blanco para ocultarlo.</value>
   </data>
   <data name="The Ollama API base URL for embeddings. Only the host is used; /api/embed is appended automatically. Falls back to the OpenAI completion endpoint when empty." xml:space="preserve">
     <value>URL base de la API de Ollama para las incrustaciones. Solo se utiliza el host; se añade `/api/embed` automáticamente. Si se deja vacío, se utiliza el endpoint de finalización de OpenAI.</value>

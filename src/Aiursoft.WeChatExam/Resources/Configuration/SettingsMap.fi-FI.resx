@@ -118,7 +118,7 @@
     <value>Tehtävien arvioimiseen käytettävä tekoälyohje. Käytä {0} sisältöön, {1} oikeaan vastaukseen, {2} selitykseen, {3} oppilaan vastaukseen ja {4} maksimipisteisiin.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
-    <value>ICP-lisenssinumero Kiinan mantereelle tarkoitetuille käyttäjille. Jätä tyhjäksi piilottaaksesi.</value>
+    <value>ICP-lisenssinumero Manner-Kiinan käyttäjille. Jätä tyhjäksi piilottaaksesi.</value>
   </data>
   <data name="The Ollama API base URL for embeddings. Only the host is used; /api/embed is appended automatically. Falls back to the OpenAI completion endpoint when empty." xml:space="preserve">
     <value>Ollama-rajapinnan perusosoite upotuksia varten. Käytössä on vain palvelimen osoite; /api/embed lisätään automaattisesti. Jos osoite on tyhjä, käytetään OpenAI:n completion-rajapinnan päätepistettä.</value>
@@ -136,7 +136,7 @@
     <value>Projektin logo näytetään navigointipalkissa ja alatunnisteessa. Tuki jpg, png, svg.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
-    <value>Projektin nimi, joka näytetään etusivulla.</value>
+    <value>Projektin nimi, joka näytetään käyttöliittymässä.</value>
   </data>
 
 </root>

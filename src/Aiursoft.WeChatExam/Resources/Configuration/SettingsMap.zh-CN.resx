@@ -19,7 +19,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name=" The link to the brand&apos;s home page." xml:space="preserve">
-    <value>品牌主页的链接</value>
+    <value>品牌主页链接。</value>
   </data>
   <data name="AI Prompt: Auto Categorize" xml:space="preserve">
     <value>AI 提示：自动分类</value>
@@ -43,7 +43,7 @@
     <value>AI 提示词：生成答案（填空）</value>
   </data>
   <data name="AI Prompt: Generate Answer (Bool)" xml:space="preserve">
-    <value>AI 提示：生成答案（布尔值）</value>
+    <value>AI 提示：生成答案（判断题）</value>
   </data>
   <data name="AI Prompt: Generate Answer (Choice)" xml:space="preserve">
     <value>AI 提示：生成答案（选择题）</value>
@@ -55,7 +55,7 @@
     <value>允许用户修改昵称</value>
   </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
-    <value>允许用户在个人资料管理页面修改其昵称。</value>
+    <value>允许用户在个人资料管理页面调整其昵称。</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>品牌主页链接</value>
@@ -79,13 +79,13 @@
     <value>启用对问题和知识点的后台嵌入向量生成。</value>
   </data>
   <data name="ICP Number" xml:space="preserve">
-    <value>ICP备案号</value>
+    <value>ICP 备案号</value>
   </data>
   <data name="Optional bearer token for the embedding endpoint. Falls back to the OpenAI token when empty." xml:space="preserve">
     <value>嵌入端点的可选 Bearer 令牌。留空时将使用 OpenAI 令牌。</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
-    <value>项目Logo</value>
+    <value>项目标志</value>
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>项目名称</value>

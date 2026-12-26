@@ -34,7 +34,7 @@
     <value>Annullato</value>
   </data>
   <data name="Creates test jobs in different queues (15-30s sleep, 10% failure rate). Jobs in different queues run in parallel." xml:space="preserve">
-    <value>Crea attività di test in code diverse (pausa da 15-30 secondi, tasso di errore del 10%). Le attività in code diverse vengono eseguite in parallelo.</value>
+    <value>Crea job di test in code diverse (ritardo 15-30s, tasso di errore del 10%). I job in code diverse vengono eseguiti in parallelo.</value>
   </data>
   <data name="Failed" xml:space="preserve">
     <value>Fallito</value>
@@ -43,7 +43,7 @@
     <value>Completato alle</value>
   </data>
   <data name="Job Name" xml:space="preserve">
-    <value>Nome del lavoro</value>
+    <value>Nome attività</value>
   </data>
   <data name="Last run" xml:space="preserve">
     <value>Ultima esecuzione</value>
@@ -70,7 +70,7 @@
     <value>Nessun lavoro</value>
   </data>
   <data name="No jobs have run in the last hour." xml:space="preserve">
-    <value>Nessun job è stato eseguito nell&apos;ultima ora.</value>
+    <value>Nessun lavoro è stato eseguito nell'ultima ora.</value>
   </data>
   <data name="Optimize Noun Explanations" xml:space="preserve">
     <value>Ottimizza le spiegazioni dei sostantivi</value>
@@ -91,7 +91,7 @@
     <value>In coda alle</value>
   </data>
   <data name="Recent Execution History" xml:space="preserve">
-    <value>Cronologia delle esecuzioni recenti</value>
+    <value>Cronologia Esecuzioni Recenti</value>
   </data>
   <data name="Regenerate All Explanations" xml:space="preserve">
     <value>Rigenera tutte le spiegazioni</value>
@@ -103,7 +103,7 @@
     <value>Stato</value>
   </data>
   <data name="Success" xml:space="preserve">
-    <value>Success</value>
+    <value>Successo</value>
   </data>
   <data name="These tasks use AI to improve question content. They will process all relevant questions in the database sequentially." xml:space="preserve">
     <value>Questi compiti utilizzano l&apos;IA per migliorare il contenuto delle domande. Elaboreranno tutte le domande rilevanti nel database in sequenza.</value>
@@ -115,7 +115,7 @@
     <value>Visualizza Risultato</value>
   </data>
   <data name="last hour" xml:space="preserve">
-    <value>dell&apos;ultima ora</value>
+    <value>ultima ora</value>
   </data>
 
 </root>

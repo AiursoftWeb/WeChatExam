@@ -52,16 +52,16 @@
     <value>Invite IA : Générer une réponse (sujette)</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
-    <value>Autoriser l&apos;utilisateur à modifier le surnom</value>
+    <value>Autoriser l'utilisateur à modifier son surnom</value>
   </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
-    <value>Autoriser les utilisateurs à modifier leur surnom dans la page de gestion du profil.</value>
+    <value>Autoriser les utilisateurs à modifier leur surnom sur la page de gestion du profil.</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>URL de la page d&apos;accueil de la marque</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
-    <value>Nom de la marque</value>
+    <value>Nom de marque</value>
   </data>
   <data name="Embedding API Token" xml:space="preserve">
     <value>Jeton d’API pour les embeddings</value>
@@ -133,7 +133,7 @@
     <value>Le modèle d’embeddings pour les questions et les points de connaissance. Les vecteurs existants utilisent le contrat d’indexation bge-m3 à 1 024 dimensions.</value>
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
-    <value>Le logo du projet affiché dans la barre de navigation et le pied de page. Supporte jpg, png, svg.</value>
+    <value>Le logo du projet affiché dans la barre de navigation et le pied de page. Prise en charge des formats jpg, png, svg.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Le nom du projet affiché dans l&apos;interface utilisateur.</value>

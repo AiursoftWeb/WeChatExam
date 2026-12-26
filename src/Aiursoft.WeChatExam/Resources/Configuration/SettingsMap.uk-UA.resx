@@ -19,7 +19,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name=" The link to the brand&apos;s home page." xml:space="preserve">
-    <value>Посилання на домашню сторінку бренду.</value>
+    <value>Посилання на головну сторінку бренду.</value>
   </data>
   <data name="AI Prompt: Auto Categorize" xml:space="preserve">
     <value>Завдання для ШІ: Автоматична категоризація</value>
@@ -52,13 +52,13 @@
     <value>Завдання ШІ: Генерувати відповідь (суб&apos;єктивна)</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
-    <value>Дозволити користувачеві змінювати прізвисько</value>
+    <value>Дозволити користувачеві змінювати нікнейм</value>
   </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
-    <value>Дозволити користувачам змінювати свій нік у сторінці керування профілем.</value>
+    <value>Дозволити користувачам змінювати свій нікнейм на сторінці керування профілем.</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
-    <value>URL головної сторінки бренду</value>
+    <value>URL домашньої сторінки бренду</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Назва бренду</value>
@@ -79,7 +79,7 @@
     <value>Увімкнути фонове створення векторних представлень для запитань і фрагментів бази знань.</value>
   </data>
   <data name="ICP Number" xml:space="preserve">
-    <value>Номер реєстрації ICP</value>
+    <value>Номер ICP</value>
   </data>
   <data name="Optional bearer token for the embedding endpoint. Falls back to the OpenAI token when empty." xml:space="preserve">
     <value>Необов’язковий токен Bearer для кінцевої точки векторних подань. Якщо він порожній, використовується токен OpenAI.</value>
@@ -118,13 +118,13 @@
     <value>Промпт ШІ для оцінювання запитань. Використовуйте {0} для змісту, {1} для еталонної відповіді, {2} для пояснення, {3} для відповіді учня та {4} для максимальної кількості балів.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
-    <value>Номер ліцензії ICP для користувачів Китаю (материкова частина). Залиште порожнім, щоб приховати.</value>
+    <value>Номер ліцензії ICP для користувачів материкового Китаю. Залиште порожнім, щоб приховати.</value>
   </data>
   <data name="The Ollama API base URL for embeddings. Only the host is used; /api/embed is appended automatically. Falls back to the OpenAI completion endpoint when empty." xml:space="preserve">
     <value>Базова URL-адреса API Ollama для векторних представлень. Використовується лише хост; шлях `/api/embed` додається автоматично. Якщо значення порожнє, використовується кінцева точка OpenAI для генерації доповнень.</value>
   </data>
   <data name="The brand name displayed in the footer." xml:space="preserve">
-    <value>Назва бренду, яка відображається в підвалі.</value>
+    <value>Назва бренду, що відображається в підвалі.</value>
   </data>
   <data name="The default system prompt for extracting knowledge from material." xml:space="preserve">
     <value>Системний промпт за замовчуванням для витягування знань з матеріалу.</value>
@@ -133,7 +133,7 @@
     <value>Модель векторизації для запитань і бази знань. Для наявних векторів використовується індекс із розмірністю 1024 відповідно до контракту bge-m3.</value>
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
-    <value>Логотип проекту, що відображається в навбарі та футері. Підтримується jpg, png, svg.</value>
+    <value>Логотип проекту, який відображається в навбарі та футері. Підтримується jpg, png, svg.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Назва проекту, що відображається на фронтенді.</value>

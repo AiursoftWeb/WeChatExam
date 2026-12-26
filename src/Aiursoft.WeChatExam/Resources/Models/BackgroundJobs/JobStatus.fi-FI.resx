@@ -19,10 +19,10 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="Cancelled" xml:space="preserve">
-    <value>Peruttu</value>
+    <value>Peruutettu</value>
   </data>
   <data name="Failed" xml:space="preserve">
-    <value>Epäonnistunut</value>
+    <value>Epäonnistui</value>
   </data>
   <data name="Pending" xml:space="preserve">
     <value>Odottaa</value>
@@ -31,7 +31,7 @@
     <value>Käsitellään</value>
   </data>
   <data name="Success" xml:space="preserve">
-    <value>Onnistunut</value>
+    <value>Onnistui</value>
   </data>
 
 </root>

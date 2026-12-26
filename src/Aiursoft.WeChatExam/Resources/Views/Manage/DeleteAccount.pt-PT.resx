@@ -19,7 +19,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="Are you sure you want to delete your account?" xml:space="preserve">
-    <value>Tem a certeza de que deseja eliminar a sua conta?</value>
+    <value>Tem a certeza de que quer eliminar a sua conta?</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Cancelar</value>
@@ -31,7 +31,7 @@
     <value>Eliminar Conta</value>
   </data>
   <data name="Delete Account Data" xml:space="preserve">
-    <value>Apagar Dados da Conta</value>
+    <value>Eliminar dados da conta</value>
   </data>
   <data name="If you have any payment orders, recharge records, or VIP memberships, your account deletion request will be rejected to preserve financial audit logs. Please contact customer service for manual processing." xml:space="preserve">
     <value>Se tiver pedidos de pagamento, registos de recarga ou assinaturas VIP, o seu pedido de eliminação da conta será rejeitado para preservar os registos de auditoria financeira. Entre em contacto com a assistência ao cliente para processamento manual.</value>
@@ -43,7 +43,7 @@
     <value>Esta ação irá apagar permanentemente o seu perfil e histórico de prática dos nossos servidores. Esta ação não pode ser desfeita.</value>
   </data>
   <data name="Yes, delete my account" xml:space="preserve">
-    <value>Sim, apagar a minha conta</value>
+    <value>Sim, eliminar a minha conta</value>
   </data>
 
 </root>

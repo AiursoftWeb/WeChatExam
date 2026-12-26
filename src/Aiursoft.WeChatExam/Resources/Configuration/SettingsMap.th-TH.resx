@@ -52,10 +52,10 @@
     <value>คำสั่ง AI: สร้างคำตอบ (อัตนัย)</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
-    <value>อนุญาตให้ผู้ใช้แก้ไขชื่อเล่น</value>
+    <value>อนุญาตให้ผู้ใช้ปรับชื่อเล่น</value>
   </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
-    <value>อนุญาตให้ผู้ใช้ปรับชื่อเล่นของตนเองในหน้าจัดการโปรไฟล์</value>
+    <value>อนุญาตให้ผู้ใช้ปรับชื่อเล่นของตนเองได้ในหน้าจัดการโปรไฟล์</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>URL หน้าหลักของแบรนด์</value>
@@ -118,13 +118,13 @@
     <value>คำสั่ง AI สำหรับให้คะแนนคำถาม ใช้ {0} สำหรับเนื้อหา {1} สำหรับคำตอบมาตรฐาน {2} สำหรับคำอธิบาย {3} สำหรับคำตอบของนักเรียน และ {4} สำหรับคะแนนเต็ม</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
-    <value>หมายเลขใบอนุญาต ICP สำหรับผู้ใช้ในจีนแผ่นดินใหญ่ ปล่อยว่างเพื่อซ่อน</value>
+    <value>หมายเลขใบอนุญาต ICP สำหรับผู้ใช้ในแผ่นดินใหญ่จีน ปล่อยว่างไว้เพื่อซ่อน</value>
   </data>
   <data name="The Ollama API base URL for embeddings. Only the host is used; /api/embed is appended automatically. Falls back to the OpenAI completion endpoint when empty." xml:space="preserve">
     <value>URL ฐานของ API ของ Ollama สำหรับการสร้างเวกเตอร์ฝังตัว จะใช้เฉพาะโฮสต์เท่านั้น โดยระบบจะเพิ่ม /api/embed ให้อัตโนมัติ หากเว้นว่างไว้ จะใช้เอนด์พอยต์สำหรับ completion ของ OpenAI แทน</value>
   </data>
   <data name="The brand name displayed in the footer." xml:space="preserve">
-    <value>ชื่อแบรนด์ที่แสดงในส่วนท้ายหน้าเว็บ</value>
+    <value>ชื่อแบรนด์ที่แสดงไว้ในส่วนท้ายหน้า</value>
   </data>
   <data name="The default system prompt for extracting knowledge from material." xml:space="preserve">
     <value>คำสั่งระบบเริ่มต้นสำหรับการสกัดความรู้จากวัสดุ</value>
@@ -133,10 +133,10 @@
     <value>โมเดล embedding สำหรับคำถามและจุดความรู้ เวกเตอร์ที่มีอยู่ใช้ข้อกำหนดดัชนี bge-m3 ขนาด 1024 มิติ</value>
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
-    <value>โลโก้ของโครงการที่แสดงในแถบเมนูด้านบนและฟุตเตอร์ รองรับไฟล์ jpg, png, svg</value>
+    <value>โลโก้ของโครงการที่แสดงในแถบเมนูและฟุตเตอร์ รองรับไฟล์ jpg, png, svg</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
-    <value>ชื่อโปรเจกต์ที่แสดงในหน้าแสดงผลด้านหน้า</value>
+    <value>ชื่อโปรเจกต์ที่แสดงในหน้าแสดงผล</value>
   </data>
 
 </root>

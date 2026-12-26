@@ -79,7 +79,7 @@
     <value>Ative a geração de embeddings em segundo plano para perguntas e pontos de conhecimento.</value>
   </data>
   <data name="ICP Number" xml:space="preserve">
-    <value>Número de Licença ICP</value>
+    <value>Número ICP</value>
   </data>
   <data name="Optional bearer token for the embedding endpoint. Falls back to the OpenAI token when empty." xml:space="preserve">
     <value>Token de portador opcional para o endpoint de embeddings. Se estiver vazio, é utilizado o token da OpenAI.</value>
@@ -124,7 +124,7 @@
     <value>O URL base da API do Ollama para embeddings. Apenas o anfitrião é utilizado; /api/embed é acrescentado automaticamente. Se estiver vazio, é utilizado o endpoint de conclusão da OpenAI.</value>
   </data>
   <data name="The brand name displayed in the footer." xml:space="preserve">
-    <value>O nome da marca apresentado no rodapé.</value>
+    <value>O nome da marca exibido no rodapé.</value>
   </data>
   <data name="The default system prompt for extracting knowledge from material." xml:space="preserve">
     <value>O prompt do sistema predefinido para extrair conhecimento de material.</value>
@@ -136,7 +136,7 @@
     <value>O logótipo do projeto exibido na barra de navegação e no rodapé. Suporta jpg, png, svg.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
-    <value>O nome do projeto apresentado na interface do utilizador.</value>
+    <value>O nome do projeto apresentado na interface de utilizador.</value>
   </data>
 
 </root>

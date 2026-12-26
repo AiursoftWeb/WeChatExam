@@ -52,13 +52,13 @@
     <value>KI-Aufforderung: Antwort generieren (subjektiv)</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
-    <value>Benutzer können Nickname anpassen erlauben</value>
+    <value>Benutzer-Nickname bearbeiten erlauben</value>
   </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
-    <value>Benutzern erlauben, ihren Spitznamen auf der Seiten zum Profil-Management anzupassen.</value>
+    <value>Benutzern erlauben, ihren Spitznamen auf der Seite zur Profilverwaltung anzupassen.</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
-    <value>Brand-Startseite-URL</value>
+    <value>Marken-Startseiten-URL</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Markenname</value>
@@ -85,10 +85,10 @@
     <value>Optionales Bearer-Token für den Embedding-Endpunkt. Wird bei leerem Wert durch das OpenAI-Token ersetzt.</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
-    <value>Projekt-Logo</value>
+    <value>Projektlogo</value>
   </data>
   <data name="Project Name" xml:space="preserve">
-    <value>Projekttitel</value>
+    <value>Projektname</value>
   </data>
   <data name="The AI prompt for auto categorizing questions. Use {0} for content, {1} for metadata, {2} for answer, {3} for tags, {4} for explanation, and {5} for categories list." xml:space="preserve">
     <value>Der AI-Prompt zum automatischen Kategorisieren von Fragen. Verwenden Sie {0} für den Inhalt, {1} für Metadaten, {2} für die Antwort, {3} für Tags, {4} für die Erklärung und {5} für die Kategorienliste.</value>
@@ -118,7 +118,7 @@
     <value>Der AI-Prompt zur Bewertung von Fragen. Verwenden Sie {0} für den Inhalt, {1} für die Musterlösung, {2} für die Erklärung, {3} für die Schülerantwort und {4} für die maximale Punktzahl.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
-    <value>Die ICP-Lizenznummer für Nutzer in der VR China. Leer lassen, um sie auszublenden.</value>
+    <value>Die ICP-Lizenznummer für Nutzer in der Volksrepublik China. Leer lassen, um sie auszublenden.</value>
   </data>
   <data name="The Ollama API base URL for embeddings. Only the host is used; /api/embed is appended automatically. Falls back to the OpenAI completion endpoint when empty." xml:space="preserve">
     <value>Die Basis-URL der Ollama-API für Embeddings. Es wird nur der Host verwendet; /api/embed wird automatisch angehängt. Wenn das Feld leer ist, wird stattdessen der OpenAI-Completions-Endpunkt verwendet.</value>

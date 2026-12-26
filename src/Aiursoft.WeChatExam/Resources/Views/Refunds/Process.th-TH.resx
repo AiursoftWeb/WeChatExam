@@ -28,7 +28,7 @@
     <value>จำนวนเงินที่ชำระจริง</value>
   </data>
   <data name="After a successful refund, the membership from this order is reversed." xml:space="preserve">
-    <value>หลังจากดำเนินการคืนเงินสำเร็จแล้ว สิทธิ์สมาชิกจากคำสั่งซื้อนี้将被ยกเลิก</value>
+    <value>หลังจากดำเนินการคืนเงินสำเร็จแล้ว สิทธิ์สมาชิกจากคำสั่งซื้อนี้จะถูกยกเลิก</value>
   </data>
   <data name="Apple payments cannot be refunded by the merchant. Give the student the instructions below." xml:space="preserve">
     <value>การชำระเงินผ่าน Apple ไม่สามารถขอเงินคืนจากผู้ขายได้ กรุณาแจ้งขั้นตอนด้านล่างนี้ให้แก่นักศึกษา</value>
@@ -133,7 +133,7 @@
     <value>ตรวจสอบการจัดการสมาชิก</value>
   </data>
   <data name="Send these instructions to the student" xml:space="preserve">
-    <value>ส่งคำแนะนำเหล่านี้给学生</value>
+    <value>ส่งคำแนะนำเหล่านี้ให้นักเรียน</value>
   </data>
   <data name="Student" xml:space="preserve">
     <value>นักเรียน</value>
