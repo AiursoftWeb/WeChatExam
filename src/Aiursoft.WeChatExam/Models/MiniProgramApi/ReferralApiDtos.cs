@@ -43,6 +43,13 @@ public sealed class ReferralOrderItemDto
     public string? SettlementMonth { get; init; }
 }
 
+public sealed class ReferralDailyStatDto
+{
+    public string Date { get; init; } = string.Empty;
+    public int PaidOrderCount { get; init; }
+    public long RewardInFen { get; init; }
+}
+
 public sealed class ReferralOverviewResponse
 {
     public bool Enrolled { get; init; }
@@ -55,5 +62,6 @@ public sealed class ReferralOverviewResponse
     public string TechnicalProvider { get; init; } = string.Empty;
     public IReadOnlyList<ReferralEligibleProductDto> EligibleProducts { get; init; } = [];
     public ReferralSummaryDto Summary { get; init; } = new();
+    public IReadOnlyList<ReferralDailyStatDto> Last30DaysStats { get; init; } = [];
     public IReadOnlyList<ReferralOrderItemDto> RecentOrders { get; init; } = [];
 }

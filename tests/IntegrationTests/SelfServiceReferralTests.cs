@@ -105,6 +105,8 @@ public class SelfServiceReferralTests : TestBase
             var overview = await referralService.EnrollAsync(user2.Id);
             Assert.IsTrue(overview.Enrolled);
             Assert.AreEqual(1, overview.EligibleProducts.Count);
+            Assert.AreEqual(30, overview.Last30DaysStats.Count);
+            Assert.IsTrue(overview.Last30DaysStats.All(d => d.PaidOrderCount == 0 && d.RewardInFen == 0));
             var report = await referralService.BuildMonthlySettlementAsync(2026, 12);
             Assert.IsGreaterThanOrEqualTo(2, report.Promoters.Count);
             Assert.IsGreaterThanOrEqualTo(4, (await channelService.GetAllAsync()).Count);
