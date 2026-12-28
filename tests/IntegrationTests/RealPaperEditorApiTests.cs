@@ -2,6 +2,7 @@ using System.Net;
 using Aiursoft.WeChatExam.Entities;
 using Aiursoft.WeChatExam.Models.MiniProgramApi;
 using Aiursoft.WeChatExam.Models.RealPapersViewModels;
+using Aiursoft.WeChatExam.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace Aiursoft.WeChatExam.Tests.IntegrationTests;
@@ -138,7 +139,7 @@ public class RealPaperEditorApiTests : TestBase
             {"standardAnswer": "B. 亨德尔", "explanation": "亨德尔1741年作品。"}
             ```
             """;
-        var parsed = Aiursoft.WeChatExam.Services.RealPaperAiCopilotService.ParseAiResponse(
+        var parsed = RealPaperAiCopilotService.ParseAiResponse(
             fenced,
             QuestionType.Choice,
             ["巴赫", "亨德尔", "海顿", "莫扎特"]);
