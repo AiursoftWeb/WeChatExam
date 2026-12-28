@@ -239,9 +239,9 @@ public class RealPaperEditorService(
         {
             var item = request.Questions[i];
             var order = i + 1;
-            var content = (item.Content ?? string.Empty).Trim();
-            var standardAnswer = (item.StandardAnswer ?? string.Empty).Trim();
-            var explanation = (item.Explanation ?? string.Empty).Trim();
+            var content = item.Content.Trim();
+            var standardAnswer = item.StandardAnswer.Trim();
+            var explanation = item.Explanation.Trim();
             var metadata = SerializeMetadata(item.QuestionType, item.Options);
             var gradingStrategy = DefaultGradingStrategy(item.QuestionType);
 

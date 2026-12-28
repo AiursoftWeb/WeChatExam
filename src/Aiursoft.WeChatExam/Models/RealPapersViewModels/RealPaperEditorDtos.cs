@@ -1,3 +1,4 @@
+// ReSharper disable NotAccessedPositionalProperty.Global
 using System.ComponentModel.DataAnnotations;
 using Aiursoft.WeChatExam.Entities;
 

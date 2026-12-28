@@ -43,7 +43,7 @@ public class RealPaperEditorApiController(RealPaperEditorService editorService) 
         }
         catch (InvalidOperationException ex)
         {
-            return BadRequest(new { Message = ex.Message });
+            return BadRequest(new { ex.Message });
         }
     }
 
@@ -63,7 +63,7 @@ public class RealPaperEditorApiController(RealPaperEditorService editorService) 
         }
         catch (InvalidOperationException ex)
         {
-            return BadRequest(new { Message = ex.Message });
+            return BadRequest(new { ex.Message });
         }
     }
 
@@ -80,7 +80,7 @@ public class RealPaperEditorApiController(RealPaperEditorService editorService) 
         }
         catch (InvalidOperationException ex)
         {
-            return BadRequest(new { Message = ex.Message });
+            return BadRequest(new { ex.Message });
         }
     }
 
