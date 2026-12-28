@@ -187,6 +187,12 @@ public class SelfServiceReferralService(
         var totalInvited = Math.Max(boundCount, buyerIds);
 
         var (currentMonthStartUtc, currentMonthEndUtc) = GetShanghaiMonthBoundsUtc(effectiveNow);
+        var localToday = TimeZoneInfo.ConvertTimeFromUtc(
+            DateTime.SpecifyKind(effectiveNow, DateTimeKind.Utc),
+            ShanghaiTimeZone).Date;
+        var chartStartDate = localToday.AddDays(-29);
+        var dailyCounts = new int[30];
+        var dailyRewards = new long[30];
 
         var paidCount = 0;
         var refundedCount = 0;
@@ -212,6 +218,15 @@ public class SelfServiceReferralService(
             else
             {
                 paidCount++;
+                var eventUtc = paidAtUtc ?? DateTime.SpecifyKind(order.CreatedAt, DateTimeKind.Utc);
+                var localOrderDate = TimeZoneInfo.ConvertTimeFromUtc(eventUtc, ShanghaiTimeZone).Date;
+                var dayIndex = (localOrderDate - chartStartDate).Days;
+                if (dayIndex is >= 0 and < 30)
+                {
+                    dailyCounts[dayIndex]++;
+                    dailyRewards[dayIndex] += order.ReferralRewardInFen;
+                }
+
                 if (maturesAtUtc.HasValue)
                 {
                     var localMature = TimeZoneInfo.ConvertTimeFromUtc(maturesAtUtc.Value, ShanghaiTimeZone);
@@ -251,6 +266,17 @@ public class SelfServiceReferralService(
             }
         }
 
+        var last30DaysStats = new List<ReferralDailyStatDto>(30);
+        for (var i = 0; i < 30; i++)
+        {
+            last30DaysStats.Add(new ReferralDailyStatDto
+            {
+                Date = chartStartDate.AddDays(i).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+                PaidOrderCount = dailyCounts[i],
+                RewardInFen = dailyRewards[i]
+            });
+        }
+
         var code = coupon?.Code.Trim();
         var isEnabled = channel.IsEnabled && coupon is { IsEnabled: true };
         var sharePath = string.IsNullOrWhiteSpace(code) ? null : $"pages/index/index?code={Uri.EscapeDataString(code)}";
@@ -275,6 +301,7 @@ public class SelfServiceReferralService(
                 InCoolingOffRewardInFen = inCoolingOff,
                 TotalMaturedRewardInFen = totalMatured
             },
+            Last30DaysStats = last30DaysStats,
             RecentOrders = recentDtos
         };
     }
