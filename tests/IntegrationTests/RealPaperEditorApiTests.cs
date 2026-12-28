@@ -2,6 +2,7 @@ using System.Net;
 using Aiursoft.WeChatExam.Entities;
 using Aiursoft.WeChatExam.Models.MiniProgramApi;
 using Aiursoft.WeChatExam.Models.RealPapersViewModels;
+using Aiursoft.WeChatExam.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace Aiursoft.WeChatExam.Tests.IntegrationTests;
@@ -128,6 +129,22 @@ public class RealPaperEditorApiTests : TestBase
         CollectionAssert.AreEqual(new[] { "诸宫调", "鼓子词", "陶真", "唱赚" }, imported.Questions[2].Options);
         CollectionAssert.AreEqual(new[] { "《海清拿天鹅》", "《十面埋伏》", "《春江花月夜》", "《夕阳箫鼓》" }, imported.Questions[3].Options);
         Assert.AreEqual(QuestionType.NounExplanation, imported.Questions[4].QuestionType);
+    }
+
+    [TestMethod]
+    public void AiCopilotParser_HandlesFencedJsonAndChoiceNormalization()
+    {
+        var fenced = """
+            ```json
+            {"standardAnswer": "B. 亨德尔", "explanation": "亨德尔1741年作品。"}
+            ```
+            """;
+        var parsed = RealPaperAiCopilotService.ParseAiResponse(
+            fenced,
+            QuestionType.Choice,
+            ["巴赫", "亨德尔", "海顿", "莫扎特"]);
+        Assert.AreEqual("亨德尔", parsed.StandardAnswer);
+        Assert.AreEqual("亨德尔1741年作品。", parsed.Explanation);
     }
 
     [TestMethod]
