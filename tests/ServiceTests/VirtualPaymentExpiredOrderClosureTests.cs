@@ -265,6 +265,68 @@ public class VirtualPaymentExpiredOrderClosureTests
         Assert.AreEqual(PaymentOrderStatus.Closed, oldOrder.Status);
     }
 
+    [TestMethod]
+    public async Task UserCancelClosesUnexpiredOrderNotFoundAtGatewayImmediately()
+    {
+        await _db.PaymentOrders.ExecuteUpdateAsync(s => s.SetProperty(o => o.ExpiredAt, DateTime.UtcNow.AddMinutes(30)));
+        _db.ChangeTracker.Clear();
+
+        var reconciliation = CreateReconciliation(_db, new ThrowingQuery(268490002));
+        var canceled = await reconciliation.CancelAsync(_order.OutTradeNo, _buyer.Id);
+
+        Assert.IsNotNull(canceled);
+        Assert.AreEqual(PaymentOrderStatus.Closed, canceled.Status);
+        Assert.IsTrue(await _db.PaymentLogs.AnyAsync(l => l.PaymentOrderId == _order.Id && l.EventType == "VirtualPaymentCanceledByUser"));
+    }
+
+    [TestMethod]
+    public async Task UserCancelClosesUnexpiredCreatedUnpaidOrderImmediately()
+    {
+        await _db.PaymentOrders.ExecuteUpdateAsync(s => s.SetProperty(o => o.ExpiredAt, DateTime.UtcNow.AddMinutes(30)));
+        _db.ChangeTracker.Clear();
+
+        var reconciliation = CreateReconciliation(_db, new FixedStateQuery(VirtualPaymentOrderState.Created, _order.Id, _order.AmountInFen));
+        var canceled = await reconciliation.CancelAsync(_order.OutTradeNo, _buyer.Id);
+
+        Assert.IsNotNull(canceled);
+        Assert.AreEqual(PaymentOrderStatus.Closed, canceled.Status);
+    }
+
+    [TestMethod]
+    public async Task UserCancelSettlesPaidOrderInsteadOfClosing()
+    {
+        await _db.PaymentOrders.ExecuteUpdateAsync(s => s.SetProperty(o => o.ExpiredAt, DateTime.UtcNow.AddMinutes(30)));
+        _db.ChangeTracker.Clear();
+
+        var reconciliation = CreateReconciliation(_db, new FixedPaidQuery(_order.Id, _order.AmountInFen));
+        var settled = await reconciliation.CancelAsync(_order.OutTradeNo, _buyer.Id);
+
+        Assert.IsNotNull(settled);
+        Assert.AreEqual(PaymentOrderStatus.Paid, settled.Status);
+        Assert.IsTrue(await _db.VipMemberships.AnyAsync(m => m.UserId == _buyer.Id && m.VipProductId == _product.Id));
+    }
+
+    [TestMethod]
+    public async Task CloseExpiredVirtualOrdersJobClosesExpiredUncreatedOrderAutomatically()
+    {
+        var reconciliation = CreateReconciliation(_db, new ThrowingQuery(268490002));
+        var job = new Services.BackgroundJobs.CloseExpiredVirtualOrdersJob(
+            _db, reconciliation, _settings, NullLogger<Services.BackgroundJobs.CloseExpiredVirtualOrdersJob>.Instance);
+
+        await job.ExecuteAsync();
+
+        _db.ChangeTracker.Clear();
+        var updated = await _db.PaymentOrders.SingleAsync(o => o.Id == _order.Id);
+        Assert.AreEqual(PaymentOrderStatus.Closed, updated.Status);
+    }
+
+    private sealed class FixedStateQuery(VirtualPaymentOrderState state, Guid orderId, int amountInFen) : IVirtualPaymentQueryService
+    {
+        public Task<VirtualPaymentQueryResult> QueryAsync(PaymentOrder order, VirtualPaymentSnapshot snapshot,
+            string accessToken, CancellationToken cancellationToken = default) =>
+            Task.FromResult(new VirtualPaymentQueryResult(state, "VPO-UNPAID-123", null, orderId, amountInFen));
+    }
+
     private VirtualPaymentReconciliationService CreateReconciliation(SqliteContext db, IVirtualPaymentQueryService query) =>
         new(db, query, _tokens,
             new PaymentFulfillmentService(db, new CouponService(db), new ChangeService(db), NullLogger<PaymentFulfillmentService>.Instance),

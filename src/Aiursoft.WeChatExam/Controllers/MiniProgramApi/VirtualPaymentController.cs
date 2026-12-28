@@ -125,6 +125,35 @@ public class VirtualPaymentController(VirtualPaymentCheckoutService checkout,
         }
     }
 
+    [HttpPost("orders/{outTradeNo}/cancel")]
+    public async Task<IActionResult> CancelOrder(string outTradeNo)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrWhiteSpace(userId)) return Unauthorized();
+        if (outTradeNo.Length > 32) return NotFound();
+        try
+        {
+            var order = await reconciliation.CancelAsync(outTradeNo, userId, HttpContext.RequestAborted);
+            if (order == null) return NotFound();
+            var couponCode = order.CouponId.HasValue
+                ? await context.Coupons.AsNoTracking().Where(c => c.Id == order.CouponId)
+                    .Select(c => c.Code).SingleOrDefaultAsync(HttpContext.RequestAborted) : null;
+            return Ok(new VirtualPaymentOrderStatusResponse
+            {
+                OutTradeNo = order.OutTradeNo, Status = order.Status.ToString(), AmountInFen = order.AmountInFen,
+                OriginalAmountInFen = checked(order.AmountInFen + order.DiscountInFen),
+                DiscountInFen = order.DiscountInFen, AppliedCouponCode = couponCode,
+                WechatTransactionId = order.WechatTransactionId, CreatedAt = order.CreatedAt, PaidAt = order.PaidAt
+            });
+        }
+        catch (OperationCanceledException) when (HttpContext.RequestAborted.IsCancellationRequested) { throw; }
+        catch (Exception)
+        {
+            logger.LogError("Virtual payment cancel could not be confirmed.");
+            return Unavailable();
+        }
+    }
+
     private ObjectResult Unavailable() => StatusCode(StatusCodes.Status503ServiceUnavailable,
         new { code = "virtual_payment_unavailable", error = "Payment could not be confirmed. Please check the order status before purchasing again." });
 }
