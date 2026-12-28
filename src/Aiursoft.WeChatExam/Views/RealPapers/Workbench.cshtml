@@ -216,7 +216,7 @@
                             </div>
                         </div>
                         <div class="d-flex flex-wrap gap-2">
-                            <a href="/RealPapers/Questions/${p.id}" class="btn btn-primary btn-sm">编辑试卷</a>
+                            <a href="/RealPapers/Editor/${p.id}" class="btn btn-primary btn-sm">编辑试卷</a>
                             ${cloneBtn}
                             ${publishBtn}
                         </div>
@@ -305,7 +305,7 @@
             submitBtn.disabled = false;
             if (resp.ok) {
                 const created = await resp.json();
-                window.location.href = `/RealPapers/Questions/${created.id}`;
+                window.location.href = `/RealPapers/Editor/${created.id}`;
             } else {
                 const err = await resp.json().catch(() => ({}));
                 errEl.textContent = err.message || '创建失败，请检查输入。';

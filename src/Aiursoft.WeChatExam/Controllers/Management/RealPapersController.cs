@@ -37,6 +37,13 @@ public class RealPapersController(WeChatExamDbContext context, RealPaperPublishi
         });
     }
 
+    public async Task<IActionResult> Editor(Guid id)
+    {
+        var exists = await context.RealPapers.AsNoTracking().AnyAsync(p => p.Id == id);
+        if (!exists) return NotFound();
+        return this.StackView(new PaperEditorViewModel { PaperId = id });
+    }
+
     [RenderInNavBar(
         NavGroupName = "Administration",
         NavGroupOrder = 9999,
