@@ -19,7 +19,7 @@ public sealed record GoodsTaskResult(int Status, IReadOnlyList<GoodsTaskItem> It
 
 // Uses the existing WeChat SDK and token cache. No new HTTP/signing framework.
 public class VirtualPaymentGoodsGateway(IOptions<AppSettings> options, IHttpClientFactory factory,
-    VirtualPaymentAccessTokenService tokens) : IVirtualPaymentGoodsGateway
+    VirtualPaymentAccessTokenService tokens, ILogger<VirtualPaymentGoodsGateway>? logger = null) : IVirtualPaymentGoodsGateway
 {
     public async Task<GoodsTaskResult> QueryAsync(bool publish, CancellationToken token)
     {
@@ -45,7 +45,12 @@ public class VirtualPaymentGoodsGateway(IOptions<AppSettings> options, IHttpClie
                         item.TryGetProperty("remark", out var remark) ? remark.GetString() : null));
             return new GoodsTaskResult(status, items);
         }
-        catch (CommonException) { throw new InvalidOperationException("WeChat goods request failed."); }
+        catch (CommonException ex)
+        {
+            logger?.LogWarning("WeChat goods query ({Action}) transport error: {ExceptionType}.",
+                publish ? "publish" : "upload", ex.GetType().Name);
+            throw new InvalidOperationException("WeChat goods request failed.");
+        }
     }
 
     public async Task StartAsync(VirtualPaymentGoods goods, bool publish, CancellationToken token)
@@ -68,7 +73,12 @@ public class VirtualPaymentGoodsGateway(IOptions<AppSettings> options, IHttpClie
                 }, token);
             using var json = await ValidateAsync(response, access, token);
         }
-        catch (CommonException) { throw new InvalidOperationException("WeChat goods request failed."); }
+        catch (CommonException ex)
+        {
+            logger?.LogWarning("WeChat goods start ({Action}, goodsId={GoodsId}) transport error: {ExceptionType}.",
+                publish ? "publish" : "upload", goods.GoodsId, ex.GetType().Name);
+            throw new InvalidOperationException("WeChat goods request failed.");
+        }
     }
 
     private GoodsClient CreateClient()
@@ -90,8 +100,9 @@ public class VirtualPaymentGoodsGateway(IOptions<AppSettings> options, IHttpClie
         if (error is 40001 or 40014 or 42001)
             await tokens.ForgetRejectedAsync(options.Value.WeChat.AppId, access, token);
         json.Dispose();
-        // Omit raw messages and URLs; they can contain access tokens.
-        throw new InvalidOperationException("WeChat rejected the goods request.");
+        // Log only the integer errcode; omit raw messages and URLs which can contain access tokens.
+        logger?.LogWarning("WeChat rejected virtual goods request with errcode={ErrorCode}.", error);
+        throw new InvalidOperationException($"WeChat rejected the goods request (errcode={error}).");
     }
 
     private sealed class GoodsClient(WechatApiClientOptions settings, HttpClient http) : WechatApiClient(settings, http);
