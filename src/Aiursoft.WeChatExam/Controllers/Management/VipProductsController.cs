@@ -258,8 +258,8 @@ public class VipProductsController(
 
     private void ValidateGoodsName(string? name)
     {
-        if (goodsCatalog.Enabled && (name == null || name.EnumerateRunes().Count() is 0 or > 20))
-            ModelState.AddModelError("Name", localizer["WeChat product names must contain 1 to 20 characters."]);
+        if (goodsCatalog.Enabled && !VirtualPaymentGoodsCatalog.IsValidGoodsName(name))
+            ModelState.AddModelError("Name", localizer["WeChat product names must contain 1 to 20 letters, digits, hyphens (-), or underscores (_), with no spaces or special characters."]);
     }
 
     [HttpPost]
