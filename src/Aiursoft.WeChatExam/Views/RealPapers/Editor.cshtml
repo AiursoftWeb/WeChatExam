@@ -59,6 +59,7 @@
                 <span class="small text-muted" id="saveStatusText">加载中...</span>
             </div>
             <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-warning btn-sm" id="btnAiFillMissing">✨ AI 补全空答案</button>
                 <button type="button" class="btn btn-outline-secondary btn-sm" id="btnManualSave">保存草稿</button>
                 <button type="button" class="btn btn-outline-primary btn-sm" id="btnOpenPreview">手机预览 &amp; 体检</button>
                 <button type="button" class="btn btn-success btn-sm" id="btnOpenPublish">发布上线</button>
@@ -306,8 +307,10 @@
                                 <input type="number" class="form-control js-q-score" data-q="${idx}" min="1" max="500" value="${q.score}" />
                                 <span class="input-group-text">分</span>
                             </div>
+                            ${q.aiPendingReview ? `<span class="badge bg-warning text-dark">✨ AI生成·待核对</span><button type="button" class="btn btn-link btn-sm p-0 text-decoration-none js-confirm-ai" data-q="${idx}">✓ 确认</button>` : ''}
                         </div>
                         <div class="btn-group btn-group-sm">
+                            <button type="button" class="btn btn-outline-warning js-ai-one" data-q="${idx}">✨ AI重写</button>
                             <button type="button" class="btn btn-outline-secondary js-move-up" data-q="${idx}" ${idx === 0 ? 'disabled' : ''}>上移</button>
                             <button type="button" class="btn btn-outline-secondary js-move-down" data-q="${idx}" ${idx === state.questions.length - 1 ? 'disabled' : ''}>下移</button>
                             <button type="button" class="btn btn-outline-danger js-del-q" data-q="${idx}">删除</button>
@@ -435,6 +438,52 @@
                 scheduleAutosave();
             });
         });
+
+        questionsContainer.querySelectorAll('.js-confirm-ai').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const i = Number(btn.dataset.q);
+                state.questions[i].aiPendingReview = false;
+                renderQuestions();
+            });
+        });
+
+        questionsContainer.querySelectorAll('.js-ai-one').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                const i = Number(btn.dataset.q);
+                btn.disabled = true;
+                btn.textContent = '生成中...';
+                await aiGenerateForIndex(i);
+                renderQuestions();
+                scheduleAutosave();
+            });
+        });
+    }
+
+    async function aiGenerateForIndex(idx) {
+        const q = state.questions[idx];
+        if (!q || !(q.content || '').trim()) {
+            showAlert(`第 ${idx + 1} 题题干为空，无法生成答案。`, 'warning');
+            return false;
+        }
+        const resp = await fetch('/api/admin/real-paper-editor/ai-generate-answer', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                questionType: q.questionType,
+                content: q.content,
+                options: q.questionType === 0 ? (q.options || []).filter(o => o.trim()) : null
+            })
+        });
+        if (!resp.ok) {
+            const err = await resp.json().catch(() => ({}));
+            showAlert(err.message || `第 ${idx + 1} 题 AI 生成失败。`, 'danger');
+            return false;
+        }
+        const data = await resp.json();
+        q.standardAnswer = data.standardAnswer || '';
+        q.explanation = data.explanation || '';
+        q.aiPendingReview = true;
+        return true;
     }
 
     function scheduleAutosave() {
@@ -569,6 +618,27 @@
     titleInput.addEventListener('input', () => { state.title = titleInput.value; scheduleAutosave(); });
     timeLimitInput.addEventListener('input', () => { state.timeLimit = parseInt(timeLimitInput.value, 10) || 180; scheduleAutosave(); });
     document.getElementById('btnManualSave').addEventListener('click', () => saveDraft(false));
+    document.getElementById('btnAiFillMissing').addEventListener('click', async () => {
+        const btn = document.getElementById('btnAiFillMissing');
+        const missing = state.questions
+            .map((q, idx) => ({ q, idx }))
+            .filter(x => (x.q.content || '').trim() && !(x.q.standardAnswer || '').trim());
+        if (missing.length === 0) {
+            showAlert('所有题目都已有参考答案，无需批量补全。', 'info');
+            return;
+        }
+        btn.disabled = true;
+        let okCount = 0;
+        for (let i = 0; i < missing.length; i++) {
+            btn.textContent = `✨ AI 补全中 (${i + 1}/${missing.length})...`;
+            if (await aiGenerateForIndex(missing[i].idx)) okCount++;
+        }
+        btn.disabled = false;
+        btn.textContent = '✨ AI 补全空答案';
+        renderQuestions();
+        scheduleAutosave();
+        showAlert(`✨ AI 已补全 ${okCount}/${missing.length} 道题的参考答案与解析，请逐题核对。`, 'success');
+    });
 
     document.querySelectorAll('.js-add-q').forEach(btn => {
         btn.addEventListener('click', () => {

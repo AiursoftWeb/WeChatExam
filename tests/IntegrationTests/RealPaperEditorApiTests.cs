@@ -131,6 +131,22 @@ public class RealPaperEditorApiTests : TestBase
     }
 
     [TestMethod]
+    public void AiCopilotParser_HandlesFencedJsonAndChoiceNormalization()
+    {
+        var fenced = """
+            ```json
+            {"standardAnswer": "B. 亨德尔", "explanation": "亨德尔1741年作品。"}
+            ```
+            """;
+        var parsed = Aiursoft.WeChatExam.Services.RealPaperAiCopilotService.ParseAiResponse(
+            fenced,
+            QuestionType.Choice,
+            ["巴赫", "亨德尔", "海顿", "莫扎特"]);
+        Assert.AreEqual("亨德尔", parsed.StandardAnswer);
+        Assert.AreEqual("亨德尔1741年作品。", parsed.Explanation);
+    }
+
+    [TestMethod]
     public async Task AnonymousRequestsAreRejected()
     {
         var response = await Http.GetAsync("/api/admin/real-paper-editor/workbench");

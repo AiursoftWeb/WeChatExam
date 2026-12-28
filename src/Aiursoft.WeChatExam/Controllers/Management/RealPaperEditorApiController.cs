@@ -9,7 +9,9 @@ namespace Aiursoft.WeChatExam.Controllers.Management;
 [ApiController]
 [Route("api/admin/real-paper-editor")]
 [Authorize(Policy = AppPermissionNames.CanEditPapers)]
-public class RealPaperEditorApiController(RealPaperEditorService editorService) : ControllerBase
+public class RealPaperEditorApiController(
+    RealPaperEditorService editorService,
+    RealPaperAiCopilotService aiCopilot) : ControllerBase
 {
     [HttpGet("workbench")]
     [ProducesResponseType(typeof(RealPaperWorkbenchResponse), StatusCodes.Status200OK)]
@@ -174,6 +176,24 @@ public class RealPaperEditorApiController(RealPaperEditorService editorService) 
             }, cancellationToken);
 
             return CreatedAtAction(nameof(Get), new { id = created.Id }, saved);
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(new { ex.Message });
+        }
+    }
+
+    [HttpPost("ai-generate-answer")]
+    [ProducesResponseType(typeof(AiGenerateQuestionAnswerResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> AiGenerateAnswer(
+        [FromBody] AiGenerateQuestionAnswerRequest request,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            var result = await aiCopilot.GenerateAsync(request, cancellationToken);
+            return Ok(result);
         }
         catch (InvalidOperationException ex)
         {
