@@ -104,12 +104,9 @@ public partial class RealPaperImportParserService
                 continue;
             }
 
-            // Otherwise, append continuation text to current question (or treat as standalone if inside a section)
-            if (currentQuestion != null)
-            {
-                currentQuestion.Content = $"{currentQuestion.Content}\n{line}".Trim();
-            }
-            else if (i > 0)
+            // Otherwise, inside a section, treat each non-option paragraph as a new question
+            // (handles Word auto-numbered lists whose <w:t> omits the visible "1." prefix).
+            if (i > 0)
             {
                 var item = new SaveEditorQuestionItem
                 {
@@ -120,6 +117,11 @@ public partial class RealPaperImportParserService
                     StandardAnswer = string.Empty,
                     Explanation = string.Empty
                 };
+                if (currentType == QuestionType.Choice && TrySplitStemAndInlineOptions(line, out var stem, out var inlineOpts))
+                {
+                    item.Content = stem;
+                    item.Options = inlineOpts;
+                }
                 questions.Add(item);
                 currentQuestion = item;
             }
@@ -217,7 +219,7 @@ public partial class RealPaperImportParserService
         return !string.IsNullOrEmpty(stem) && options.Count >= 2;
     }
 
-    [GeneratedRegex(@"^[一二三四五六七八九十]+[、.．\s]+")]
+    [GeneratedRegex(@"^(?:[一二三四五六七八九十]+[、.．\s]+)?(?:填空题|选择题|单选题|判断题|名词解释|简答题|论述题)(?:[\(（：:\s]|$)")]
     private static partial Regex SectionHeaderRegex();
 
     [GeneratedRegex(@"(?:每[小]?题|各)\s*(\d+)\s*分")]
@@ -226,9 +228,9 @@ public partial class RealPaperImportParserService
     [GeneratedRegex(@"^(?:\d+[、.．\)\）]\s*|[\(（]\d+[\)）]\s*)")]
     private static partial Regex QuestionNumberRegex();
 
-    [GeneratedRegex(@"^[A-H][、.．\)\）\s]+")]
+    [GeneratedRegex(@"^[A-H](?:[、.．\)\）\s]+|(?=[\u4e00-\u9fff《“""]))")]
     private static partial Regex OptionStartRegex();
 
-    [GeneratedRegex(@"(?:^|\s)[A-H][、.．\)\）]\s*")]
+    [GeneratedRegex(@"(?:^|\s)[A-H](?:[、.．\)\）]\s*|(?=[\u4e00-\u9fff《“""]))")]
     private static partial Regex OptionMarkerRegex();
 }

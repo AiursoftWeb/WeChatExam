@@ -92,6 +92,45 @@ public class RealPaperEditorApiTests : TestBase
     }
 
     [TestMethod]
+    public async Task ImportDraft_ParsesWordAutoNumberedSectionsAndNoDotOptions()
+    {
+        await LoginAsAdmin();
+        var institutionId = await SeedInstitutionAndCategoryAsync();
+
+        var wordLikePaper = """
+            2027年苏州大学音乐学专业考研真题
+            填空题（共2小题，每小题3分，共6分）
+            是周朝职官的名称，即大乐正，为乐官之长。
+            我国第一个发现“仲吕不能还生黄钟”的律学家是 。
+            选择题（共2小题，每小题3分，共6分）
+            宋代说唱音乐当中采用一个曲调反复演唱的是（ ）
+            A诸宫调     B鼓子词     C陶真     D唱赚
+            我国现存最古老的手弹琵琶套曲是（ ）
+            A《海清拿天鹅》  B《十面埋伏》  C《春江花月夜》  D《夕阳箫鼓》
+            名词解释(共1小题，每小题10分，共计10分)
+            1.《酒狂》
+            """;
+
+        using var form = new MultipartFormDataContent();
+        form.Add(new StringContent(institutionId.ToString()), "institutionId");
+        form.Add(new StringContent("180"), "timeLimit");
+        form.Add(new StringContent(wordLikePaper), "rawText");
+
+        var resp = await Http.PostAsync("/api/admin/real-paper-editor/import-draft", form);
+        Assert.AreEqual(HttpStatusCode.Created, resp.StatusCode);
+        var imported = await resp.Content.ReadFromJsonAsync<RealPaperEditorDto>();
+        Assert.IsNotNull(imported);
+        Assert.AreEqual(5, imported.Questions.Count);
+        Assert.AreEqual(22, imported.TotalScore);
+        Assert.AreEqual(QuestionType.Blank, imported.Questions[0].QuestionType);
+        Assert.AreEqual(QuestionType.Blank, imported.Questions[1].QuestionType);
+        Assert.AreEqual(QuestionType.Choice, imported.Questions[2].QuestionType);
+        CollectionAssert.AreEqual(new[] { "诸宫调", "鼓子词", "陶真", "唱赚" }, imported.Questions[2].Options);
+        CollectionAssert.AreEqual(new[] { "《海清拿天鹅》", "《十面埋伏》", "《春江花月夜》", "《夕阳箫鼓》" }, imported.Questions[3].Options);
+        Assert.AreEqual(QuestionType.NounExplanation, imported.Questions[4].QuestionType);
+    }
+
+    [TestMethod]
     public async Task AnonymousRequestsAreRejected()
     {
         var response = await Http.GetAsync("/api/admin/real-paper-editor/workbench");
