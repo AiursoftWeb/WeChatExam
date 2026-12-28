@@ -25,6 +25,24 @@ public class RealPapersController(WeChatExamDbContext context, RealPaperPublishi
         CascadedLinksGroupName = "Real Exam Management",
         CascadedLinksIcon = "university",
         CascadedLinksOrder = 50,
+        LinkText = "Real Paper Workbench",
+        LinkOrder = 0)]
+    public async Task<IActionResult> Workbench(Guid? institutionId, [FromServices] IAuthorizationService authorization)
+    {
+        var canAdd = (await authorization.AuthorizeAsync(User, AppPermissionNames.CanAddPapers)).Succeeded;
+        return this.StackView(new WorkbenchViewModel
+        {
+            InitialInstitutionId = institutionId,
+            CanAddPapers = canAdd
+        });
+    }
+
+    [RenderInNavBar(
+        NavGroupName = "Administration",
+        NavGroupOrder = 9999,
+        CascadedLinksGroupName = "Real Exam Management",
+        CascadedLinksIcon = "university",
+        CascadedLinksOrder = 50,
         LinkText = "Real Papers",
         LinkOrder = 1)]
     public async Task<IActionResult> Index(string? search, Guid? institutionId, int page = 1)

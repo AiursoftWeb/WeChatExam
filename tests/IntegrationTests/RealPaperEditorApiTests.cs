@@ -21,6 +21,17 @@ public class RealPaperEditorApiTests : TestBase
     }
 
     [TestMethod]
+    public async Task WorkbenchPageRendersForAdmin()
+    {
+        await LoginAsAdmin();
+        var response = await Http.GetAsync("/RealPapers/Workbench");
+        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        var html = await response.Content.ReadAsStringAsync();
+        Assert.Contains("workbenchRoot", html);
+        Assert.Contains("/api/admin/real-paper-editor/workbench", html);
+    }
+
+    [TestMethod]
     public async Task AnonymousRequestsAreRejected()
     {
         var response = await Http.GetAsync("/api/admin/real-paper-editor/workbench");
