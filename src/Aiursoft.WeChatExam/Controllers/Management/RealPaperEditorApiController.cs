@@ -105,4 +105,100 @@ public class RealPaperEditorApiController(RealPaperEditorService editorService) 
         var ok = await editorService.UnpublishAsync(id, cancellationToken);
         return ok ? Ok(new { Unpublished = true }) : NotFound();
     }
+
+    [HttpPost("parse-import")]
+    [RequestSizeLimit(10 * 1024 * 1024)]
+    [ProducesResponseType(typeof(ParsedPaperImportResult), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> ParseImport(
+        [FromForm] IFormFile? file,
+        [FromForm] string? rawText,
+        [FromForm] string? title)
+    {
+        try
+        {
+            var text = await ExtractTextAsync(file, rawText);
+            if (string.IsNullOrWhiteSpace(text))
+                return BadRequest(new { Message = "请上传 .docx/.txt 文件或粘贴试卷文字。" });
+
+            var fallbackTitle = !string.IsNullOrWhiteSpace(title)
+                ? title
+                : (file != null ? Path.GetFileNameWithoutExtension(file.FileName) : null);
+            var parsed = RealPaperImportParserService.ParseRawText(text, fallbackTitle);
+            return Ok(parsed);
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(new { ex.Message });
+        }
+    }
+
+    [HttpPost("import-draft")]
+    [Authorize(Policy = AppPermissionNames.CanAddPapers)]
+    [RequestSizeLimit(10 * 1024 * 1024)]
+    [ProducesResponseType(typeof(RealPaperEditorDto), StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> ImportDraft(
+        [FromForm] Guid institutionId,
+        [FromForm] string? title,
+        [FromForm] int timeLimit,
+        [FromForm] IFormFile? file,
+        [FromForm] string? rawText,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            var text = await ExtractTextAsync(file, rawText);
+            if (string.IsNullOrWhiteSpace(text))
+                return BadRequest(new { Message = "请上传 .docx/.txt 文件或粘贴试卷文字。" });
+
+            var fallbackTitle = !string.IsNullOrWhiteSpace(title)
+                ? title
+                : (file != null ? Path.GetFileNameWithoutExtension(file.FileName) : null);
+            var parsed = RealPaperImportParserService.ParseRawText(text, fallbackTitle);
+            if (parsed.Questions.Count == 0)
+                return BadRequest(new { Message = "未能从文档中识别出题目，请检查格式或改用空白新建。" });
+
+            var created = await editorService.CreateDraftAsync(new CreateRealPaperDraftRequest
+            {
+                InstitutionId = institutionId,
+                Title = !string.IsNullOrWhiteSpace(title) ? title.Trim() : parsed.SuggestedTitle,
+                TimeLimit = timeLimit > 0 ? timeLimit : 180
+            }, cancellationToken);
+
+            var saved = await editorService.SaveDraftAsync(created.Id, new SaveRealPaperDraftRequest
+            {
+                Title = created.Title,
+                TimeLimit = created.TimeLimit,
+                Questions = parsed.Questions
+            }, cancellationToken);
+
+            return CreatedAtAction(nameof(Get), new { id = created.Id }, saved);
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(new { ex.Message });
+        }
+    }
+
+    private static async Task<string> ExtractTextAsync(IFormFile? file, string? rawText)
+    {
+        if (file is { Length: > 0 })
+        {
+            var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
+            if (ext == ".docx")
+            {
+                await using var stream = file.OpenReadStream();
+                return RealPaperImportParserService.ExtractDocxText(stream);
+            }
+            if (ext is ".txt" or ".md")
+            {
+                using var reader = new StreamReader(file.OpenReadStream());
+                return await reader.ReadToEndAsync();
+            }
+            throw new InvalidOperationException("仅支持 .docx 或 .txt 文件。");
+        }
+
+        return rawText ?? string.Empty;
+    }
 }
