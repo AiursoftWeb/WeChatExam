@@ -1,0 +1,173 @@
+using System.Net;
+using System.Net.Http.Json;
+using Aiursoft.WeChatExam.Entities;
+using Aiursoft.WeChatExam.Models.MiniProgramApi;
+using Aiursoft.WeChatExam.Models.RealPapersViewModels;
+using Microsoft.EntityFrameworkCore;
+
+namespace Aiursoft.WeChatExam.Tests.IntegrationTests;
+
+[TestClass]
+public class RealPaperEditorApiTests : TestBase
+{
+    private async Task<Guid> SeedInstitutionAndCategoryAsync()
+    {
+        using var scope = Server!.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<WeChatExamDbContext>();
+        var period = QuestionPeriodAssignmentTests.TestPeriod();
+        var institution = new Institution { Title = "Editor Test University" };
+        db.AddRange(period, institution);
+        await db.SaveChangesAsync();
+        return institution.Id;
+    }
+
+    [TestMethod]
+    public async Task AnonymousRequestsAreRejected()
+    {
+        var response = await Http.GetAsync("/api/admin/real-paper-editor/workbench");
+        Assert.IsTrue(
+            response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Redirect or HttpStatusCode.Forbidden,
+            $"Expected auth rejection, got {response.StatusCode}");
+    }
+
+    [TestMethod]
+    public async Task FullAuthoringLifecycle_CreateSavePublishHotEditCloneUnpublish()
+    {
+        await LoginAsAdmin();
+        var institutionId = await SeedInstitutionAndCategoryAsync();
+
+        // 1. Create draft
+        var createResp = await Http.PostAsJsonAsync("/api/admin/real-paper-editor", new CreateRealPaperDraftRequest
+        {
+            InstitutionId = institutionId,
+            Title = "2027 Test Real Paper",
+            TimeLimit = 180
+        });
+        Assert.AreEqual(HttpStatusCode.Created, createResp.StatusCode);
+        var created = await createResp.Content.ReadFromJsonAsync<RealPaperEditorDto>();
+        Assert.IsNotNull(created);
+        Assert.AreEqual(PaperStatus.Draft, created.Status);
+        Assert.IsFalse(created.HasPublishedVersion);
+        Assert.AreEqual(0, created.Questions.Count);
+
+        // 2. Save draft with Choice + Essay questions (no technical fields required)
+        var saveResp = await Http.PutAsJsonAsync($"/api/admin/real-paper-editor/{created.Id}/draft", new SaveRealPaperDraftRequest
+        {
+            Title = "2027 Test Real Paper",
+            TimeLimit = 180,
+            Questions =
+            [
+                new SaveEditorQuestionItem
+                {
+                    QuestionType = QuestionType.Choice,
+                    Score = 3,
+                    Content = "Who composed Messiah?",
+                    Options = ["Bach", "Handel", "Haydn", "Mozart"],
+                    StandardAnswer = "Handel",
+                    Explanation = "Handel composed Messiah in 1741."
+                },
+                new SaveEditorQuestionItem
+                {
+                    QuestionType = QuestionType.Essay,
+                    Score = 20,
+                    Content = "Discuss Western Baroque music.",
+                    StandardAnswer = "Key points: 1. Basso continuo; 2. Opera & Oratorio.",
+                    Explanation = "Key points: 1. Basso continuo; 2. Opera & Oratorio."
+                }
+            ]
+        });
+        Assert.AreEqual(HttpStatusCode.OK, saveResp.StatusCode);
+        var saved = await saveResp.Content.ReadFromJsonAsync<RealPaperEditorDto>();
+        Assert.IsNotNull(saved);
+        Assert.AreEqual(23, saved.TotalScore);
+        Assert.AreEqual(2, saved.Questions.Count);
+        Assert.AreEqual(0, saved.Issues.Count);
+        CollectionAssert.AreEqual(new[] { "Bach", "Handel", "Haydn", "Mozart" }, saved.Questions[0].Options);
+
+        // Verify GradingStrategy auto-mapping in DB
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<WeChatExamDbContext>();
+            var q0 = await db.Questions.SingleAsync(q => q.Id == saved.Questions[0].Id);
+            var q1 = await db.Questions.SingleAsync(q => q.Id == saved.Questions[1].Id);
+            Assert.AreEqual(GradingStrategy.ExactMatch, q0.GradingStrategy);
+            Assert.AreEqual(GradingStrategy.AiEval, q1.GradingStrategy);
+        }
+
+        // 3. Publish -> immediately visible on public MiniProgram API
+        var pubResp = await Http.PostAsync($"/api/admin/real-paper-editor/{created.Id}/publish", null);
+        Assert.AreEqual(HttpStatusCode.OK, pubResp.StatusCode);
+        var published = await pubResp.Content.ReadFromJsonAsync<PublishRealPaperResultDto>();
+        Assert.IsNotNull(published);
+        Assert.AreEqual(1, published.Version);
+        Assert.AreEqual(2, published.QuestionCount);
+        Assert.AreEqual(23, published.TotalScore);
+
+        var publicList = await Http.GetFromJsonAsync<List<RealPaperSummaryDto>>($"/api/RealPapers?institutionId={institutionId}");
+        Assert.IsNotNull(publicList);
+        Assert.AreEqual(1, publicList.Count);
+        Assert.AreEqual(created.Id, publicList[0].Id);
+        Assert.AreEqual(1, publicList[0].LatestVersion);
+
+        // 4. Hot-edit typo on published paper & re-publish -> bumps to v2, v1 stays intact
+        var hotEditResp = await Http.PutAsJsonAsync($"/api/admin/real-paper-editor/{created.Id}/draft", new SaveRealPaperDraftRequest
+        {
+            Title = "2027 Test Real Paper (Fixed)",
+            TimeLimit = 180,
+            Questions =
+            [
+                new SaveEditorQuestionItem
+                {
+                    Id = saved.Questions[0].Id,
+                    QuestionType = QuestionType.Choice,
+                    Score = 3,
+                    Content = "Who composed Messiah (1741)?",
+                    Options = ["Bach", "Handel", "Haydn", "Mozart"],
+                    StandardAnswer = "Handel",
+                    Explanation = "Handel composed Messiah in 1741."
+                },
+                new SaveEditorQuestionItem
+                {
+                    Id = saved.Questions[1].Id,
+                    QuestionType = QuestionType.Essay,
+                    Score = 20,
+                    Content = "Discuss Western Baroque music.",
+                    StandardAnswer = "Key points: 1. Basso continuo; 2. Opera & Oratorio.",
+                    Explanation = "Key points: 1. Basso continuo; 2. Opera & Oratorio."
+                }
+            ]
+        });
+        Assert.AreEqual(HttpStatusCode.OK, hotEditResp.StatusCode);
+        var pub2Resp = await Http.PostAsync($"/api/admin/real-paper-editor/{created.Id}/publish", null);
+        Assert.AreEqual(HttpStatusCode.OK, pub2Resp.StatusCode);
+        var published2 = await pub2Resp.Content.ReadFromJsonAsync<PublishRealPaperResultDto>();
+        Assert.IsNotNull(published2);
+        Assert.AreEqual(2, published2.Version);
+
+        // 5. Workbench returns institution + paper summary
+        var workbench = await Http.GetFromJsonAsync<RealPaperWorkbenchResponse>($"/api/admin/real-paper-editor/workbench?institutionId={institutionId}");
+        Assert.IsNotNull(workbench);
+        Assert.IsTrue(workbench.Institutions.Any(i => i.Id == institutionId && i.PublishedPaperCount == 1));
+        Assert.AreEqual(1, workbench.Papers.Count);
+        Assert.AreEqual(2, workbench.Papers[0].LatestVersion);
+
+        // 6. Clone creates independent draft copy
+        var cloneResp = await Http.PostAsJsonAsync($"/api/admin/real-paper-editor/{created.Id}/clone", new CloneRealPaperRequest
+        {
+            Title = "2028 Cloned Paper"
+        });
+        Assert.AreEqual(HttpStatusCode.Created, cloneResp.StatusCode);
+        var cloned = await cloneResp.Content.ReadFromJsonAsync<RealPaperEditorDto>();
+        Assert.IsNotNull(cloned);
+        Assert.AreEqual(PaperStatus.Draft, cloned.Status);
+        Assert.AreEqual(2, cloned.Questions.Count);
+        Assert.AreNotEqual(saved.Questions[0].Id, cloned.Questions[0].Id);
+
+        // 7. Unpublish hides paper from public MiniProgram API
+        var unpubResp = await Http.PostAsync($"/api/admin/real-paper-editor/{created.Id}/unpublish", null);
+        Assert.AreEqual(HttpStatusCode.OK, unpubResp.StatusCode);
+        var publicListAfter = await Http.GetFromJsonAsync<List<RealPaperSummaryDto>>($"/api/RealPapers?institutionId={institutionId}");
+        Assert.IsNotNull(publicListAfter);
+        Assert.AreEqual(0, publicListAfter.Count);
+    }
+}
