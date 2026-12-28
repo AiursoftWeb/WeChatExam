@@ -99,9 +99,13 @@ public class VirtualPaymentGoodsGateway(IOptions<AppSettings> options, IHttpClie
             return json;
         if (error is 40001 or 40014 or 42001)
             await tokens.ForgetRejectedAsync(options.Value.WeChat.AppId, access, token);
+        var errmsg = json.RootElement.TryGetProperty("errmsg", out var msgEl) && msgEl.ValueKind == JsonValueKind.String
+            ? msgEl.GetString() : null;
+        if (!string.IsNullOrEmpty(errmsg) && errmsg.Length > 160) errmsg = errmsg[..160];
         json.Dispose();
-        // Log only the integer errcode; omit raw messages and URLs which can contain access tokens.
-        logger?.LogWarning("WeChat rejected virtual goods request with errcode={ErrorCode}.", error);
+        // Log only the integer errcode and bounded errmsg; omit URLs and access tokens.
+        logger?.LogWarning("WeChat rejected virtual goods request with errcode={ErrorCode}, errmsg={ErrorMessage}.",
+            error, errmsg ?? "none");
         throw new InvalidOperationException($"WeChat rejected the goods request (errcode={error}).");
     }
 
