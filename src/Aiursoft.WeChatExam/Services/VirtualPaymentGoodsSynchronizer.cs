@@ -54,7 +54,18 @@ public class VirtualPaymentGoodsSynchronizer(WeChatExamDbContext db, IOptions<Ap
             var rows = await db.VirtualPaymentGoods.Where(g => g.AppId == app.WeChat.AppId &&
                 g.Environment == settings.Environment && g.OfferId == settings.OfferId &&
                 (g.State != VirtualGoodsState.Published && g.State != VirtualGoodsState.Failed || fingerprints.Contains(g.Fingerprint))).ToListAsync(token);
-            foreach (var product in products.Where(VirtualPaymentGoodsCatalog.IsSupported))
+            var supported = products.Where(VirtualPaymentGoodsCatalog.IsSupported).ToList();
+            if (supported.Count != products.Count)
+            {
+                var unsupportedIds = products
+                    .Where(p => !VirtualPaymentGoodsCatalog.IsSupported(p))
+                    .Select(p => $"{p.Id}(Type={p.Type},Price={p.PriceInFen},Days={p.DurationDays},Runes={p.Name.EnumerateRunes().Count()},ValidTarget={p.HasValidTarget()})");
+                logger.LogWarning(
+                    "Virtual goods sync skipped {SkippedCount}/{TotalCount} unsupported enabled VIP products: {Unsupported}.",
+                    products.Count - supported.Count, products.Count, string.Join(", ", unsupportedIds));
+            }
+            var newlyQueued = 0;
+            foreach (var product in supported)
             {
                 var fingerprint = VirtualPaymentGoodsCatalog.Fingerprint(product, settings.GoodsSync.PictureUrl);
                 var previous = rows.Where(g => g.SourceProductId == product.Id && g.Fingerprint == fingerprint).MaxBy(g => g.Attempt);
@@ -70,6 +81,7 @@ public class VirtualPaymentGoodsSynchronizer(WeChatExamDbContext db, IOptions<Ap
                     Remark = $"Membership access for {product.DurationDays} days.", PictureUrl = settings.GoodsSync.PictureUrl
                 };
                 db.Add(row); rows.Add(row);
+                newlyQueued++;
             }
             // Never start a second task while recovering the first task's result.
             // Finish in-flight obsolete versions too, without making them current.
@@ -84,10 +96,23 @@ public class VirtualPaymentGoodsSynchronizer(WeChatExamDbContext db, IOptions<Ap
                 item = rows.Where(g => g.State == VirtualGoodsState.Queued).OrderBy(g => g.CreatedAt).FirstOrDefault();
             }
             await db.SaveChangesAsync(token);
+            if (newlyQueued > 0 || item != null)
+            {
+                logger.LogInformation(
+                    "Virtual goods sync tick: enabled={EnabledCount}, supported={SupportedCount}, newlyQueued={NewlyQueued}, activeItem={GoodsId}({State}, nextAttemptUtc={NextAttemptUtc:O}).",
+                    products.Count, supported.Count, newlyQueued, item?.GoodsId ?? "none", item?.State.ToString() ?? "none", item?.NextAttemptAt);
+            }
             if (item == null || item.NextAttemptAt > DateTime.UtcNow) return;
+            var stateBefore = item.State;
             try
             {
                 await StepAsync(item, leaseId, owner, token);
+                if (item.State != stateBefore || item.Error != null)
+                {
+                    logger.LogInformation(
+                        "Virtual goods {GoodsId}: transitioned {StateBefore} -> {StateAfter} (error={Error}, publishedAt={PublishedAt:O}).",
+                        item.GoodsId, stateBefore, item.State, item.Error ?? "none", item.PublishedAt);
+                }
             }
             catch (Exception ex) when (ex is not OperationCanceledException || !token.IsCancellationRequested)
             {
