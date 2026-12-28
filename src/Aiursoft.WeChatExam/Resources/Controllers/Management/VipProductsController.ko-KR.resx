@@ -57,5 +57,8 @@
   <data name="WeChat product names must contain 1 to 20 characters." xml:space="preserve">
     <value>WeChat 제품 이름은 1자에서 20자까지 포함되어야 합니다.</value>
   </data>
+  <data name="WeChat product names must contain 1 to 20 letters, digits, hyphens (-), or underscores (_), with no spaces or special characters." xml:space="preserve">
+    <value>WeChat 제품 이름은 1~20자의 영문, 숫자, 하이픈(-), 밑줄(_)만 사용할 수 있으며, 공백이나 특수문자는 사용할 수 없습니다.</value>
+  </data>
 
 </root>

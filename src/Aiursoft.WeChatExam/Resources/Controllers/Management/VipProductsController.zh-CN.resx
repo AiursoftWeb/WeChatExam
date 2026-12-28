@@ -57,5 +57,8 @@
   <data name="WeChat product names must contain 1 to 20 characters." xml:space="preserve">
     <value>微信商品名称必须包含1到20个字符。</value>
   </data>
+  <data name="WeChat product names must contain 1 to 20 letters, digits, hyphens (-), or underscores (_), with no spaces or special characters." xml:space="preserve">
+    <value>微信商品名称必须包含 1 到 20 个字母、数字、连字符 (-) 或下划线 (_)，且不能包含空格或特殊字符。</value>
+  </data>
 
 </root>

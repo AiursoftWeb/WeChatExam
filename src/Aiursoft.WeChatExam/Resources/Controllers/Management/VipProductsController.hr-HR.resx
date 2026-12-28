@@ -57,5 +57,8 @@
   <data name="WeChat product names must contain 1 to 20 characters." xml:space="preserve">
     <value>Naziv proizvoda WeChat mora sadržavati od 1 do 20 znakova.</value>
   </data>
+  <data name="WeChat product names must contain 1 to 20 letters, digits, hyphens (-), or underscores (_), with no spaces or special characters." xml:space="preserve">
+    <value>Nazivi WeChat proizvoda moraju sadržavati od 1 do 20 slova, znamenki, crtica (-) ili donjih crtica (_), bez razmaka ili posebnih znakova.</value>
+  </data>
 
 </root>
