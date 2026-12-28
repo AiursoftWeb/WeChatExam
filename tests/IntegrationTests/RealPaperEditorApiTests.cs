@@ -53,6 +53,45 @@ public class RealPaperEditorApiTests : TestBase
     }
 
     [TestMethod]
+    public async Task ImportDraft_ParsesChineseExamSectionsAndOptions()
+    {
+        await LoginAsAdmin();
+        var institutionId = await SeedInstitutionAndCategoryAsync();
+
+        var samplePaper = """
+            2027年苏州大学音乐学专业考研真题
+            一、填空题（每题3分，共6分）
+            1. （ ）是周朝职官的名称，即大乐正。
+            2. 我国第一个发现“仲吕不能还生黄钟”的律学家是（ ）。
+            二、选择题（每题3分，共3分）
+            3. 《弥赛亚》的作曲家是（ ）
+            A. 巴赫 B. 亨德尔 C. 斯拉索夫 D. 海顿
+            三、名词解释（每题10分，共10分）
+            4. 《酒狂》
+            四、论述题（每题20分，共20分）
+            5. 简述贝多芬交响曲的艺术成就。
+            """;
+
+        using var form = new MultipartFormDataContent();
+        form.Add(new StringContent(institutionId.ToString()), "institutionId");
+        form.Add(new StringContent("180"), "timeLimit");
+        form.Add(new StringContent(samplePaper), "rawText");
+
+        var resp = await Http.PostAsync("/api/admin/real-paper-editor/import-draft", form);
+        Assert.AreEqual(HttpStatusCode.Created, resp.StatusCode);
+        var imported = await resp.Content.ReadFromJsonAsync<RealPaperEditorDto>();
+        Assert.IsNotNull(imported);
+        Assert.AreEqual("2027年苏州大学音乐学专业考研真题", imported.Title);
+        Assert.AreEqual(5, imported.Questions.Count);
+        Assert.AreEqual(39, imported.TotalScore);
+        Assert.AreEqual(QuestionType.Blank, imported.Questions[0].QuestionType);
+        Assert.AreEqual(QuestionType.Choice, imported.Questions[2].QuestionType);
+        CollectionAssert.AreEqual(new[] { "巴赫", "亨德尔", "斯拉索夫", "海顿" }, imported.Questions[2].Options);
+        Assert.AreEqual(QuestionType.NounExplanation, imported.Questions[3].QuestionType);
+        Assert.AreEqual(QuestionType.Essay, imported.Questions[4].QuestionType);
+    }
+
+    [TestMethod]
     public async Task AnonymousRequestsAreRejected()
     {
         var response = await Http.GetAsync("/api/admin/real-paper-editor/workbench");

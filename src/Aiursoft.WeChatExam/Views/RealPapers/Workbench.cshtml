@@ -65,7 +65,7 @@
 @if (Model.CanAddPapers)
 {
     <div class="modal fade" id="createPaperModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog">
+        <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">新建真题试卷</h5>
@@ -73,24 +73,49 @@
                 </div>
                 <form id="createPaperForm">
                     <div class="modal-body">
-                        <div class="mb-3">
-                            <label class="form-label" for="newPaperInstitution">所属院校</label>
-                            <select id="newPaperInstitution" class="form-select" required></select>
+                        <ul class="nav nav-pills mb-3" role="tablist">
+                            <li class="nav-item">
+                                <button type="button" class="nav-link active js-create-mode" data-mode="import">📄 上传 Word / 粘贴文本（推荐）</button>
+                            </li>
+                            <li class="nav-item">
+                                <button type="button" class="nav-link js-create-mode" data-mode="blank">📝 空白新建</button>
+                            </li>
+                        </ul>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label" for="newPaperInstitution">所属院校</label>
+                                <select id="newPaperInstitution" class="form-select" required></select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="newPaperTimeLimit">考试限时（分钟）</label>
+                                <input type="number" id="newPaperTimeLimit" class="form-control" min="1" max="600" value="180" required />
+                            </div>
                         </div>
+
                         <div class="mb-3">
-                            <label class="form-label" for="newPaperTitle">试卷标题</label>
-                            <input type="text" id="newPaperTitle" class="form-control" maxlength="200" required
+                            <label class="form-label" for="newPaperTitle">试卷标题 <span class="text-muted small" id="titleOptionalHint">（导入 Word 时可留空自动识别）</span></label>
+                            <input type="text" id="newPaperTitle" class="form-control" maxlength="200"
                                    placeholder="例如：2027年苏州大学音乐学专业考研真题" />
                         </div>
-                        <div class="mb-3">
-                            <label class="form-label" for="newPaperTimeLimit">考试限时（分钟）</label>
-                            <input type="number" id="newPaperTimeLimit" class="form-control" min="1" max="600" value="180" required />
+
+                        <div id="importFieldsSection">
+                            <div class="mb-3">
+                                <label class="form-label" for="importFileInput">上传 Word（.docx）或文本（.txt）文件</label>
+                                <input type="file" id="importFileInput" class="form-control" accept=".docx,.txt,.md" />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="importRawText">或者直接粘贴试卷全文</label>
+                                <textarea id="importRawText" class="form-control" rows="6"
+                                          placeholder="一、填空题（每题3分，共15分）&#10;1. （ ）是周朝职官的名称..."></textarea>
+                            </div>
                         </div>
+
                         <div id="createPaperError" class="alert alert-danger d-none py-2 small mb-0"></div>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">取消</button>
-                        <button type="submit" class="btn btn-primary" id="createPaperSubmitBtn">创建草稿</button>
+                        <button type="submit" class="btn btn-primary" id="createPaperSubmitBtn">智能拆题并进入编辑器</button>
                     </div>
                 </form>
             </div>
@@ -286,22 +311,61 @@
 
     const createForm = document.getElementById('createPaperForm');
     if (createForm) {
+        let createMode = 'import';
+        const importSection = document.getElementById('importFieldsSection');
+        const titleHint = document.getElementById('titleOptionalHint');
+        const submitBtn = document.getElementById('createPaperSubmitBtn');
+
+        document.querySelectorAll('.js-create-mode').forEach(btn => {
+            btn.addEventListener('click', () => {
+                createMode = btn.dataset.mode;
+                document.querySelectorAll('.js-create-mode').forEach(b => b.classList.toggle('active', b === btn));
+                importSection.classList.toggle('d-none', createMode !== 'import');
+                titleHint.classList.toggle('d-none', createMode !== 'import');
+                submitBtn.textContent = createMode === 'import' ? '智能拆题并进入编辑器' : '创建空白草稿';
+            });
+        });
+
         createForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const errEl = document.getElementById('createPaperError');
-            const submitBtn = document.getElementById('createPaperSubmitBtn');
             errEl.classList.add('d-none');
             submitBtn.disabled = true;
 
-            const resp = await fetch('/api/admin/real-paper-editor', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    institutionId: document.getElementById('newPaperInstitution').value,
-                    title: document.getElementById('newPaperTitle').value.trim(),
-                    timeLimit: parseInt(document.getElementById('newPaperTimeLimit').value, 10) || 180
-                })
-            });
+            let resp;
+            if (createMode === 'import') {
+                const fd = new FormData();
+                fd.append('institutionId', document.getElementById('newPaperInstitution').value);
+                fd.append('title', document.getElementById('newPaperTitle').value.trim());
+                fd.append('timeLimit', String(parseInt(document.getElementById('newPaperTimeLimit').value, 10) || 180));
+                const fileInput = document.getElementById('importFileInput');
+                if (fileInput.files && fileInput.files.length > 0) {
+                    fd.append('file', fileInput.files[0]);
+                }
+                fd.append('rawText', document.getElementById('importRawText').value);
+                resp = await fetch('/api/admin/real-paper-editor/import-draft', {
+                    method: 'POST',
+                    body: fd
+                });
+            } else {
+                const titleVal = document.getElementById('newPaperTitle').value.trim();
+                if (!titleVal) {
+                    errEl.textContent = '请填写试卷标题。';
+                    errEl.classList.remove('d-none');
+                    submitBtn.disabled = false;
+                    return;
+                }
+                resp = await fetch('/api/admin/real-paper-editor', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        institutionId: document.getElementById('newPaperInstitution').value,
+                        title: titleVal,
+                        timeLimit: parseInt(document.getElementById('newPaperTimeLimit').value, 10) || 180
+                    })
+                });
+            }
+
             submitBtn.disabled = false;
             if (resp.ok) {
                 const created = await resp.json();
