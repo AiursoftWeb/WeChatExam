@@ -78,7 +78,7 @@ public class VirtualPaymentGoodsSynchronizer(WeChatExamDbContext db, IOptions<Ap
                     Environment = settings.Environment, OfferId = settings.OfferId, Fingerprint = fingerprint,
                     GoodsId = "vp_" + Guid.NewGuid().ToString("N")[..17], Name = product.Name,
                     PriceInFen = product.PriceInFen, DurationDays = product.DurationDays,
-                    Remark = $"Membership access for {product.DurationDays} days.", PictureUrl = settings.GoodsSync.PictureUrl
+                    Remark = $"VIP {product.DurationDays} days", PictureUrl = settings.GoodsSync.PictureUrl
                 };
                 db.Add(row); rows.Add(row);
                 newlyQueued++;

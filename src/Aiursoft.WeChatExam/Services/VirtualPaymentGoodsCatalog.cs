@@ -43,8 +43,21 @@ public class VirtualPaymentGoodsCatalog(WeChatExamDbContext db, IOptions<AppSett
                 pictureUrl
             }))));
 
+    public static bool IsValidGoodsName(string? name)
+    {
+        if (string.IsNullOrEmpty(name)) return false;
+        var count = 0;
+        foreach (var rune in name.EnumerateRunes())
+        {
+            count++;
+            if (count > 20) return false;
+            if (!Rune.IsLetterOrDigit(rune) && rune.Value != '-' && rune.Value != '_') return false;
+        }
+        return count > 0;
+    }
+
     public static bool IsSupported(VipProduct product) => product.PriceInFen > 0 && product.DurationDays > 0 &&
-        product.Name.EnumerateRunes().Count() is > 0 and <= 20 &&
+        IsValidGoodsName(product.Name) &&
         product.HasValidTarget();
 
     public async Task<VirtualPaymentProductSettings> ResolveAsync(VipProduct product, CancellationToken token = default)
