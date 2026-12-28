@@ -32,6 +32,27 @@ public class RealPaperEditorApiTests : TestBase
     }
 
     [TestMethod]
+    public async Task EditorPageRendersForAdmin()
+    {
+        await LoginAsAdmin();
+        var institutionId = await SeedInstitutionAndCategoryAsync();
+        var createResp = await Http.PostAsJsonAsync("/api/admin/real-paper-editor", new CreateRealPaperDraftRequest
+        {
+            InstitutionId = institutionId,
+            Title = "Editor Page Test Paper",
+            TimeLimit = 180
+        });
+        var created = await createResp.Content.ReadFromJsonAsync<RealPaperEditorDto>();
+        Assert.IsNotNull(created);
+
+        var response = await Http.GetAsync($"/RealPapers/Editor/{created.Id}");
+        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        var html = await response.Content.ReadAsStringAsync();
+        Assert.Contains("paperEditorRoot", html);
+        Assert.Contains("publishPreviewModal", html);
+    }
+
+    [TestMethod]
     public async Task AnonymousRequestsAreRejected()
     {
         var response = await Http.GetAsync("/api/admin/real-paper-editor/workbench");

@@ -1,0 +1,634 @@
+@model Aiursoft.WeChatExam.Models.RealPapersViewModels.PaperEditorViewModel
+
+<style>
+    .editor-sticky-bar {
+        position: sticky;
+        top: 0;
+        z-index: 1020;
+        background: var(--bs-body-bg, #fff);
+        border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+    }
+    .outline-sidebar {
+        position: sticky;
+        top: 84px;
+        max-height: calc(100vh - 110px);
+        overflow-y: auto;
+    }
+    .phone-frame {
+        width: 375px;
+        max-width: 100%;
+        min-height: 540px;
+        border: 8px solid #222;
+        border-radius: 28px;
+        background: #f8f9fa;
+        overflow: hidden;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+    }
+    .phone-header {
+        background: #2f4f2f;
+        color: #fff;
+        padding: 12px 16px;
+        font-weight: 600;
+        font-size: 14px;
+    }
+    .phone-body {
+        padding: 16px;
+        flex: 1;
+        overflow-y: auto;
+        max-height: 460px;
+    }
+    .question-card {
+        scroll-margin-top: 96px;
+    }
+</style>
+
+<div id="paperEditorRoot" data-paper-id="@Model.PaperId">
+    <!-- Sticky Top Bar -->
+    <div class="editor-sticky-bar py-2 px-3 mb-4 rounded shadow-sm">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div class="d-flex align-items-center gap-2 flex-grow-1">
+                <a asp-action="Workbench" class="btn btn-outline-secondary btn-sm">&larr; 返回工作台</a>
+                <input type="text" id="paperTitleInput" class="form-control form-control-sm fw-semibold" style="max-width: 360px;" placeholder="试卷标题" maxlength="200" />
+                <div class="input-group input-group-sm" style="width: 130px;">
+                    <input type="number" id="paperTimeLimitInput" class="form-control" min="1" max="600" value="180" />
+                    <span class="input-group-text">分钟</span>
+                </div>
+                <span class="badge bg-primary" id="totalStatsBadge">0 题 · 0 分</span>
+                <span class="small text-muted" id="saveStatusText">加载中...</span>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="btnManualSave">保存草稿</button>
+                <button type="button" class="btn btn-outline-primary btn-sm" id="btnOpenPreview">手机预览 &amp; 体检</button>
+                <button type="button" class="btn btn-success btn-sm" id="btnOpenPublish">发布上线</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="editorAlert" class="alert d-none" role="alert"></div>
+
+    <div class="row g-4">
+        <!-- Left Outline -->
+        <div class="col-lg-3">
+            <div class="card shadow-sm outline-sidebar">
+                <div class="card-header bg-transparent fw-semibold d-flex justify-content-between align-items-center">
+                    <span>题目大纲</span>
+                    <span class="small text-muted" id="institutionLabel"></span>
+                </div>
+                <div class="list-group list-group-flush small" id="outlineList"></div>
+                <div class="card-body border-top">
+                    <div class="small text-muted mb-2">快速添加新题：</div>
+                    <div class="d-flex flex-wrap gap-1">
+                        <button type="button" class="btn btn-outline-primary btn-sm js-add-q" data-type="1">+ 填空</button>
+                        <button type="button" class="btn btn-outline-primary btn-sm js-add-q" data-type="0">+ 选择</button>
+                        <button type="button" class="btn btn-outline-primary btn-sm js-add-q" data-type="5">+ 名词解释</button>
+                        <button type="button" class="btn btn-outline-primary btn-sm js-add-q" data-type="3">+ 简答</button>
+                        <button type="button" class="btn btn-outline-primary btn-sm js-add-q" data-type="4">+ 论述</button>
+                        <button type="button" class="btn btn-outline-primary btn-sm js-add-q" data-type="2">+ 判断</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Question Cards -->
+        <div class="col-lg-9">
+            <div id="questionsContainer" class="d-flex flex-column gap-3">
+                <div class="card"><div class="card-body text-center text-muted py-5">正在加载试卷...</div></div>
+            </div>
+            <div class="text-center my-4">
+                <button type="button" class="btn btn-outline-primary js-add-q" data-type="3">+ 在末尾添加一道新题</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Preview & Publish Modal -->
+<div class="modal fade" id="publishPreviewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">发布前体检 &amp; 小程序学员视角预览</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-4">
+                    <div class="col-lg-5">
+                        <h6 class="fw-semibold mb-3">自动体检报告</h6>
+                        <div id="healthCheckContainer" class="d-flex flex-column gap-2 mb-4"></div>
+                        <div class="alert alert-light border small">
+                            <div class="fw-semibold mb-1">发布说明：</div>
+                            <ul class="mb-0 ps-3">
+                                <li>点击发布后，系统会自动保存草稿并生成新的不可变版本快照。</li>
+                                <li>发布后立即在小程序生效；老学员已交卷的历史成绩不受任何影响。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="phone-frame shadow-sm">
+                            <div class="phone-header d-flex justify-content-between align-items-center">
+                                <span id="previewPhoneTitle" class="text-truncate">试卷预览</span>
+                                <span id="previewPhoneCounter" class="small opacity-75">0 / 0</span>
+                            </div>
+                            <div class="phone-body" id="previewPhoneBody"></div>
+                            <div class="p-2 border-top bg-white d-flex justify-content-between">
+                                <button type="button" class="btn btn-outline-secondary btn-sm" id="btnPrevPreview">&larr; 上一题</button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm" id="btnNextPreview">下一题 &rarr;</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">返回继续修改</button>
+                <button type="button" class="btn btn-success" id="btnConfirmPublish">确认发布到小程序</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section scripts {
+<script>
+(() => {
+    const root = document.getElementById('paperEditorRoot');
+    const paperId = root.dataset.paperId;
+
+    const TYPE_LABELS = {
+        0: '选择题',
+        1: '填空题',
+        2: '判断题',
+        3: '简答题',
+        4: '论述题',
+        5: '名词解释'
+    };
+    const DEFAULT_SCORES = { 0: 3, 1: 3, 2: 2, 3: 10, 4: 20, 5: 10 };
+
+    let state = {
+        title: '',
+        timeLimit: 180,
+        institutionTitle: '',
+        hasPublishedVersion: false,
+        latestVersion: null,
+        questions: [],
+        issues: []
+    };
+    let previewIndex = 0;
+    let autosaveTimer = null;
+    let isSaving = false;
+
+    const titleInput = document.getElementById('paperTitleInput');
+    const timeLimitInput = document.getElementById('paperTimeLimitInput');
+    const totalStatsBadge = document.getElementById('totalStatsBadge');
+    const saveStatusText = document.getElementById('saveStatusText');
+    const institutionLabel = document.getElementById('institutionLabel');
+    const outlineList = document.getElementById('outlineList');
+    const questionsContainer = document.getElementById('questionsContainer');
+    const alertBox = document.getElementById('editorAlert');
+    const btnOpenPublish = document.getElementById('btnOpenPublish');
+
+    function showAlert(msg, type = 'success') {
+        alertBox.className = `alert alert-${type}`;
+        alertBox.textContent = msg;
+        setTimeout(() => alertBox.classList.add('d-none'), 4000);
+    }
+
+    function escapeHtml(str) {
+        return (str || '').replace(/[&<>"']/g, m => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+    }
+
+    function computeLocalIssues() {
+        const issues = [];
+        if (!state.title.trim()) issues.push({ questionOrder: null, severity: 'error', message: '请填写试卷标题' });
+        if (state.questions.length === 0) issues.push({ questionOrder: null, severity: 'error', message: '请至少添加一道题目' });
+        state.questions.forEach((q, idx) => {
+            const ord = idx + 1;
+            if (!(q.content || '').trim()) issues.push({ questionOrder: ord, severity: 'error', message: `第 ${ord} 题：题干为空` });
+            if (!q.score || q.score <= 0) issues.push({ questionOrder: ord, severity: 'error', message: `第 ${ord} 题：分值必须大于 0` });
+            if (!(q.standardAnswer || '').trim()) issues.push({ questionOrder: ord, severity: 'error', message: `第 ${ord} 题：缺少标准答案` });
+            if (q.questionType === 0) {
+                const opts = (q.options || []).map(o => o.trim()).filter(Boolean);
+                if (opts.length < 2) issues.push({ questionOrder: ord, severity: 'error', message: `第 ${ord} 题：选择题至少需要 2 个选项` });
+                else if (q.standardAnswer && !opts.includes(q.standardAnswer.trim())) {
+                    issues.push({ questionOrder: ord, severity: 'warning', message: `第 ${ord} 题：标准答案未匹配到任何选项` });
+                }
+            }
+        });
+        return issues;
+    }
+
+    function updateHeaderStats() {
+        const totalScore = state.questions.reduce((s, q) => s + (parseInt(q.score, 10) || 0), 0);
+        totalStatsBadge.textContent = `${state.questions.length} 题 · ${totalScore} 分`;
+        btnOpenPublish.textContent = state.hasPublishedVersion
+            ? `保存并更新 (v${state.latestVersion || 1})`
+            : '发布上线';
+    }
+
+    function renderOutline() {
+        const issues = computeLocalIssues();
+        const errOrders = new Set(issues.filter(i => i.questionOrder).map(i => i.questionOrder));
+        if (state.questions.length === 0) {
+            outlineList.innerHTML = `<div class="list-group-item text-muted text-center py-3">暂无题目</div>`;
+            return;
+        }
+        outlineList.innerHTML = state.questions.map((q, idx) => {
+            const ord = idx + 1;
+            const hasErr = errOrders.has(ord);
+            const dot = hasErr
+                ? `<span class="badge bg-danger rounded-pill">待补</span>`
+                : `<span class="text-success">✓</span>`;
+            return `
+                <a href="#q-card-${idx}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-2">
+                    <span class="text-truncate me-2">${ord}. ${TYPE_LABELS[q.questionType] || '题目'} (${q.score}分)</span>
+                    ${dot}
+                </a>`;
+        }).join('');
+    }
+
+    function renderQuestions() {
+        updateHeaderStats();
+        renderOutline();
+
+        if (state.questions.length === 0) {
+            questionsContainer.innerHTML = `
+                <div class="card shadow-sm"><div class="card-body text-center py-5 text-muted">
+                    还没有题目，点击左侧「快速添加新题」开始录题吧！
+                </div></div>`;
+            return;
+        }
+
+        questionsContainer.innerHTML = state.questions.map((q, idx) => {
+            const ord = idx + 1;
+            const typeOptions = Object.entries(TYPE_LABELS)
+                .map(([val, label]) => `<option value="${val}" ${Number(val) === q.questionType ? 'selected' : ''}>${label}</option>`)
+                .join('');
+
+            let answerHtml = '';
+            if (q.questionType === 0) {
+                const opts = q.options && q.options.length > 0 ? q.options : ['', '', '', ''];
+                const optRows = opts.map((opt, optIdx) => {
+                    const letter = String.fromCharCode(65 + optIdx);
+                    const checked = opt.trim() !== '' && opt.trim() === (q.standardAnswer || '').trim();
+                    return `
+                        <div class="input-group input-group-sm mb-2">
+                            <span class="input-group-text">
+                                <input type="radio" class="form-check-input mt-0 js-opt-radio" name="ans-${idx}" data-q="${idx}" data-opt="${optIdx}" ${checked ? 'checked' : ''} title="设为正确答案" />
+                                <span class="ms-1 fw-semibold">${letter}</span>
+                            </span>
+                            <input type="text" class="form-control js-opt-text" data-q="${idx}" data-opt="${optIdx}" value="${escapeHtml(opt)}" placeholder="输入选项 ${letter} 内容" />
+                            <button type="button" class="btn btn-outline-danger js-del-opt" data-q="${idx}" data-opt="${optIdx}" title="删除选项">&times;</button>
+                        </div>`;
+                }).join('');
+                answerHtml = `
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">选项（勾选左侧圆圈即为正确答案）</label>
+                        ${optRows}
+                        <button type="button" class="btn btn-outline-secondary btn-sm js-add-opt" data-q="${idx}">+ 添加选项</button>
+                    </div>`;
+            } else {
+                answerHtml = `
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">参考答案</label>
+                        <textarea class="form-control form-control-sm js-q-field" data-q="${idx}" data-field="standardAnswer" rows="${q.questionType === 1 || q.questionType === 2 ? 2 : 4}" placeholder="填写标准答案或得分点...">${escapeHtml(q.standardAnswer)}</textarea>
+                    </div>`;
+            }
+
+            return `
+                <div class="card shadow-sm question-card" id="q-card-${idx}">
+                    <div class="card-header bg-transparent d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="fw-bold text-primary">第 ${ord} 题</span>
+                            <select class="form-select form-select-sm js-q-type" data-q="${idx}" style="width: 120px;">${typeOptions}</select>
+                            <div class="input-group input-group-sm" style="width: 105px;">
+                                <input type="number" class="form-control js-q-score" data-q="${idx}" min="1" max="500" value="${q.score}" />
+                                <span class="input-group-text">分</span>
+                            </div>
+                        </div>
+                        <div class="btn-group btn-group-sm">
+                            <button type="button" class="btn btn-outline-secondary js-move-up" data-q="${idx}" ${idx === 0 ? 'disabled' : ''}>上移</button>
+                            <button type="button" class="btn btn-outline-secondary js-move-down" data-q="${idx}" ${idx === state.questions.length - 1 ? 'disabled' : ''}>下移</button>
+                            <button type="button" class="btn btn-outline-danger js-del-q" data-q="${idx}">删除</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">题干</label>
+                            <textarea class="form-control form-control-sm js-q-field" data-q="${idx}" data-field="content" rows="2" placeholder="输入题目内容...">${escapeHtml(q.content)}</textarea>
+                        </div>
+                        ${answerHtml}
+                        <div>
+                            <label class="form-label small fw-semibold">答案解析</label>
+                            <textarea class="form-control form-control-sm js-q-field" data-q="${idx}" data-field="explanation" rows="3" placeholder="填写解析（可选）...">${escapeHtml(q.explanation)}</textarea>
+                        </div>
+                    </div>
+                </div>`;
+        }).join('');
+
+        bindQuestionEvents();
+    }
+
+    function bindQuestionEvents() {
+        questionsContainer.querySelectorAll('.js-q-field').forEach(el => {
+            el.addEventListener('input', () => {
+                const idx = Number(el.dataset.q);
+                state.questions[idx][el.dataset.field] = el.value;
+                renderOutline();
+                scheduleAutosave();
+            });
+        });
+
+        questionsContainer.querySelectorAll('.js-q-score').forEach(el => {
+            el.addEventListener('input', () => {
+                const idx = Number(el.dataset.q);
+                state.questions[idx].score = parseInt(el.value, 10) || 0;
+                updateHeaderStats();
+                renderOutline();
+                scheduleAutosave();
+            });
+        });
+
+        questionsContainer.querySelectorAll('.js-q-type').forEach(el => {
+            el.addEventListener('change', () => {
+                const idx = Number(el.dataset.q);
+                const newType = Number(el.value);
+                state.questions[idx].questionType = newType;
+                if (newType === 0 && (!state.questions[idx].options || state.questions[idx].options.length === 0)) {
+                    state.questions[idx].options = ['', '', '', ''];
+                }
+                renderQuestions();
+                scheduleAutosave();
+            });
+        });
+
+        questionsContainer.querySelectorAll('.js-opt-text').forEach(el => {
+            el.addEventListener('input', () => {
+                const qIdx = Number(el.dataset.q);
+                const optIdx = Number(el.dataset.opt);
+                const oldVal = state.questions[qIdx].options[optIdx] || '';
+                state.questions[qIdx].options[optIdx] = el.value;
+                if (oldVal.trim() !== '' && state.questions[qIdx].standardAnswer.trim() === oldVal.trim()) {
+                    state.questions[qIdx].standardAnswer = el.value.trim();
+                }
+                renderOutline();
+                scheduleAutosave();
+            });
+        });
+
+        questionsContainer.querySelectorAll('.js-opt-radio').forEach(el => {
+            el.addEventListener('change', () => {
+                const qIdx = Number(el.dataset.q);
+                const optIdx = Number(el.dataset.opt);
+                state.questions[qIdx].standardAnswer = (state.questions[qIdx].options[optIdx] || '').trim();
+                renderOutline();
+                scheduleAutosave();
+            });
+        });
+
+        questionsContainer.querySelectorAll('.js-add-opt').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const qIdx = Number(btn.dataset.q);
+                state.questions[qIdx].options = state.questions[qIdx].options || [];
+                state.questions[qIdx].options.push('');
+                renderQuestions();
+                scheduleAutosave();
+            });
+        });
+
+        questionsContainer.querySelectorAll('.js-del-opt').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const qIdx = Number(btn.dataset.q);
+                const optIdx = Number(btn.dataset.opt);
+                state.questions[qIdx].options.splice(optIdx, 1);
+                renderQuestions();
+                scheduleAutosave();
+            });
+        });
+
+        questionsContainer.querySelectorAll('.js-move-up').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const i = Number(btn.dataset.q);
+                if (i <= 0) return;
+                [state.questions[i - 1], state.questions[i]] = [state.questions[i], state.questions[i - 1]];
+                renderQuestions();
+                scheduleAutosave();
+            });
+        });
+
+        questionsContainer.querySelectorAll('.js-move-down').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const i = Number(btn.dataset.q);
+                if (i >= state.questions.length - 1) return;
+                [state.questions[i], state.questions[i + 1]] = [state.questions[i + 1], state.questions[i]];
+                renderQuestions();
+                scheduleAutosave();
+            });
+        });
+
+        questionsContainer.querySelectorAll('.js-del-q').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const i = Number(btn.dataset.q);
+                state.questions.splice(i, 1);
+                renderQuestions();
+                scheduleAutosave();
+            });
+        });
+    }
+
+    function scheduleAutosave() {
+        saveStatusText.textContent = '有未保存更改...';
+        clearTimeout(autosaveTimer);
+        autosaveTimer = setTimeout(() => saveDraft(true), 2000);
+    }
+
+    async function saveDraft(silent = false) {
+        if (isSaving) return false;
+        isSaving = true;
+        saveStatusText.textContent = '保存中...';
+
+        const payload = {
+            title: state.title.trim() || '未命名试卷',
+            timeLimit: parseInt(state.timeLimit, 10) || 180,
+            questions: state.questions.map(q => ({
+                id: q.id || null,
+                score: Math.max(1, parseInt(q.score, 10) || 1),
+                questionType: q.questionType,
+                content: q.content || '',
+                options: q.questionType === 0 ? (q.options || []) : null,
+                standardAnswer: q.standardAnswer || '',
+                explanation: q.explanation || ''
+            }))
+        };
+
+        const resp = await fetch(`/api/admin/real-paper-editor/${paperId}/draft`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        isSaving = false;
+
+        if (resp.ok) {
+            const updated = await resp.json();
+            updated.questions.forEach((uq, idx) => {
+                if (state.questions[idx]) state.questions[idx].id = uq.id;
+            });
+            const nowStr = new Date().toTimeString().slice(0, 8);
+            saveStatusText.textContent = `✅ 已保存 ${nowStr}`;
+            if (!silent) showAlert('草稿已保存。', 'success');
+            return true;
+        } else {
+            const err = await resp.json().catch(() => ({}));
+            saveStatusText.textContent = '❌ 保存失败';
+            if (!silent) showAlert(err.message || '保存失败，请检查输入。', 'danger');
+            return false;
+        }
+    }
+
+    function renderPreviewModal() {
+        const issues = computeLocalIssues();
+        const hc = document.getElementById('healthCheckContainer');
+        if (issues.length === 0) {
+            hc.innerHTML = `<div class="alert alert-success py-2 mb-0">✅ 全部 ${state.questions.length} 题体检通过，可以立即发布！</div>`;
+        } else {
+            hc.innerHTML = issues.map(i =>
+                `<div class="alert alert-${i.severity === 'error' ? 'danger' : 'warning'} py-2 mb-0 small">${escapeHtml(i.message)}</div>`
+            ).join('');
+        }
+        document.getElementById('btnConfirmPublish').disabled = issues.some(i => i.severity === 'error');
+        previewIndex = Math.min(previewIndex, Math.max(0, state.questions.length - 1));
+        renderPhoneQuestion();
+    }
+
+    function renderPhoneQuestion() {
+        document.getElementById('previewPhoneTitle').textContent = state.title || '未命名试卷';
+        const body = document.getElementById('previewPhoneBody');
+        if (state.questions.length === 0) {
+            document.getElementById('previewPhoneCounter').textContent = '0 / 0';
+            body.innerHTML = `<div class="text-muted text-center py-5">暂无题目可预览</div>`;
+            return;
+        }
+        const q = state.questions[previewIndex];
+        document.getElementById('previewPhoneCounter').textContent = `${previewIndex + 1} / ${state.questions.length}`;
+        let optsHtml = '';
+        if (q.questionType === 0 && q.options) {
+            optsHtml = `<div class="d-flex flex-column gap-2 my-3">` + q.options.filter(o => o.trim()).map((o, idx) => {
+                const letter = String.fromCharCode(65 + idx);
+                const isRight = o.trim() === (q.standardAnswer || '').trim();
+                return `<div class="p-2 rounded border ${isRight ? 'border-success bg-success-subtle' : 'bg-white'} small">
+                    <strong>${letter}.</strong> ${escapeHtml(o)} ${isRight ? '<span class="text-success fw-bold">✓</span>' : ''}
+                </div>`;
+            }).join('') + `</div>`;
+        }
+        body.innerHTML = `
+            <div class="mb-2"><span class="badge bg-secondary">${TYPE_LABELS[q.questionType] || '题目'} · ${q.score}分</span></div>
+            <div class="fw-semibold mb-3" style="white-space: pre-wrap;">${escapeHtml(q.content || '（未填题干）')}</div>
+            ${optsHtml}
+            <div class="card border-0 bg-white p-2 mt-3 small">
+                <div class="text-success fw-semibold mb-1">参考答案</div>
+                <div style="white-space: pre-wrap;">${escapeHtml(q.standardAnswer || '（未填答案）')}</div>
+            </div>
+            ${q.explanation ? `
+            <div class="card border-0 bg-white p-2 mt-2 small">
+                <div class="text-primary fw-semibold mb-1">答案解析</div>
+                <div style="white-space: pre-wrap;">${escapeHtml(q.explanation)}</div>
+            </div>` : ''}`;
+    }
+
+    async function loadPaper() {
+        const resp = await fetch(`/api/admin/real-paper-editor/${paperId}`);
+        if (!resp.ok) {
+            showAlert('加载试卷失败。', 'danger');
+            return;
+        }
+        const data = await resp.json();
+        state = {
+            title: data.title || '',
+            timeLimit: data.timeLimit || 180,
+            institutionTitle: data.institutionTitle || '',
+            hasPublishedVersion: data.hasPublishedVersion,
+            latestVersion: data.latestVersion,
+            questions: (data.questions || []).map(q => ({
+                id: q.id,
+                score: q.score,
+                questionType: q.questionType,
+                content: q.content || '',
+                options: q.options && q.options.length > 0 ? q.options : (q.questionType === 0 ? ['', '', '', ''] : []),
+                standardAnswer: q.standardAnswer || '',
+                explanation: q.explanation || ''
+            }))
+        };
+        titleInput.value = state.title;
+        timeLimitInput.value = state.timeLimit;
+        institutionLabel.textContent = state.institutionTitle;
+        saveStatusText.textContent = '已加载';
+        renderQuestions();
+    }
+
+    titleInput.addEventListener('input', () => { state.title = titleInput.value; scheduleAutosave(); });
+    timeLimitInput.addEventListener('input', () => { state.timeLimit = parseInt(timeLimitInput.value, 10) || 180; scheduleAutosave(); });
+    document.getElementById('btnManualSave').addEventListener('click', () => saveDraft(false));
+
+    document.querySelectorAll('.js-add-q').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const type = Number(btn.dataset.type);
+            state.questions.push({
+                id: null,
+                score: DEFAULT_SCORES[type] || 10,
+                questionType: type,
+                content: '',
+                options: type === 0 ? ['', '', '', ''] : [],
+                standardAnswer: '',
+                explanation: ''
+            });
+            renderQuestions();
+            scheduleAutosave();
+            const lastCard = document.getElementById(`q-card-${state.questions.length - 1}`);
+            if (lastCard) lastCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+    });
+
+    const modalEl = document.getElementById('publishPreviewModal');
+    const openModal = () => {
+        renderPreviewModal();
+        bootstrap.Modal.getOrCreateInstance(modalEl).show();
+    };
+    document.getElementById('btnOpenPreview').addEventListener('click', openModal);
+    btnOpenPublish.addEventListener('click', openModal);
+
+    document.getElementById('btnPrevPreview').addEventListener('click', () => {
+        if (previewIndex > 0) { previewIndex--; renderPhoneQuestion(); }
+    });
+    document.getElementById('btnNextPreview').addEventListener('click', () => {
+        if (previewIndex < state.questions.length - 1) { previewIndex++; renderPhoneQuestion(); }
+    });
+
+    document.getElementById('btnConfirmPublish').addEventListener('click', async () => {
+        const btn = document.getElementById('btnConfirmPublish');
+        btn.disabled = true;
+        const savedOk = await saveDraft(true);
+        if (!savedOk) {
+            btn.disabled = false;
+            showAlert('发布前保存草稿失败，请重试。', 'danger');
+            return;
+        }
+        const resp = await fetch(`/api/admin/real-paper-editor/${paperId}/publish`, { method: 'POST' });
+        btn.disabled = false;
+        if (resp.ok) {
+            const res = await resp.json();
+            state.hasPublishedVersion = true;
+            state.latestVersion = res.version;
+            updateHeaderStats();
+            bootstrap.Modal.getInstance(modalEl)?.hide();
+            showAlert(`🎉 发布成功！已上线 v${res.version}（${res.questionCount} 题 / ${res.totalScore} 分），小程序立即可见。`, 'success');
+        } else {
+            const err = await resp.json().catch(() => ({}));
+            showAlert(err.message || '发布失败，请检查题目与答案。', 'danger');
+        }
+    });
+
+    loadPaper();
+})();
+</script>
+}
