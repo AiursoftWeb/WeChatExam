@@ -97,6 +97,7 @@ public class Startup : IWebStartup
         services.AddScoped<RealPaperValidation>();
         services.AddScoped<PaperPublication>();
         services.AddScoped<RealPaperPublishing>();
+        services.AddScoped<RealPaperEditorService>();
         services.AddScoped<MockPaperPublishing>();
         services.AddSingleton<ContentEmbeddingCache>();
 
