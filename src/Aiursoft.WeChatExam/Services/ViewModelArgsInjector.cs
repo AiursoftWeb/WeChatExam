@@ -198,6 +198,9 @@ public class ViewModelArgsInjector(
         _ = localizer["Not Found"];
         _ = localizer["Promotion QR Code"];
         _ = localizer["Referral Settlement"];
+        _ = localizer["Real Paper Workbench"];
+        _ = localizer["真题试卷工作台"];
+        _ = localizer["试卷编辑器"];
     }
 
     public void InjectSimple(
