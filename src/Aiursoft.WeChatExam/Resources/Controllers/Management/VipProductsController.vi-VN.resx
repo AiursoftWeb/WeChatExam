@@ -57,5 +57,8 @@
   <data name="WeChat product names must contain 1 to 20 characters." xml:space="preserve">
     <value>Tên sản phẩm WeChat phải chứa từ 1 đến 20 ký tự.</value>
   </data>
+  <data name="WeChat product names must contain 1 to 20 letters, digits, hyphens (-), or underscores (_), with no spaces or special characters." xml:space="preserve">
+    <value>Tên sản phẩm WeChat phải chứa từ 1 đến 20 chữ cái, chữ số, dấu gạch nối (-) hoặc dấu gạch dưới (_), không được chứa khoảng trắng hoặc ký tự đặc biệt.</value>
+  </data>
 
 </root>

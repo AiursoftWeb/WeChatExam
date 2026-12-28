@@ -57,5 +57,8 @@
   <data name="WeChat product names must contain 1 to 20 characters." xml:space="preserve">
     <value>WeChat-tuotteen nimen tulee sisältää 1–20 merkkiä.</value>
   </data>
+  <data name="WeChat product names must contain 1 to 20 letters, digits, hyphens (-), or underscores (_), with no spaces or special characters." xml:space="preserve">
+    <value>WeChat-tuotteen nimessä on oltava 1–20 kirjainta, numeroa, väliviivaa (-) tai alaviivaa (_), eikä nimessä saa olla välilyöntejä tai erikoismerkkejä.</value>
+  </data>
 
 </root>
