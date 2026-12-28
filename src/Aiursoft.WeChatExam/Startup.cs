@@ -107,6 +107,9 @@ public class Startup : IWebStartup
         var virtualGoodsJob = services.RegisterBackgroundJob<Services.BackgroundJobs.SyncVirtualPaymentGoodsJob>();
         services.RegisterScheduledTask(registration: virtualGoodsJob,
             period: TimeSpan.FromMinutes(1), startDelay: TimeSpan.FromMinutes(1));
+        var closeExpiredVirtualOrdersJob = services.RegisterBackgroundJob<Services.BackgroundJobs.CloseExpiredVirtualOrdersJob>();
+        services.RegisterScheduledTask(registration: closeExpiredVirtualOrdersJob,
+            period: TimeSpan.FromMinutes(15), startDelay: TimeSpan.FromMinutes(2));
         var orphanAvatarCleanupJob = services.RegisterBackgroundJob<Services.BackgroundJobs.OrphanAvatarCleanupJob>();
         services.RegisterScheduledTask(registration: orphanAvatarCleanupJob, period: TimeSpan.FromHours(6), startDelay: TimeSpan.FromMinutes(5));
 
