@@ -179,7 +179,7 @@ public class PaymentOrderDisplayTests : TestBase
         var item = await Seed(membershipState: "active");
         await LoginAsAdmin();
         var url = $"/PaymentOrders/Details/{item.Order}";
-        await Http.GetAsync("/Culture/Set?culture=zh-CN&returnUrl=" + Uri.EscapeDataString(url));
+        await Http.PostAsync("/Culture/Set", new FormUrlEncodedContent(new Dictionary<string, string> { ["culture"] = "zh-CN", ["returnUrl"] = url }));
         var html = WebUtility.HtmlDecode(await Http.GetStringAsync(url));
         foreach (var (scope, key) in new[] { ("_OrderAmounts", "Original price"), ("_PaymentStatus", "Payment confirmed"),
                      ("_PaymentChannel", "WeChat virtual payment"), ("_MembershipStatus", "Active"), ("Details", "Current membership") })

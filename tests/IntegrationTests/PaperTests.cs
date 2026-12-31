@@ -129,7 +129,7 @@ public class PaperTests
         Assert.Contains("href=\"/Papers/Import\"", html);
         using var import = await _http.GetAsync("/Papers/Import");
         Assert.AreEqual(HttpStatusCode.OK, import.StatusCode, "The shared importer creates new-model papers.");
-        using var cultureResponse = await _http.GetAsync("/Culture/Set?culture=zh-CN&returnUrl=/Papers");
+        using var cultureResponse = await _http.PostAsync("/Culture/Set", new FormUrlEncodedContent(new Dictionary<string, string> { ["culture"] = "zh-CN", ["returnUrl"] = "/Papers" }));
         Assert.AreEqual(HttpStatusCode.Found, cultureResponse.StatusCode);
         var chinese = WebUtility.HtmlDecode(await _http.GetStringAsync("/Papers"));
         var resources = new System.Resources.ResourceManager("Aiursoft.WeChatExam.Resources.Views.Papers.Index", typeof(Startup).Assembly);

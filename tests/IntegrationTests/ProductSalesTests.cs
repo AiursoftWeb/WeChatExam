@@ -192,7 +192,7 @@ public class ProductSalesTests : TestBase
         Assert.DoesNotContain("Stopped sales", await Http.GetStringAsync("/VipProducts"));
         Assert.Contains("Stopped sales", await Http.GetStringAsync("/VipProducts?showDisabled=true"));
         Assert.Contains("No confirmed paid purchases yet.", await Http.GetStringAsync($"/VipProducts/Sales/{product.Id}"));
-        await Http.GetAsync("/Culture/Set?culture=zh-CN&returnUrl=%2FVipProducts");
+        await Http.PostAsync("/Culture/Set", new FormUrlEncodedContent(new Dictionary<string, string> { ["culture"] = "zh-CN", ["returnUrl"] = "/VipProducts" }));
         foreach (var (view, url) in new[] { ("Index", "/VipProducts?showDisabled=true"), ("Sales", $"/VipProducts/Sales/{product.Id}") })
         {
             var html = WebUtility.HtmlDecode(await Http.GetStringAsync(url));

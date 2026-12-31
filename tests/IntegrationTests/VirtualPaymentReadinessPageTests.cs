@@ -94,7 +94,7 @@ public class VirtualPaymentReadinessPageTests : TestBase
     public async Task ChinesePageUsesGeneratedTranslationsAndAllViewKeysAreCovered()
     {
         await LoginAsAdmin();
-        using var culture = await Http.GetAsync("/Culture/Set?culture=zh-CN&returnUrl=" + Uri.EscapeDataString(Url));
+        using var culture = await Http.PostAsync("/Culture/Set", new FormUrlEncodedContent(new Dictionary<string, string> { ["culture"] = "zh-CN", ["returnUrl"] = Url }));
         var html = WebUtility.HtmlDecode(await Http.GetStringAsync(Url));
         var resources = new System.Resources.ResourceManager("Aiursoft.WeChatExam.Resources.Views.PaymentOrders.VirtualPaymentReadiness", typeof(Startup).Assembly);
         using var set = resources.GetResourceSet(CultureInfo.GetCultureInfo("zh-CN"), true, false);
