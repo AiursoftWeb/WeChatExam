@@ -569,7 +569,7 @@ public class KnowledgePointAssociationTests
         using var checkScope = _server!.Services.CreateScope();
         var checkDb = checkScope.ServiceProvider.GetRequiredService<WeChatExamDbContext>();
         Assert.AreEqual(55, checkDb.Questions.Count(q => q.Content.StartsWith("Diagnostic") && !q.QuestionCategory!.IsFree));
-        var cultureResponse = await _http.GetAsync("/Culture/Set?culture=zh-CN&returnUrl=/ContentChecks");
+        var cultureResponse = await _http.PostAsync("/Culture/Set", new FormUrlEncodedContent(new Dictionary<string, string> { ["culture"] = "zh-CN", ["returnUrl"] = "/ContentChecks" }));
         Assert.AreEqual(HttpStatusCode.Found, cultureResponse.StatusCode);
         var chinese = WebUtility.HtmlDecode(await _http.GetStringAsync(detailsUrl));
         var culture = System.Globalization.CultureInfo.GetCultureInfo("zh-CN");
@@ -609,7 +609,7 @@ public class KnowledgePointAssociationTests
         Assert.DoesNotContain("/api/Papers", details);
         using var editor = await _http.GetAsync($"/Papers/Edit/{paper.Id}");
         Assert.AreEqual(HttpStatusCode.OK, editor.StatusCode);
-        using var cultureResponse = await _http.GetAsync("/Culture/Set?culture=zh-CN&returnUrl=/ContentChecks");
+        using var cultureResponse = await _http.PostAsync("/Culture/Set", new FormUrlEncodedContent(new Dictionary<string, string> { ["culture"] = "zh-CN", ["returnUrl"] = "/ContentChecks" }));
         Assert.AreEqual(HttpStatusCode.Found, cultureResponse.StatusCode);
         var chinese = WebUtility.HtmlDecode(await _http.GetStringAsync(url));
         var culture = System.Globalization.CultureInfo.GetCultureInfo("zh-CN");
@@ -1065,7 +1065,7 @@ public class KnowledgePointAssociationTests
     {
         await LoginAsAdminAsync();
         var data = await ExercisePlacement(true, false);
-        Assert.AreEqual(HttpStatusCode.Found, (await _http.GetAsync("/Culture/Set?culture=zh-CN&returnUrl=/KnowledgePoints")).StatusCode);
+        Assert.AreEqual(HttpStatusCode.Found, (await _http.PostAsync("/Culture/Set", new FormUrlEncodedContent(new Dictionary<string, string> { ["culture"] = "zh-CN", ["returnUrl"] = "/KnowledgePoints" }))).StatusCode);
         var form = new Dictionary<string, string> { ["Id"] = data.Lesson.Id.ToString(), ["Title"] = "Keep this draft",
             ["Content"] = "Preserve text", ["SelectedKnowledgeCategoryIds[0]"] = data.Directory.Id.ToString(),
             ["SelectedQuestionIds[0]"] = data.Exercise.Id.ToString() };

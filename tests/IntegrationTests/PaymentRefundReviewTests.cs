@@ -237,7 +237,7 @@ public class PaymentRefundReviewTests : TestBase
         using var repeated = await PostForm("/PaymentOrders/ReconcileRefund", data, ReviewUrl());
         Assert.AreEqual(HttpStatusCode.Found, repeated.StatusCode);
         Assert.AreEqual(1, _handler.Queries);
-        using var culture = await Http.GetAsync("/Culture/Set?culture=zh-CN&returnUrl=/PaymentOrders/RefundReviews");
+        using var culture = await Http.PostAsync("/Culture/Set", new FormUrlEncodedContent(new Dictionary<string, string> { ["culture"] = "zh-CN", ["returnUrl"] = "/PaymentOrders/RefundReviews" }));
         Assert.AreEqual(HttpStatusCode.Found, culture.StatusCode);
         var chinese = WebUtility.HtmlDecode(await Http.GetStringAsync(ReviewUrl()));
         var resources = new System.Resources.ResourceManager("Aiursoft.WeChatExam.Resources.Views.PaymentOrders.RefundReviews", typeof(Startup).Assembly);

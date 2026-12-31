@@ -542,14 +542,63 @@ public class BasicTests
     }
 
     [TestMethod]
+    public async Task SetCultureGetIsRejectedWithMethodNotAllowed()
+    {
+        var response = await _http.GetAsync("/Culture/Set?culture=en&returnUrl=/");
+
+        Assert.AreEqual(HttpStatusCode.MethodNotAllowed, response.StatusCode);
+        Assert.IsFalse(response.Headers.Contains("Set-Cookie"));
+    }
+
+    [TestMethod]
+    public async Task SetCulturePostSetsCookieAndRedirects()
+    {
+        var response = await _http.PostAsync("/Culture/Set", new FormUrlEncodedContent(new Dictionary<string, string>
+        {
+            ["culture"] = "zh-CN",
+            ["returnUrl"] = "/"
+        }));
+
+        Assert.AreEqual(HttpStatusCode.Found, response.StatusCode);
+        Assert.AreEqual("/", response.Headers.Location?.OriginalString);
+        Assert.IsTrue(response.Headers.TryGetValues("Set-Cookie", out var cookies) &&
+                      cookies.Any(c => c.Contains(".AspNetCore.Culture")));
+    }
+
+    [TestMethod]
     [DataRow("zh-CN&returnUrl=/Tips/Detail/8")]
     [DataRow("not/a/culture")]
     public async Task SetCultureInvalid(string culture)
     {
-        var response = await _http.GetAsync($"/Culture/Set?culture={Uri.EscapeDataString(culture)}&returnUrl=/");
+        var response = await _http.PostAsync("/Culture/Set", new FormUrlEncodedContent(new Dictionary<string, string>
+        {
+            ["culture"] = culture,
+            ["returnUrl"] = "/"
+        }));
 
         Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
         Assert.IsFalse(response.Headers.Contains("Set-Cookie"));
+    }
+
+    [TestMethod]
+    public async Task RobotsTxtDisallowsCultureSet()
+    {
+        var response = await _http.GetAsync("/robots.txt");
+        response.EnsureSuccessStatusCode();
+        var text = await response.Content.ReadAsStringAsync();
+
+        StringAssert.Contains(text, "User-agent: *");
+        StringAssert.Contains(text, "Disallow: /Culture/");
+    }
+
+    [TestMethod]
+    public async Task HomePageDoesNotEmitCrawlableCultureSetLinks()
+    {
+        var homeResponse = await _http.GetAsync("/");
+        homeResponse.EnsureSuccessStatusCode();
+        var homeHtml = await homeResponse.Content.ReadAsStringAsync();
+        Assert.IsFalse(homeHtml.Contains("href=\"/Culture/Set", StringComparison.OrdinalIgnoreCase),
+            "Home page must not contain crawlable GET links to /Culture/Set.");
     }
 
 }
